@@ -495,6 +495,10 @@ export default async function BuyFromChineseWebsitesPage() {
                 <div className="grid gap-4">
                   {[
                     [
+                      '1688 website: compare Chinese platforms',
+                      '/blog/1688-vs-taobao-vs-alibaba-vs-aliexpress-best-china-website-for-nigerians',
+                    ],
+                    [
                       'How to buy from 1688 safely',
                       '/blog/how-to-buy-from-1688-and-ship-to-nigeria-safely',
                     ],

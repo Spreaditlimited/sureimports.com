@@ -90,7 +90,7 @@
 .sectionHeading h2 {
   margin: 12px 0;
 }
-.sectionHeading > p:last-child,
+.sectionHeading > p:not(.eyebrow),
 .cta p {
   color: var(--si-muted);
   line-height: 1.7;

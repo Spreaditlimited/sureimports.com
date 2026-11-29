@@ -5,6 +5,13 @@ export type BlogJourneyLink = {
 };
 
 const journeyLinks: Record<string, readonly BlogJourneyLink[]> = {
+  '1688-vs-taobao-vs-alibaba-vs-aliexpress-best-china-website-for-nigerians': [
+    {
+      href: '/buy-from-chinese-websites/video',
+      label: 'Watch how to order from 1688',
+      description: 'Follow the Sure Imports video guide, then use your 1688 product links to start an order.',
+    },
+  ],
   'import-from-china-to-nigeria-practical-2026-pillar-guide': [
     {
       href: '/import-from-china-to-nigeria',

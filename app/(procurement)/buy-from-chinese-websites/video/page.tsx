@@ -303,6 +303,13 @@ export default async function BuyingGuideVideo() {
             <p>
               Use this checklist alongside the video to get the details right.
             </p>
+            <p>
+              Still deciding where to find your products?{' '}
+              <Link href="/blog/1688-vs-taobao-vs-alibaba-vs-aliexpress-best-china-website-for-nigerians" className={styles.textLink}>
+                Compare the 1688 website with Taobao, Alibaba and AliExpress
+              </Link>{' '}
+              before you choose a product link.
+            </p>
           </div>
           <ol className={styles.steps}>
             {preparation.map((step, index) => (
