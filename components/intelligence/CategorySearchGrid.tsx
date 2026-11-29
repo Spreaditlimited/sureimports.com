@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { ArrowRight, Search, X } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
 
 type CategorySearchGridProps = {
   niches: Array<{
@@ -66,29 +67,13 @@ export default function CategorySearchGrid({
         </div>
 
         <div className="w-full md:max-w-md">
-          <label className="sr-only" htmlFor="supplier-category-search">
-            Search supplier categories
-          </label>
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              id="supplier-category-search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search categories, suppliers, products..."
-              className="h-12 w-full rounded-2xl border border-slate-200 bg-white py-3 pl-11 pr-11 text-sm font-medium text-slate-900 shadow-sm outline-none transition focus:border-brand-orange-400 focus:ring-4 focus:ring-brand-orange-500/10"
-            />
-            {query ? (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-                aria-label="Clear search"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            ) : null}
-          </div>
+          <CatalogueSearch
+            label="Search supplier categories"
+            placeholder="Search categories, suppliers, products..."
+            value={query}
+            onChange={setQuery}
+            onSubmit={(event) => event.preventDefault()}
+          />
           <p className="mt-2 text-xs font-medium text-slate-500">
             Showing {filteredNiches.length} of {niches.length} categories
           </p>

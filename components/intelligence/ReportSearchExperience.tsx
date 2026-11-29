@@ -20,6 +20,7 @@ import {
 
 import ReportCover from '@/components/intelligence/ReportCover';
 import FreeCatalogsSection from '@/components/intelligence/FreeCatalogsSection';
+import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
 import { formatReportPrice } from '@/lib/intelligence/reports';
 
 type ReportResult = {
@@ -210,40 +211,18 @@ export default function ReportSearchExperience({
             into production.
           </p>
 
-          <form
-            onSubmit={runSearch}
-            className={styles.searchForm}
-          >
-            <label className="relative min-w-0 flex-1">
-              <span className="sr-only">Search supplier reports</span>
-              <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-              <input
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setMessage(null);
-                }}
-                placeholder="Try “makeup”, “solar panels” or “restaurant equipment”"
-                className={styles.searchInput}
-              />
-              {query ? (
-                <button
-                  type="button"
-                  onClick={() => setQuery('')}
-                  aria-label="Clear search"
-                  className="absolute right-4 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              ) : null}
-            </label>
-            <button
-              type="submit"
-              className={styles.searchButton}
-            >
-              Search reports <ArrowRight className="h-4 w-4" />
-            </button>
-          </form>
+          <div className="mx-auto mt-8 max-w-[880px] text-left">
+            <CatalogueSearch
+              label="Search supplier reports"
+              placeholder="Try “makeup”, “solar panels” or “restaurant equipment”"
+              value={query}
+              onChange={(value) => {
+                setQuery(value);
+                setMessage(null);
+              }}
+              onSubmit={runSearch}
+            />
+          </div>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm">
             <span className="mr-1 text-slate-500">Popular:</span>

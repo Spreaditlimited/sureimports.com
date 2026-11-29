@@ -15,7 +15,7 @@ import {
   Users,
 } from 'lucide-react';
 import { Button } from './ui/button';
-import { Input } from './ui/input';
+import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
 import { Badge } from './ui/badge';
 import {
   DropdownMenu,
@@ -206,28 +206,16 @@ export default function BlogList({
             <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
               <div className="space-y-4">
                 {/* Search Input */}
-                <form
-                  className="relative"
+                <CatalogueSearch
+                  label="Search articles, authors, or topics"
+                  placeholder="Search articles, authors, or topics..."
+                  value={searchQuery}
+                  onChange={setSearchQuery}
                   onSubmit={(event) => {
                     event.preventDefault();
                     updateFilters({ q: searchQuery.trim() });
                   }}
-                >
-                  <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 transform text-slate-400" />
-                  <Input
-                    aria-label="Search articles, authors, or topics"
-                    placeholder="Search articles, authors, or topics..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="h-14 rounded-2xl border-slate-200 bg-slate-50 pl-12 pr-24 text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:ring-indigo-500 dark:border-slate-800 dark:bg-slate-950/50 dark:text-white dark:placeholder-slate-500 dark:focus:ring-indigo-400"
-                  />
-                  <button
-                    type="submit"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white"
-                  >
-                    Search
-                  </button>
-                </form>
+                />
 
                 {/* Filter Row */}
                 <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">

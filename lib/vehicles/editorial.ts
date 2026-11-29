@@ -2,6 +2,67 @@ export const vehicleEditorial: Record<
   string,
   { title: string; paragraphs: string[]; checks: string[] }
 > = {
+  'byd-han': {
+    title: 'BYD Han EV price in Nigeria: compare the sedan before ordering',
+    paragraphs: [
+      'The Han EV is the executive sedan in this catalogue. Its estimated landed price is tied to the China-market configuration and the current shipping and currency inputs, so use the price panel and specification table on this page before asking for a final quotation.',
+      'For family or business travel, confirm the exact model year, battery, seating equipment and charging connector you want. The gallery is illustrative; the written quotation must identify the vehicle and equipment that will actually be sourced.',
+    ],
+    checks: [
+      'China-market model year and battery specification',
+      'Cabin equipment and charging connector',
+      'Final landed quotation to Lagos',
+    ],
+  },
+  'byd-tang': {
+    title:
+      'BYD Tang EV price in Nigeria: check the seven-seat SUV specification',
+    paragraphs: [
+      'The battery-electric Tang is a seven-seat SUV. Its price estimate on this page is for the listed vehicle configuration; confirm the actual supplier offer before treating that estimate as the amount payable.',
+      'If you need all seven seats regularly, ask about passenger space, luggage capacity with the rear seats in use and the charging equipment supplied. The Chinese-market battery and drivetrain should be stated in the quotation rather than inferred from a photograph or another market’s brochure.',
+    ],
+    checks: [
+      'Seven-seat layout and usable luggage space',
+      'Battery, drivetrain and included charger',
+      'Supplier availability and confirmed landed price',
+    ],
+  },
+  'byd-e2': {
+    title: 'BYD E2 price in Nigeria: a compact electric hatchback',
+    paragraphs: [
+      'The E2 is the compact hatchback in the BYD range here. Compare its estimated landed price with the seating, body dimensions and supplier-stated range in the table below rather than assuming a low purchase price tells you the full import cost.',
+      'For urban use, check where you will charge, the trips you make most often and whether the chosen trim includes the features you need. Confirm the battery and exact configuration with the supplier before payment; published figures can refer to a different market or model year.',
+    ],
+    checks: [
+      'Exact E2 trim and model year',
+      'Daily driving distance and charging location',
+      'Confirmed supplier price and Lagos landed cost',
+    ],
+  },
+  'byd-yuan-plus': {
+    title: 'BYD Atto 3 price in Nigeria: compare the Yuan Plus configuration',
+    paragraphs: [
+      'The Yuan Plus is sold internationally as the Atto 3. This listing is for a vehicle sourced from China, so an Atto 3 price seen in another country should not be treated as the Nigerian landed price. Use the Naira estimate and configuration table here, then request a current supplier-backed quotation.',
+      'Before choosing this family SUV, confirm the China-market battery, charging standard, included charger and cabin equipment. These details can differ from an export-market Atto 3 brochure. The final quotation should name the exact configuration, supplier price and arrival terms for Lagos.',
+    ],
+    checks: [
+      'Yuan Plus or Atto 3 market specification',
+      'Battery, charging standard and included equipment',
+      'Current Nigerian landed quotation',
+    ],
+  },
+  'byd-yuan-up': {
+    title: 'BYD Yuan Up price in Nigeria: compare the compact SUV',
+    paragraphs: [
+      'The Yuan Up is a compact electric SUV for city and everyday family use. The estimated landed price shown on this model page depends on the exact supplier configuration and current import inputs; request a quotation before making a payment decision.',
+      'Check the battery and range information for the listed variant against your regular journeys. Ask about the supplied charging equipment and the features that matter to you, then have the team confirm availability and the final model-year specification in writing.',
+    ],
+    checks: [
+      'Chosen Yuan Up battery and model year',
+      'Home charging and daily route needs',
+      'Supplier availability and final landed price',
+    ],
+  },
   'ruichi-ec75': {
     title: 'Ruichi EC75: cargo, passenger and refrigerated configurations',
     paragraphs: [

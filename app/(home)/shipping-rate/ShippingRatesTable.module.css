@@ -32,46 +32,7 @@
   margin-bottom: 10px;
 }
 .search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.search > svg {
-  flex-shrink: 0;
-  color: var(--si-muted);
-}
-.panel .search input {
-  min-width: 0;
   width: 100%;
-  min-height: 46px;
-  padding: 10px 12px;
-  border: 1px solid var(--si-control-border);
-  border-radius: 10px;
-  background: var(--si-inset);
-  color: var(--si-ink);
-  font-size: 16px;
-  font-weight: 400;
-}
-.search input::placeholder {
-  color: var(--si-muted);
-}
-.search input:focus-visible,
-.search button:focus-visible {
-  outline: 2px solid var(--si-accent);
-  outline-offset: 3px;
-}
-.search button {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  border-radius: 10px;
-  color: var(--si-muted);
-}
-.search button:hover {
-  background: var(--si-soft);
-  color: var(--si-accent);
 }
 .header .count {
   font-size: 12px;
@@ -190,8 +151,4 @@
     color: var(--si-muted);
     font-size: 12px;
   }
-}
-/* The explicit clear control has a consistent label and touch target. */
-.search input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
 }

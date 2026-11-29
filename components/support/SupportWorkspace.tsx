@@ -11,6 +11,7 @@ import { ArrowLeft, MessageCircle, Plus, Send } from 'lucide-react';
 import { createBrowserDraftId } from '@/lib/procurement/browserDraftId';
 import styles from './support.module.css';
 import SupportReports from './SupportReports';
+import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
 
 type Conversation = {
   id: string;
@@ -397,16 +398,13 @@ export default function SupportWorkspace({
       {agent && <SupportReports revision={revision} />}
       {agent && (
         <div className={styles.inboxFilters}>
-          <label>
-            Search conversations
-            <input
-              type="search"
-              value={search}
-              maxLength={120}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Subject, customer ID or order reference"
-            />
-          </label>
+          <CatalogueSearch
+            label="Search conversations"
+            placeholder="Subject, customer ID or order reference"
+            value={search}
+            onChange={setSearch}
+            onSubmit={(event) => event.preventDefault()}
+          />
           <label>
             Status
             <select

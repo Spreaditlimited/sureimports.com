@@ -1,23 +1,31 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import { useFeatureVisibility } from '@/components/dashboard/features/FeatureAvailability';
-import { Search } from 'lucide-react';
 import type { FormEvent } from 'react';
+import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
 
 export default function DashboardSearch() {
   const router = useRouter();
   const visible = useFeatureVisibility();
+  const [query, setQuery] = useState('');
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const query = String(new FormData(event.currentTarget).get('search') ?? '').trim();
-    if (query.length >= 2) router.push(`/dashboard/shop?search=${encodeURIComponent(query)}`);
+    const term = query.trim();
+    if (term.length >= 2)
+      router.push(`/dashboard/shop?search=${encodeURIComponent(term)}`);
   }
   if (!visible('/dashboard/shop')) return null;
   return (
-    <form role="search" data-si-search-field onSubmit={submit} className="si-dashboard-search">
-      <Search size={18} aria-hidden="true" />
-      <input name="search" type="search" aria-label="Search shop products" placeholder="Search shop products…" minLength={2} required />
-    </form>
+    <div className="w-full max-w-[360px]">
+      <CatalogueSearch
+        label="Search shop products"
+        placeholder="Search shop products…"
+        value={query}
+        onChange={setQuery}
+        onSubmit={submit}
+      />
+    </div>
   );
 }

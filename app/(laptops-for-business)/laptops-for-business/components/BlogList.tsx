@@ -12,7 +12,7 @@ import {
   Users,
 } from 'lucide-react';
 import { Button } from './ui/button';
-import { Input } from './ui/input';
+import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
 import { Badge } from './ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import {
@@ -185,15 +185,13 @@ export default function BlogList({
             <div className="mb-6 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md sm:p-6">
               <div className="space-y-4">
                 {/* Search Input - Full Width on Mobile */}
-                <div className="relative">
-                  <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 transform text-slate-300" />
-                  <Input
-                    placeholder="Search articles, authors, or topics..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="rounded-xl border-white/20 bg-white/10 py-3 pl-12 pr-4 text-base text-white placeholder-slate-300 focus:border-blue-400 focus:ring-blue-400"
-                  />
-                </div>
+                <CatalogueSearch
+                  label="Search articles, authors, or topics"
+                  placeholder="Search articles, authors, or topics..."
+                  value={searchQuery}
+                  onChange={setSearchQuery}
+                  onSubmit={(event) => event.preventDefault()}
+                />
 
                 {/* Filter Row - Responsive Layout */}
                 <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">

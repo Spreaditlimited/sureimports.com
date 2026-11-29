@@ -22,6 +22,8 @@ import {
 } from '@/components/ui/select';
 
 import { Input } from '@/components/ui/input-with-dark-mode';
+import { Search } from 'lucide-react';
+import searchStyles from '@/components/catalogue/CatalogueSearch.module.css';
 
 const formSchema = z.object({
   search: z.string().min(2, {
@@ -80,20 +82,25 @@ export default function SearchPage() {
           render={({ field }) => (
             <FormItem>
               <FormControl>
-                <div>
-                  {/* <Image
-                    loading="lazy"
-                    src="/icons/search.svg"
-                    alt=""
-                    width={19}
-                    height={19}
-                    className="absolute z-10 m-4 h-5 shrink-0"
-                  /> */}
-                  <Input
-                    placeholder={`Search here...`}
-                    {...field}
-                    className="h-10 w-[301px] placeholder:text-[13px] max-md:w-36"
-                  />
+                <div className={searchStyles.wrapper}>
+                  <div className={searchStyles.field}>
+                    <Search
+                      className={searchStyles.icon}
+                      size={20}
+                      aria-hidden="true"
+                    />
+                    <Input
+                      {...field}
+                      data-si-unstyled
+                      type="search"
+                      aria-label="Search orders"
+                      placeholder="Search here..."
+                      className={searchStyles.input}
+                    />
+                    <button type="submit" className={searchStyles.submit}>
+                      Search
+                    </button>
+                  </div>
                 </div>
               </FormControl>
               <FormMessage />

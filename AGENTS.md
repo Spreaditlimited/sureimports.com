@@ -17,6 +17,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Sure Imports: Git-only deployments (standing owner rule, 27 October 2026)
 
+- Never deploy any Sure Imports site, preview, or subdomain without the owner's express approval for that specific release. A request to implement, fix, research, commit, or prepare a change does not authorize pushing to a deployment branch or triggering a hosting build. Show the completed changes and checks locally, then wait for explicit deployment approval before pushing or taking any other release action.
 - Every production and preview code deployment for Sure Imports and every Sure Imports subdomain/repository MUST originate from committed code pushed to Git and the hosting provider's Git integration. This includes the main website, admin, partner, affiliate, LineScout and related applications.
 - Never deploy an uncommitted working tree. Do not use `vercel deploy`, `vercel --prod`, CLI redeployment/promotion, or any equivalent direct source-upload deployment. Vercel CLI may be used for read-only inspection, logs and verification.
 - Before a release, inspect the currently deployed source, deployment method and commit. Reconcile and preserve any live CLI-only or uncommitted changes in Git before introducing the new change. Do not assume the repository HEAD contains everything previously deployed.

@@ -20,7 +20,7 @@ export default function CatalogueSearch({
   onChange: (value: string) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onClear?: () => void;
-  helper: string;
+  helper?: string;
   action?: string;
 }) {
   const id = useId();
@@ -47,27 +47,31 @@ export default function CatalogueSearch({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}
-          aria-describedby={`${id}-help`}
+          aria-describedby={helper ? `${id}-help` : undefined}
         />
         <button className={styles.submit} type="submit">
           Search
         </button>
       </form>
-      <div className={styles.helpRow}>
-        <p id={`${id}-help`} className={styles.help}>
-          {helper}
-        </p>
-        {value && (
-          <button
-            type="button"
-            className={styles.clear}
-            onClick={() => (onClear ? onClear() : onChange(''))}
-            aria-label={`Clear ${label.toLowerCase()}`}
-          >
-            Clear
-          </button>
-        )}
-      </div>
+      {(helper || value) && (
+        <div className={styles.helpRow}>
+          {helper && (
+            <p id={`${id}-help`} className={styles.help}>
+              {helper}
+            </p>
+          )}
+          {value && (
+            <button
+              type="button"
+              className={styles.clear}
+              onClick={() => (onClear ? onClear() : onChange(''))}
+              aria-label={`Clear ${label.toLowerCase()}`}
+            >
+              Clear
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

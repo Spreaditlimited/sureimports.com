@@ -33,9 +33,9 @@ export default function WorkspaceSearch({
         <path d="m16 16 5 5" />
       </svg>
       <input
+        type="search"
         aria-label="Search workspace pages"
         aria-controls={id}
-        aria-expanded={open}
         placeholder="Search here..."
         value={query}
         onFocus={() => setOpen(true)}
@@ -47,6 +47,9 @@ export default function WorkspaceSearch({
           if (event.key === 'Escape') setOpen(false);
         }}
       />
+      <button type="button" onClick={() => setOpen(true)}>
+        Search
+      </button>
       {open ? (
         <nav id={id} aria-label="Search results" className={styles.results}>
           {matches.length ? (

@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronDown, Search, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { vehicleFaqs } from '@/lib/vehicles/faqs';
+import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
 
 const categories = [...new Set(vehicleFaqs.map((faq) => faq.category))];
 
@@ -72,25 +73,13 @@ export default function VehicleFaqs() {
           </div>
         </aside>
         <div className="vehicle-faq-answers">
-          <div className="vehicle-faq-search">
-            <Search size={19} aria-hidden="true" />
-            <input
-              type="search"
-              aria-label="Search all vehicle FAQs"
-              placeholder="Search charging, payment, shipping…"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-            {query && (
-              <button
-                type="button"
-                aria-label="Clear FAQ search"
-                onClick={() => setQuery('')}
-              >
-                <X size={18} />
-              </button>
-            )}
-          </div>
+          <CatalogueSearch
+            label="Search all vehicle FAQs"
+            placeholder="Search charging, payment, shipping…"
+            value={query}
+            onChange={setQuery}
+            onSubmit={(event) => event.preventDefault()}
+          />
           <div className="vehicle-faq-results" role="status">
             {search
               ? `${results.length} answer${results.length === 1 ? '' : 's'} found across all topics`

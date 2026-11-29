@@ -21,7 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     (m) => m.slug === slug && m.published,
   );
   if (!model) notFound();
-  const title = `${model.name} in Nigeria: Specifications & Import Price`;
+  const searchName =
+    slug === 'byd-yuan-plus' ? 'BYD Atto 3 (Yuan Plus)' : model.name;
+  const title = `${searchName} Price in Nigeria | Specs & Import Quote`;
   const description = `Compare ${model.name} specifications and Naira import estimates for Nigeria only. Sourced from China on order; shipping includes clearing, duties and taxes.`;
   const url = `https://www.sureimports.com/cars/models/${slug}`;
   const photo = model.images.find((image) =>

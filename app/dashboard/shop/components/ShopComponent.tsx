@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
 import {
   Select,
   SelectContent,
@@ -13,7 +13,6 @@ import {
 } from '@/components/ui/select';
 import {
   Search as SearchIcon,
-  X,
   ChevronUp,
   ShoppingCart,
   SlidersHorizontal,
@@ -155,27 +154,18 @@ export default function ShopComponent() {
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             
             {/* Search Input */}
-            <div className="relative flex-1 lg:max-w-md">
-              <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                <SearchIcon className="h-4 w-4 text-slate-400" />
-              </div>
-              <Input
-                aria-label="Search products"
-                value={searchQuery}
+            <div className="flex-1 lg:max-w-md">
+              <CatalogueSearch
+                label="Search products"
                 placeholder="Search premium devices..."
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter') handleSearch(); }}
-                className="h-11 w-full rounded-xl border-slate-200 bg-slate-50 pl-10 pr-10 text-sm font-medium focus-visible:ring-1 focus-visible:ring-blue-600 dark:border-slate-800 dark:bg-slate-950"
+                value={searchQuery}
+                onChange={setSearchQuery}
+                onClear={clearSearch}
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  handleSearch();
+                }}
               />
-              {searchQuery && (
-                <button
-                  aria-label="Clear product search"
-                  onClick={clearSearch}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
             </div>
 
             {/* Controls */}

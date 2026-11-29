@@ -1,7 +1,7 @@
 'use client';
 
 import { useDeferredValue, useMemo, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
 import styles from './ShippingRatesTable.module.css';
 
 export type ShippingRateRow = {
@@ -70,27 +70,14 @@ export default function ShippingRatesTable({
           </p>
         </div>
         <div>
-          <label htmlFor="shipping-rate-search">
-            Find your destination or method
-          </label>
           <div className={styles.search}>
-            <Search size={18} aria-hidden="true" />
-            <input
-              id="shipping-rate-search"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
+            <CatalogueSearch
+              label="Find your destination or method"
               placeholder="Country or shipping method"
+              value={query}
+              onChange={setQuery}
+              onSubmit={(event) => event.preventDefault()}
             />
-            {query ? (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label="Clear shipping rate search"
-              >
-                <X size={17} aria-hidden="true" />
-              </button>
-            ) : null}
           </div>
           <p className={styles.count} role="status">
             {filteredRates.length}{' '}

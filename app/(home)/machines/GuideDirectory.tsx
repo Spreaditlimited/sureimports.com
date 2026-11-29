@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
 import type { selectMachineGuides } from '@/lib/machines/guides';
 import styles from './page.module.css';
 
@@ -14,15 +15,12 @@ export default function GuideDirectory({ guides }: { guides: Guide[] }) {
   return (
     <>
       <div className={styles.search}>
-        <label htmlFor="machine-guide-search">
-          Find a machine or sourcing topic
-        </label>
-        <input
-          id="machine-guide-search"
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
+        <CatalogueSearch
+          label="Find a machine or sourcing topic"
           placeholder="Try tissue, milling, packaging or factory testing"
+          value={query}
+          onChange={setQuery}
+          onSubmit={(event) => event.preventDefault()}
         />
         <p role="status">
           {filtered.length} of {guides.length} published guides
