@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Suspense } from 'react';
 import { unstable_cache } from 'next/cache';
 import VehicleCatalogueHero from './VehicleCatalogueHero';
@@ -13,14 +14,14 @@ import Catalogue from './Catalogue';
 import { emptyFilters } from '@/lib/vehicles/search';
 import { carsSocialImage } from '@/lib/vehicles/social';
 const catalogueMetadata: Metadata = {
-  title: 'Electric Cars, Vans & Cargo Trucks in Nigeria',
+  title: 'Electric Cars from China to Nigeria | Prices & Models',
   description:
-    'Compare electric cars, SUVs, vans and trucks sourced from China on order. Naira landed-cost estimates and delivery are for buyers in Nigeria only.',
+    'Compare Chinese electric cars and commercial EVs for Nigeria. See model specifications and estimated landed prices in Naira, then request a confirmed quote for import from China.',
   alternates: { canonical: 'https://www.sureimports.com/cars' },
   openGraph: {
-    title: 'Electric Vehicles from China to Nigeria | Sure Imports',
+    title: 'Electric Cars from China to Nigeria | Sure Imports',
     description:
-      'Compare vehicles, Naira import estimates and practical ownership guides.',
+      'Explore Chinese electric cars, vans and trucks with estimated landed prices in Naira and a clear ordering process.',
     url: 'https://www.sureimports.com/cars',
     type: 'website',
     siteName: 'Sure Imports',
@@ -28,9 +29,9 @@ const catalogueMetadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Electric Vehicles from China to Nigeria | Sure Imports',
+    title: 'Electric Cars from China to Nigeria | Sure Imports',
     description:
-      'Compare vehicles, Naira import estimates and practical ownership guides.',
+      'Explore Chinese electric cars, vans and trucks with estimated landed prices in Naira and a clear ordering process.',
     images: [{ url: carsSocialImage.url, alt: carsSocialImage.alt }],
   },
 };
@@ -73,7 +74,9 @@ async function CatalogueResults({ modelsPromise }: CatalogueData) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Electric cars and commercial vehicles in Nigeria',
+    name: 'Electric cars from China to Nigeria',
+    description:
+      'Electric cars and commercial vehicles sourced from China on order, with estimated landed prices in Naira for Nigeria.',
     url: 'https://www.sureimports.com/cars',
     mainEntity: {
       '@type': 'ItemList',
@@ -110,6 +113,41 @@ export default function CarsPage() {
           <HeroModels modelsPromise={modelsPromise} />
         </Suspense>
       </VehicleCatalogueHero>
+      <section className="vehicle-intro" aria-labelledby="vehicle-intro-title">
+        <div>
+          <p className="vehicle-eyebrow">CHOOSE WITH THE FULL COST IN VIEW</p>
+          <h2 id="vehicle-intro-title">
+            Buying an electric car from China for Nigeria
+          </h2>
+        </div>
+        <div className="vehicle-intro-copy">
+          <p>
+            If you are comparing electric cars in Nigeria, start with the exact
+            model and configuration, then check the estimated landed price. The
+            Naira figures here combine the vehicle estimate with shipping and
+            clearing to Lagos, including estimated duties and taxes. They are
+            for Nigerian buyers only and can change with the supplier quote,
+            exchange rate and configuration.
+          </p>
+          <p>
+            These Chinese electric cars and commercial vehicles are sourced
+            after an order; they are not local showroom stock. Select a model
+            below to compare its battery, stated range and available variants.
+            Tell us the specification you need and we will confirm supplier
+            availability, final price and delivery terms in a quotation before
+            payment. Collection and onward delivery from Lagos, registration and
+            insurance need separate arrangements.
+          </p>
+          <p>
+            Planning how to import an electric car from China? Read the{' '}
+            <Link href="/cars#faqs">vehicle importing FAQs</Link> and our{' '}
+            <Link href="/blog/ev-home-charging-nigeria">
+              guide to charging an EV in Nigeria
+            </Link>{' '}
+            before choosing a model.
+          </p>
+        </div>
+      </section>
       <Suspense
         fallback={
           <section id="range" className="vehicle-range">

@@ -169,6 +169,29 @@
   padding: 30px 7%;
   gap: 35px;
 }
+.vehicle-intro {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 64px 5% 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 6vw, 100px);
+}
+.vehicle-intro h2 {
+  max-width: 17ch;
+  text-wrap: balance;
+}
+.vehicle-intro-copy p {
+  margin: 0 0 18px;
+  color: var(--v-muted);
+  line-height: 1.75;
+}
+.vehicles-site .vehicle-intro-copy a {
+  color: var(--v-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .vehicle-trust div {
   position: relative;
   padding-left: 40px;
@@ -607,6 +630,11 @@
   }
 }
 @media (max-width: 767px) {
+  .vehicle-intro {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 40px 6% 12px;
+  }
   .vehicle-hero {
     grid-template-columns: 1fr;
     min-height: auto;

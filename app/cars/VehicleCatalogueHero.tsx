@@ -12,16 +12,17 @@ export default function VehicleCatalogueHero({
     <section className="vehicle-hero-surface">
       <div className="vehicle-hero">
         <div className="vehicle-hero-copy">
-          <HeroPill>Your next move, made electric</HeroPill>
+          <HeroPill>Electric vehicles from China</HeroPill>
           <h1>
-            Electric ambition.
+            Electric cars from China
             <br />
-            <em>Delivered.</em>
+            <em>to Nigeria.</em>
           </h1>
           <p className="vehicle-hero-description">
-            Discover electric cars, SUVs, vans and trucks from China. Clear
-            Naira estimates for buyers in Nigeria only. Each vehicle is sourced
-            from China after your order, with one team from enquiry to arrival.
+            Compare Chinese electric cars, SUVs, vans and cargo vehicles with
+            estimated landed prices in Naira. We confirm the exact configuration
+            and supplier availability before you pay, then source your vehicle
+            from China on order for arrival in Lagos.
           </p>
           <a href="#range" className="vehicle-button">
             Find your vehicle <ArrowUpRight size={18} />
