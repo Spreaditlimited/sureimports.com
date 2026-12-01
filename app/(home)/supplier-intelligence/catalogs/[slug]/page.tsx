@@ -7,6 +7,7 @@ import { ArrowDownToLine, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import Footer from '@/app/(home)/components/Footer';
 import Navigation from '@/app/(home)/components/Navigation';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import { newCatalogContent } from '@/lib/intelligence/newCatalogContent';
 import { catalogSearchContent } from '@/lib/intelligence/catalogSearchContent';
 import { catalogSourcingContent } from '@/lib/intelligence/catalogSourcingContent';
 import {
@@ -69,6 +70,7 @@ export default async function FreeCatalogPage({ params }: Props) {
 
   const url = `${baseUrl}/supplier-intelligence/catalogs/${slug}`;
   const pdfUrl = `/api/intelligence/free-catalogs/${slug}/download`;
+  const hasListedPrices = newCatalogContent[slug]?.hasPrices ?? true;
   const priceCurrency = catalog.priceCurrencies || (slug === 'futura-premium-wigs' ? 'USD' : 'RMB');
   const freeCatalogs = await listCatalogs();
   const currentIndex = freeCatalogs.findIndex((item) => item.slug === slug);
@@ -165,8 +167,8 @@ export default async function FreeCatalogPage({ params }: Props) {
                   <dd>{catalog.fileSizeLabel}</dd>
                 </div>
                 <div>
-                  <dt>Price references</dt>
-                  <dd>{priceCurrency}</dd>
+                  <dt>Pricing</dt>
+                  <dd>{hasListedPrices ? priceCurrency : 'Request a quote'}</dd>
                 </div>
               </dl>
               <div className={styles.actions}>
@@ -183,7 +185,9 @@ export default async function FreeCatalogPage({ params }: Props) {
                 />
               </div>
               <p className={styles.disclaimer}>
-                Prices exclude shipping and clearing. We confirm availability, minimum quantity and the final price before payment.
+                {hasListedPrices
+                  ? 'Listed prices exclude shipping and clearing. Contact Sure Imports for a quote for your selected products and quantity.'
+                  : 'This catalog presents products and specifications without listed prices. Contact Sure Imports for a quote for your selection.'}
               </p>
             </div>
           </div>
@@ -241,9 +245,9 @@ export default async function FreeCatalogPage({ params }: Props) {
                 ))}
               </ol>
               <p>
-                {priceCurrency} prices in the PDF exclude shipping and clearing. Your
-                confirmed quote accounts for the selected variant, quantity and
-                delivery; it may differ from the catalog figure.
+                {hasListedPrices
+                  ? `${priceCurrency} prices in the PDF exclude shipping and clearing. Your quote will detail the selected products, quantity and delivery costs.`
+                  : 'Share the model or page references that interest you. Sure Imports will prepare a quote for your selected products or project requirements.'}
               </p>
             </div>
           </section>

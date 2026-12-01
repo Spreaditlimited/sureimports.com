@@ -1,3 +1,5 @@
+import { newCatalogContent } from './newCatalogContent';
+
 export type CatalogSourcingContent = {
   heading: string;
   summary: string;
@@ -296,4 +298,5 @@ export const catalogSourcingContent: Record<string, CatalogSourcingContent> = {
       'Confirm fit, packaging and quantity per variant.',
     ],
   },
+  ...newCatalogContent,
 };

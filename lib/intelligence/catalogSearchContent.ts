@@ -1,6 +1,8 @@
+import { newCatalogContent } from './newCatalogContent';
+
 export type CatalogSearchContent = {
   intro: string;
-  inside: [string, string, string];
+  inside: string[];
   choosing: string;
 };
 
@@ -271,4 +273,5 @@ export const catalogSearchContent: Record<string, CatalogSearchContent> = {
     choosing:
       'Send the watch model, case size and preferred band material. We will confirm fit and the available colour before quoting.',
   },
+  ...newCatalogContent,
 };
