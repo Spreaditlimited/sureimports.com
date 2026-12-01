@@ -1,0 +1,27 @@
+Phone specification references — checked 1 December 2026
+
+RAM is physical memory, separate from storage. Foldables show main and cover screen diagonals. S23 Ultra 256GB refurbished stock is the 12GB RAM variant, confirmed by the owner. These mappings describe current stocked variants; check RAM again when importing a different regional/storage variant.
+
+Google official specifications (Pixel 6–10 families):
+https://support.google.com/pixelphone/answer/7158570?hl=en
+
+Samsung official specifications:
+https://www.samsung.com/ie/support/mobile-devices/galaxy-z-fold7-vs-galaxy-z-fold6-comparison/
+https://image-us.samsung.com/us/smartphones/galaxy-z-fold7/pdf/Q7_B2B_Spec_Sheet_R3Lc.pdf
+https://samsungmobilepress.com/media-assets/galaxy-z-fold5?tab=specs
+https://www.samsung.com/us/support/answer/ANS10003652/
+https://www.samsung.com/ae/support/mobile-devices/what-is-ram-memory-size-and-internal-memory-of-various-s23-series-variants/
+https://www.samsung.com/ie/support/mobile-devices/what-are-the-differences-between-the-galaxy-s25-series-and-s24-series/
+
+Apple display specifications and teardown/Xcode RAM research:
+https://www.apple.com/iphone/compare/
+https://support.apple.com/en-ie/108044
+https://www.apple.com/iphone-18-pro/specs/
+https://www.ifixit.com/Teardown/iPhone+13+Pro+Teardown/144928
+https://www.ifixit.com/Device/iPhone_15
+https://www.ifixit.com/Device/iPhone_16
+https://www.macrumors.com/2025/09/09/iphone-17-pro-iphone-air-ram-amounts/
+https://www.macrumors.com/2026/09/09/iphone-18-pro-and-pro-max-ram/
+
+Pixel 8 product image: Google Store refurbished Pixel 8 product page. This is a product image only; our supplier stock is not represented as Google Certified Refurbished.
+https://store.google.com/us/product/refurbished_pixel_8?hl=en-US

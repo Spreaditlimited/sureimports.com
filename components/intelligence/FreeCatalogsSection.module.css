@@ -538,3 +538,37 @@
     width: 100%;
   }
 }
+
+.searchPanel {
+  max-width: 880px;
+  margin: 2rem auto;
+  text-align: left;
+}
+.emptySearch button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #48439b;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.searchStatus {
+  margin: 0.7rem 0 0;
+  color: #716d6b;
+  font-size: 0.9rem;
+}
+.emptySearch {
+  padding: 2.5rem 1.5rem;
+  border: 1px solid #d7d1ca;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+}
+.emptySearch h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+}
+.emptySearch p {
+  color: #716d6b;
+}

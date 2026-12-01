@@ -8,15 +8,50 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 import { type FreeCatalog } from '@/lib/intelligence/freeCatalogs';
 import { catalogSourcingContent } from '@/lib/intelligence/catalogSourcingContent';
 
+import { catalogSearchContent } from '@/lib/intelligence/catalogSearchContent';
+import { filterCatalogs } from '@/lib/intelligence/filterCatalogs.mjs';
+
 import styles from './FreeCatalogsSection.module.css';
 
-export default function FreeCatalogsSection() {
-  const [catalogs,setCatalogs]=useState<FreeCatalog[]>([]);
-  const [loadError,setLoadError]=useState(false);
-  const [loading,setLoading]=useState(true);
-  useEffect(()=>{let active=true;fetch('/api/intelligence/free-catalogs',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json()}).then(rows=>{if(active)setCatalogs(rows)}).catch(()=>{if(active)setLoadError(true)}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[]);
-  const featuredCatalog=catalogs.find(c=>c.slug==='futura-premium-wigs');
-  const productCatalogs=catalogs.filter(c=>c!==featuredCatalog);
+export default function FreeCatalogsSection({
+  query = '',
+}: {
+  query?: string;
+}) {
+  const [catalogs, setCatalogs] = useState<FreeCatalog[]>([]);
+  const [loadError, setLoadError] = useState(false);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    let active = true;
+    fetch('/api/intelligence/free-catalogs', { cache: 'no-store' })
+      .then((r) => {
+        if (!r.ok) throw new Error();
+        return r.json();
+      })
+      .then((rows) => {
+        if (active) setCatalogs(rows);
+      })
+      .catch(() => {
+        if (active) setLoadError(true);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const filteredCatalogs: FreeCatalog[] = filterCatalogs(
+    catalogs,
+    query,
+    catalogSearchContent,
+    catalogSourcingContent,
+  );
+  const isSearching = query.trim().length > 0;
+  const featuredCatalog = filteredCatalogs.find(
+    (c) => c.slug === 'futura-premium-wigs',
+  );
+  const productCatalogs = filteredCatalogs.filter((c) => c !== featuredCatalog);
 
   const renderProductCatalog = (catalog: FreeCatalog) => (
     <article key={catalog.slug} className={styles.productCard}>
@@ -64,22 +99,47 @@ export default function FreeCatalogsSection() {
       className={styles.section}
     >
       <div className={styles.container}>
-        <div className={styles.intro}>
+        <div className="mb-9 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className={styles.eyebrow}>Complimentary catalogs</p>
-            <h2 id="free-catalogs-heading" className={styles.heading}>
-              Source products from China.
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-orange-600">
+              {isSearching ? 'Search results' : 'Ready now'}
+            </p>
+            <h2
+              id="free-catalogs-heading"
+              className="mt-2 text-3xl font-semibold tracking-tight text-slate-950"
+            >
+              {isSearching
+                ? `${filteredCatalogs.length} matching catalog${filteredCatalogs.length === 1 ? '' : 's'}`
+                : 'Free product catalogs'}
             </h2>
           </div>
-          <p className={styles.introCopy}>
-            Explore products to import from China. Download a free catalog,
-            choose a listing, and send us its code or page on WhatsApp for a
-            supplier check and delivered quote.
-          </p>
+          {!loading && !loadError && (
+            <p role="status" className="text-sm font-semibold text-slate-500">
+              {isSearching ? filteredCatalogs.length : catalogs.length} catalogs
+              available
+            </p>
+          )}
         </div>
-
+        {!loading && !loadError && !filteredCatalogs.length && (
+          <div className={styles.emptySearch}>
+            <h3>
+              {isSearching
+                ? 'No matching catalogs'
+                : 'New catalogs are on the way'}
+            </h3>
+            <p>
+              {isSearching
+                ? 'Try another product name or clear your search to browse all catalogs.'
+                : 'Please check back soon.'}
+            </p>
+          </div>
+        )}
         {loading && <p role="status">Loading catalogs…</p>}
-        {loadError && <p role="alert">Catalogs are temporarily unavailable. Please refresh to try again.</p>}
+        {loadError && (
+          <p role="alert">
+            Catalogs are temporarily unavailable. Please refresh to try again.
+          </p>
+        )}
         <div className={styles.catalogList}>
           {(featuredCatalog ? [featuredCatalog] : []).map((catalog, index) => (
             <article key={catalog.slug} className={styles.catalog}>
@@ -91,7 +151,7 @@ export default function FreeCatalogsSection() {
                 <div className={styles.coverFrame}>
                   <Image
                     unoptimized={catalog.coverImageUrl.startsWith('/api/')}
-          src={catalog.coverImageUrl}
+                    src={catalog.coverImageUrl}
                     alt={`${catalog.title} catalog cover featuring a long brown lace frontal wig`}
                     fill
                     sizes="(max-width: 767px) 72vw, (max-width: 1199px) 32vw, 330px"
@@ -113,7 +173,8 @@ export default function FreeCatalogsSection() {
                   <Link
                     href={`/supplier-intelligence/catalogs/${catalog.slug}`}
                   >
-                    {catalogSourcingContent[catalog.slug]?.heading || catalog.title}
+                    {catalogSourcingContent[catalog.slug]?.heading ||
+                      catalog.title}
                   </Link>
                 </h3>
                 <p className={styles.description}>{catalog.description}</p>
@@ -181,39 +242,44 @@ export default function FreeCatalogsSection() {
           ))}
         </div>
 
-        <div className={styles.collection}>
-          <div className={styles.collectionHeading}>
-            <div>
-              <p className={styles.eyebrow}>The product library</p>
-              <h3>Explore by product.</h3>
-            </div>
-            <p>
-              {productCatalogs.length} focused catalogs{' '}
-              <span aria-hidden="true">·</span> Free PDFs
-            </p>
-          </div>
-          <p className={styles.collectionIntro}>
-            These focused China supplier catalogs show product specifications
-            and RMB price references. Each catalog page explains what to check
-            before sourcing its products. Tell us the exact variant and
-            quantity; we will confirm availability, minimum order, delivery and
-            your final price before payment.
-          </p>
-          <div className={styles.productGrid}>
-            {productCatalogs.slice(0, 6).map(renderProductCatalog)}
-          </div>
-          {productCatalogs.length > 6 && (
-            <details className={styles.moreCatalogs}>
-              <summary>
-                View all {productCatalogs.length} product catalogs{' '}
-                <ArrowUpRight aria-hidden="true" size={16} />
-              </summary>
-              <div className={styles.productGrid}>
-                {productCatalogs.slice(6).map(renderProductCatalog)}
+        {productCatalogs.length > 0 && (
+          <div className={styles.collection}>
+            <div className={styles.collectionHeading}>
+              <div>
+                <p className={styles.eyebrow}>The product library</p>
+                <h3>Explore by product.</h3>
               </div>
-            </details>
-          )}
-        </div>
+              <p>
+                {productCatalogs.length} focused catalogs{' '}
+                <span aria-hidden="true">·</span> Free PDFs
+              </p>
+            </div>
+            <p className={styles.collectionIntro}>
+              These focused China supplier catalogs show product specifications
+              and RMB price references. Each catalog page explains what to check
+              before sourcing its products. Tell us the exact variant and
+              quantity; we will confirm availability, minimum order, delivery
+              and your final price before payment.
+            </p>
+            <div className={styles.productGrid}>
+              {(isSearching
+                ? productCatalogs
+                : productCatalogs.slice(0, 6)
+              ).map(renderProductCatalog)}
+            </div>
+            {!isSearching && productCatalogs.length > 6 && (
+              <details className={styles.moreCatalogs}>
+                <summary>
+                  View all {productCatalogs.length} product catalogs{' '}
+                  <ArrowUpRight aria-hidden="true" size={16} />
+                </summary>
+                <div className={styles.productGrid}>
+                  {productCatalogs.slice(6).map(renderProductCatalog)}
+                </div>
+              </details>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );
