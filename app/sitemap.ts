@@ -2,7 +2,7 @@ import { videoThumbnail } from '@/lib/website-videos/policy';
 import { procurementVideo } from '@/lib/website-videos/public';
 import { MetadataRoute } from 'next';
 import { getPublicPublishedReports } from '@/lib/intelligence/reports';
-import { freeCatalogs } from '@/lib/intelligence/freeCatalogs';
+import { listCatalogs } from '@/lib/intelligence/catalogLibrary';
 import { prisma } from '@/lib/prisma';
 import { isRedirectedBlogSlug } from '@/lib/blogRedirects';
 import { vehicleCatalogue } from '@/lib/vehicles/data';
@@ -314,7 +314,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ],
     },
   ];
-  const catalogPages: MetadataRoute.Sitemap = freeCatalogs.map((catalog) => ({
+  const catalogPages: MetadataRoute.Sitemap = (await listCatalogs()).map((catalog) => ({
     url: `${baseUrl}/supplier-intelligence/catalogs/${catalog.slug}`,
     changeFrequency: 'monthly',
     priority: 0.7,

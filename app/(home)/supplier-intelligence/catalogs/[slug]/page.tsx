@@ -15,6 +15,7 @@ import {
 } from '@/lib/intelligence/freeCatalogs';
 
 import styles from './page.module.css';
+import { listCatalogs, findCatalog } from '@/lib/intelligence/catalogLibrary';
 
 type Props = { params: Promise<{ slug: string }> };
 const baseUrl = 'https://www.sureimports.com';
@@ -23,13 +24,14 @@ export function generateStaticParams() {
   return freeCatalogs.map(({ slug }) => ({ slug }));
 }
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const catalog = freeCatalogBySlug.get(slug);
-  const content = catalogSearchContent[slug];
-  const sourcing = catalogSourcingContent[slug];
+  const catalog = await findCatalog(slug);
+  const content = catalogSearchContent[slug] || (catalog ? {intro:catalog.description,inside:['Product photographs and model references','Specifications and available variants','USD and RMB prices where supplied'],choosing:'Choose the model, specification and quantity you need.'}:null);
+  const sourcing = catalogSourcingContent[slug] || (catalog ? {heading:catalog.title,summary:catalog.description,buyingNote:'Send your selected model and quantity to Sure Imports for a confirmed quote.',checks:['Model or page number','Specifications and quantity','Delivery destination']}:null);
   if (!catalog || !content || !sourcing)
     return { title: 'Catalog not found | Sure Imports' };
 
@@ -60,14 +62,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function FreeCatalogPage({ params }: Props) {
   const { slug } = await params;
-  const catalog = freeCatalogBySlug.get(slug);
-  const content = catalogSearchContent[slug];
-  const sourcing = catalogSourcingContent[slug];
+  const catalog = await findCatalog(slug);
+  const content = catalogSearchContent[slug] || (catalog ? {intro:catalog.description,inside:['Product photographs and model references','Specifications and available variants','USD and RMB prices where supplied'],choosing:'Choose the model, specification and quantity you need.'}:null);
+  const sourcing = catalogSourcingContent[slug] || (catalog ? {heading:catalog.title,summary:catalog.description,buyingNote:'Send your selected model and quantity to Sure Imports for a confirmed quote.',checks:['Model or page number','Specifications and quantity','Delivery destination']}:null);
   if (!catalog || !content || !sourcing) notFound();
 
   const url = `${baseUrl}/supplier-intelligence/catalogs/${slug}`;
   const pdfUrl = `/api/intelligence/free-catalogs/${slug}/download`;
-  const priceCurrency = slug === 'futura-premium-wigs' ? 'USD' : 'RMB';
+  const priceCurrency = catalog.priceCurrencies || (slug === 'futura-premium-wigs' ? 'USD' : 'RMB');
+  const freeCatalogs = await listCatalogs();
   const currentIndex = freeCatalogs.findIndex((item) => item.slug === slug);
   const related = [
     ...freeCatalogs.slice(currentIndex + 1),
@@ -138,6 +141,7 @@ export default async function FreeCatalogPage({ params }: Props) {
             <div className={styles.coverPanel}>
               <div className={styles.cover}>
                 <Image
+                  unoptimized={catalog.coverImageUrl.startsWith('/api/')}
                   src={catalog.coverImageUrl}
                   alt={`${catalog.title} catalog cover`}
                   fill
@@ -179,9 +183,7 @@ export default async function FreeCatalogPage({ params }: Props) {
                 />
               </div>
               <p className={styles.disclaimer}>
-                Supplier prices in the PDF are references, not a delivered
-                offer. We confirm availability, minimum quantity and the final
-                price before payment.
+                Prices exclude shipping and clearing. We confirm availability, minimum quantity and the final price before payment.
               </p>
             </div>
           </div>
@@ -239,7 +241,7 @@ export default async function FreeCatalogPage({ params }: Props) {
                 ))}
               </ol>
               <p>
-                {priceCurrency} prices in the PDF are supplier references. Your
+                {priceCurrency} prices in the PDF exclude shipping and clearing. Your
                 confirmed quote accounts for the selected variant, quantity and
                 delivery; it may differ from the catalog figure.
               </p>

@@ -34,3 +34,40 @@
 .page h2, .page h3 { letter-spacing:-.025em; text-wrap:balance; }
 .page h1 { font-weight:var(--si-headline-weight); letter-spacing:var(--si-headline-tracking); text-wrap:balance; }
 @media(max-width:639px) { .hero { padding-top:120px; padding-bottom:40px; } .description { font-size:16px; } .searchForm { flex-direction:column; } .searchButton { min-height:48px; } }
+
+.viewOptions {
+  display: inline-flex;
+  gap: 6px;
+  max-width: 100%;
+  margin-top: 28px;
+  padding: 6px;
+  border: 1px solid var(--si-border);
+  border-radius: 14px;
+  background: var(--si-surface);
+}
+.viewOption {
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--si-ink);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.viewOption:hover {
+  background: var(--si-soft);
+}
+.viewOption[aria-pressed='true'] {
+  background: var(--si-primary);
+  color: var(--si-on-primary);
+}
+.viewOption:focus-visible {
+  outline: 2px solid var(--si-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 639px) {
+  .viewOptions { display: flex; }
+  .viewOption { flex: 1; min-width: 0; padding: 12px; }
+}

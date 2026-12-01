@@ -73,6 +73,19 @@ export default function ReportSearchExperience({
   reports: ReportResult[];
 }) {
   const router = useRouter();
+  const [activeView, setActiveView] = useState<'reports' | 'catalogs'>('reports');
+
+  useEffect(() => {
+    const syncView = () => setActiveView(window.location.hash === '#free-catalogs' ? 'catalogs' : 'reports');
+    syncView();
+    window.addEventListener('hashchange', syncView);
+    return () => window.removeEventListener('hashchange', syncView);
+  }, []);
+
+  function selectView(view: 'reports' | 'catalogs') {
+    setActiveView(view);
+    window.history.replaceState(window.history.state, '', view === 'catalogs' ? '#free-catalogs' : '#paid-reports');
+  }
   const [query, setQuery] = useState('');
   const [email, setEmail] = useState('');
   const [showAll, setShowAll] = useState(false);
@@ -92,7 +105,12 @@ export default function ReportSearchExperience({
       .then((payload) => {
         if (payload?.success) setDemand(payload.data || []);
       })
-      .catch(() => setMessage({ tone: 'error', text: 'The Research Radar could not load. Please refresh to try again.' }))
+      .catch(() =>
+        setMessage({
+          tone: 'error',
+          text: 'The Research Radar could not load. Please refresh to try again.',
+        }),
+      )
       .finally(() => setLoadingDemand(false));
   }, []);
 
@@ -194,23 +212,31 @@ export default function ReportSearchExperience({
 
   return (
     <>
-      <section
-        className={styles.hero}
-      >
+      <section className={styles.hero}>
         <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6">
           <p className={styles.eyebrow}>
             <Search className="h-4 w-4" />
-            Supplier Intelligence Search
+            Supplier Reports & Catalogs
           </p>
           <h1 className={styles.headline}>
             What product are you trying to source?
           </h1>
           <p className={styles.description}>
-            Search our ready-to-buy manufacturer reports. If yours does not
-            exist yet, put it on the Research Radar and let buyer demand move it
-            into production.
+            {activeView === 'reports'
+              ? 'Find ready-to-buy manufacturer reports, or request the research your business needs.'
+              : 'Browse free Sure Imports product catalogs, compare models and specifications, and request a delivered quote.'}
           </p>
 
+          <div className={styles.viewOptions} role="group" aria-label="Choose reports or catalogs">
+            <button type="button" aria-pressed={activeView === 'reports'} aria-controls="paid-reports" onClick={() => selectView('reports')} className={styles.viewOption}>
+              Paid Reports
+            </button>
+            <button type="button" aria-pressed={activeView === 'catalogs'} aria-controls="catalog-library" onClick={() => selectView('catalogs')} className={styles.viewOption}>
+              Free Catalogs
+            </button>
+          </div>
+
+          {activeView === 'reports' && <>
           <div className="mx-auto mt-8 max-w-[880px] text-left">
             <CatalogueSearch
               label="Search supplier reports"
@@ -240,17 +266,15 @@ export default function ReportSearchExperience({
               </button>
             ))}
           </div>
-          <a
-            href="#free-catalogs"
-            className="mt-6 inline-flex text-sm font-semibold text-indigo-700 underline-offset-4 hover:underline"
-          >
-            Explore free product catalogs ↓
-          </a>
+          </>}
         </div>
       </section>
 
-      <FreeCatalogsSection />
+      <div id="catalog-library" hidden={activeView !== 'catalogs'}>
+        {activeView === 'catalogs' && <FreeCatalogsSection />}
+      </div>
 
+      <div id="paid-reports" hidden={activeView !== 'reports'}>
       <section
         ref={resultsRef}
         className="scroll-mt-24 bg-slate-50 py-16 md:py-20"
@@ -277,10 +301,7 @@ export default function ReportSearchExperience({
           {visibleReports.length ? (
             <div className="mt-9 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {visibleReports.map((report) => (
-                <article
-                  key={report.pidReport}
-                  className={styles.reportCard}
-                >
+                <article key={report.pidReport} className={styles.reportCard}>
                   <ReportCover
                     title={report.title}
                     editionLabel={report.editionLabel}
@@ -628,6 +649,7 @@ export default function ReportSearchExperience({
           })}
         </div>
       </section>
+      </div>
     </>
   );
 }
