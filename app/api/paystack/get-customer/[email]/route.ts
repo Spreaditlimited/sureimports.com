@@ -114,6 +114,8 @@ async function getCustomer(
           debits: debitTransactions,
           ledger: ledger.transactions,
           totalAmount: ledger.balance,
+          ledgerBalance: ledger.ledgerBalance,
+          reservedAmount: ledger.reserved,
           totalCredit: ledger.credits,
           totalDebit: ledger.debits,
         },

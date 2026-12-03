@@ -1,3 +1,4 @@
+import { WalletFundsError } from '@/lib/walletReservations';
 import { GET as getWalletCustomer } from '@/app/api/paystack/get-customer/[email]/route';
 import { prisma } from '@/lib/prisma';
 import { NextRequest, NextResponse } from 'next/server';
@@ -369,6 +370,7 @@ export async function GET(request: NextRequest) {
       );
     }
   } catch (error) {
+    if (error instanceof WalletFundsError) return NextResponse.json({ statusx: 'FAILED', message: error.message }, { status: error.status });
     console.error('Pay Small Small wallet claim error:', error);
     return NextResponse.json(
       {

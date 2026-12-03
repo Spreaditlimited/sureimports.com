@@ -1,3 +1,4 @@
+import { WalletFundsError } from '@/lib/walletReservations';
 import { GET as getWalletCustomer } from '@/app/api/paystack/get-customer/[email]/route';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
@@ -301,6 +302,7 @@ export async function POST(request: NextRequest) {
       nextStatus: targetStatus,
     });
   } catch (error) {
+    if (error instanceof WalletFundsError) return NextResponse.json({ statusx: 'FAILED', message: error.message }, { status: error.status });
     console.error('Procurement wallet payment failed:', error);
     return NextResponse.json(
       {

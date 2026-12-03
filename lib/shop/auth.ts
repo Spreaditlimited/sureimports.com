@@ -1,3 +1,4 @@
+import { WalletFundsError } from '@/lib/walletReservations';
 import { currentUser } from '@/lib/auth/current-user';
 import { ShopError } from './policy';
 import { NextResponse } from 'next/server';
@@ -33,6 +34,7 @@ export async function shopUser(request: Request, mutation = false) {
 }
 
 export function shopFailure(error: unknown, reference?: string) {
+  if (error instanceof WalletFundsError) return NextResponse.json({ statusx: 'FAILED', message: error.message }, { status: error.status });
   if (error instanceof ShopError)
     return NextResponse.json(
       {

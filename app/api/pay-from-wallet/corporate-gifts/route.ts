@@ -1,3 +1,5 @@
+import { WalletFundsError } from '@/lib/walletReservations';
+import { recordWalletDebit } from '@/lib/walletLedger';
 import { GET as getWalletCustomer } from '@/app/api/paystack/get-customer/[email]/route';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
@@ -194,7 +196,7 @@ export async function POST(request: NextRequest) {
     let fullySettledInvoicingInvoice = false;
 
     await prisma.$transaction(async (tx) => {
-      await tx.debits.create({
+      const debit = await tx.debits.create({
         data: {
           pidDebit: `DEB${randomGenerator(12)}`,
           pidUser: String(pidUser),
@@ -213,6 +215,8 @@ export async function POST(request: NextRequest) {
           updatedAt: new Date(),
         },
       });
+
+      await recordWalletDebit(tx, user, { amount: payAmount, reference: `DEBIT:${debit.pidDebit}`, description: 'Corporate sourcing payment via wallet', currency: 'NGN' });
 
       await tx.payments.create({
         data: {
@@ -316,6 +320,7 @@ export async function POST(request: NextRequest) {
       message: 'Corporate project payment completed with wallet.',
     });
   } catch (error) {
+    if (error instanceof WalletFundsError) return NextResponse.json({ statusx: 'FAILED', message: error.message }, { status: error.status });
     console.error('Corporate wallet payment failed:', error);
     return NextResponse.json(
       {

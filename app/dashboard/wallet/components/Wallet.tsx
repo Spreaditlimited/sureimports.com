@@ -145,6 +145,21 @@ export default function Wallet() {
     }
   }
 
+  const [cancellingPayout, setCancellingPayout] = useState(false);
+  async function cancelPendingPayout() {
+    setCancellingPayout(true);
+    try {
+      const response = await fetch('/api/payout-request/cancel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pidPayout: pendingPayout.pidPayout }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Unable to cancel withdrawal.');
+      setPendingPayout(null);
+      await fetchData();
+      toast.success('Withdrawal cancelled. The reserved funds are available again.');
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Unable to cancel withdrawal.');
+    } finally { setCancellingPayout(false); }
+  }
+
   const availableBalance = transactionsx?.totalAmount ?? 0;
 
   const mergedTransactions = [
@@ -360,13 +375,19 @@ export default function Wallet() {
                 <div className="flex items-center gap-2">
                   <Clock className="h-5 w-5 text-blue-600" />
                   <h3 className="font-bold text-blue-900 dark:text-blue-100">
-                    Pending Payout
+                    Reserved Withdrawal
                   </h3>
                 </div>
                 <span className="text-xs font-black uppercase tracking-widest text-blue-600">
                   {pendingPayout.reference}
                 </span>
               </div>
+              <p className="mb-4 text-sm">This amount is reserved and cannot be spent while the withdrawal is pending.</p>
+              {pendingPayout.status?.toLowerCase() === 'pending' && (
+                <Button type="button" variant="outline" disabled={cancellingPayout} onClick={cancelPendingPayout} className="mb-4">
+                  {cancellingPayout ? 'Cancelling…' : 'Cancel withdrawal'}
+                </Button>
+              )}
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 <div>
                   <p className="text-[10px] font-bold uppercase text-slate-400">
@@ -390,7 +411,7 @@ export default function Wallet() {
                   </p>
                   <p className="flex items-center gap-1 text-sm font-bold text-blue-600">
                     <span className="h-2 w-2 animate-pulse rounded-full bg-blue-600"></span>{' '}
-                    Processing
+                    {pendingPayout.status?.toLowerCase() === 'pending' ? 'Awaiting approval' : 'Processing transfer'}
                   </p>
                 </div>
               </div>

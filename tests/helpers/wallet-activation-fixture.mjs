@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import ts from 'typescript';
 const require = createRequire(import.meta.url);
 export function load(path, mocks = {}, globals = {}) {
+  if (path === 'lib/walletLedger.ts') mocks = { './walletReservations': load('lib/walletReservations.ts'), ...mocks };
   const module = { exports: {} };
   vm.runInNewContext(
     ts.transpileModule(

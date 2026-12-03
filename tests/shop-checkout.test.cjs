@@ -6,6 +6,7 @@ const vm = require('node:vm');
 const ts = require('typescript');
 const root = path.resolve(__dirname, '..');
 function load(file, mocks = {}) {
+  if (file === 'lib/shop/auth.ts') mocks = { '@/lib/walletReservations': load('lib/walletReservations.ts'), ...mocks };
   if (file === 'lib/shop/checkout.ts') mocks = {
     '@/lib/auth/resolvePublicAccount': {}, '@/lib/affiliate/attribution': {},
     './auth': { shopGuestHash: token => require('node:crypto').createHash('sha256').update(token).digest('hex') }, ...mocks,

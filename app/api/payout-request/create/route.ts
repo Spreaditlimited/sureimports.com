@@ -1,9 +1,12 @@
+import { randomUUID } from 'node:crypto';
 import { GET as getWalletCustomer } from '@/app/api/paystack/get-customer/[email]/route';
 import { prisma } from '@/lib/prisma';
 import { NextRequest, NextResponse } from 'next/server';
 import randomGenerator from '@/lib/helpers/randomGenerator';
 import { shopUser, shopFailure } from '@/lib/shop/auth';
 import { ShopError } from '@/lib/shop/policy';
+import { reserveWalletPayout } from '@/lib/walletPayouts';
+import { payoutAmount as validatePayoutAmount, WalletFundsError } from '@/lib/walletReservations';
 
 export async function POST(request: NextRequest) {
   try {
@@ -25,7 +28,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate amount is a number and greater than 0
-    const payoutAmount = parseFloat(amount);
+    const payoutAmount = validatePayoutAmount(amount);
     if (isNaN(payoutAmount) || payoutAmount <= 0) {
       return NextResponse.json(
         {
@@ -264,23 +267,13 @@ export async function POST(request: NextRequest) {
 
     // Generate unique identifiers
     const pidPayout = 'PAYOUT' + randomGenerator(10);
-    const reference = `PAYOUT_${Date.now()}`;
+    const reference = `payout_${randomUUID()}`;
     const reason = 'Wallet withdrawal request';
 
-    // Create payout request
-    const payoutRequest = await prisma.payoutrequest.create({
-      data: {
-        pidPayout: pidPayout,
-        pidUser: pidUser as string,
-        amount: payoutAmount,
-        recipient: bank_transfer_code, // Paystack transfer recipient code (either existing or newly created)
-        reference: reference,
-        reason: reason,
-        status: 'pending',
-        xStatus: 'PENDING',
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      },
+    // Recheck under the Wallet lock and reserve the gross amount atomically.
+    const payoutRequest = await reserveWalletPayout({
+      pidPayout, pidUser: session.pidUser, amount: payoutAmount,
+      recipient: bank_transfer_code, reference,
     });
 
     console.log('Payout request created successfully:', pidPayout);
@@ -305,6 +298,7 @@ export async function POST(request: NextRequest) {
       { status: 200 },
     );
   } catch (error) {
+    if (error instanceof WalletFundsError) return NextResponse.json({ statusx: 'FAILED', message: error.message }, { status: error.status });
     if (error instanceof ShopError) return shopFailure(error);
     console.error('Create payout request error:', error);
     return NextResponse.json(

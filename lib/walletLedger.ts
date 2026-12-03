@@ -1,5 +1,6 @@
-import { Prisma, TransactionType, WalletType } from '@prisma/client';
+import { type Prisma, TransactionType, WalletType } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
+import { assertWalletSpendable, holdsWalletFunds, WalletFundsError } from './walletReservations';
 
 type WalletDb = Prisma.TransactionClient | typeof prisma;
 
@@ -75,15 +76,17 @@ async function recordWalletTransaction(
     description: string;
     currency?: string;
     date?: Date;
+    excludePayout?: string;
   },
+  replay = false,
 ) {
   if ('$transaction' in db) {
     return db.$transaction((tx) =>
-      recordWalletTransactionInTx(tx, user, payload),
+      recordWalletTransactionInTx(tx, user, payload, replay),
     );
   }
 
-  return recordWalletTransactionInTx(db, user, payload);
+  return recordWalletTransactionInTx(db, user, payload, replay);
 }
 
 async function recordWalletTransactionInTx(
@@ -96,10 +99,15 @@ async function recordWalletTransactionInTx(
     description: string;
     currency?: string;
     date?: Date;
+    excludePayout?: string;
   },
+  replay = false,
 ) {
   const amount = toAmount(payload.amount);
-  if (amount <= 0) return null;
+  if (amount <= 0) {
+    if (payload.type === TransactionType.DEBIT && !replay) throw new WalletFundsError('Enter a valid debit amount.');
+    return null;
+  }
 
   const wallet = await ensureWallet(db, user, payload.currency || 'NGN');
 
@@ -114,6 +122,10 @@ async function recordWalletTransactionInTx(
   });
 
   if (existing) return existing;
+
+  if (payload.type === TransactionType.DEBIT && !replay) {
+    await assertWalletSpendable(db, user.pidUser, amount, payload.excludePayout);
+  }
 
   const transaction = await db.transaction.create({
     data: {
@@ -230,6 +242,7 @@ export async function recordWalletCredit(
     description: string;
     currency?: string;
     date?: Date;
+    excludePayout?: string;
   },
 ) {
   return recordWalletTransaction(db, user, {
@@ -247,6 +260,7 @@ export async function recordWalletDebit(
     description: string;
     currency?: string;
     date?: Date;
+    excludePayout?: string;
   },
 ) {
   return recordWalletTransaction(db, user, {
@@ -297,12 +311,10 @@ export async function syncLegacyWalletDebits(db: WalletDb, user: WalletUser) {
         currency: row.currency || 'NGN',
       });
     } else {
-      await recordWalletDebit(db, user, {
-        amount: row.amount,
-        reference,
-        description,
-        currency: row.currency || 'NGN',
-      });
+      await recordWalletTransaction(db, user, {
+        type: TransactionType.DEBIT,
+        amount: row.amount, reference, description, currency: row.currency || 'NGN',
+      }, true);
     }
   }
 }
@@ -432,6 +444,9 @@ export async function getWalletLedger(db: WalletDb, user: WalletUser) {
     .filter((transaction) => transaction.type === TransactionType.DEBIT)
     .reduce((sum, transaction) => sum + transaction.amount, 0);
   const balance = credits - debits;
+  const payouts = await db.payoutrequest.findMany({ where: { pidUser: user.pidUser } });
+  const reserved = payouts.filter(row => holdsWalletFunds(row.status)).reduce((sum, row) => sum + Number(row.amount || 0), 0);
+  const available = Math.max(0, Math.round((balance - reserved) * 100) / 100);
 
   return {
     wallet: {
@@ -441,7 +456,14 @@ export async function getWalletLedger(db: WalletDb, user: WalletUser) {
     transactions,
     credits,
     debits,
-    balance,
+    balance: available,
+    ledgerBalance: balance,
+    reserved,
     customerName: walletHolderName(user),
   };
+}
+
+export async function syncPaystackDedicatedNubanCredit(db: WalletDb, user: WalletUser, transaction: PaystackTransaction) {
+  if (transaction.status && transaction.status !== 'success') return;
+  return recordWalletCredit(db, user, { amount: toAmount(transaction.amount) / 100, reference: `PAYSTACK:${transaction.id || transaction.reference}`, description: transaction.gateway_response || 'Wallet funding via dedicated account', currency: transaction.currency || 'NGN', date: transaction.created_at ? new Date(transaction.created_at) : undefined });
 }

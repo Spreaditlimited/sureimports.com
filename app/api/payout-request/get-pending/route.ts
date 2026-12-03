@@ -1,9 +1,12 @@
+import { shopUser, shopFailure } from '@/lib/shop/auth';
+import { RESERVED_PAYOUT_STATUSES } from '@/lib/walletReservations';
 import { prisma } from '@/lib/prisma';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(request: NextRequest) {
   try {
-    const pidUser = request.nextUrl.searchParams.get('pidUser');
+    const session = await shopUser(request);
+    const pidUser = session.pidUser;
 
     // Validate required parameter
     if (!pidUser) {
@@ -20,7 +23,7 @@ export async function GET(request: NextRequest) {
     const pendingPayout = await prisma.payoutrequest.findFirst({
       where: {
         pidUser: pidUser as string,
-        status: 'pending',
+        status: { in: RESERVED_PAYOUT_STATUSES },
       },
       orderBy: {
         createdAt: 'desc', // Get the most recent pending request
@@ -75,15 +78,6 @@ export async function GET(request: NextRequest) {
       { status: 200 },
     );
   } catch (error) {
-    console.error('Get pending payout request error:', error);
-    return NextResponse.json(
-      {
-        statusx: 'FAILED',
-        message:
-          'Internal server error occurred while fetching pending payout request',
-        error: error instanceof Error ? error.message : 'Unknown error',
-      },
-      { status: 500 },
-    );
+    return shopFailure(error);
   }
 }

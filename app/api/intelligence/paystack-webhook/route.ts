@@ -1,3 +1,5 @@
+import { notifyWalletPayout } from '@/lib/walletPayoutNotification';
+import { reconcileWalletPayout } from '@/lib/walletPayouts';
 import { findProcurementCheckout, settleProcurementCheckout } from '@/lib/procurement/paystackCheckout';
 import { POST as verifyLegacyProcurementPayment } from '@/app/api/paystack-payment/procurement/route';
 import crypto from 'crypto';
@@ -146,6 +148,19 @@ export async function POST(request: Request) {
     } catch (error) {
       console.error('Shop webhook needs reconciliation', error);
       return NextResponse.json({ message: 'Shop payment reconciliation requires retry.' }, { status: 503 });
+    }
+  }
+
+  if (event.startsWith('transfer.') && String(payload?.data?.reference || '').toUpperCase().startsWith('PAYOUT_')) {
+    const withdrawal = await prisma.payoutrequest.findFirst({ where: { reference: payload.data.reference } });
+    if (withdrawal && ['processing', 'otp_required', 'needs_review', 'paid'].includes(String(withdrawal.status).toLowerCase())) {
+      try {
+        const result = await reconcileWalletPayout(withdrawal.pidPayout);
+        if (result.newlyPaid) after(() => notifyWalletPayout(result.payout.pidPayout));
+        return NextResponse.json({ received: true });
+      } catch {
+        return NextResponse.json({ message: 'Wallet payout reconciliation requires retry.' }, { status: 503 });
+      }
     }
   }
 
