@@ -1,5 +1,6 @@
 'use client';
 
+import { shippingOptionLabel } from '@/lib/shippingPresentation';
 import { normalizeAccountCountry } from '@/lib/features/country';
 import { deliveryGuidance } from '@/lib/procurement/deliveryGuidance';
 
@@ -615,7 +616,7 @@ const CreateOrderForm: React.FC<ReportFormProps> = ({ setIsOpen, partner }) => {
                           key={plan.pidShippingPlan}
                           value={plan.pidShippingPlan}
                         >
-                          {convertToTitleCase(plan.shippingPlanName)} -{' '}
+                          {shippingOptionLabel(plan.shippingPlanName, selectedCountry?.countryName)} -{' '}
                           {plan.shippingPlanCurrency === 'NGN' ? '₦' : '$'}
                           {Number(plan.shippingPlanRate).toLocaleString()}/
                           {plan.shippingPlanUnit === 'CBM' ? 'CBM' : 'kg'}

@@ -1,3 +1,4 @@
+import { adminPaymentEmail } from '@/lib/notifications/adminPaymentEmail';
 import { createHash, randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
@@ -292,18 +293,22 @@ export async function completeProcurementPaymentEffects(reference: string) {
     const user = await prisma.users.findUnique({
       where: { pidUser: checkout.pidUser },
     });
-    for (const email of [user?.userEmail, 'hello@sureimports.com'].filter(
-      Boolean,
-    ))
-      await xMail({
-        xEmail: email!,
-        xTitle: 'Procurement payment received',
-        xBodyTitle: 'Payment received',
-        xBody1: `Order ${checkout.pidOrder}: ${checkout.currency} ${(Number(checkout.amountMinor) / 100).toLocaleString('en-NG', { minimumFractionDigits: 2 })} has been received. Your order is being processed.`,
-        xButtonTitle: 'View orders',
-        xButtonLink:
-          'https://www.sureimports.com/dashboard/procurement/view-orders/pending',
-      });
+    if (user?.userEmail) await xMail({
+      xEmail: user.userEmail,
+      xTitle: 'Procurement payment received',
+      xBodyTitle: 'Payment received',
+      xBody1: `Order ${checkout.pidOrder}: ${checkout.currency} ${(Number(checkout.amountMinor) / 100).toLocaleString('en-NG', { minimumFractionDigits: 2 })} has been received. Your order is being processed.`,
+      xButtonTitle: 'View orders',
+      xButtonLink: 'https://www.sureimports.com/dashboard/procurement/view-orders/pending',
+    });
+    await xMail({
+      xEmail: 'hello@sureimports.com',
+      ...adminPaymentEmail({
+        service: 'Procurement', orderReference: checkout.pidOrder, paymentReference: reference,
+        amount: `${checkout.currency} ${(Number(checkout.amountMinor) / 100).toFixed(2)}`,
+        customerName: `${user?.userFirstname || ''} ${user?.userLastname || ''}`.trim(), customerEmail: user?.userEmail,
+      }),
+    });
     await prisma.$executeRaw`UPDATE procurement_paystack_checkouts SET effectsStatus='DONE',updatedAt=NOW(3) WHERE reference=${reference}`;
   } catch (error) {
     await prisma.$executeRaw`UPDATE procurement_paystack_checkouts SET effectsStatus='PENDING',updatedAt=NOW(3) WHERE reference=${reference}`;

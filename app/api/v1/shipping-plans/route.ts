@@ -1,3 +1,4 @@
+import { shippingMethodLabel, shippingTimeline } from '@/lib/shippingPresentation';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { authenticatePartnerApi } from '@/lib/affiliate/partnerApi';
@@ -13,7 +14,7 @@ export async function GET(request: Request) {
     select: { pidCountry: true, countryName: true, shippingPlans: { select: { pidShippingPlan: true, shippingPlanName: true, shippingPlanUnit: true } } },
     orderBy: { countryName: 'asc' },
   });
-    return NextResponse.json({ data: countries.map((country) => ({ countryId: country.pidCountry, countryName: country.countryName, plans: country.shippingPlans.map((plan) => ({ shippingPlanId: plan.pidShippingPlan, name: plan.shippingPlanName, billingUnit: measurementUnitForNewOrder(country.countryName || '', plan.shippingPlanName || '') })) })) });
+    return NextResponse.json({ data: countries.map((country) => ({ countryId: country.pidCountry, countryName: country.countryName, plans: country.shippingPlans.map((plan) => ({ shippingPlanId: plan.pidShippingPlan, name: plan.shippingPlanName, displayName: shippingMethodLabel(plan.shippingPlanName), estimatedShippingTimeline: shippingTimeline(country.countryName, plan.shippingPlanName), billingUnit: measurementUnitForNewOrder(country.countryName || '', plan.shippingPlanName || '') })) })) });
   } catch (error) {
     console.error('Partner shipping plans failed', error);
     return NextResponse.json({ code: 'SERVICE_UNAVAILABLE', message: 'The API is temporarily unavailable.' }, { status: 503 });

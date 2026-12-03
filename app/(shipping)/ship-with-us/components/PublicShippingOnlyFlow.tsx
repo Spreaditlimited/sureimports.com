@@ -1,5 +1,6 @@
 'use client';
 
+import { shippingOptionLabel } from '@/lib/shippingPresentation';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
@@ -270,7 +271,7 @@ export default function PublicShippingOnlyFlow() {
                     <option value="" className="dark:bg-slate-900">{selectedCountry ? 'Select Plan' : 'Select Country First'}</option>
                     {(selectedCountry?.shippingPlans || []).map((p) => (
                       <option key={p.pidShippingPlan} value={p.pidShippingPlan} className="dark:bg-slate-900">
-                        {convertToTitleCase(p.shippingPlanName)}
+                        {shippingOptionLabel(p.shippingPlanName, selectedCountry?.countryName)}
                       </option>
                     ))}
                   </select>
@@ -335,9 +336,7 @@ export default function PublicShippingOnlyFlow() {
                   { label: 'Destination', val: selectedCountry?.countryName },
                   {
                     label: 'Plan',
-                    val: convertToTitleCase(
-                      selectedCountry?.shippingPlans.find(p => p.pidShippingPlan === request.shippingPlan)?.shippingPlanName || '',
-                    ),
+                    val: shippingOptionLabel(selectedCountry?.shippingPlans.find(p => p.pidShippingPlan === request.shippingPlan)?.shippingPlanName, selectedCountry?.countryName),
                   },
                   { label: 'Est. Weight', val: request.grossWeight ? `${request.grossWeight} kg` : null }
                 ].map((item, i) => (

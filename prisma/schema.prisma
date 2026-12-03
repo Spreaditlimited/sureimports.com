@@ -3310,3 +3310,24 @@ model support_email_receipts {
  notice support_notifications @relation(fields:[noticeId], references:[id], onDelete:Cascade, map:"support_email_notice")
  @@id([noticeId,revision,recipientHash])
 }
+
+model payout_request_notifications {
+  pidPayout   String    @id @db.VarChar(191)
+  attempts    Int       @default(0)
+  availableAt DateTime  @default(now()) @db.DateTime(3)
+  leaseUntil  DateTime? @db.DateTime(3)
+  leaseToken  String?   @db.VarChar(36)
+  deliveredAt DateTime? @db.DateTime(3)
+  lastError   String?   @db.VarChar(60)
+  createdAt   DateTime  @default(now()) @db.DateTime(3)
+
+  @@index([deliveredAt, availableAt], map: "payout_notice_due")
+}
+
+model payout_request_notification_receipts {
+  pidPayout     String   @db.VarChar(191)
+  recipientHash String   @db.Char(64)
+  createdAt     DateTime @default(now()) @db.DateTime(3)
+
+  @@id([pidPayout, recipientHash])
+}

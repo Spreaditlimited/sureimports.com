@@ -1,3 +1,4 @@
+import { adminPaymentEmail } from '@/lib/notifications/adminPaymentEmail';
 import { createHash } from 'node:crypto';
 import { prisma } from '@/lib/prisma';
 import { createPayPalOrder, getPayPalOrder, capturePayPalOrder, getSureImportsPayPalEnvironment } from './paypal';
@@ -72,7 +73,7 @@ async function notifySpecialSourcingPayPal(id: string) {
     try {
       const email = role === 'admin' ? 'hello@sureimports.com' : row.payerEmail;
       if (!email) throw Error('Receipt recipient missing');
-      await xMail({ xEmail: email, xTitle: 'Sure Imports sourcing payment receipt', xBodyTitle: 'Payment received', xBody1: 'Your special sourcing research payment has been confirmed.', xBody2: '<p>Amount received: USD 20.00</p>', xButtonTitle: 'View dashboard', xButtonLink: role === 'admin' ? 'https://admin.sureimports.com/dashboard' : 'https://www.sureimports.com/dashboard/special-sourcing/pending' });
+      await xMail({ xEmail: email, xTitle: 'Sure Imports sourcing payment receipt', xBodyTitle: 'Payment received', xBody1: 'Your special sourcing research payment has been confirmed.', xBody2: '<p>Amount received: USD 20.00</p>', xButtonTitle: 'View dashboard', xButtonLink: 'https://www.sureimports.com/dashboard/special-sourcing/pending', ...(role === 'admin' ? adminPaymentEmail({ service: 'Special sourcing', orderReference: row.serviceID || id, paymentReference: row.txID || id, amount: 'USD 20.00', customerName: row.payerName, customerEmail: row.payerEmail }) : {}) });
       await prisma.$executeRaw`UPDATE payments SET paymentExt2 = JSON_SET(paymentExt2, ${sent}, true) WHERE pidPayment = ${id}`;
     } catch {
       await prisma.$executeRaw`UPDATE payments SET paymentExt2 = JSON_SET(paymentExt2, ${lease}, 0) WHERE pidPayment = ${id}`;

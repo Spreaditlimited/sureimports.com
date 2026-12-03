@@ -465,7 +465,8 @@ export async function processShopEffects(reference: string) {
         console.error('Shop commission will retry', { reference, error });
       }
     }
-    const html = `<p>Order reference: ${escape(reference)}</p><ul>${items.map((item) => `<li>${escape(item.productName)} × ${item.quantity} — ₦${((item.unitMinor * item.quantity) / 100).toLocaleString('en-NG')}</li>`).join('')}</ul><p>Total paid: ₦${(row.amountMinor / 100).toLocaleString('en-NG')}</p><p>Delivery address: ${escape(row.shippingAddress)}</p><p>We will keep you updated as your order is processed and shipped to your delivery address.</p><p><a href="https://www.sureimports.com/dashboard/orders">View your orders</a></p>`;
+    const details = `<p>Order reference: ${escape(reference)}</p><ul>${items.map((item) => `<li>${escape(item.productName)} × ${item.quantity} — ₦${((item.unitMinor * item.quantity) / 100).toLocaleString('en-NG')}</li>`).join('')}</ul><p>Total paid: ₦${(row.amountMinor / 100).toLocaleString('en-NG')}</p><p>Delivery address: ${escape(row.shippingAddress)}</p>`;
+    const html = `${details}<p>We will keep you updated as your order is processed and shipped to your delivery address.</p><p><a href="https://www.sureimports.com/dashboard/orders">View your orders</a></p>`;
     if (!row.customerEmailSentAt) {
       await sendEmail(
         row.email,
@@ -481,7 +482,7 @@ export async function processShopEffects(reference: string) {
       await sendEmail(
         process.env.SHOP_ORDER_NOTIFICATION_EMAIL || 'hello@sureimports.com',
         'New paid shop order',
-        `<p>${escape(row.customerName)} · ${escape(row.email)}</p>${html}`,
+        `<p>A customer payment has been confirmed for a new shop order. Review the items and arrange fulfilment.</p><p>Customer: ${escape(row.customerName)} · ${escape(row.email)}</p><p>Payment method: ${escape(row.provider)}</p>${details}<p><a href="https://admin.sureimports.com/dashboard/store-sales">Review shop order in admin</a></p>`,
       );
       await prisma.shop_checkouts.update({
         where: { reference },

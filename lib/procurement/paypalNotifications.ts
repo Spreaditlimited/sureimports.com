@@ -1,3 +1,4 @@
+import { adminPaymentEmail } from '@/lib/notifications/adminPaymentEmail';
 import { prisma } from '@/lib/prisma';
 import xMail from '@/lib/email/xMail';
 
@@ -29,7 +30,7 @@ export async function notifyProcurementPayPalPayment(id: string) {
   if (!payment) return;
   const user = await prisma.users.findUnique({
     where: { pidUser: payment.pidUser },
-    select: { userEmail: true },
+    select: { userEmail: true, userFirstname: true, userLastname: true },
   });
   for (const role of ['customer', 'admin'] as const) {
     const sentPath = `$.${role}ReceiptSent`;
@@ -62,6 +63,7 @@ export async function notifyProcurementPayPalPayment(id: string) {
           role === 'admin'
             ? 'https://admin.sureimports.com/dashboard'
             : 'https://www.sureimports.com/dashboard/procurement/view-orders/pending',
+        ...(role === 'admin' ? adminPaymentEmail({ service: 'Procurement', orderReference: payment.pidOrder, paymentReference: id, amount: `USD ${(payment.amountMinor / 100).toFixed(2)}`, customerName: `${user?.userFirstname || ''} ${user?.userLastname || ''}`.trim(), customerEmail: user?.userEmail, reviewRequired: review }) : {}),
       });
       await prisma.$executeRaw`UPDATE paypal_procurement_checkouts SET context = JSON_SET(context, ${sentPath}, true) WHERE id = ${id}`;
     } catch {

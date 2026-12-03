@@ -1,5 +1,6 @@
 'use client';
 
+import { shippingOptionLabel } from '@/lib/shippingPresentation';
 import { useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -185,7 +186,7 @@ export default function OrderCardShippingOnly({
                 Shipping Plan
               </p>
               <p className="line-clamp-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
-                {shippingPlan}
+                {shippingOptionLabel(shippingPlan, shippingTo)}
               </p>
             </div>
           </div>

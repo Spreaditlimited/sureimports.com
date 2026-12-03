@@ -1,3 +1,4 @@
+import { shippingMethodLabel, shippingTimeline } from '@/lib/shippingPresentation';
 import { getDeviceShippingSettings } from '@/lib/procurement/deviceShippingSettings';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
@@ -36,6 +37,8 @@ export async function GET() {
           plan.shippingPlanName?.trim().toUpperCase() === 'SEA_SHIPPING';
         return {
           ...plan,
+          shippingPlanDisplayName: shippingMethodLabel(plan.shippingPlanName),
+          estimatedShippingTimeline: shippingTimeline(country.countryName, plan.shippingPlanName),
           shippingPlanRate:
             isNigeriaSea && Number.isFinite(nigeriaSeaRate)
               ? nigeriaSeaRate

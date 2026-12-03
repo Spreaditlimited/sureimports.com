@@ -31,6 +31,7 @@ export async function GET(request: NextRequest) {
     ? await prisma.country.findUnique({
         where: { pidCountry: order.destinationCountry },
         select: {
+          countryName: true,
           shippingPlans: {
             select: { pidShippingPlan: true, shippingPlanName: true },
           },
@@ -39,6 +40,7 @@ export async function GET(request: NextRequest) {
     : null;
   return NextResponse.json({
     ...order,
+    destinationCountryName: country?.countryName || null,
     shippingPlans: country?.shippingPlans || [],
   });
 }

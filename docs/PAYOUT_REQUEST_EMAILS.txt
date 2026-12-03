@@ -1,0 +1,37 @@
+New payout request email notifications
+
+Each newly accepted customer wallet payout queues an email notice in the same
+transaction as its reservation. A rejected, duplicate or rolled-back request
+creates no notice. Existing historical requests are not automatically emailed.
+
+Recipients are the registered email addresses of current superadmin/L1 accounts,
+matching the owner account used for payout passcode recovery. No customer request
+parameter can choose a recipient. Invalid and duplicate addresses are excluded.
+
+Mail uses the shared Sure Imports email template and contains customer name/email,
+gross amount, the unchanged 2% fee capped at NGN 2,500, net bank payout, request ID,
+reference, UTC request time, current status and a fixed admin review link. It never
+contains a passcode or full bank account number, and never approves or sends money.
+
+The request response does not wait for SMTP. Next.js after() attempts delivery
+immediately after the response. The authenticated Vercel cron at
+/api/cron/payout-request-notifications runs every minute and retries failed or
+interrupted sends, independently of support notification settings.
+
+Jobs use five-minute leases and per-recipient receipts. Backoff starts at one
+minute and caps at one hour; jobs are not silently abandoned after five attempts.
+SMTP is at least once: a crash between SMTP acceptance and writing its receipt
+may cause a duplicate email. Message IDs remain stable across retries. Neither
+worker retries nor delivery failures can duplicate a payout or reserve funds twice.
+
+Apply prisma/migrations/202612030002_payout_request_notifications/migration.sql
+before deploying the customer site. CRON_SECRET and the existing SMTP environment
+must be configured. No extra email-provider token is needed. The migration adds
+two tables without modifying old payout requests or wallet balances.
+
+For operational inspection, check unsent payout_request_notifications rows,
+attempts, availableAt, leaseUntil and lastError. No raw SMTP error or credential
+is stored in these records. Delivery receipts store recipient hashes, not addresses.
+
+Validate the notification worker/route tests and existing wallet/checkout tests,
+Prisma schema, email design markers, and the production build before release.

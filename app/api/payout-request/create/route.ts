@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { GET as getWalletCustomer } from '@/app/api/paystack/get-customer/[email]/route';
 import { prisma } from '@/lib/prisma';
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
+import { deliverPayoutRequestNotifications } from '@/lib/payoutRequestNotifications';
 import randomGenerator from '@/lib/helpers/randomGenerator';
 import { shopUser, shopFailure } from '@/lib/shop/auth';
 import { ShopError } from '@/lib/shop/policy';
@@ -274,6 +275,12 @@ export async function POST(request: NextRequest) {
     const payoutRequest = await reserveWalletPayout({
       pidPayout, pidUser: session.pidUser, amount: payoutAmount,
       recipient: bank_transfer_code, reference,
+    });
+
+    // The queue row committed with the reservation; cron recovers any failed immediate send.
+    after(async () => {
+      try { await deliverPayoutRequestNotifications(prisma, { pidPayout, limit: 1 }); }
+      catch { console.error('Payout request email is queued for retry.', { pidPayout }); }
     });
 
     console.log('Payout request created successfully:', pidPayout);

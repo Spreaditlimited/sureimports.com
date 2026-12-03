@@ -1,5 +1,6 @@
 'use client';
 
+import { shippingOptionLabel } from '@/lib/shippingPresentation';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Form,
@@ -344,9 +345,7 @@ function ShippingOnlyForm() {
                               <Truck className="h-4 w-4 shrink-0 text-slate-400" />
                               <span className="truncate">
                                 {field.value
-                                  ? shippingPlans
-                                      .find((plan) => plan.pidShippingPlan === field.value)
-                                      ?.shippingPlanName.replace(/_/g, ' ')
+                                  ? shippingOptionLabel(shippingPlans.find((plan) => plan.pidShippingPlan === field.value)?.shippingPlanName, selectedCountry?.countryName)
                                   : 'Shipping Plan'}
                               </span>
                             </div>
@@ -360,7 +359,7 @@ function ShippingOnlyForm() {
                             {shippingPlans.map((plan) => (
                               <CommandList key={plan.pidShippingPlan}>
                                 <CommandItem
-                                  value={plan.shippingPlanName.replace(/_/g, ' ')}
+                                  value={shippingOptionLabel(plan.shippingPlanName, selectedCountry?.countryName)}
                                   onSelect={() =>
                                     {
                                       form.setValue('shippingPlan', plan.pidShippingPlan);
@@ -376,7 +375,7 @@ function ShippingOnlyForm() {
                                         : 'opacity-0'
                                     )}
                                   />
-                                  {plan.shippingPlanName.replace(/_/g, ' ')}
+                                  {shippingOptionLabel(plan.shippingPlanName, selectedCountry?.countryName)}
                                 </CommandItem>
                               </CommandList>
                             ))}

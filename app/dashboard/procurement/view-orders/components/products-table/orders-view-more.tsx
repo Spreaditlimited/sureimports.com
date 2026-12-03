@@ -1,5 +1,6 @@
 'use client';
 
+import { shippingOptionLabel } from '@/lib/shippingPresentation';
 import { procurementStatusLabel } from '@/app/dashboard/procurement/constants/order-statuses';
 import CancellationPanel from '@/components/procurement/CancellationPanel';
 
@@ -843,7 +844,7 @@ export default function MoreOrders({
               <div className="mb-2 flex items-center gap-2">
                 <Ship className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                 <h4 className="text-xs font-bold uppercase tracking-widest text-blue-900 dark:text-blue-100">
-                  {shippingPlanName.replace('_', ' ')}
+                  {shippingOptionLabel(shippingPlanName, destinationCountry)}
                 </h4>
               </div>
               <p className="text-sm font-semibold text-blue-700 dark:text-blue-300">

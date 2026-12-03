@@ -1,5 +1,6 @@
 'use client';
 
+import { shippingOptionLabel, shippingTimeline } from '@/lib/shippingPresentation';
 import DeviceProductShippingNote from '@/components/DeviceProductShippingNote';
 import { usesDeviceFlatFee } from '@/lib/procurement/deviceShipping';
 import {
@@ -436,9 +437,7 @@ export default function PublicOrderFlow() {
               </option>
               {availablePlans.map((p) => (
                 <option key={p.pidShippingPlan} value={p.pidShippingPlan}>
-                  {shippingMethodGuide[p.shippingPlanName.trim().toUpperCase()]
-                    ?.label ||
-                    p.shippingPlanName.replaceAll('_', ' ').toLowerCase()}{' '}
+                  {shippingOptionLabel(p.shippingPlanName, country?.countryName)}{' '}
                   · {shippingRateLabel(p)}
                 </option>
               ))}
@@ -503,6 +502,7 @@ export default function PublicOrderFlow() {
                       {shippingRateLabel(shipping)}
                     </dd>
                     <dd>{guide.description}</dd>
+                    {shippingTimeline(country.countryName, shipping.shippingPlanName) && <dd>Estimated shipping: {shippingTimeline(country.countryName, shipping.shippingPlanName)}</dd>}
                   </div>
                 );
               })}

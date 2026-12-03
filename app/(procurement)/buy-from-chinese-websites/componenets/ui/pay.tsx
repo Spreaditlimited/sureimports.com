@@ -18,7 +18,7 @@ const Pay: React.FC = () => {
 
   const payListItems: string[] = [
     'Buy any device outright',
-    'Fastest processing and delivery - 10 business days from China to Lagos.',
+    'Estimated express shipping: 2–5 days from China to Lagos.',
     'Ideal for customers ready to complete payment upfront',
   ];
 

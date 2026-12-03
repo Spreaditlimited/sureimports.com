@@ -1,5 +1,5 @@
+import { getShippingPresentation } from '@/lib/shippingPresentationServer';
 import xMail from '@/lib/email/xMail';
-import { prisma } from '@/lib/prisma';
 
 type NotifyNewShippingOnlyRequestInput = {
   pidShippingOnly: string;
@@ -22,57 +22,12 @@ const resolveAdminEmail = () =>
 
 const dashboardLink = 'https://sureimports.com/dashboard/shipping-only';
 
-function readableFallback(value: unknown) {
-  const raw = String(value || '').trim();
-  if (!raw) return '-';
-  return raw
-    .replace(/[_-]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .replace(/\b\w/g, (char) => char.toUpperCase());
-}
-
-async function resolveCountryName(value: string) {
-  const raw = String(value || '').trim();
-  if (!raw) return '-';
-
-  const country = await prisma.country.findFirst({
-    where: {
-      OR: [{ pidCountry: raw }, { countrySlug: raw }, { countryName: raw }],
-    },
-    select: { countryName: true },
-  });
-
-  return country?.countryName || readableFallback(raw);
-}
-
-async function resolveShippingPlanName(value: string) {
-  const raw = String(value || '').trim();
-  if (!raw) return '-';
-
-  const plan = await prisma.shippingplan.findFirst({
-    where: {
-      OR: [
-        { pidShippingPlan: raw },
-        { shippingPlanSlug: raw },
-        { shippingPlanName: raw },
-      ],
-    },
-    select: { shippingPlanName: true },
-  });
-
-  return plan?.shippingPlanName
-    ? readableFallback(plan.shippingPlanName)
-    : readableFallback(raw);
-}
-
 export async function notifyNewShippingOnlyRequest(
   input: NotifyNewShippingOnlyRequestInput,
 ) {
-  const [shippingToName, shippingPlanName] = await Promise.all([
-    resolveCountryName(input.shippingTo),
-    resolveShippingPlanName(input.shippingPlan),
-  ]);
+  const presentation = await getShippingPresentation();
+  const shippingToName = presentation.country(input.shippingTo);
+  const shippingPlanName = presentation.method(input.shippingPlan);
 
   const detailsTable = `
 <table style="width:100%;border-collapse:collapse;margin-top:6px;border:1px solid #e5e7eb;">

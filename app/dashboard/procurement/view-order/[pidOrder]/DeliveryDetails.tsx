@@ -1,4 +1,5 @@
 'use client';
+import { shippingOptionLabel } from '@/lib/shippingPresentation';
 import {
   isShippingPlanAllowed,
   shippingEligibilityMessage,
@@ -11,6 +12,7 @@ import { Textarea } from '@/components/ui/textarea';
 
 type Details = {
   shippingPlan: string;
+  destinationCountryName?: string | null;
   shippingPlans: Array<{ pidShippingPlan: string; shippingPlanName: string }>;
   orderName: string;
   shippingAddress: string;
@@ -172,7 +174,7 @@ export default function DeliveryDetails({
                 )
                 .map((p) => (
                   <option key={p.pidShippingPlan} value={p.pidShippingPlan}>
-                    {p.shippingPlanName.replaceAll('_', ' ')}
+                    {shippingOptionLabel(p.shippingPlanName, details.destinationCountryName)}
                   </option>
                 ))}
             </select>

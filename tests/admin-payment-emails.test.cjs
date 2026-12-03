@@ -1,0 +1,23 @@
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const ts=require('typescript');
+function load(file,deps={}){const m={exports:{}};const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;new Function('require','module','exports',code)(id=>id in deps?deps[id]:require(id),m,m.exports);return m.exports;}
+const template=load('lib/email/temp/mailTemplate2.ts');const builder=load('lib/notifications/adminPaymentEmail.ts',{'@/lib/email/temp/mailTemplate2':template});
+test('admin payment content includes reconciliation details, staff action and escaped customer data',()=>{
+ const mail=builder.adminPaymentEmail({service:'Procurement',orderReference:'ORDER-1',paymentReference:'REF-1',amount:'NGN 120.00',customerName:'<script>bad</script>',customerEmail:'customer@example.test'});
+ assert.match(mail.xBody2,/ORDER-1/);assert.match(mail.xBody2,/REF-1/);assert.match(mail.xBody2,/NGN 120.00/);assert.match(mail.xBody2,/&lt;script&gt;/);assert.doesNotMatch(mail.xBody2,/<script>/);assert.match(mail.xBody1,/continue processing/);assert.equal(new URL(mail.xButtonLink).hostname,'admin.sureimports.com');assert.doesNotMatch(mail.xBody1,/Your order|Your payment/);
+ const review=builder.adminPaymentEmail({service:'Procurement',orderReference:'1',paymentReference:'2',amount:'USD 1',reviewRequired:true});assert.match(review.xTitle,/review required/);assert.match(review.xBody1,/before fulfilment/);
+});
+test('Paystack effects send separate customer and admin payloads',async()=>{
+ const mails=[];const db={$executeRaw:async()=>1,$queryRaw:async()=>[{pidOrder:'ORDER-1',pidUser:'USER-1',amountMinor:12500n,currency:'NGN',snapshotJson:JSON.stringify({originalStatus:'pay-for-shipping'})}],users:{findUnique:async()=>({userEmail:'customer@example.test',userFirstname:'Ada',userLastname:'Example'})}};
+ const flow=load('lib/procurement/paystackCheckout.ts',{'@/lib/prisma':{prisma:db},'@/lib/affiliate/commissions':{},'@/lib/email/xMail':async mail=>mails.push(mail),'@/lib/procurement/orderLifecycle':{},'@/lib/notifications/adminPaymentEmail':builder});
+ await flow.completeProcurementPaymentEffects('REF-1');assert.equal(mails.length,2);assert.match(mails[0].xBody1,/Your order/);assert.equal(new URL(mails[0].xButtonLink).hostname,'www.sureimports.com');assert.equal(mails[1].xEmail,'hello@sureimports.com');assert.match(mails[1].xBody2,/Ada Example/);assert.equal(new URL(mails[1].xButtonLink).hostname,'admin.sureimports.com');
+});
+for(const status of ['PAID','REVIEW'])test(`PayPal ${status} notices preserve customer copy and use internal admin instructions`,async()=>{
+ const mails=[];const db={$queryRaw:async()=>[{id:'REF-2',pidOrder:'ORDER-2',pidUser:'USER-2',status,amountMinor:2000}],$executeRaw:async()=>1,users:{findUnique:async()=>({userEmail:'customer@example.test',userFirstname:'Ada',userLastname:'Example'})}};
+ const flow=load('lib/procurement/paypalNotifications.ts',{'@/lib/prisma':{prisma:db},'@/lib/email/xMail':async mail=>mails.push(mail),'@/lib/notifications/adminPaymentEmail':builder});await flow.notifyProcurementPayPalPayment('REF-2');assert.equal(mails.length,2);assert.match(mails[1].xBody2,/Ada Example/);assert.equal(new URL(mails[1].xButtonLink).hostname,'admin.sureimports.com');assert.doesNotMatch(mails[1].xBody1,/Your procurement|Please do not pay again/);if(status==='REVIEW')assert.match(mails[1].xBody1,/before fulfilment/);
+});
+test('shop notifications share order facts but keep customer promises and links out of the admin email',async()=>{
+ const mails=[];const row={items:[{productName:'Cable',quantity:2,unitMinor:10000}],amountMinor:20000,customerName:'Ada Example',email:'customer@example.test',shippingAddress:'Lagos',provider:'PAYSTACK',affiliateDoneAt:new Date()};
+ const db={shop_checkouts:{updateMany:async()=>({count:1}),findUniqueOrThrow:async()=>row,update:async()=>({})}};
+ const flow=load('lib/shop/checkout.ts',{'@/lib/prisma':{prisma:db},'@/lib/walletLedger':{},'@/lib/affiliate/commissions':{},'@/lib/email/config/sendEmail':async(...mail)=>mails.push(mail),'@/lib/auth/resolvePublicAccount':{},'./auth':{},'@/lib/affiliate/attribution':{},'./policy':{}});
+ await flow.processShopEffects('SHOP-1');assert.equal(mails.length,2);assert.match(mails[0][2],/We will keep you updated/);assert.match(mails[1][2],/arrange fulfilment/);assert.match(mails[1][2],/Ada Example/);assert.match(mails[1][2],/SHOP-1/);assert.match(mails[1][2],/admin.sureimports.com\/dashboard\/store-sales/);assert.doesNotMatch(mails[1][2],/We will keep you updated|View your orders|www.sureimports.com\/dashboard/);
+});
