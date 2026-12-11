@@ -275,6 +275,11 @@ export default function PublicShippingOnlyFlow() {
                       </option>
                     ))}
                   </select>
+                  <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">
+                    Shipping estimates begin after all goods reach our China office
+                    and the complete shipment is dispatched. Supplier delivery to
+                    us and consolidation are not included.
+                  </p>
                 </div>
 
                 <div className="space-y-1.5">

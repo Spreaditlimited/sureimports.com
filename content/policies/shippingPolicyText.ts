@@ -41,6 +41,8 @@ If you want us to hold your goods, wait for additional purchases, separate items
 
 ## 4. Shipping Methods and Estimated Timelines
 
+**The timelines below cover the shipping stage only. They are not estimates of the total time from placing an order to receiving it.** For products purchased through Sure Imports, we first need to confirm product availability, purchase the goods and wait for each supplier to send them to our China office. How long this takes depends on availability and each supplier's dispatch and delivery time. If your order contains products from several suppliers, we wait for all of them to arrive before consolidating and shipping the order together. The shipping timeline begins when the complete shipment is dispatched from our China office or designated warehouse. The same distinction applies to shipping-only customers: time taken for your suppliers to send goods to us is not included.
+
 ### Normal Air Cargo
 
 Suitable for eligible goods without batteries, liquids or gas. Shipments travel by cargo aircraft.
@@ -77,7 +79,7 @@ For destinations including Europe, the United States, Australia and other countr
 
 Depending on the route, these partners may handle the complete delivery or the final stage of delivery. Product eligibility remains subject to the applicable shipping restrictions.
 
-Shipping estimates relate to transit after dispatch unless otherwise stated. Time spent waiting for suppliers, completing consolidation or receiving a required payment may affect when your shipment can leave.
+The estimates above begin after dispatch. Supplier lead time, delivery to our China office, consolidation, dispatch scheduling and any required payment can affect when dispatch happens; they are not included in the listed shipping times.
 
 ## 5. Shipping Charges and Weight
 
@@ -135,6 +137,8 @@ Customers can track shipments on the relevant shipping partner’s website using
 Gadgets ordered through our online store are sourced from China after payment.
 
 **Estimated delivery to your address in Nigeria is 10 to 15 business days.** This estimate includes delivery to your address.
+
+This online store estimate is for the full order-to-door process. It is separate from the shipping-only timelines for Normal, Special, Sea and Express services listed above.
 
 The gadget shop and its displayed Naira prices are intended for customers in Nigeria. Nationwide doorstep delivery is included in the displayed price.
 

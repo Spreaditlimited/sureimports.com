@@ -22,7 +22,7 @@ test('missing catalog records never expose raw IDs as display names',()=>{
  const p=api.shippingPresentationResolver(countries,plans);for(const value of ['CTY_unknown','CTY1737532800283','99999'])assert.equal(p.country(value),'Destination unavailable');for(const value of ['SHP_unknown','SHP1GEN8RTFZ4','99999'])assert.equal(p.method(value),'Shipping method unavailable');assert.equal(p.country(null),'Not specified');assert.equal(p.method(null),'Not specified');
 });
 test('option text includes readable names and estimates for all destinations',()=>{
- assert.equal(api.shippingOptionLabel('EXPRESS_SHIPPING','Nigeria'),'Express shipping · 2–5 days');assert.equal(api.shippingOptionLabel('EXPRESS_SHIPPING','United States'),'Express shipping · 2–5 days');assert.equal(api.shippingOptionLabel('SEA_SHIPPING','Canada','Existing timeline'),'Sea shipping · 60 days');
+ assert.equal(api.shippingOptionLabel('EXPRESS_SHIPPING','Nigeria'),'Express shipping · 2–5 days (shipping only)');assert.equal(api.shippingOptionLabel('EXPRESS_SHIPPING','United States'),'Express shipping · 2–5 days (shipping only)');assert.equal(api.shippingOptionLabel('SEA_SHIPPING','Canada','Existing timeline'),'Sea shipping · 60 days (shipping only)');
 });
 test('server presentation loads both catalogs and resolves the same names for admin responses',async()=>{
  let calls=0;const server=load('lib/shippingPresentationServer.ts',{'@/lib/prisma':{prisma:{country:{findMany:async()=>{calls++;return countries;}},shippingplan:{findMany:async()=>{calls++;return plans;}}}},'./shippingPresentation':api});const p=await server.getShippingPresentation();assert.equal(calls,2);assert.equal(p.country('CTY_fixture'),'Nigeria');assert.equal(p.method('SHP_fixture'),'Normal shipping');

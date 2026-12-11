@@ -357,6 +357,13 @@ export default function PublicOrderFlow() {
             <p>
               Choose your destination, delivery method and shopping website.
             </p>
+            <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+              The times shown for Express, Normal, Special and Sea are for shipping
+              after dispatch, not the whole order. Procurement depends on product
+              availability and when suppliers deliver to our China office. If you
+              buy from several suppliers, we wait for all items before shipping
+              them together.
+            </p>
           </div>
           <span className={styles.stepLabel}>STEP 01</span>
         </div>
@@ -502,7 +509,7 @@ export default function PublicOrderFlow() {
                       {shippingRateLabel(shipping)}
                     </dd>
                     <dd>{guide.description}</dd>
-                    {shippingTimeline(country.countryName, shipping.shippingPlanName) && <dd>Estimated shipping: {shippingTimeline(country.countryName, shipping.shippingPlanName)}</dd>}
+                    {shippingTimeline(country.countryName, shipping.shippingPlanName) && <dd>Estimated shipping after dispatch: {shippingTimeline(country.countryName, shipping.shippingPlanName)}</dd>}
                   </div>
                 );
               })}

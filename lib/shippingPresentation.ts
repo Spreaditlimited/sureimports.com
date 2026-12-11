@@ -41,7 +41,7 @@ export function shippingTimeline(_destination: unknown, method: unknown, existin
 }
 export function shippingOptionLabel(method: unknown, destination: unknown, existing: string | null = null) {
   const estimate = shippingTimeline(destination, method, existing);
-  return `${shippingMethodLabel(method)}${estimate ? ` · ${estimate}` : ''}`;
+  return `${shippingMethodLabel(method)}${estimate ? ` · ${estimate} (shipping only)` : ''}`;
 }
 
 type Country = { id?: number; pidCountry: string; countrySlug?: string | null; countryName: string | null };

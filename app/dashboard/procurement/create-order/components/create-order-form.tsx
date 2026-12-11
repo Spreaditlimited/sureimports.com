@@ -627,6 +627,12 @@ const CreateOrderForm: React.FC<ReportFormProps> = ({ setIsOpen, partner }) => {
                 )}
               />
             </div>
+            <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+              These are shipping times after dispatch, not order-to-door times.
+              Procurement depends on availability and when each supplier sends
+              goods to our China office. We ship a combined order after all its
+              items arrive.
+            </p>
             {requiresSpecialHandling(category) && (
               <p className="text-sm text-slate-500">
                 {shippingEligibilityMessage}
