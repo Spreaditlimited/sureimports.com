@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Play } from 'lucide-react';
+import { ArrowUpRight, Link2, Play } from 'lucide-react';
 import SupportWhatsApp from '@/components/support/SupportWhatsApp';
 import styles from './LinksPage.module.css';
 
@@ -53,37 +53,36 @@ const moreLinks = [
 export default function LinksPage() {
   return (
     <main className={styles.page} data-si-links-page>
+      <header className={styles.topbar}>
+        <Link href="/" className={styles.brand} aria-label="Sure Imports home">
+          <Image
+            src="/email/sureimports-logo-light.png"
+            alt="Sure Imports"
+            width={440}
+            height={70}
+            priority
+          />
+        </Link>
+      </header>
+
       <div className={styles.shell}>
         <header className={styles.intro}>
-          <Link href="/" className={styles.brand} aria-label="Sure Imports home">
-            <Image
-              src="/email/sureimports-logo-light.png"
-              alt="Sure Imports"
-              width={440}
-              height={70}
-              priority
-            />
-          </Link>
-          <p className={styles.kicker}>SURE IMPORTS · QUICK LINKS</p>
-          <h1>Find your way.</h1>
-          <p className={styles.introCopy}>Shop, source and ship from China. Choose where you want to begin.</p>
+          <span className={styles.iconTile} aria-hidden="true"><Link2 size={29} strokeWidth={1.9} /></span>
+          <p className={styles.kicker}>SURE IMPORTS LINKS</p>
+          <h1>Explore Sure Imports</h1>
+          <p>Go straight to the shop, service or guide you need.</p>
         </header>
 
         <nav className={styles.mainNav} aria-label="Shop and services">
-          <Link href="/buy-from-chinese-websites/video" className={`${styles.route} ${styles.featured}`}>
-            <span className={styles.number}>01</span>
-            <span className={styles.routeCopy}>
-              <span className={styles.videoLabel}><Play size={11} fill="currentColor" aria-hidden="true" /> VIDEO GUIDE</span>
-              <strong>Buy from 1688 & Chinese websites</strong>
-              <span>Watch how to place your order with Sure Imports</span>
-            </span>
-            <ArrowUpRight className={styles.routeArrow} size={20} aria-hidden="true" />
-          </Link>
-
-          <div className={styles.routeList}>
-            {destinations.map(({ href, title, detail }, index) => (
+          <div className={styles.directory}>
+            <Link href="/buy-from-chinese-websites/video" className={styles.primaryAction}>
+              <Play size={17} aria-hidden="true" />
+              Watch the 1688 guide
+            </Link>
+            <p className={styles.primaryHint}>See how to order from 1688 and other Chinese websites.</p>
+            <div className={styles.routeList}>
+            {destinations.map(({ href, title, detail }) => (
               <Link key={href} href={href} className={styles.route}>
-                <span className={styles.number}>{String(index + 2).padStart(2, '0')}</span>
                 <span className={styles.routeCopy}>
                   <strong>{title}</strong>
                   <span>{detail}</span>
@@ -91,6 +90,7 @@ export default function LinksPage() {
                 <ArrowUpRight className={styles.routeArrow} size={19} aria-hidden="true" />
               </Link>
             ))}
+            </div>
           </div>
         </nav>
 
