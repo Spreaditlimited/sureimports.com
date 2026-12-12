@@ -68,12 +68,11 @@ const helpfulLinks = [
 export default function LinksPage() {
   return (
     <main className={styles.page}>
-      <div className={styles.glow} aria-hidden="true" />
       <div className={styles.shell}>
         <header className={styles.intro}>
           <Link href="/" className={styles.brand} aria-label="Sure Imports home">
             <Image
-              src="/email/sureimports-logo-dark.png"
+              src="/email/sureimports-logo-light.png"
               alt="Sure Imports"
               width={440}
               height={70}
@@ -128,7 +127,6 @@ export default function LinksPage() {
         </section>
 
         <footer className={styles.footer}>
-          <span className={styles.footerMark}>SI</span>
           <p>Buy better. Ship smarter. Build from China.</p>
           <Link href="/">Visit sureimports.com <ArrowUpRight size={14} aria-hidden="true" /></Link>
         </footer>
