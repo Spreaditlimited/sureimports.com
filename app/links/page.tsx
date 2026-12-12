@@ -7,7 +7,6 @@ import {
   BookOpen,
   CarFront,
   CircleHelp,
-  CreditCard,
   FileText,
   PackageSearch,
   Play,
@@ -55,12 +54,6 @@ const primaryLinks = [
     title: 'Ship from China',
     description: 'Already bought your goods? Arrange shipping',
     icon: Ship,
-  },
-  {
-    href: '/china-supplier-payment-service-nigeria',
-    title: 'Pay a Chinese supplier',
-    description: 'Supplier payment support from Nigeria',
-    icon: CreditCard,
   },
 ];
 
