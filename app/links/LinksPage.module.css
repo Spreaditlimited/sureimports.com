@@ -5,25 +5,21 @@
 }
 
 .shell {
-  width: min(100% - 32px, 590px);
+  width: min(100% - 40px, 520px);
   margin-inline: auto;
-  padding: 40px 0 52px;
+  padding: 48px 0 88px;
 }
 
 .intro {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   text-align: center;
 }
 
 .brand {
   display: inline-flex;
-  width: 228px;
-  max-width: 70%;
+  width: 188px;
+  max-width: 72%;
   align-items: center;
   justify-content: center;
-  margin-bottom: 36px;
 }
 
 .brand img {
@@ -31,199 +27,203 @@
   height: auto;
 }
 
-.eyebrow,
-.featuredLabel {
-  color: #a33b0b;
+.kicker {
+  margin: 52px 0 12px;
+  color: #756e8b;
   font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .17em;
+  font-weight: 700;
+  letter-spacing: .18em;
 }
 
 .intro h1 {
-  max-width: 540px;
-  margin: 12px 0 12px;
-  font-size: clamp(2.1rem, 8vw, 3.2rem);
-  font-weight: 750;
-  letter-spacing: -.055em;
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 2.7rem);
+  font-weight: 680;
+  letter-spacing: -.05em;
   line-height: 1.08;
 }
 
-.intro p {
-  margin: 0;
-  color: #59657a;
-  font-size: 15px;
-  line-height: 1.6;
+.introCopy {
+  max-width: 330px;
+  margin: 12px auto 0;
+  color: #5e697a;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
-.section {
-  margin-top: 36px;
+.mainNav {
+  display: block;
+  margin-top: 44px;
 }
 
-.sectionHeading {
-  margin: 0 0 14px 4px;
-  color: #68748a;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-}
-
-.featured,
-.linkCard,
-.helpLink {
+.route {
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 16px;
+  min-height: 83px;
+  padding: 19px 2px;
+  color: inherit;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
 
+.routeList {
+  margin-top: 15px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.routeList .route {
+  border-bottom: 1px solid #e5e7eb;
+}
+
 .featured {
-  display: grid;
-  grid-template-columns: 50px minmax(0, 1fr) 22px;
-  align-items: center;
-  gap: 16px;
-  min-height: 144px;
-  padding: 22px;
-  border: 1px solid #d9d6ec;
-  border-radius: 20px;
-  background: #f8f7fc;
-  box-shadow: 0 9px 22px rgba(24, 36, 59, .045);
-  color: #18243b;
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  min-height: 118px;
+  padding: 22px 17px;
+  border: 1px solid #dedbee;
+  border-left: 3px solid #f95a0e;
+  border-radius: 11px;
+  background: #faf9fd;
 }
 
-.playIcon {
-  display: grid;
-  width: 50px;
-  height: 50px;
-  place-items: center;
-  border: 1px solid #f95a0e;
-  border-radius: 16px;
-  background: #f95a0e;
-  box-shadow: 0 7px 17px rgba(249, 90, 14, .15);
-  color: #fff;
+.number {
+  align-self: start;
+  padding-top: 3px;
+  color: #a1a5b2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
 }
 
-.featuredCopy,
-.linkCopy {
+.featured .number { color: #48439b; }
+
+.routeCopy {
   display: flex;
   min-width: 0;
   flex-direction: column;
+  gap: 5px;
 }
 
-.featuredCopy { gap: 5px; }
-
-.featuredCopy strong {
-  font-size: 19px;
-  font-weight: 750;
+.routeCopy strong {
+  font-size: 16px;
+  font-weight: 700;
   letter-spacing: -.025em;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
-.featuredCopy > span:last-child {
-  color: #627087;
+.routeCopy > span:last-child {
+  color: #687487;
   font-size: 12px;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
-.featuredArrow { align-self: start; margin-top: 2px; color: #48439b; }
+.featured .routeCopy strong { font-size: 17px; }
 
-.linkList,
-.helpList {
+.videoLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 1px;
+  color: #a83b09;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .13em;
+}
+
+.routeArrow {
+  align-self: start;
+  margin-top: 1px;
+  color: #8d91a2;
+  transition: transform .18s ease, color .18s ease;
+}
+
+.featured .routeArrow { color: #48439b; }
+
+.more {
+  margin-top: 45px;
+}
+
+.more h2 {
+  margin: 0 0 16px;
+  color: #5d6880;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.moreGrid {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #e5e7eb;
+}
+
+.moreLink {
+  display: flex;
+  min-height: 63px;
+  align-items: center;
+  justify-content: space-between;
   gap: 10px;
-}
-
-.linkCard {
-  display: grid;
-  grid-template-columns: 46px minmax(0, 1fr) 20px;
-  align-items: center;
-  gap: 15px;
-  min-height: 89px;
-  padding: 14px 17px;
-  border: 1px solid #e3e6ec;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 5px 16px rgba(24, 36, 59, .045);
-  color: #18243b;
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-}
-
-.iconBox {
-  display: grid;
-  width: 46px;
-  height: 46px;
-  place-items: center;
-  border-radius: 14px;
-  background: #f4f3fa;
-  color: #48439b;
-}
-
-.linkCopy { gap: 3px; }
-.linkCopy strong { font-size: 15px; font-weight: 750; line-height: 1.25; }
-.linkCopy span { color: #667086; font-size: 12px; line-height: 1.35; }
-.arrow { color: #838ca2; }
-
-.helpList {
-  overflow: hidden;
-  gap: 0;
-  border: 1px solid #e3e6ec;
-  border-radius: 18px;
-  background: #fff;
-}
-
-.helpLink {
-  display: grid;
-  grid-template-columns: 18px minmax(0, 1fr) 17px;
-  align-items: center;
-  gap: 13px;
-  min-height: 53px;
-  padding: 13px 17px;
+  padding: 15px 14px 15px 0;
+  border-bottom: 1px solid #e5e7eb;
   color: #27344c;
   font-size: 13px;
   font-weight: 600;
-  transition: background .2s ease;
+  line-height: 1.3;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.helpLink + .helpLink { border-top: 1px solid #edf0f3; }
-.helpLink > svg:first-child { color: #48439b; }
-.helpLink > svg:last-child { color: #8995a8; }
+.moreLink:nth-child(even) { padding-left: 14px; }
+.moreLink:nth-child(odd) { border-right: 1px solid #e5e7eb; }
+.moreLink svg { flex: none; color: #9ca3b3; }
 
 .footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  margin-top: 40px;
-  color: #748096;
+  margin-top: 47px;
+  color: #667287;
+  font-size: 12px;
   text-align: center;
 }
 
-.footer p { margin: 3px 0; font-size: 11px; }
-.footer a { display: inline-flex; align-items: center; gap: 4px; color: #48439b; font-size: 11px; }
+.supportAction {
+  width: fit-content;
+  margin: 7px auto 0;
+}
 
-.featured:hover,
-.linkCard:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(24, 36, 59, .09); }
-.featured:hover { border-color: #9690c9; }
-.linkCard:hover { border-color: #9d99da; }
-.helpLink:hover { background: #f8f7fc; }
-.featured:focus-visible,
-.linkCard:focus-visible,
-.helpLink:focus-visible,
+.supportAction button {
+  display: inline-flex;
+  width: auto;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 12px;
+  color: #48439b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.route:hover .routeArrow,
+.moreLink:hover svg { transform: translate(2px, -2px); color: #48439b; }
+.route:hover strong,
+.moreLink:hover span { color: #48439b; }
+
+.route:focus-visible,
+.moreLink:focus-visible,
 .brand:focus-visible,
-.footer a:focus-visible { outline: 3px solid #f95a0e; outline-offset: 3px; }
+.supportAction button:focus-visible { outline: 2px solid #f95a0e; outline-offset: 3px; }
+
+:global(body):has(.page) :global([data-global-support]) { display: none; }
 
 @media (max-width: 430px) {
-  .shell { width: min(100% - 28px, 590px); padding-top: 28px; }
-  .brand { width: 206px; margin-bottom: 28px; }
-  .section { margin-top: 30px; }
-  .featured { grid-template-columns: 44px minmax(0, 1fr) 17px; gap: 12px; min-height: 140px; padding: 18px 15px; }
-  .playIcon { width: 44px; height: 44px; border-radius: 14px; }
-  .featuredCopy strong { font-size: 17px; }
-  .linkCard { grid-template-columns: 43px minmax(0, 1fr) 18px; gap: 12px; padding: 12px 13px; }
-  .iconBox { width: 43px; height: 43px; }
+  .shell { width: min(100% - 36px, 520px); padding-top: 32px; }
+  .brand { width: 176px; }
+  .kicker { margin-top: 42px; }
+  .mainNav { margin-top: 38px; }
+  .route { grid-template-columns: 21px minmax(0, 1fr) 18px; gap: 11px; }
+  .featured { padding-inline: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .featured,
-  .linkCard,
-  .helpLink { transition: none; }
+  .routeArrow { transition: none; }
 }

@@ -44,7 +44,7 @@ export default function SupportProvider({
             <SupportLauncher />
           </SupportFallback>
         ) : (
-          <div className={styles.globalWhatsapp}>
+          <div className={styles.globalWhatsapp} data-global-support>
             <SupportWhatsApp />
           </div>
         )}
