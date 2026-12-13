@@ -83,8 +83,8 @@ export default async function ComparePhonesPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-[#fcfcfd] px-4 pb-20 pt-28 text-slate-900 dark:bg-slate-950 dark:text-white sm:px-6">
-        <div className="mx-auto max-w-6xl">
+      <main className="min-h-screen bg-[#fcfcfd] px-4 pb-20 pt-28 text-slate-900 dark:bg-slate-950 dark:text-white sm:px-6 lg:px-8">
+        <div className="si-public-inner">
           <nav className="text-sm text-slate-500 dark:text-slate-400">
             <Link href="/shop" className="underline underline-offset-4">
               Shop
