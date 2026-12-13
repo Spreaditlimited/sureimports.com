@@ -76,27 +76,30 @@ try {
     fs.writeFileSync(backupPath, JSON.stringify(before, null, 2), {
       mode: 0o600,
     });
-    await db.$transaction(async (tx) => {
-      for (const { row, copy } of changes) {
-        const updated = await tx.store.updateMany({
-          where: {
-            pidProduct: row.pidProduct,
-            productDescription: row.productDescription,
-            productFeature: row.productFeature,
-            productSpecification: row.productSpecification,
-          },
-          data: {
-            productDescription: copy.description,
-            productFeature: copy.features,
-            productSpecification: copy.specifications,
-            updatedAt: new Date(),
-          },
-        });
-        if (updated.count !== 1) {
-          throw Error(`Concurrent edit detected for ${row.pidProduct}`);
+    await db.$transaction(
+      async (tx) => {
+        for (const { row, copy } of changes) {
+          const updated = await tx.store.updateMany({
+            where: {
+              pidProduct: row.pidProduct,
+              productDescription: row.productDescription,
+              productFeature: row.productFeature,
+              productSpecification: row.productSpecification,
+            },
+            data: {
+              productDescription: copy.description,
+              productFeature: copy.features,
+              productSpecification: copy.specifications,
+              updatedAt: new Date(),
+            },
+          });
+          if (updated.count !== 1) {
+            throw Error(`Concurrent edit detected for ${row.pidProduct}`);
+          }
         }
-      }
-    });
+      },
+      { timeout: 120_000 },
+    );
     console.log(
       `Updated ${changes.length} phones; private backup: ${backupPath}`,
     );
