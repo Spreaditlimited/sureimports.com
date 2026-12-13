@@ -155,7 +155,14 @@ export default function ShopContent({
             </button>
           </div>
           <p className="mb-5 text-sm text-slate-600">
-            Choosing between phones?{' '}
+            Buying a phone?{' '}
+            <Link
+              href="/shop/phone-prices"
+              className="font-semibold text-[#48439B] underline underline-offset-4"
+            >
+              Compare current phone prices
+            </Link>
+            {' · '}
             <Link
               href="/shop/compare-phones"
               className="font-semibold text-[#48439B] underline underline-offset-4"

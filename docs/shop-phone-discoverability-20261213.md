@@ -4,18 +4,29 @@
 
 Source: Google Ads account 599-961-8474, signed in as `nkwochatochukwu@gmail.com`; Discover new keywords; Nigeria, English, Google Search; historical average for December 2025 through November 2026. These are rounded search estimates, not predicted organic traffic or a ranking guarantee. Similar query variants overlap and should not be added as a total audience.
 
-| Search term                    | Average monthly searches | Content owner                                                               |
-| ------------------------------ | -----------------------: | --------------------------------------------------------------------------- |
-| iPhone vs Samsung              |                      880 | `/shop/compare-phones`                                                      |
-| iPhone 13 vs iPhone 14         |                      390 | Comparison section on `/shop/compare-phones`                                |
-| iPhone 13 vs 14                |                      320 | Same comparison section; variant, not a second page                         |
-| iPhone 13 price in Nigeria     |                    9,900 | iPhone 13 product pages and phone shop; not the comparison hub              |
-| iPhone 14 vs iPhone 15         |                       90 | Future comparison expansion when editorial review is complete               |
-| Samsung S22 vs S23             |                       70 | Current Ultra comparison is related but does not claim to cover base models |
-| Samsung S22 Ultra vs S23 Ultra |                       70 | Comparison section on `/shop/compare-phones`                                |
-| iPhone 13 vs Samsung S22       |                       40 | Cross-platform decision guidance; no false like-for-like model claim        |
+| Search term                        | Average monthly searches | Content owner                                                               |
+| ---------------------------------- | -----------------------: | --------------------------------------------------------------------------- |
+| iPhone vs Samsung                  |                      880 | `/shop/compare-phones`                                                      |
+| iPhone 13 vs iPhone 14             |                      390 | Comparison section on `/shop/compare-phones`                                |
+| iPhone 13 vs 14                    |                      320 | Same comparison section; variant, not a second page                         |
+| iPhone 13 price in Nigeria         |                    9,900 | `/shop/phone-prices` model section → exact variant                          |
+| iPhone 14 price in Nigeria         |                    5,400 | `/shop/phone-prices` model section → exact variant                          |
+| iPhone 14 Pro price in Nigeria     |                    6,600 | `/shop/phone-prices` model section → exact variant                          |
+| iPhone 14 Pro Max price in Nigeria |                   14,800 | `/shop/phone-prices` model section → exact variant                          |
+| iPhone 15 price in Nigeria         |                    6,600 | `/shop/phone-prices` model section → exact variant                          |
+| iPhone 16 price in Nigeria         |                    8,100 | `/shop/phone-prices` model section → exact variant                          |
+| Samsung S22 Ultra price in Nigeria |                    8,100 | `/shop/phone-prices` model section → exact variant                          |
+| Samsung S23 Ultra price in Nigeria |                    5,400 | `/shop/phone-prices` model section → exact variant                          |
+| Samsung S24 Ultra price in Nigeria |                    5,400 | `/shop/phone-prices` model section → exact variant                          |
+| Google Pixel 8 price in Nigeria    |                    2,400 | `/shop/phone-prices` model section → exact variant                          |
+| iPhone 14 vs iPhone 15             |                       90 | Future comparison expansion when editorial review is complete               |
+| Samsung S22 vs S23                 |                       70 | Current Ultra comparison is related but does not claim to cover base models |
+| Samsung S22 Ultra vs S23 Ultra     |                       70 | Comparison section on `/shop/compare-phones`                                |
+| iPhone 13 vs Samsung S22           |                       40 | Cross-platform decision guidance; no false like-for-like model claim        |
 
-The guide links to exact live product variants, displays current shop prices from the catalogue, and cites Apple and Samsung for technical specifications. Its search intent is **model choice**. Individual product pages own **model, storage, price and order** intent. The unavailable catalogue owns **model research and sourcing enquiries** without displaying a stale price.
+The comparison guide links to exact live product variants, displays current shop prices from the catalogue, and cites Apple and Samsung for technical specifications. Its search intent is **model choice**. The phone price guide owns **generic model price** intent and groups only currently visible, orderable variants. Individual product pages own **model plus exact storage, condition, price and order** intent. The unavailable catalogue owns **model research and sourcing enquiries** without displaying a stale price.
+
+Manufacturer references used to check model-level claims: [Apple iPhone 13](https://support.apple.com/en-us/111872), [iPhone 14](https://support.apple.com/en-us/111850), [iPhone 14 Pro](https://support.apple.com/en-us/111849), [iPhone 15](https://support.apple.com/en-us/111831), [Samsung S22 Ultra vs S23 Ultra](https://www.samsung.com/au/mobile/buying-guide/samsung-s22-ultra-vs-s23-ultra/), and [Google Pixel 8 hardware](https://support.google.com/pixelphone/answer/7157629?hl=en). Manufacturer model specifications do not verify the condition or market variant of an individual refurbished unit.
 
 ## Catalogue audit
 

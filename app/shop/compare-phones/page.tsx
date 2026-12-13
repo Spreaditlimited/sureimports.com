@@ -187,6 +187,12 @@ export default async function ComparePhonesPage() {
                 Browse phones currently listed
               </Link>
               <Link
+                href="/shop/phone-prices"
+                className="underline underline-offset-4"
+              >
+                Compare current phone prices
+              </Link>
+              <Link
                 href="/shop/unavailable-phones"
                 className="underline underline-offset-4"
               >

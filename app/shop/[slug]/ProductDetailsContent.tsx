@@ -442,12 +442,20 @@ export default function ProductDetailsContent({
                     ))}
                   </ul>
                   {product.productCategory?.toLowerCase() === 'phone' && (
-                    <Link
-                      href="/shop/compare-phones"
-                      className="mt-4 inline-flex text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
-                    >
-                      Compare phone models
-                    </Link>
+                    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-[#48439B] dark:text-indigo-300">
+                      <Link
+                        href="/shop/compare-phones"
+                        className="underline underline-offset-4"
+                      >
+                        Compare phone models
+                      </Link>
+                      <Link
+                        href="/shop/phone-prices"
+                        className="underline underline-offset-4"
+                      >
+                        See phone prices in Nigeria
+                      </Link>
+                    </div>
                   )}
                 </aside>
               </div>

@@ -283,6 +283,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const shopPages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/shop`, changeFrequency: 'daily', priority: 0.9 },
     {
+      url: `${baseUrl}/shop/phone-prices`,
+      changeFrequency: 'daily',
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/shop/compare-phones`,
       changeFrequency: 'weekly',
       priority: 0.8,
