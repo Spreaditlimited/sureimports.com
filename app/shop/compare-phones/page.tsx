@@ -7,9 +7,9 @@ import { prisma } from '@/lib/prisma';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Compare Phones in Nigeria | iPhone 13 vs 14, Galaxy S22 vs S23',
+  title: 'Compare Phones in Nigeria | iPhone, Samsung and Pixel',
   description:
-    'Compare refurbished iPhone and Samsung Galaxy models by display, camera priorities, storage and current Nigeria shop prices. Learn what to verify before ordering.',
+    'Compare refurbished iPhone, Samsung Galaxy and Google Pixel models by display, camera, storage and current Nigeria shop prices. Check exact listings before ordering.',
   alternates: { canonical: 'https://www.sureimports.com/shop/compare-phones' },
 };
 
@@ -58,6 +58,28 @@ const comparisons = [
     source:
       'https://www.samsung.com/au/mobile/buying-guide/samsung-s22-ultra-vs-s23-ultra/',
     sourceLabel: 'Samsung model comparison',
+  },
+  {
+    title: 'Google Pixel 8 vs Pixel 8 Pro',
+    intro:
+      'Both use Google Tensor G3. The Pixel 8 is smaller; the Pixel 8 Pro gives you a larger display and a dedicated 5x telephoto camera. Compare the price of the same storage size and confirm the condition of the particular refurbished unit before choosing.',
+    models: ['Google Pixel 8 128GB', 'Google Pixel 8 Pro 128GB'],
+    rows: [
+      ['Display', '6.2-inch OLED', '6.7-inch LTPO OLED'],
+      ['Processor', 'Google Tensor G3', 'Google Tensor G3'],
+      [
+        'Telephoto camera',
+        'No dedicated telephoto camera',
+        '5x optical telephoto camera',
+      ],
+      [
+        'Best reason to choose',
+        'Smaller phone and lower listed price',
+        'Larger display and more reach for distant photos',
+      ],
+    ],
+    source: 'https://support.google.com/pixelphone/answer/7158570?hl=en',
+    sourceLabel: 'Google Pixel specifications',
   },
 ];
 
@@ -141,15 +163,16 @@ export default async function ComparePhonesPage() {
 
           <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
             <h2 className="text-2xl font-bold">
-              iPhone vs Samsung: which fits your needs?
+              iPhone, Samsung or Pixel: which fits your needs?
             </h2>
             <p className="mt-3 max-w-3xl leading-relaxed text-slate-600 dark:text-slate-300">
               Start with the software and devices you already use. An iPhone
               works naturally with services such as iMessage, FaceTime and other
-              Apple devices; a Galaxy phone uses Android and may suit you if you
-              prefer Samsung’s interface or features such as the S Pen on Ultra
-              models. Neither brand is automatically the better purchase for
-              every buyer.
+              Apple devices. Galaxy and Pixel phones both use Android, but their
+              interfaces and model features differ. A Galaxy Ultra may appeal if
+              you want an S Pen; a Pixel may appeal if you prefer Google’s
+              Android interface and camera features. Compare the exact models
+              and prices before choosing.
             </p>
             <div className="mt-6 grid gap-5 md:grid-cols-3">
               <div>

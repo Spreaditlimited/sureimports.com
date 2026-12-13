@@ -45,6 +45,16 @@ export const phonePriceGroups = [
     note: 'The S24 Ultra is a later Galaxy Ultra model. Use the variant listings to compare storage and SIM setup, and check whether the price step from older Ultra phones is justified for your needs.',
   },
   {
+    model: 'Google Pixel 7',
+    pattern: /^Google Pixel 7 (?:\d+GB|1TB)\b/i,
+    note: 'The standard Pixel 7 has a 6.3-inch display and Google Tensor G2. Compare the listed storage and delivered price, then ask us to confirm battery condition, SIM setup and Nigerian network compatibility for the exact refurbished unit.',
+  },
+  {
+    model: 'Google Pixel 7 Pro',
+    pattern: /^Google Pixel 7 Pro (?:\d+GB|1TB)\b/i,
+    note: 'The Pixel 7 Pro adds a larger 6.7-inch display and a 5x telephoto camera to the Pixel 7 generation. Compare the available storage and actual refurbished condition before deciding whether the Pro price is worthwhile.',
+  },
+  {
     model: 'Google Pixel 8',
     pattern: /^Google Pixel 8 (?:\d+GB|1TB)\b/i,
     note: 'The Pixel 8 is a compact Android option. Compare 128GB and 256GB listings and verify the condition, battery and carrier compatibility of the particular refurbished phone.',
@@ -53,5 +63,35 @@ export const phonePriceGroups = [
     model: 'Google Pixel 8 Pro',
     pattern: /^Google Pixel 8 Pro (?:\d+GB|1TB)\b/i,
     note: 'The Pixel 8 Pro has a larger display and a telephoto camera compared with the standard Pixel 8. Check whether those differences justify the price gap for your photos and daily use.',
+  },
+  {
+    model: 'Google Pixel 9',
+    pattern: /^Google Pixel 9 (?:\d+GB|1TB)\b/i,
+    note: 'Compare the Pixel 9 storage options at their current delivered prices. Ask us to confirm the battery, cosmetic grade, SIM configuration and Nigerian network compatibility of the exact refurbished phone.',
+  },
+  {
+    model: 'Google Pixel 9 Pro',
+    pattern: /^Google Pixel 9 Pro (?:\d+GB|1TB)\b/i,
+    note: 'The Pixel 9 Pro is the smaller Pro option in this generation. Compare it with the standard Pixel 9 and the larger Pro XL at the same storage level, then check the condition of the particular unit.',
+  },
+  {
+    model: 'Google Pixel 9 Pro XL',
+    pattern: /^Google Pixel 9 Pro XL (?:\d+GB|1TB)\b/i,
+    note: 'Choose the Pixel 9 Pro XL if you want the larger Pro format. Compare like-for-like storage and the current delivered price with the Pixel 9 Pro; supplier variant and refurbished condition still need confirmation.',
+  },
+  {
+    model: 'Google Pixel 10',
+    pattern: /^Google Pixel 10 (?:\d+GB|1TB)\b/i,
+    note: 'The standard Pixel 10 is a newer-generation Google phone. Compare the 128GB and 256GB listings, and ask us to confirm the exact refurbished unit before you order.',
+  },
+  {
+    model: 'Google Pixel 10 Pro',
+    pattern: /^Google Pixel 10 Pro (?:\d+GB|1TB)\b/i,
+    note: 'Compare the Pixel 10 Pro with the standard Pixel 10 at matching storage. Check the actual price difference, battery and cosmetic condition, SIM setup and supplier variant before deciding.',
+  },
+  {
+    model: 'Google Pixel 10 Pro XL',
+    pattern: /^Google Pixel 10 Pro XL (?:\d+GB|1TB)\b/i,
+    note: 'The Pixel 10 Pro XL is the larger Pro option. Use the current listings to compare storage and delivered price with the Pixel 10 Pro, then confirm the condition of the exact device.',
   },
 ] as const;

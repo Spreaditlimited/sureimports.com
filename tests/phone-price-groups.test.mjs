@@ -25,3 +25,29 @@ test('Pixel 8 and Pixel 8 Pro remain separate', () => {
     'Google Pixel 8 Pro',
   ]);
 });
+
+test('Pixel 7 and Pixel 7 Pro remain separate', () => {
+  assert.deepEqual(groupFor('Google Pixel 7 128GB - Refurbished'), [
+    'Google Pixel 7',
+  ]);
+  assert.deepEqual(groupFor('Google Pixel 7 Pro 256GB - Refurbished'), [
+    'Google Pixel 7 Pro',
+  ]);
+});
+
+test('every live Pixel model family maps to one price section', () => {
+  for (const model of [
+    'Google Pixel 7',
+    'Google Pixel 7 Pro',
+    'Google Pixel 8',
+    'Google Pixel 8 Pro',
+    'Google Pixel 9',
+    'Google Pixel 9 Pro',
+    'Google Pixel 9 Pro XL',
+    'Google Pixel 10',
+    'Google Pixel 10 Pro',
+    'Google Pixel 10 Pro XL',
+  ]) {
+    assert.deepEqual(groupFor(`${model} 256GB - Refurbished`), [model]);
+  }
+});
