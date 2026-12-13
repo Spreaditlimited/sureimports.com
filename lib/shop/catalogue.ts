@@ -1,9 +1,12 @@
 import 'server-only';
+import { createHash } from 'node:crypto';
 import { cache } from 'react';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { shopSearchPatterns } from './search';
 import { SHOP_PAGE_SIZE, type ShopProduct, type ShopQuery } from './discovery';
+import { phoneEditorialCopy } from './phone-editorial';
+import phoneCopyBaseline from './phone-copy-baseline.json';
 import {
   unavailablePhoneIds,
   unavailablePhones,
@@ -44,7 +47,28 @@ export const getShopProduct = cache(
       where: { pidProduct: id, productVisibility: true },
       select: publicProductSelect,
     });
-    if (product || !archive) return product;
+    if (product) {
+      // A later admin edit takes precedence over this audited legacy copy.
+      const baseline = (phoneCopyBaseline as Record<string, string>)[
+        product.pidProduct
+      ];
+      const currentHash = createHash('sha256')
+        .update(product.productDescription || '')
+        .digest('hex');
+      const editorial =
+        baseline && baseline === currentHash
+          ? phoneEditorialCopy(product)
+          : null;
+      return editorial
+        ? {
+            ...product,
+            productDescription: editorial.description,
+            productFeature: editorial.features,
+            productSpecification: editorial.specifications,
+          }
+        : product;
+    }
+    if (!archive) return null;
     const hiddenProduct = await prisma.store.findFirst({
       where: {
         pidProduct: id,

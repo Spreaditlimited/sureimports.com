@@ -1,0 +1,106 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { phoneEditorialCopy } from '../lib/shop/phone-editorial.ts';
+
+const models = [
+  'iPhone 12',
+  'iPhone 12 Pro',
+  'iPhone 12 Pro Max',
+  'iPhone 13',
+  'iPhone 13 Pro',
+  'iPhone 13 Pro Max',
+  'iPhone 14',
+  'iPhone 14 Plus',
+  'iPhone 14 Pro',
+  'iPhone 14 Pro Max',
+  'iPhone 15',
+  'iPhone 15 Plus',
+  'iPhone 15 Pro',
+  'iPhone 15 Pro Max',
+  'iPhone 16',
+  'iPhone 16 Pro',
+  'iPhone 16 Pro Max',
+  'iPhone 17',
+  'iPhone 17 Pro',
+  'iPhone 17 Pro Max',
+  'iPhone 18 Pro',
+  'iPhone 18 Pro Max',
+  'Google Pixel 7',
+  'Google Pixel 7 Pro',
+  'Google Pixel 8',
+  'Google Pixel 8 Pro',
+  'Google Pixel 9',
+  'Google Pixel 9 Pro',
+  'Google Pixel 9 Pro XL',
+  'Google Pixel 10',
+  'Google Pixel 10 Pro',
+  'Google Pixel 10 Pro XL',
+  'Samsung Galaxy S21 Ultra',
+  'Samsung Galaxy S22 Ultra',
+  'Samsung Galaxy S22+',
+  'Samsung Galaxy S23 Ultra',
+  'Samsung Galaxy S24 Ultra',
+  'Samsung Galaxy S25 Ultra',
+  'Samsung Galaxy Z Fold 3',
+  'Samsung Galaxy Z Fold 4',
+  'Samsung Galaxy Z Fold 5',
+  'Samsung Galaxy Z Fold 6',
+  'Samsung Galaxy Z Fold 7',
+];
+
+const product = (productName, productCondition = 'PRE_OWNED') => ({
+  productName,
+  productCategory: 'phone',
+  productCondition,
+  productStatus: 'available',
+});
+
+test('every active phone model family has substantive model-specific copy', () => {
+  for (const model of models) {
+    const copy = phoneEditorialCopy(product(`${model} 256GB — Refurbished`));
+    assert.ok(copy, model);
+    assert.equal(copy.model, model);
+    assert.ok(copy.description.length > 500, model);
+    assert.match(
+      copy.description,
+      /sourc(es|ed) this phone from China on order/,
+    );
+    assert.match(
+      copy.features,
+      /Complimentary screen protector and phone case/,
+    );
+    assert.doesNotMatch(copy.description, /<\/?[a-z][^>]*>/i);
+  }
+});
+
+test('the exact storage, colour, SIM and condition appear only when supported', () => {
+  const copy = phoneEditorialCopy(
+    product('iPhone 18 Pro Max 512GB — Burgundy — Brand new', 'BRAND_NEW'),
+  );
+  assert.match(copy.description, /512GB storage in Burgundy/);
+  assert.match(copy.specifications, /Condition: Brand new/);
+  assert.match(copy.specifications, /Listed colour: Burgundy/);
+  assert.doesNotMatch(copy.specifications, /Refurbished/);
+
+  const samsung = phoneEditorialCopy(
+    product('Samsung Galaxy S25 Ultra 256GB - 2 SIMs - Refurbished'),
+  );
+  assert.match(samsung.specifications, /SIM: 2 SIMs/);
+});
+
+test('other categories and unavailable archive pages keep their own copy', () => {
+  assert.equal(
+    phoneEditorialCopy({
+      ...product('iPhone 13 128GB — Refurbished'),
+      productCategory: 'laptop',
+    }),
+    null,
+  );
+  assert.equal(
+    phoneEditorialCopy({
+      ...product('iPhone 13 128GB — Refurbished'),
+      productStatus: 'unavailable',
+    }),
+    null,
+  );
+});
