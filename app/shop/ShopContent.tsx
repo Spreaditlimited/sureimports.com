@@ -154,6 +154,22 @@ export default function ShopContent({
               <span className={heroStyles.cartCount}>{cartCount}</span>
             </button>
           </div>
+          <p className="mb-5 text-sm text-slate-600">
+            Choosing between phones?{' '}
+            <Link
+              href="/shop/compare-phones"
+              className="font-semibold text-[#48439B] underline underline-offset-4"
+            >
+              Compare iPhone and Samsung models before you order
+            </Link>
+            {' · '}
+            <Link
+              href="/shop/unavailable-phones"
+              className="font-semibold text-[#48439B] underline underline-offset-4"
+            >
+              Research unavailable models
+            </Link>
+          </p>
           <div className={heroStyles.toolbar}>
             <div className={heroStyles.searchRow}>
               <CatalogueSearch

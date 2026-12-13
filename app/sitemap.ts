@@ -8,6 +8,7 @@ import { isRedirectedBlogSlug } from '@/lib/blogRedirects';
 import { vehicleCatalogue } from '@/lib/vehicles/data';
 import { resolveMediaUrl } from '@/lib/cloudinary/url';
 import { shopCategories, shopProductUrl } from '@/lib/shop/discovery';
+import { unavailablePhoneIds } from '@/lib/shop/unavailable-phone-archive';
 import {
   BODY_CAMERA_LAUNCH_READY,
   bodyCameraLaunchPaths,
@@ -265,7 +266,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error('Unable to load vehicle sitemap entries', error);
   }
   const products = await prisma.store.findMany({
-    where: { productVisibility: true },
+    where: {
+      OR: [
+        { productVisibility: true },
+        { pidProduct: { in: unavailablePhoneIds }, productCategory: 'phone' },
+      ],
+    },
     select: {
       pidProduct: true,
       productCategory: true,
@@ -276,6 +282,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
   const shopPages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/shop`, changeFrequency: 'daily', priority: 0.9 },
+    {
+      url: `${baseUrl}/shop/compare-phones`,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/shop/unavailable-phones`,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
     ...shopCategories
       .filter((category) =>
         products.some((product) => product.productCategory === category.value),
@@ -314,12 +330,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ],
     },
   ];
-  const catalogPages: MetadataRoute.Sitemap = (await listCatalogs()).map((catalog) => ({
-    url: `${baseUrl}/supplier-intelligence/catalogs/${catalog.slug}`,
-    changeFrequency: 'monthly',
-    priority: 0.7,
-    images: [catalog.coverImageUrl],
-  }));
+  const catalogPages: MetadataRoute.Sitemap = (await listCatalogs()).map(
+    (catalog) => ({
+      url: `${baseUrl}/supplier-intelligence/catalogs/${catalog.slug}`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      images: [catalog.coverImageUrl],
+    }),
+  );
   return [
     ...staticPages,
     ...blogPages,

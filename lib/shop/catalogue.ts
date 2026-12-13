@@ -4,6 +4,10 @@ import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { shopSearchPatterns } from './search';
 import { SHOP_PAGE_SIZE, type ShopProduct, type ShopQuery } from './discovery';
+import {
+  unavailablePhoneIds,
+  unavailablePhones,
+} from './unavailable-phone-archive';
 
 // Only public merchandising fields cross the server/client boundary.
 export const publicProductSelect = {
@@ -34,11 +38,32 @@ const publicCardSelect = {
 } satisfies Prisma.storeSelect;
 
 export const getShopProduct = cache(
-  async (id: string): Promise<ShopProduct | null> =>
-    prisma.store.findFirst({
+  async (id: string): Promise<ShopProduct | null> => {
+    const archive = unavailablePhones[id];
+    const product = await prisma.store.findFirst({
       where: { pidProduct: id, productVisibility: true },
       select: publicProductSelect,
-    }),
+    });
+    if (product || !archive) return product;
+    const hiddenProduct = await prisma.store.findFirst({
+      where: {
+        pidProduct: id,
+        productVisibility: false,
+        productCategory: 'phone',
+      },
+      select: publicProductSelect,
+    });
+    if (!hiddenProduct) return null;
+    return {
+      ...hiddenProduct,
+      productName: archive.name,
+      productDescription: archive.description,
+      productFeature: archive.features,
+      productSpecification: archive.details,
+      productPrice: null,
+      productStatus: 'unavailable',
+    };
+  },
 );
 
 export async function getRelatedProducts(product: ShopProduct) {

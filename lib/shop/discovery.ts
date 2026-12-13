@@ -1,3 +1,5 @@
+import { cleanProductCopy } from './product-copy';
+
 export const SHOP_ORIGIN = 'https://www.sureimports.com';
 export const SHOP_PAGE_SIZE = 24;
 
@@ -85,11 +87,10 @@ export type ShopCardProduct = Pick<
 export const shopProductUrl = (id: string) =>
   `${SHOP_ORIGIN}/shop/${encodeURIComponent(id)}`;
 export function productDescription(product: ShopProduct) {
-  return (
+  return cleanProductCopy(
     product.productDescription ||
-    `Compare specifications, condition and pricing for ${product.productName || 'this product'} from Sure Imports. Review order quantity, shipping and warranty details before buying.`
+      `Compare specifications, condition and pricing for ${product.productName || 'this product'} from Sure Imports. Review order quantity, shipping and warranty details before buying.`,
   )
-    .replace(/<[^>]*>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 170);

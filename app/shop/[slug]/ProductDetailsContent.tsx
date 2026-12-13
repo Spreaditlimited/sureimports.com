@@ -30,6 +30,12 @@ import {
 } from '@/lib/shop/discovery';
 import { resolveMediaUrl } from '@/lib/cloudinary/url';
 import CartSidebar from '@/app/dashboard/shop/components/CartSidebar';
+import {
+  buyingGuidance,
+  cleanProductCopy,
+  productCopyLines,
+} from '@/lib/shop/product-copy';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 export default function ProductDetailsContent({
   product,
@@ -81,6 +87,23 @@ export default function ProductDetailsContent({
     '/placeholder.svg?height=800&width=800';
   const inCart = isInCart(product.pidProduct);
   const cartItem = getCartItem(product.pidProduct);
+  const overview = cleanProductCopy(product.productDescription);
+  const unavailable = product.productStatus === 'unavailable';
+  const features = productCopyLines(product.productFeature);
+  if (
+    product.productCategory?.toLowerCase() === 'phone' &&
+    !features.some((feature) =>
+      /complimentary.*(?:screen protector|phone case)/i.test(feature),
+    )
+  ) {
+    features.push(
+      unavailable
+        ? 'If sourced and confirmed: complimentary screen protector and phone case'
+        : 'Complimentary screen protector and phone case included',
+    );
+  }
+  const details = productCopyLines(product.productSpecification);
+  const guidance = buyingGuidance(product.productCategory);
 
   return (
     <>
@@ -144,62 +167,81 @@ export default function ProductDetailsContent({
               <div className="mb-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div>
-                    <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                      Unit Price
-                    </p>
-                    <div className="text-4xl font-black text-blue-600 dark:text-blue-400">
-                      {product.productPrice && product.productPrice > 0
-                        ? `₦${product.productPrice.toLocaleString('en-NG', { maximumFractionDigits: 2 })}`
-                        : 'Request a price'}
+                    <h2 className="mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                      {unavailable
+                        ? 'Current availability'
+                        : 'Price in Nigeria'}
+                    </h2>
+                    <div
+                      className={
+                        unavailable
+                          ? 'text-2xl font-black text-amber-700 dark:text-amber-300'
+                          : 'text-4xl font-black text-blue-600 dark:text-blue-400'
+                      }
+                    >
+                      {unavailable
+                        ? 'Unavailable now'
+                        : product.productPrice && product.productPrice > 0
+                          ? `₦${product.productPrice.toLocaleString('en-NG', { maximumFractionDigits: 2 })}`
+                          : 'Request a price'}
                     </div>
                   </div>
 
-                  <div>
-                    <p className="mb-2 text-right text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                      Quantity
-                    </p>
-                    <div className="flex items-center rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-800">
-                      <button
-                        className="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-slate-500 shadow-sm transition hover:text-slate-900 disabled:opacity-50 dark:bg-slate-700 dark:text-slate-300 dark:hover:text-white"
-                        onClick={() =>
-                          setQuantity(Math.max(minimumQuantity, quantity - 1))
-                        }
-                        disabled={quantity <= minimumQuantity}
-                        aria-label="Decrease quantity"
-                      >
-                        <Minus className="h-4 w-4" />
-                      </button>
-                      <span className="w-12 text-center text-sm font-bold text-slate-900 dark:text-white">
-                        {quantity}
-                      </span>
-                      <button
-                        className="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-slate-500 shadow-sm transition hover:text-slate-900 dark:bg-slate-700 dark:text-slate-300 dark:hover:text-white"
-                        onClick={() => setQuantity(quantity + 1)}
-                        aria-label="Increase quantity"
-                      >
-                        <Plus className="h-4 w-4" />
-                      </button>
+                  {!unavailable && (
+                    <div>
+                      <p className="mb-2 text-right text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                        Quantity
+                      </p>
+                      <div className="flex items-center rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-800">
+                        <button
+                          className="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-slate-500 shadow-sm transition hover:text-slate-900 disabled:opacity-50 dark:bg-slate-700 dark:text-slate-300 dark:hover:text-white"
+                          onClick={() =>
+                            setQuantity(Math.max(minimumQuantity, quantity - 1))
+                          }
+                          disabled={quantity <= minimumQuantity}
+                          aria-label="Decrease quantity"
+                        >
+                          <Minus className="h-4 w-4" />
+                        </button>
+                        <span className="w-12 text-center text-sm font-bold text-slate-900 dark:text-white">
+                          {quantity}
+                        </span>
+                        <button
+                          className="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-slate-500 shadow-sm transition hover:text-slate-900 dark:bg-slate-700 dark:text-slate-300 dark:hover:text-white"
+                          onClick={() => setQuantity(quantity + 1)}
+                          aria-label="Increase quantity"
+                        >
+                          <Plus className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
 
-                {product.productMOQ && product.productMOQ > 1 && (
-                  <div className="mt-4 flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-600 dark:bg-blue-900/20 dark:text-blue-400">
-                    <Info className="h-4 w-4" /> Minimum order quantity is{' '}
-                    {product.productMOQ} units.
-                  </div>
-                )}
+                {!unavailable &&
+                  product.productMOQ &&
+                  product.productMOQ > 1 && (
+                    <div className="mt-4 flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-600 dark:bg-blue-900/20 dark:text-blue-400">
+                      <Info className="h-4 w-4" /> Minimum order quantity is{' '}
+                      {product.productMOQ} units.
+                    </div>
+                  )}
               </div>
 
               <p className="mb-4 text-sm text-slate-600 dark:text-slate-300">
-                Sourced from China after you order. Prices and delivery are for
-                Nigeria only.{' '}
-                {product.productStatus === 'available'
-                  ? 'Available to order, subject to supplier confirmation. Estimated delivery to your address in Nigeria: 10–15 business days after payment.'
-                  : product.productStatus === 'unavailable'
-                    ? 'Currently unavailable.'
-                    : 'Confirm availability before ordering.'}{' '}
-                Nigeria doorstep delivery is included in the displayed price.{' '}
+                {unavailable ? (
+                  'This model is unavailable now. There is no current price or delivery estimate. Ask our team about sourcing it or a suitable alternative.'
+                ) : (
+                  <>
+                    Sourced from China after you order. Prices and delivery are
+                    for Nigeria only.{' '}
+                    {product.productStatus === 'available'
+                      ? 'Available to order, subject to supplier confirmation. Estimated delivery to your address in Nigeria: 10–15 business days after payment.'
+                      : 'Confirm availability before ordering.'}{' '}
+                    Nigeria doorstep delivery is included in the displayed
+                    price.
+                  </>
+                )}{' '}
                 <Link href="/shipping-policy" className="underline">
                   Shipping policy
                 </Link>
@@ -208,141 +250,206 @@ export default function ProductDetailsContent({
                   Warranty and returns
                 </Link>
               </p>
+              {product.productCategory?.toLowerCase() === 'phone' && (
+                <p className="mb-5 rounded-xl bg-[#48439B]/[0.06] px-4 py-3 text-sm font-semibold text-[#38337c] dark:bg-[#48439B]/20 dark:text-indigo-200">
+                  {unavailable
+                    ? 'If we can source and confirm this phone, a screen protector and phone case are included as complimentary accessories.'
+                    : 'A screen protector and phone case are included as complimentary accessories with this phone.'}
+                </p>
+              )}
               <div className="mb-8 space-y-4">
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <Button
-                    onClick={() => handleAddToCart()}
-                    disabled={
-                      inCart ||
-                      product.productStatus === 'unavailable' ||
-                      !product.productPrice
-                    }
-                    className={`flex-1 rounded-2xl py-6 text-sm font-bold shadow-lg transition-all ${
-                      inCart
-                        ? 'cursor-not-allowed bg-emerald-50 text-emerald-600 shadow-none hover:bg-emerald-50 dark:bg-emerald-900/20 dark:text-emerald-400'
-                        : 'bg-blue-600 text-white shadow-blue-600/20 hover:bg-blue-500 active:scale-[0.98]'
-                    }`}
-                  >
-                    {inCart ? (
-                      <>
-                        <CheckCircle2 className="mr-2 h-5 w-5" /> Added to Cart
-                        ({cartItem?.quantity})
-                      </>
-                    ) : (
-                      <>
-                        <ShoppingCart className="mr-2 h-5 w-5" /> Add to Cart
-                      </>
-                    )}
-                  </Button>
-                  <Button
-                    onClick={handleBuyNow}
-                    disabled={
-                      product.productStatus === 'unavailable' ||
-                      !product.productPrice
-                    }
-                    variant="outline"
-                    className="flex-1 rounded-2xl border-slate-200 bg-white py-6 text-sm font-bold text-slate-900 hover:bg-slate-50 active:scale-[0.98] dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
-                  >
-                    Buy it Now
-                  </Button>
-                </div>
+                {unavailable ? (
+                  <div className="rounded-2xl border border-[#48439B]/20 bg-white p-5 dark:bg-slate-900">
+                    <p className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">
+                      Want this model or a close alternative?
+                    </p>
+                    <WhatsAppButton
+                      waID="CUR7YKW3K3RBA1"
+                      message={`Hello Sure Imports, I am interested in ${product.productName}. Can you advise on availability or an alternative?`}
+                      variant="inline"
+                      triggerLabel="Ask Sure Imports support"
+                      showInlineIcon
+                      triggerClassName="inline-flex items-center gap-2 rounded-full bg-[#1fb85a] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#159447]"
+                    />
+                  </div>
+                ) : (
+                  <>
+                    <div className="flex flex-col gap-3 sm:flex-row">
+                      <Button
+                        onClick={() => handleAddToCart()}
+                        disabled={
+                          inCart ||
+                          product.productStatus === 'unavailable' ||
+                          !product.productPrice
+                        }
+                        className={`flex-1 rounded-2xl py-6 text-sm font-bold shadow-lg transition-all ${
+                          inCart
+                            ? 'cursor-not-allowed bg-emerald-50 text-emerald-600 shadow-none hover:bg-emerald-50 dark:bg-emerald-900/20 dark:text-emerald-400'
+                            : 'bg-blue-600 text-white shadow-blue-600/20 hover:bg-blue-500 active:scale-[0.98]'
+                        }`}
+                      >
+                        {inCart ? (
+                          <>
+                            <CheckCircle2 className="mr-2 h-5 w-5" /> Added to
+                            Cart ({cartItem?.quantity})
+                          </>
+                        ) : (
+                          <>
+                            <ShoppingCart className="mr-2 h-5 w-5" /> Add to
+                            Cart
+                          </>
+                        )}
+                      </Button>
+                      <Button
+                        onClick={handleBuyNow}
+                        disabled={
+                          product.productStatus === 'unavailable' ||
+                          !product.productPrice
+                        }
+                        variant="outline"
+                        className="flex-1 rounded-2xl border-slate-200 bg-white py-6 text-sm font-bold text-slate-900 hover:bg-slate-50 active:scale-[0.98] dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
+                      >
+                        Buy it Now
+                      </Button>
+                    </div>
 
-                <div
-                  onClick={() =>
-                    router.push(
-                      `/dashboard/store/pay-small-small-terms?id=${product.pidProduct}`,
-                    )
-                  }
-                  className="group cursor-pointer overflow-hidden rounded-2xl border border-purple-200 bg-gradient-to-r from-purple-50 to-indigo-50 p-5 transition-all hover:border-purple-300 hover:shadow-md dark:border-purple-900/30 dark:from-purple-900/10 dark:to-indigo-900/10"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm dark:bg-slate-800">
-                        <Wallet className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+                    <div
+                      onClick={() =>
+                        router.push(
+                          `/dashboard/store/pay-small-small-terms?id=${product.pidProduct}`,
+                        )
+                      }
+                      className="group cursor-pointer overflow-hidden rounded-2xl border border-purple-200 bg-gradient-to-r from-purple-50 to-indigo-50 p-5 transition-all hover:border-purple-300 hover:shadow-md dark:border-purple-900/30 dark:from-purple-900/10 dark:to-indigo-900/10"
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-4">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm dark:bg-slate-800">
+                            <Wallet className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+                          </div>
+                          <div>
+                            <h2 className="font-bold text-slate-900 dark:text-white">
+                              Pay Small Small
+                            </h2>
+                            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                              Lock this item and pay in installments.
+                            </p>
+                          </div>
+                        </div>
+                        <ChevronRight className="h-5 w-5 text-purple-400 transition-transform group-hover:translate-x-1" />
                       </div>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {!unavailable && (
+                <div className="mb-10 grid grid-cols-2 gap-4 border-y border-slate-100 py-6 dark:border-slate-800">
+                  {product.warrantyPeriod && (
+                    <div className="flex items-start gap-3">
+                      <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-500" />
                       <div>
-                        <h2 className="font-bold text-slate-900 dark:text-white">
-                          Pay Small Small
-                        </h2>
-                        <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                          Lock this item and pay in installments.
+                        <p className="text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">
+                          Warranty
+                        </p>
+                        <p className="mt-0.5 text-xs text-slate-500">
+                          {product.warrantyPeriod === 'MONTHS12'
+                            ? '12-month limited warranty'
+                            : product.warrantyPeriod.replace(/^MONTHS/, '') +
+                              ' months'}
+                          {' · '}
+                          <Link href="/warranty-policy" className="underline">
+                            View policy
+                          </Link>
                         </p>
                       </div>
                     </div>
-                    <ChevronRight className="h-5 w-5 text-purple-400 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="mb-10 grid grid-cols-2 gap-4 border-y border-slate-100 py-6 dark:border-slate-800">
-                {product.warrantyPeriod && (
+                  )}
                   <div className="flex items-start gap-3">
-                    <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-500" />
+                    <Truck className="h-5 w-5 shrink-0 text-blue-500" />
                     <div>
                       <p className="text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">
-                        Warranty
+                        Delivery
                       </p>
                       <p className="mt-0.5 text-xs text-slate-500">
-                        {product.warrantyPeriod === 'MONTHS12'
-                          ? '12-month limited warranty'
-                          : product.warrantyPeriod.replace(/^MONTHS/, '') +
-                            ' months'}
-                        {' · '}
-                        <Link href="/warranty-policy" className="underline">
-                          View policy
-                        </Link>
+                        {/iphone/i.test(product.productName || '')
+                          ? 'Nigeria doorstep delivery included'
+                          : 'Pickup & nationwide delivery'}
                       </p>
                     </div>
                   </div>
-                )}
-                <div className="flex items-start gap-3">
-                  <Truck className="h-5 w-5 shrink-0 text-blue-500" />
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">
-                      Delivery
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-500">
-                      {/iphone/i.test(product.productName || '')
-                        ? 'Nigeria doorstep delivery included'
-                        : 'Pickup & nationwide delivery'}
-                    </p>
-                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="space-y-8">
-                {product.productDescription && (
+                {overview && (
                   <div>
                     <h2 className="mb-3 text-sm font-black uppercase tracking-widest text-slate-900 dark:text-white">
                       Overview
                     </h2>
-                    <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-600 [overflow-wrap:anywhere] dark:text-slate-400">
-                      {product.productDescription}
-                    </p>
+                    <div className="space-y-3 text-sm leading-relaxed text-slate-600 [overflow-wrap:anywhere] dark:text-slate-400">
+                      {overview.split(/\n\n+/).map((paragraph, index) => (
+                        <p key={index}>{paragraph}</p>
+                      ))}
+                    </div>
                   </div>
                 )}
 
-                {product.productFeature && (
+                {features.length > 0 && (
                   <div>
                     <h2 className="mb-3 text-sm font-black uppercase tracking-widest text-slate-900 dark:text-white">
                       Key Features
                     </h2>
-                    <div className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap break-words text-slate-600 [overflow-wrap:anywhere]">
-                      {product.productFeature}
-                    </div>
+                    <ul className="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                      {features.map((feature, index) => (
+                        <li key={index} className="flex gap-3">
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#48439B]"
+                            aria-hidden="true"
+                          />
+                          <span className="break-words [overflow-wrap:anywhere]">
+                            {feature}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
 
-                {product.productSpecification && (
+                {details.length > 0 && (
                   <div>
                     <h2 className="mb-3 text-sm font-black uppercase tracking-widest text-slate-900 dark:text-white">
                       Product details
                     </h2>
-                    <div className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap break-words rounded-2xl bg-slate-50 p-6 text-slate-600 [overflow-wrap:anywhere] dark:bg-slate-900/50">
-                      {product.productSpecification}
+                    <div className="space-y-2 rounded-2xl bg-slate-50 p-5 text-sm text-slate-600 dark:bg-slate-900/50 dark:text-slate-300">
+                      {details.map((detail, index) => (
+                        <p
+                          key={index}
+                          className="break-words [overflow-wrap:anywhere]"
+                        >
+                          {detail}
+                        </p>
+                      ))}
                     </div>
                   </div>
                 )}
+                <aside className="rounded-2xl border border-[#48439B]/15 bg-[#48439B]/[0.04] p-5 dark:bg-[#48439B]/10">
+                  <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                    {guidance.heading}
+                  </h2>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {guidance.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  {product.productCategory?.toLowerCase() === 'phone' && (
+                    <Link
+                      href="/shop/compare-phones"
+                      className="mt-4 inline-flex text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                    >
+                      Compare phone models
+                    </Link>
+                  )}
+                </aside>
               </div>
             </div>
           </div>
