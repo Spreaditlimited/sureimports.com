@@ -266,6 +266,9 @@ export async function POST(request: Request) {
           },
           data: {
             status: targetStatus,
+            shippingAddress: lifecycle.usesDefaultPickup
+              ? lifecycle.deliveryAddress
+              : undefined,
             orderTotalCostOld:
               currentOrderStatus === 'on-hold'
                 ? lifecycle.order.orderTotalCost

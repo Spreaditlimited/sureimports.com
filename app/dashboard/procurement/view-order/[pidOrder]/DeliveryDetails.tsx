@@ -16,6 +16,7 @@ type Details = {
   shippingPlans: Array<{ pidShippingPlan: string; shippingPlanName: string }>;
   orderName: string;
   shippingAddress: string;
+  usesDefaultPickup?: boolean;
   orderCategory: string;
   updatedAt: string;
   status: string;
@@ -45,7 +46,8 @@ export default function DeliveryDetails({
         if (!cancelled) {
           setDetails({ ...data, shippingAddress: data.shippingAddress || '' });
           onReady(
-            Boolean(data.shippingAddress?.trim()) || data.status !== 'saved',
+            Boolean(data.shippingAddress?.trim()) ||
+              !['saved', 'pay-for-shipping'].includes(data.status),
           );
         }
       })
@@ -78,15 +80,28 @@ export default function DeliveryDetails({
   if (!details)
     return <p role="status">{message || 'Loading delivery details…'}</p>;
   const editable = details.status === 'saved' && !details.mergedIntoOrderId;
+  const addressEditable =
+    ['saved', 'pay-for-shipping'].includes(details.status) &&
+    !details.mergedIntoOrderId;
+  const needsShippingAddress =
+    details.status === 'pay-for-shipping' && !details.shippingAddress.trim();
   return (
     <section id="order-details" className="scroll-mt-24 space-y-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
       <h1 className="text-xl font-bold">
-        {details.shippingAddress
-          ? 'Edit order details'
-          : 'Your order is saved. Where should we deliver it?'}
+        {details.usesDefaultPickup
+          ? 'Pickup at our Lagos office'
+          : needsShippingAddress
+          ? 'Add your delivery address to pay the shipping balance'
+          : details.shippingAddress
+            ? 'Order and delivery details'
+            : 'Your order is saved. Where should we deliver it?'}
       </h1>
       <p className="text-sm text-slate-500">
-        Edit the order name, delivery address, goods category and compatible shipping plan before payment.
+        {details.usesDefaultPickup
+          ? 'No delivery address was supplied, so your order defaults to pickup at the Sure Imports Lagos office. You can pay now or enter another address before payment. Local forwarding may cost extra.'
+          : details.status === 'pay-for-shipping'
+          ? 'Confirm the exact delivery address before paying the outstanding shipping balance. Your paid product details and shipping rate stay locked.'
+          : 'Edit the order name, delivery address, goods category and compatible shipping plan before payment.'}
       </p>
       <label className="block">
         Order name
@@ -104,12 +119,16 @@ export default function DeliveryDetails({
         Exact delivery address
         <Textarea
           className="mt-2"
-          disabled={!editable}
+          disabled={!addressEditable}
           maxLength={190}
           placeholder="Recipient, street address, city, state/region, postal code and country"
           value={details.shippingAddress}
           onChange={(e) =>
-            setDetails({ ...details, shippingAddress: e.target.value })
+            setDetails({
+              ...details,
+              shippingAddress: e.target.value,
+              usesDefaultPickup: false,
+            })
           }
         />
       </label>
@@ -191,12 +210,16 @@ export default function DeliveryDetails({
           )}
         </label>
       )}
-      {editable && (
+      {addressEditable && (
         <Button
-          disabled={busy || !details.shippingPlan}
+          disabled={busy || (editable && !details.shippingPlan)}
           onClick={() => void save()}
         >
-          {busy ? 'Saving…' : 'Save order changes'}
+          {busy
+            ? 'Saving…'
+            : editable
+              ? 'Save order changes'
+              : 'Save delivery address'}
         </Button>
       )}
       {message && <p role="alert">{message}</p>}

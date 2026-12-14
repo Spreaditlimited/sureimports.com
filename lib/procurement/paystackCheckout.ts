@@ -21,6 +21,7 @@ type Checkout = {
 type Lifecycle = Awaited<ReturnType<typeof getProcurementOrderLifecycle>>;
 type Snapshot = {
   order: Lifecycle['order'];
+  deliveryAddress?: string;
   products: Lifecycle['products'];
   pricing: Lifecycle['snapshot'];
   originalStatus: string;
@@ -56,6 +57,7 @@ export async function createProcurementCheckout(
   const amountMinor = Math.round(payment.due * 100);
   const snapshot: Snapshot = {
     order,
+    deliveryAddress: lifecycle.deliveryAddress,
     products: lifecycle.products,
     pricing: lifecycle.snapshot,
     originalStatus: String(order.status),
@@ -189,6 +191,9 @@ export async function settleProcurementCheckout(
           where: { pidOrder: checkout.pidOrder },
           data: {
             ...(review ? {} : pricing),
+            ...(!review && snapshot.deliveryAddress
+              ? { shippingAddress: snapshot.deliveryAddress }
+              : {}),
             ...(snapshot.originalStatus === 'on-hold' && !review
               ? {
                   orderTotalCostOld: order.orderTotalCost,
@@ -212,6 +217,8 @@ export async function settleProcurementCheckout(
           data: {
             ...originalOrder,
             ...snapshot.pricing,
+            shippingAddress:
+              snapshot.deliveryAddress || originalOrder.shippingAddress,
             status: 'pending',
             orderNote: `${snapshot.order.orderNote || ''}\nPAYMENT REVIEW REQUIRED: order recovered from checkout ${reference}. Confirm before procurement.`,
             updatedAt: new Date(),

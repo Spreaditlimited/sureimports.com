@@ -167,6 +167,9 @@ export async function POST(request: Request) {
       const updatedOrder = await tx.orders.updateMany({
         where: { pidUser, pidOrder: serviceID, status: currentStatus },
         data: {
+          shippingAddress: lifecycle.usesDefaultPickup
+            ? lifecycle.deliveryAddress
+            : undefined,
           orderTotalCostOld: lifecycle.order.orderTotalCost,
           orderWeightOld: lifecycle.order.orderWeight,
           orderShippingCostOld: lifecycle.order.orderShippingCost,

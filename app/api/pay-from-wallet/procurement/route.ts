@@ -71,6 +71,15 @@ export async function POST(request: NextRequest) {
     }
 
     if (lifecycle.deviceShipping.unclassified > 0) return NextResponse.json({ statusx: 'ACTION_FAILED', message: 'Edit each product and confirm Phone, Laptop or Other goods before paying.' }, { status: 400 });
+    if (!lifecycle.deliveryAddress) {
+      return NextResponse.json(
+        {
+          statusx: 'MISSING_DELIVERY_ADDRESS',
+          message: 'Add your delivery address to this order before paying.',
+        },
+        { status: 400 },
+      );
+    }
     if (!lifecycle.payment.isPayable) {
       return NextResponse.json(
         { statusx: 'FAILED', message: 'This order has no payment due.' },
@@ -238,6 +247,9 @@ export async function POST(request: NextRequest) {
         },
         data: {
           status: targetStatus,
+          shippingAddress: lifecycle.usesDefaultPickup
+            ? lifecycle.deliveryAddress
+            : undefined,
           orderTotalCostOld:
             currentOrderStatus === 'on-hold'
               ? lifecycle.order.orderTotalCost
@@ -284,16 +296,22 @@ export async function POST(request: NextRequest) {
     });
 
     if (currentOrderStatus !== 'pay-for-shipping') {
-      await recordAffiliateConversion({
-        customerReference: String(pidUser),
-        serviceKey: AFFILIATE_SERVICE_KEYS.BUY_FROM_CHINESE_WEBSITES,
-        externalOrderReference: `procurement:${String(pidOrder)}`,
-        externalPaymentReference: `wallet:${txRef}`,
-        paymentCurrency: 'NGN',
-        grossAmount: payAmount,
-        eligibleAmount:
-          lifecycle.productsTotalUsd * lifecycle.rates.ngnPerUsd,
-      });
+      try {
+        await recordAffiliateConversion({
+          customerReference: String(pidUser),
+          serviceKey: AFFILIATE_SERVICE_KEYS.BUY_FROM_CHINESE_WEBSITES,
+          externalOrderReference: `procurement:${String(pidOrder)}`,
+          externalPaymentReference: `wallet:${txRef}`,
+          paymentCurrency: 'NGN',
+          grossAmount: payAmount,
+          eligibleAmount:
+            lifecycle.productsTotalUsd * lifecycle.rates.ngnPerUsd,
+        });
+      } catch (error) {
+        // The wallet debit and order transition already committed. Never tell
+        // the customer the payment failed because a follow-up record failed.
+        console.error('Procurement affiliate conversion failed:', error);
+      }
     }
 
     return NextResponse.json({

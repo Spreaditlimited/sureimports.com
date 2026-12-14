@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { sameOriginMutation } from '@/lib/refunds/request-auth';
 import { prisma } from '@/lib/prisma';
 import { requireProcurementUser } from '@/lib/procurement/assistance';
+import { resolveProcurementDeliveryAddress } from '@/lib/procurement/deliveryAddress';
 
 export async function GET(request: NextRequest) {
   const user = await requireProcurementUser();
@@ -38,9 +39,15 @@ export async function GET(request: NextRequest) {
         },
       })
     : null;
+  const deliveryAddress = resolveProcurementDeliveryAddress(
+    order.shippingAddress,
+    country?.countryName || '',
+  );
   return NextResponse.json({
     ...order,
     destinationCountryName: country?.countryName || null,
+    shippingAddress: deliveryAddress.address,
+    usesDefaultPickup: deliveryAddress.usesDefaultPickup,
     shippingPlans: country?.shippingPlans || [],
   });
 }
@@ -55,25 +62,11 @@ export async function PATCH(request: NextRequest) {
   if (!user)
     return NextResponse.json({ message: 'Please sign in.' }, { status: 401 });
   const body = await request.json();
-  if (
-    typeof body.orderName !== 'string' ||
-    !body.orderName.trim() ||
-    body.orderName.length > 150 ||
-    typeof body.shippingAddress !== 'string' ||
-    body.shippingAddress.trim().length < 10 ||
-    body.shippingAddress.length > 190 ||
-    ![
-      'Other Goods',
-      'Goods with Battery',
-      'Raw Batteries',
-      'Liquids, Gases, Powder',
-    ].includes(body.orderCategory)
-  )
+  const shippingAddress =
+    typeof body.shippingAddress === 'string' ? body.shippingAddress.trim() : '';
+  if (shippingAddress.length < 10 || shippingAddress.length > 190)
     return NextResponse.json(
-      {
-        message:
-          'Enter an order name, complete delivery address (10–190 characters), and product category.',
-      },
+      { message: 'Enter a complete delivery address (10–190 characters).' },
       { status: 400 },
     );
   if (
@@ -88,7 +81,7 @@ export async function PATCH(request: NextRequest) {
     where: {
       pidOrder: String(body.pidOrder),
       pidUser: user.pidUser,
-      status: 'saved',
+      status: { in: ['saved', 'pay-for-shipping'] },
       mergedIntoOrderId: null,
     },
   });
@@ -96,6 +89,51 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json(
       { message: 'This order is no longer editable.' },
       { status: 409 },
+    );
+
+  // A paid order keeps its product, category and shipping-rate snapshot locked.
+  // The customer still needs a way to supply an address before paying the
+  // final shipping balance on an older order that was created without one.
+  if (existing.status === 'pay-for-shipping') {
+    const result = await prisma.orders.updateMany({
+      where: {
+        pidOrder: existing.pidOrder,
+        pidUser: user.pidUser,
+        status: 'pay-for-shipping',
+        mergedIntoOrderId: null,
+        updatedAt: new Date(body.updatedAt),
+      },
+      data: {
+        shippingAddress,
+        updatedAt: new Date(),
+        assistanceRevision: { increment: 1 },
+      },
+    });
+    if (!result.count)
+      return NextResponse.json(
+        { message: 'This order changed. Reload before trying again.' },
+        { status: 409 },
+      );
+    return NextResponse.json({ statusx: 'SUCCESS' });
+  }
+
+  if (
+    typeof body.orderName !== 'string' ||
+    !body.orderName.trim() ||
+    body.orderName.length > 150 ||
+    ![
+      'Other Goods',
+      'Goods with Battery',
+      'Raw Batteries',
+      'Liquids, Gases, Powder',
+    ].includes(body.orderCategory)
+  )
+    return NextResponse.json(
+      {
+        message:
+          'Enter an order name, complete delivery address (10–190 characters), and product category.',
+      },
+      { status: 400 },
     );
   const shippingPlan =
     typeof body.shippingPlan === 'string'
@@ -141,7 +179,7 @@ export async function PATCH(request: NextRequest) {
     },
     data: {
       orderName: body.orderName.trim(),
-      shippingAddress: body.shippingAddress.trim(),
+      shippingAddress,
       orderCategory: body.orderCategory,
       ...(shippingPlan !== existing.shippingPlan
         ? {

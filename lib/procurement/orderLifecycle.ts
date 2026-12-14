@@ -11,6 +11,7 @@ import {
 import { normalizeProcurementMinimumOrderNgn } from './minimumOrder';
 import { procurementProductValue } from './productPricing';
 import { destinationVatPercent } from './destinationPolicy';
+import { resolveProcurementDeliveryAddress } from './deliveryAddress';
 
 const EDITABLE_ESTIMATE_STATUSES = new Set(['saved', 'on-hold']);
 
@@ -200,6 +201,10 @@ export async function getProcurementOrderLifecycle(
   );
 
   const destinationCountry = country?.countryName || '';
+  const deliveryAddress = resolveProcurementDeliveryAddress(
+    order.shippingAddress,
+    destinationCountry,
+  );
   const paymentCurrency =
     destinationCountry.trim().toLowerCase() === 'nigeria' ? 'NGN' : 'USD';
   const paymentDue = money(
@@ -214,6 +219,8 @@ export async function getProcurementOrderLifecycle(
     deviceShipping,
     products,
     destinationCountry,
+    deliveryAddress: deliveryAddress.address,
+    usesDefaultPickup: deliveryAddress.usesDefaultPickup,
     shippingPlanName: plan?.shippingPlanName || '',
     usesMeasurementPricing,
     shippingRate,
@@ -261,7 +268,7 @@ export async function getProcurementOrderLifecycle(
         deviceShipping.unclassified === 0 &&
         paymentDue > 0 &&
         Boolean(nextPaidStatus) &&
-        Boolean(order.shippingAddress?.trim()),
+        Boolean(deliveryAddress.address),
       minimumOrderNgn,
     },
     snapshot: {
