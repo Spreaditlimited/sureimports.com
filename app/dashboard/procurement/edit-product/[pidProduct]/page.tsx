@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '@/lib/prisma';
 import EditProductForm from './components/edit-product-form';
 import { 
   ArrowLeft, 
@@ -9,7 +9,7 @@ import {
   FileEdit
 } from 'lucide-react';
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 
 export default async function EditProductPage(props: { params: Promise<{ pidProduct: string }> }) {
   const params = await props.params;

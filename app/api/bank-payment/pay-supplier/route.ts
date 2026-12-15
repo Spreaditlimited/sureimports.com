@@ -1,10 +1,10 @@
 import { featureRequestAccess } from '@/lib/features/request-access';
 // app/api/upload/route.ts
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '@/lib/prisma';
 import { NextResponse } from 'next/server';
 import xMail from '@/lib/email/xMail2';
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 
 export async function POST(request: Request) {
   const access = await featureRequestAccess('pay_supplier');

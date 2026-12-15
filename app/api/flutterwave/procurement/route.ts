@@ -1,5 +1,5 @@
 // app/api/upload/route.ts
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '@/lib/prisma';
 import { random } from 'lodash';
 import getFileExt from '@/app/utils/fileExt';
 import fileFilter from '@/utils/fileFilter';
@@ -8,7 +8,7 @@ import { NextResponse } from 'next/server';
 import { generateSlug } from '@/utils/slugGenerator';
 import xMail from '@/lib/email/xMail2';
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 
 export async function POST(request: Request) {
   //GET FORM JSON DATA

@@ -1,6 +1,6 @@
 import { validDeviceType, usesDeviceFlatFee, normalizeDeviceType } from '@/lib/procurement/deviceShipping';
 // app/api/upload/route.ts
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '@/lib/prisma';
 import { random } from 'lodash';
 import getFileExt from '@/app/utils/fileExt';
 import fileFilter from '@/utils/fileFilter';
@@ -10,7 +10,7 @@ import { generateSlug } from '@/utils/slugGenerator';
 import { normalizeProductUrl } from '@/lib/productUrl';
 import { requireProcurementUser } from '@/lib/procurement/assistance';
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 
 export async function POST(request: Request) {
   //GET FORM JSON DATA

@@ -3,7 +3,7 @@ import { PrismaClient } from '@prisma/client';
 const globalForPrisma = global as unknown as { prisma: PrismaClient };
 
 function serverlessDatabaseUrl(value: string | undefined) {
-  if (!value || process.env.NODE_ENV !== 'production') return value;
+  if (!value) return value;
 
   try {
     const url = new URL(value);
@@ -11,6 +11,7 @@ function serverlessDatabaseUrl(value: string | undefined) {
     if (certificate && !certificate.startsWith('/')) {
       url.searchParams.set('sslcert', `${process.cwd()}/${certificate.replace(/^\.\//, '')}`);
     }
+    if (process.env.NODE_ENV !== 'production') return url.toString();
     if (!url.searchParams.has('connection_limit')) {
       url.searchParams.set('connection_limit', '1');
     }
@@ -27,6 +28,12 @@ function serverlessDatabaseUrl(value: string | undefined) {
 }
 
 const datasourceUrl = serverlessDatabaseUrl(process.env.DATABASE_URL);
+
+export function createPrismaClient() {
+  return new PrismaClient({
+    ...(datasourceUrl ? { datasources: { db: { url: datasourceUrl } } } : {}),
+  });
+}
 
 export const prisma =
   globalForPrisma.prisma ||

@@ -1,12 +1,12 @@
 import { featureRequestAccess } from '@/lib/features/request-access';
 // app/api/upload/route.ts
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '@/lib/prisma';
 import getFileExt from '@/app/utils/fileExt';
 import fileFilter from '@/utils/fileFilter';
 import { NextResponse } from 'next/server';
 import { uploadBufferToCloudinary } from '@/lib/cloudinary/upload';
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 
 function getUploadFile(formData: FormData, key: string) {
   const value = formData.get(key);

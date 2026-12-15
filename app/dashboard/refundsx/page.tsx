@@ -1,13 +1,13 @@
 //'use client';
 import React, { useState } from 'react';
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '@/lib/prisma';
 import RefundsTable from './components/RefundsTable';
 import { Metadata } from 'next';
 import { checkAuth } from '@/lib/auth/checkAuth';
 import { getUser } from '@/lib/auth/auth';
 import { notFound, redirect } from 'next/navigation';
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 
 let titlex = 'Dashboard: Refunds';
 let descriptionx =

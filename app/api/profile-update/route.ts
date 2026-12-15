@@ -1,5 +1,5 @@
 // app/api/upload/route.ts
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '@/lib/prisma';
 import { random } from 'lodash';
 import getFileExt from '@/app/utils/fileExt';
 import fileFilter from '@/utils/fileFilter';
@@ -11,7 +11,7 @@ import { uploadBufferToCloudinary } from '@/lib/cloudinary/upload';
 import { normalizeAccountCountry } from '@/lib/features/country';
 import { currentUser } from '@/lib/auth/current-user';
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 
 export async function POST(request: Request) {
   const denied = (message: string, status: number) => NextResponse.json(

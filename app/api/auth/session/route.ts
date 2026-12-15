@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyToken } from '@/app/utils/jwt';
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '@/lib/prisma';
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 
 export async function GET(req: NextRequest) {
   const token = req.cookies.get('token')?.value;

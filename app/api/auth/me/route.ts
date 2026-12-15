@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '@/lib/prisma';
 import { verifyToken } from '@/lib/jwt';
 import { cookies } from 'next/headers';
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 
 async function getBusinessName(pidUser: string) {
   const rows = (await prisma.$queryRawUnsafe(
