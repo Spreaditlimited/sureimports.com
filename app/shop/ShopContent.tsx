@@ -13,6 +13,7 @@ import ProductCard from '@/components/shop/ProductCard';
 import CartSidebar from '@/app/dashboard/shop/components/CartSidebar';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
+import ShopSectionNav from './ShopSectionNav';
 import {
   shopListingHref,
   shopCategories,
@@ -132,10 +133,7 @@ export default function ShopContent({
           ]}
         />
 
-        <nav aria-label="Shop sections" className="mx-auto flex max-w-[1440px] gap-2 px-4 pt-7 sm:px-6 lg:px-8">
-          <Link href="/shop" aria-current="page" className="rounded-full bg-[#48439B] px-5 py-2.5 text-sm font-semibold text-white">Retail shop</Link>
-          <Link href="/shop/wholesale" className="rounded-full border border-[#DADDE9] bg-white px-5 py-2.5 text-sm font-semibold text-[#48439B]">Wholesale · 20 per carton</Link>
-        </nav>
+        <ShopSectionNav current="retail" />
 
         <section
           id="shop-products"
