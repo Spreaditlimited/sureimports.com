@@ -1,0 +1,34 @@
+CREATE TABLE IF NOT EXISTS wholesale_phone_pricing (
+  id INT NOT NULL PRIMARY KEY,
+  draftAllowanceNgn DECIMAL(18,2) NOT NULL DEFAULT 20000.00,
+  draftMarkupNgn DECIMAL(18,2) NOT NULL DEFAULT 25000.00,
+  publishedRateNgnPerUsd DECIMAL(18,2) NULL,
+  publishedAllowanceNgn DECIMAL(18,2) NULL,
+  publishedMarkupNgn DECIMAL(18,2) NULL,
+  publishedAt DATETIME(3) NULL,
+  reviewedByPidUser VARCHAR(191) NULL,
+  updatedAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)
+);
+
+INSERT IGNORE INTO wholesale_phone_pricing (id) VALUES (1);
+
+CREATE TABLE IF NOT EXISTS wholesale_phone_offers (
+  offerId VARCHAR(24) NOT NULL PRIMARY KEY,
+  supplierUsdOverride DECIMAL(18,2) NULL,
+  publishedSupplierUsdOverride DECIMAL(18,2) NULL,
+  availability VARCHAR(32) NOT NULL DEFAULT 'ENQUIRY',
+  leadTime VARCHAR(160) NULL,
+  supplierCheckedAt DATE NULL,
+  updatedAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)
+);
+
+CREATE TABLE IF NOT EXISTS wholesale_phone_benchmarks (
+  offerId VARCHAR(24) NOT NULL PRIMARY KEY,
+  amountNgn DECIMAL(18,2) NOT NULL,
+  retailer VARCHAR(160) NOT NULL,
+  sourceUrl VARCHAR(1024) NOT NULL,
+  checkedAt DATE NOT NULL,
+  ramStorage VARCHAR(80) NOT NULL,
+  regionalVersion VARCHAR(120) NULL,
+  updatedAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)
+);

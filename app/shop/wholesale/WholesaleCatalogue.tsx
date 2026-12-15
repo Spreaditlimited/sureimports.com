@@ -1,0 +1,59 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
+import type { WholesaleOffer } from '@/lib/shop/wholesale/catalogue';
+
+const naira = (value: number) => new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(value);
+const storage = (value: string) => value.split('+')[1]?.trim().toUpperCase() || '';
+export default function WholesaleCatalogue({ offers }: { offers: WholesaleOffer[] }) {
+  const [search, setSearch] = useState('');
+  const [submitted, setSubmitted] = useState('');
+  const [brand, setBrand] = useState('all');
+  const [ram, setRam] = useState('all');
+  const [capacity, setCapacity] = useState('all');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [sort, setSort] = useState('price-low');
+  const ramOptions = useMemo(() => [...new Set(offers.map((o) => o.ramStorage.split('+')[0]))].sort((a,b) => Number(a)-Number(b)), [offers]);
+  const storageOptions = useMemo(() => [...new Set(offers.map((o) => storage(o.ramStorage)))].sort((a,b) => Number(a.replace(/\D/g,''))-Number(b.replace(/\D/g,''))), [offers]);
+  const filtered = useMemo(() => offers.filter((offer) => {
+    const text = `${offer.model} ${offer.ramStorage} ${offer.brand} ${offer.offerId}`.toLowerCase();
+    return (!submitted || text.includes(submitted.toLowerCase())) &&
+      (brand === 'all' || offer.brand === brand) &&
+      (ram === 'all' || offer.ramStorage.split('+')[0] === ram) &&
+      (capacity === 'all' || storage(offer.ramStorage) === capacity) &&
+      (!maxPrice || (offer.cartonNgn !== null && offer.cartonNgn <= Number(maxPrice)));
+  }).sort((a,b) => {
+    if (sort === 'model') return a.model.localeCompare(b.model) || a.ramStorage.localeCompare(b.ramStorage);
+    if (a.cartonNgn === null) return b.cartonNgn === null ? a.model.localeCompare(b.model) : 1;
+    if (b.cartonNgn === null) return -1;
+    return sort === 'price-high' ? b.cartonNgn-a.cartonNgn : a.cartonNgn-b.cartonNgn;
+  }), [offers, submitted, brand, ram, capacity, maxPrice, sort]);
+
+  return <section id="wholesale-offers" className="mx-auto max-w-[1440px] scroll-mt-28 px-4 py-12 sm:px-6 lg:px-8">
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#48439B]">Wholesale phone catalog</p><h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#18243B]">Find your next carton</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Every offer is for one carton of 20 phones. Selected offers show indicative prices; ask us for a current quote wherever a price is not shown.</p></div>
+      <p className="rounded-full border border-[#E2E4EF] bg-white px-4 py-2 text-sm font-semibold text-[#48439B]">{filtered.length} of {offers.length} offers</p>
+    </div>
+    <div className="mt-7 rounded-[1.5rem] border border-[#E3E6EF] bg-white p-4 shadow-[0_14px_45px_rgba(24,36,59,.06)] sm:p-6">
+      <CatalogueSearch label="Search wholesale phones" placeholder="Search model or storage…" value={search} onChange={setSearch} onClear={() => {setSearch('');setSubmitted('')}} helper="Search a phone model, RAM or storage to narrow the carton offers." action="/shop/wholesale" onSubmit={(event) => {event.preventDefault();setSubmitted(search.trim())}} />
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <label className="text-xs font-semibold text-slate-600">Brand<select value={brand} onChange={(event)=>setBrand(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-[#18243B]"><option value="all">All brands</option><option>Redmi</option><option>POCO</option><option>Xiaomi</option></select></label>
+        <label className="text-xs font-semibold text-slate-600">RAM<select value={ram} onChange={(event)=>setRam(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-[#18243B]"><option value="all">Any RAM</option>{ramOptions.map(v=><option key={v}>{v}</option>)}</select></label>
+        <label className="text-xs font-semibold text-slate-600">Storage<select value={capacity} onChange={(event)=>setCapacity(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-[#18243B]"><option value="all">Any storage</option>{storageOptions.map(v=><option key={v}>{v}</option>)}</select></label>
+        <label className="text-xs font-semibold text-slate-600">Maximum displayed price<input value={maxPrice} onChange={(event)=>setMaxPrice(event.target.value)} type="number" min="0" step="1000" placeholder="Any price" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-[#18243B]" /></label>
+        <label className="text-xs font-semibold text-slate-600">Order by<select value={sort} onChange={(event)=>setSort(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-[#18243B]"><option value="price-low">Lowest carton price</option><option value="price-high">Highest carton price</option><option value="model">Model name</option></select></label>
+      </div>
+    </div>
+    <p className="mt-5 text-xs leading-5 text-slate-500">Displayed prices are indicative. We confirm availability and the final quote before payment.</p>
+    {filtered.length ? <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{filtered.map(offer=><article key={offer.offerId} className="group overflow-hidden rounded-[1.5rem] border border-[#E3E6EF] bg-white shadow-[0_14px_40px_rgba(24,36,59,.05)] transition hover:-translate-y-1 hover:shadow-[0_22px_55px_rgba(24,36,59,.1)]">
+      <div className="relative flex h-52 items-center justify-center overflow-hidden bg-[#F4F6FA]">{offer.image ? <Image src={offer.image} alt={`${offer.model} manufacturer product image`} fill sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" className="object-contain" /> : <span className="text-5xl font-semibold tracking-tight text-[#48439B]">POCO</span>}<span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#48439B] shadow-sm">20 phones / carton</span></div>
+      <div className="p-5"><div className="flex items-center justify-between gap-3"><p className="text-xs font-bold uppercase tracking-[.16em] text-[#48439B]">{offer.brand} · {offer.offerId}</p><span className="text-xs text-slate-500">Global offer</span></div><h3 className="mt-2 text-xl font-semibold text-[#18243B]">{offer.model}</h3><p className="mt-1 text-sm text-slate-600">{offer.ramStorage.replace('+','GB RAM · ').replace('GBGB','GB')} storage</p>
+      <div className="mt-4 border-t border-slate-100 pt-4">{offer.cartonNgn !== null && offer.perPhoneNgn !== null ? <><p className="text-xs font-medium uppercase tracking-wider text-slate-500">Indicative carton price</p><p className="mt-1 text-2xl font-bold tracking-tight text-[#18243B]">{naira(offer.cartonNgn)}</p><p className="mt-1 text-sm text-slate-600">{naira(offer.perPhoneNgn)} per phone equivalent</p></> : <><p className="text-xs font-medium uppercase tracking-wider text-slate-500">Wholesale carton</p><p className="mt-1 text-xl font-bold text-[#18243B]">Contact for pricing</p><p className="mt-1 text-sm text-slate-600">Ask us for a current 20-phone carton quote.</p></>}</div>
+      {offer.variantConfirmationRequired ? <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">Exact variant awaiting supplier confirmation</p> : <p className="mt-3 text-xs text-slate-500">{offer.availability==='UNAVAILABLE'?'Currently unavailable · ask about restock':offer.availability==='AVAILABLE'?'Supplier availability recently checked':'Stock and colour mix confirmed on enquiry'}</p>}
+      <Link href={`/shop/wholesale/${offer.modelSlug}#${offer.offerId.toLowerCase()}`} className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-[#48439B] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#38337e]">View offer</Link></div>
+    </article>)}</div> : <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-600">No offers match those filters. Try another model or price range.</div>}
+  </section>;
+}

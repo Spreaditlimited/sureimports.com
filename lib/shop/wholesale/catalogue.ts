@@ -1,0 +1,92 @@
+import 'server-only';
+import { prisma } from '@/lib/prisma';
+import offersSource from './offers.json';
+import { wholesaleModels } from './models';
+import { calculateWholesalePrice } from './pricing';
+import { assessRetailPrice, publicWholesalePrice } from './retail';
+
+type SourceOffer = {
+  offerId: string; model: string; modelSlug: string; ramStorage: string;
+  colors: string[]; supplierUsd: string; supplierNote: string;
+  variantConfirmationRequired: boolean; sourceRow: number; sourceDate: string;
+};
+export type WholesaleOffer = {
+  offerId: string; model: string; modelSlug: string; ramStorage: string;
+  colors: string[]; supplierNote: string; variantConfirmationRequired: boolean;
+  image: string | null; brand: string; perPhoneNgn: number | null; cartonNgn: number | null;
+  availability: 'ENQUIRY' | 'AVAILABLE' | 'UNAVAILABLE'; leadTime: string | null;
+};
+export type WholesalePricing = {
+  rateNgnPerUsd: string; allowanceNgn: string; markupNgn: string;
+  publishedAt: string | null; reviewed: boolean;
+};
+
+function positiveMoney(value: string | number | null | undefined, fallback: string) {
+  const text = String(value ?? '').trim();
+  return /^\d+(?:\.\d{1,2})?$/.test(text) && Number(text) > 0 ? text : fallback;
+}
+function nonnegativeMoney(value: string | number | null | undefined, fallback: string) {
+  const candidate = String(value ?? '').trim();
+  return /^\d+(?:\.\d{1,2})?$/.test(candidate) ? candidate : fallback;
+}
+export function cartonPriceNgn(supplierUsd: string, pricing: WholesalePricing) {
+  return calculateWholesalePrice({ supplierUsd, rateNgnPerUsd: pricing.rateNgnPerUsd,
+    allowanceNgn: pricing.allowanceNgn, markupNgn: pricing.markupNgn });
+}
+
+export async function getWholesalePricing(): Promise<WholesalePricing> {
+  try {
+    const rows = await prisma.$queryRaw<Array<{
+      publishedRateNgnPerUsd: string | null;
+      publishedAllowanceNgn: string | null;
+      publishedMarkupNgn: string | null;
+      publishedAt: Date | null;
+    }>>`SELECT publishedRateNgnPerUsd, publishedAllowanceNgn,
+      publishedMarkupNgn, publishedAt FROM wholesale_phone_pricing WHERE id = 1`;
+    const row = rows[0];
+    if (row?.publishedAt)
+      return {
+        rateNgnPerUsd: positiveMoney(row.publishedRateNgnPerUsd, '1400'),
+        allowanceNgn: nonnegativeMoney(row.publishedAllowanceNgn, '20000'),
+        markupNgn: positiveMoney(row.publishedMarkupNgn, '25000'),
+        publishedAt: row.publishedAt.toISOString(), reviewed: true,
+      };
+  } catch {
+    // A local preview can render before the pricing migration is applied.
+  }
+  const rate = await prisma.exchange_rate.findUnique({ where: { id: 1 }, select: { exNairaToDollar: true } }).catch(() => null);
+  return { rateNgnPerUsd: positiveMoney(rate?.exNairaToDollar, '1400'), allowanceNgn: '20000', markupNgn: '25000', publishedAt: null, reviewed: false };
+}
+
+export async function getWholesaleCatalogue() {
+  const pricing = await getWholesalePricing();
+  const overrides = await prisma.$queryRaw<Array<{offerId:string;publishedSupplierUsdOverride:string|null;availability:string;leadTime:string|null}>>`SELECT offerId,publishedSupplierUsdOverride,availability,leadTime FROM wholesale_phone_offers`.catch(()=>[]);
+  const benchmarks = await prisma.$queryRaw<Array<{offerId:string;amountNgn:string;retailer:string;sourceUrl:string;checkedAt:Date;ramStorage:string}>>`SELECT offerId,amountNgn,retailer,sourceUrl,checkedAt,ramStorage FROM wholesale_phone_benchmarks`.catch(()=>[]);
+  const byOverride = new Map(overrides.map(row=>[row.offerId,row]));
+  const byBenchmark = new Map(benchmarks.map(row=>[row.offerId,row]));
+  const offers: WholesaleOffer[] = (offersSource as SourceOffer[]).map((offer) => {
+    const model = wholesaleModels[offer.modelSlug];
+    if (!model) throw new Error(`Unknown wholesale model ${offer.modelSlug}`);
+    const override=byOverride.get(offer.offerId);
+    const benchmark=byBenchmark.get(offer.offerId);
+    const benchmarkFresh = benchmark && benchmark.ramStorage === offer.ramStorage &&
+      Date.now() - benchmark.checkedAt.getTime() <= 30 * 24 * 60 * 60 * 1000 &&
+      benchmark.checkedAt.getTime() <= Date.now();
+    const supplierUsd=override?.publishedSupplierUsdOverride && Number(override.publishedSupplierUsdOverride)>0 ? String(override.publishedSupplierUsdOverride) : offer.supplierUsd;
+    const availability=override?.availability==='AVAILABLE'||override?.availability==='UNAVAILABLE'?override.availability:'ENQUIRY';
+    const amounts = cartonPriceNgn(supplierUsd, pricing);
+    const retail = assessRetailPrice(offer.offerId, amounts.perPhoneNgn,
+      offer.variantConfirmationRequired, benchmarkFresh ? { retailer: benchmark.retailer,
+        amountNgn: Number(benchmark.amountNgn), url: benchmark.sourceUrl,
+        checkedAt: benchmark.checkedAt.toISOString().slice(0,10) } : null);
+    const visiblePrice = publicWholesalePrice(amounts, retail);
+    return { offerId: offer.offerId, model: offer.model, modelSlug: offer.modelSlug,
+      ramStorage: offer.ramStorage, colors: offer.colors, supplierNote: offer.supplierNote,
+      variantConfirmationRequired: offer.variantConfirmationRequired,
+      image: model.image, brand: model.brand, availability, leadTime:override?.leadTime||null,
+      ...visiblePrice };
+  });
+  return { offers, pricing };
+}
+
+export function getWholesaleModel(slug: string) { return wholesaleModels[slug] ?? null; }

@@ -9,6 +9,7 @@ import { vehicleCatalogue } from '@/lib/vehicles/data';
 import { resolveMediaUrl } from '@/lib/cloudinary/url';
 import { shopCategories, shopProductUrl } from '@/lib/shop/discovery';
 import { unavailablePhoneIds } from '@/lib/shop/unavailable-phone-archive';
+import { wholesaleModels } from '@/lib/shop/wholesale/models';
 import {
   BODY_CAMERA_LAUNCH_READY,
   bodyCameraLaunchPaths,
@@ -282,6 +283,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
   const shopPages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/shop`, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${baseUrl}/shop/wholesale`, changeFrequency: 'weekly', priority: 0.85 },
+    ...Object.entries(wholesaleModels).filter(([slug])=>slug!=='poco-c95').map(([slug,model])=>({
+      url: `${baseUrl}/shop/wholesale/${slug}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+      ...(model.image?{images:[`${baseUrl}${model.image}`]}:{}),
+    })),
     {
       url: `${baseUrl}/shop/phone-prices`,
       changeFrequency: 'daily',
