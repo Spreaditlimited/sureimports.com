@@ -7,6 +7,10 @@ function serverlessDatabaseUrl(value: string | undefined) {
 
   try {
     const url = new URL(value);
+    const certificate = url.searchParams.get('sslcert');
+    if (certificate && !certificate.startsWith('/')) {
+      url.searchParams.set('sslcert', `${process.cwd()}/${certificate.replace(/^\.\//, '')}`);
+    }
     if (!url.searchParams.has('connection_limit')) {
       url.searchParams.set('connection_limit', '1');
     }

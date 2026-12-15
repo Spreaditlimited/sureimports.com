@@ -2,6 +2,7 @@
 const nextConfig = {
     outputFileTracingIncludes: {
       '/api/shop/phone-price-list': ['./public/images/logo.png'],
+      '/**': ['./certificates/mysql-ca.crt'],
     },
     allowedDevOrigins: ['192.168.1.173'],
     async headers() {
