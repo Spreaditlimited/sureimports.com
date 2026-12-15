@@ -4,10 +4,6 @@ import { ArrowUpRight } from 'lucide-react';
 import type { WholesaleOffer } from '@/lib/shop/wholesale/catalogue';
 import { wholesaleModels } from '@/lib/shop/wholesale/models';
 
-const naira = (value: number) => new Intl.NumberFormat('en-NG', {
-  style: 'currency', currency: 'NGN', maximumFractionDigits: 0,
-}).format(value);
-
 export default function RelatedWholesalePhones({ currentSlug, offers }: {
   currentSlug: string;
   offers: WholesaleOffer[];
@@ -41,8 +37,9 @@ export default function RelatedWholesalePhones({ currentSlug, offers }: {
   return <section aria-labelledby="related-wholesale-title" className="mt-12 border-t border-[var(--si-border)] pt-10">
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <p className="text-xs font-bold uppercase tracking-[.18em] text-[var(--si-accent)]">Keep comparing</p>
+        <p className="text-xs font-bold uppercase tracking-[.18em] text-[var(--si-accent)]">Different phone models</p>
         <h2 id="related-wholesale-title" className="mt-2 text-2xl font-semibold text-[var(--si-ink)]">Other phones you may like</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--si-muted)]">These are different models. Select one to view its own wholesale offer.</p>
       </div>
       <Link href="/shop/wholesale" className="text-sm font-semibold text-[var(--si-accent)] underline underline-offset-4">All wholesale phones</Link>
     </div>
@@ -54,10 +51,9 @@ export default function RelatedWholesalePhones({ currentSlug, offers }: {
         <div className="p-5">
           <p className="text-xs font-bold uppercase tracking-wider text-[var(--si-accent)]">{offer.brand} · 20 per carton</p>
           <h3 className="mt-2 text-lg font-semibold text-[var(--si-ink)]">{wholesaleModels[offer.modelSlug]?.name ?? offer.model}</h3>
-          <p className="mt-3 text-xs text-[var(--si-muted)]">{offer.cartonNgn === null ? '20-phone carton' : 'Indicative carton price from'}</p>
-          <p className="mt-1 text-xl font-bold text-[var(--si-ink)]">{offer.cartonNgn === null ? 'Contact for pricing' : naira(offer.cartonNgn)}</p>
-          <Link href={`/shop/wholesale/${offer.modelSlug}`} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--si-accent)] hover:underline hover:underline-offset-4">
-            View phone <ArrowUpRight size={16} aria-hidden="true" />
+          <p className="mt-3 text-xs text-[var(--si-muted)]">A different phone model · 20 phones per carton</p>
+          <Link href={`/shop/wholesale/${offer.modelSlug}?offer=${offer.offerId}`} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--si-accent)] hover:underline hover:underline-offset-4">
+            View this model <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </article>)}
