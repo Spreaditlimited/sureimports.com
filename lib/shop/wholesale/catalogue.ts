@@ -44,7 +44,11 @@ export async function getWholesalePricing(): Promise<WholesalePricing> {
     }>>`SELECT publishedRateNgnPerUsd, publishedAllowanceNgn,
       publishedMarkupNgn, publishedAt FROM wholesale_phone_pricing WHERE id = 1`;
     const row = rows[0];
-    if (row?.publishedAt)
+    if (row?.publishedAt && row.publishedRateNgnPerUsd != null &&
+      row.publishedAllowanceNgn != null && row.publishedMarkupNgn != null &&
+      Number(row.publishedRateNgnPerUsd) > 0 &&
+      Number(row.publishedAllowanceNgn) >= 0 &&
+      Number(row.publishedMarkupNgn) > 0)
       return {
         rateNgnPerUsd: positiveMoney(row.publishedRateNgnPerUsd, '1400'),
         allowanceNgn: nonnegativeMoney(row.publishedAllowanceNgn, '20000'),
@@ -79,7 +83,7 @@ export async function getWholesaleCatalogue() {
       offer.variantConfirmationRequired, benchmarkFresh ? { retailer: benchmark.retailer,
         amountNgn: Number(benchmark.amountNgn), url: benchmark.sourceUrl,
         checkedAt: benchmark.checkedAt.toISOString().slice(0,10) } : null);
-    const visiblePrice = publicWholesalePrice(amounts, retail);
+    const visiblePrice = publicWholesalePrice(amounts, retail, pricing.reviewed);
     return { offerId: offer.offerId, model: offer.model, modelSlug: offer.modelSlug,
       ramStorage: offer.ramStorage, colors: offer.colors, supplierNote: offer.supplierNote,
       variantConfirmationRequired: offer.variantConfirmationRequired,

@@ -22,8 +22,9 @@ export function qualifiesForPublicPrice(assessment: RetailAssessment) {
 export function publicWholesalePrice(
   amounts: { perPhoneNgn: number; cartonNgn: number },
   assessment: RetailAssessment,
+  reviewed = false,
 ) {
-  return qualifiesForPublicPrice(assessment)
+  return reviewed && qualifiesForPublicPrice(assessment)
     ? { perPhoneNgn: amounts.perPhoneNgn, cartonNgn: amounts.cartonNgn }
     : { perPhoneNgn: null, cartonNgn: null };
 }

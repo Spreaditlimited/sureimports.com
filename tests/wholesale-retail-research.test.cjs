@@ -69,10 +69,20 @@ test('public prices require at least ₦30,000 headroom and hidden amounts are n
       rateNgnPerUsd: '1500', allowanceNgn: '20000', markupNgn: '25000' });
     const assessment = assessRetailPrice(offer.offerId, amounts.perPhoneNgn,
       offer.variantConfirmationRequired, null, checked);
-    const result = publicWholesalePrice(amounts, assessment);
+    const result = publicWholesalePrice(amounts, assessment, true);
     if (result.cartonNgn !== null) visible.push(offer.offerId);
     else assert.deepEqual(result, { perPhoneNgn: null, cartonNgn: null });
     assert.equal('retail' in result, false);
   }
   assert.deepEqual(visible.sort(), ['LT-25', 'LT-28', 'LT-40', 'LT-54', 'LT-58']);
+});
+
+test('a qualifying offer remains private until a reviewed price snapshot is published', () => {
+  const amounts = { perPhoneNgn: 324000, cartonNgn: 6480000 };
+  const assessment = assessRetailPrice('LT-25', amounts.perPhoneNgn, false, null, checked);
+  assert.equal(assessment.status, 'recommended');
+  assert.deepEqual(publicWholesalePrice(amounts, assessment), {
+    perPhoneNgn: null, cartonNgn: null,
+  });
+  assert.deepEqual(publicWholesalePrice(amounts, assessment, true), amounts);
 });
