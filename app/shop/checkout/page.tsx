@@ -60,6 +60,8 @@ function CheckoutContent() {
   const [shippingAddressError, setShippingAddressError] = useState('');
   const [guestName, setGuestName] = useState('');
   const [guestEmail, setGuestEmail] = useState('');
+  const [whatsappNumber, setWhatsappNumber] = useState('');
+  const whatsappEdited = useRef(false);
   const addressEdited = useRef(false);
 
   useEffect(() => {
@@ -67,9 +69,16 @@ function CheckoutContent() {
     if (!draft) return;
     setGuestName(draft.name);
     setGuestEmail(draft.email);
+    setWhatsappNumber(draft.whatsappNumber);
+    whatsappEdited.current = Boolean(draft.whatsappNumber) && searchParams.get('resumeCheckout') === '1';
     setShippingAddress(draft.address);
     addressEdited.current = Boolean(draft.address);
   }, []);
+
+  useEffect(() => {
+    if (user && !whatsappEdited.current)
+      setWhatsappNumber(user.userPhone || user.phone || '');
+  }, [user]);
 
   function continueToAccount(action: 'login' | 'signup') {
     if (
@@ -90,10 +99,16 @@ function CheckoutContent() {
       );
       return;
     }
+    if (!/^(?:\+234|234|0)?[789]\d{9}$/.test(whatsappNumber.replace(/[\s()-]/g, ''))) {
+      toast.error('Enter a valid Nigerian WhatsApp number to continue.');
+      document.getElementById('shop-whatsapp-number')?.focus();
+      return;
+    }
     if (
       !saveShopCheckoutDraft({
         name: guestName.trim(),
         email: guestEmail.trim(),
+        whatsappNumber: whatsappNumber.trim(),
         address: shippingAddress.trim(),
       })
     ) {
@@ -226,7 +241,7 @@ function CheckoutContent() {
     retryQuote,
     handlePaystackPayment,
     handleWalletPayment,
-  } = useShopPayment(user?.pidUser, shippingAddress, false, {
+  } = useShopPayment(user?.pidUser, shippingAddress, whatsappNumber, false, {
     name: guestName,
     email: guestEmail,
   });
@@ -464,16 +479,6 @@ function CheckoutContent() {
                         {user?.userEmail}
                       </span>
                     </div>
-                    {user?.phone && (
-                      <div className="flex flex-col border-b border-slate-100 pb-3 dark:border-slate-800">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                          Phone Number
-                        </span>
-                        <span className="font-semibold text-slate-900 dark:text-white">
-                          {user.phone}
-                        </span>
-                      </div>
-                    )}
                     {guestEmail &&
                       guestEmail.trim().toLowerCase() !==
                         user.userEmail?.trim().toLowerCase() && (
@@ -485,6 +490,30 @@ function CheckoutContent() {
                       )}
                   </div>
                 )}
+
+                <div className="mb-6 space-y-2 text-sm">
+                  <label htmlFor="shop-whatsapp-number" className="font-semibold text-slate-900 dark:text-white">
+                    WhatsApp number <span className="text-rose-500">*</span>
+                  </label>
+                  <Input
+                    id="shop-whatsapp-number"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    value={whatsappNumber}
+                    onChange={(event) => {
+                      whatsappEdited.current = true;
+                      setWhatsappNumber(event.target.value);
+                    }}
+                    maxLength={24}
+                    placeholder="0803 123 4567"
+                    aria-describedby="shop-whatsapp-help"
+                    required
+                  />
+                  <p id="shop-whatsapp-help" className="text-xs text-slate-500 dark:text-slate-400">
+                    Use a Nigerian number that receives WhatsApp. We will send order status updates here and receipts by email.
+                  </p>
+                </div>
 
                 <div className="space-y-3">
                   <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
@@ -506,6 +535,7 @@ function CheckoutContent() {
                           saveShopCheckoutDraft({
                             name: guestName,
                             email: guestEmail,
+                            whatsappNumber,
                             address: value,
                           });
                         if (value.trim().length >= 10) {

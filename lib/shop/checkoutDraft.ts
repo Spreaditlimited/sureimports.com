@@ -3,6 +3,7 @@ export const SHOP_CHECKOUT_DRAFT_KEY = 'sureimports:shopCheckoutDraft:v1';
 export type ShopCheckoutDraft = {
   name: string;
   email: string;
+  whatsappNumber: string;
   address: string;
 };
 
@@ -17,15 +18,17 @@ export function readShopCheckoutDraft(): ShopCheckoutDraft | null {
       value.expiresAt < Date.now() ||
       typeof value.name !== 'string' ||
       typeof value.email !== 'string' ||
+      (value.whatsappNumber !== undefined && typeof value.whatsappNumber !== 'string') ||
       typeof value.address !== 'string' ||
       value.name.length > 240 ||
       value.email.length > 254 ||
+      (value.whatsappNumber?.length || 0) > 24 ||
       value.address.length > 2000
     ) {
       clearShopCheckoutDraft();
       return null;
     }
-    return { name: value.name, email: value.email, address: value.address };
+    return { name: value.name, email: value.email, whatsappNumber: value.whatsappNumber || '', address: value.address };
   } catch {
     return null;
   }

@@ -8,6 +8,7 @@ import { saveShopCheckoutDraft } from '@/lib/shop/checkoutDraft';
 export function useShopPayment(
   userId: string | undefined,
   address: string,
+  whatsappNumber: string,
   dashboard: boolean,
   contact?: { name: string; email: string },
 ) {
@@ -102,6 +103,10 @@ export function useShopPayment(
       toast.error('Enter your complete delivery address before paying.');
       return;
     }
+    if (!/^(?:\+234|234|0)?[789]\d{9}$/.test(whatsappNumber.replace(/[\s()-]/g, ''))) {
+      toast.error('Enter a valid Nigerian WhatsApp number for order updates.');
+      return;
+    }
     busyRef.current = true;
     setBusy(true);
     try {
@@ -118,11 +123,12 @@ export function useShopPayment(
         saveShopCheckoutDraft({
           name: contact!.name.trim(),
           email: contact!.email.trim(),
+          whatsappNumber: whatsappNumber.trim(),
           address: address.trim(),
         });
       }
       // Survives network retries/reloads. A method change cannot create a second payment for this attempt.
-      const storageKey = `shop-attempt:${userId || 'guest'}:${cartKey}:${address.trim()}:${userId ? '' : JSON.stringify(contact)}`;
+      const storageKey = `shop-attempt:${userId || 'guest'}:${cartKey}:${address.trim()}:${whatsappNumber.trim()}:${userId ? '' : JSON.stringify(contact)}`;
       let requestKey = sessionStorage.getItem(storageKey);
       if (!requestKey) {
         const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -145,6 +151,7 @@ export function useShopPayment(
             cartItems: cart,
             totalAmount: cartTotal,
             shippingAddress: address.trim(),
+            whatsappNumber: whatsappNumber.trim(),
             requestKey,
             dashboard,
             ...(!userId

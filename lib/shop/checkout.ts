@@ -12,6 +12,7 @@ import {
   sendPublicAccountSetupEmail,
 } from '@/lib/auth/resolvePublicAccount';
 import { shopGuestHash } from './auth';
+import { normalizeNigerianPhone } from '@/lib/wallet/phone';
 import { claimAffiliateReferralByReference } from '@/lib/affiliate/attribution';
 import {
   cartInput,
@@ -42,6 +43,9 @@ export async function createShopCheckout(
   if (guest && provider !== 'PAYSTACK')
     throw new ShopError('Sign in to use your wallet.', 401);
   const body = guestBody || checkoutInput.parse(input);
+  const whatsappNumber = normalizeNigerianPhone(body.whatsappNumber);
+  if (!whatsappNumber)
+    throw new ShopError('Enter a valid Nigerian WhatsApp number.', 400);
   const guestTokenHash = guestBody ? shopGuestHash(guestBody.guestToken) : null;
   if (guestTokenHash) pidUser = `GUEST_${guestTokenHash}`;
   const requestHash = createHash('sha256')
@@ -52,6 +56,7 @@ export async function createShopCheckout(
           a.pidProduct.localeCompare(b.pidProduct),
         ),
         address: body.shippingAddress,
+        whatsappNumber,
         total: body.totalAmount,
         ...(guestBody
           ? {
@@ -104,6 +109,7 @@ export async function createShopCheckout(
         customerName:
           guestBody?.contactName ||
           `${user!.userFirstname || ''} ${user!.userLastname || ''}`.trim(),
+        whatsappNumber,
         shippingAddress: body.shippingAddress,
         items: quote.cart as unknown as Prisma.InputJsonValue,
         amountMinor: quote.amountMinor,
@@ -242,6 +248,7 @@ export async function finalizeShopCheckout(
         email: snapshot.email,
         firstName,
         lastName: rest.join(' '),
+        phone: snapshot.whatsappNumber || undefined,
         country: 'Nigeria',
         accountSetupKey: `shop:${reference}`,
       });

@@ -2508,6 +2508,7 @@ model shop_checkouts {
   status                     String    @default("PENDING") @db.VarChar(24)
   email                      String    @db.VarChar(191)
   customerName               String    @db.VarChar(191)
+  whatsappNumber             String?   @db.VarChar(24)
   shippingAddress            String    @db.Text
   items                      Json
   amountMinor                Float

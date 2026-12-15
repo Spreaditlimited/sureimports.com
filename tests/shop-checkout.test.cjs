@@ -9,6 +9,7 @@ function load(file, mocks = {}) {
   if (file === 'lib/shop/auth.ts') mocks = { '@/lib/walletReservations': load('lib/walletReservations.ts'), ...mocks };
   if (file === 'lib/shop/checkout.ts') mocks = {
     '@/lib/auth/resolvePublicAccount': {}, '@/lib/affiliate/attribution': {},
+    '@/lib/wallet/phone': load('lib/wallet/phone.ts'),
     './auth': { shopGuestHash: token => require('node:crypto').createHash('sha256').update(token).digest('hex') }, ...mocks,
   };
   const exports = {};
@@ -133,6 +134,7 @@ function serviceFixture({
   const row = {
     ...expected,
     customerName: 'Audit User',
+    whatsappNumber: '+2348031234567',
     shippingAddress: 'Mock delivery address',
     items: quote.cart,
     provider,
@@ -377,13 +379,15 @@ test('checkout rejects a tampered total, snapshots authoritative fields and reus
     '@/lib/prisma': { prisma: db }, './policy': policy,
     '@/lib/walletLedger': {}, '@/lib/affiliate/commissions': {}, '@/lib/email/config/sendEmail': {},
   });
-  const body = { cartItems: cart, shippingAddress: 'Mock delivery address', requestKey: 'e0e1b003-caf9-43b8-bc36-e13a895d5127', totalAmount: 1 };
+  const body = { cartItems: cart, shippingAddress: 'Mock delivery address', whatsappNumber: '0803 123 4567', requestKey: 'e0e1b003-caf9-43b8-bc36-e13a895d5127', totalAmount: 1 };
   await assert.rejects(service.createShopCheckout('U1', body, 'PAYSTACK'), error => error.status === 409);
   assert.equal(rows.size, 0);
   body.totalAmount = 2000;
   const first = await service.createShopCheckout('U1', body, 'PAYSTACK');
   const second = await service.createShopCheckout('U1', body, 'PAYSTACK');
   assert.equal(first.reference, second.reference); assert.equal(rows.size, 1); assert.equal(first.amountMinor, 200000);
+  assert.equal(first.whatsappNumber, '+2348031234567');
+  await assert.rejects(service.createShopCheckout('U1', { ...body, whatsappNumber: '08123456789' }, 'PAYSTACK'));
   await assert.rejects(service.createShopCheckout('U1', { ...body, shippingAddress: 'Different delivery address' }, 'PAYSTACK'));
   await assert.rejects(service.createShopCheckout('U1', body, 'WALLET'));
   await assert.rejects(service.createShopCheckout('U1', { ...body, totalAmount: -1 }, 'PAYSTACK'));
@@ -420,10 +424,11 @@ test('guest initialization creates only a checkout snapshot, not a customer, and
       },
     } }, './policy': policy, '@/lib/walletLedger': {}, '@/lib/affiliate/commissions': {}, '@/lib/email/config/sendEmail': {},
   });
-  const body = { cartItems: cart, shippingAddress: 'Mock delivery address', requestKey: 'e0e1b003-caf9-43b8-bc36-e13a895d5127', totalAmount: 2000, contactName: 'Guest Person', contactEmail: 'guest@example.invalid', guestToken: 'a'.repeat(64) };
+  const body = { cartItems: cart, shippingAddress: 'Mock delivery address', whatsappNumber: '0803 123 4567', requestKey: 'e0e1b003-caf9-43b8-bc36-e13a895d5127', totalAmount: 2000, contactName: 'Guest Person', contactEmail: 'guest@example.invalid', guestToken: 'a'.repeat(64) };
   const first = await service.createShopCheckout('', body, 'PAYSTACK', true);
   assert.match(first.pidUser, /^GUEST_/);
   assert.equal(first.email, body.contactEmail);
+  assert.equal(first.whatsappNumber, '+2348031234567');
   first.pidUser = 'ATTACHED_AFTER_PAYMENT'; first.status = 'PAID';
   const retry = await service.createShopCheckout('', body, 'PAYSTACK', true);
   assert.equal(retry.reference, first.reference);

@@ -30,6 +30,10 @@ export const cartInput = z
 export const checkoutInput = z.object({
   cartItems: cartInput,
   shippingAddress: z.string().trim().min(10).max(2000),
+  whatsappNumber: z.string().trim().min(10).max(24).refine(
+    (value) => /^(?:\+234|234|0)?[789]\d{9}$/.test(value.replace(/[\s()-]/g, '')),
+    'Enter a valid Nigerian WhatsApp number.',
+  ),
   requestKey: z.string().uuid(),
   totalAmount: z.number().finite().positive(),
 });

@@ -1,10 +1,11 @@
 'use client';
 import { useShopPayment } from '@/components/shop/useShopPayment';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
   ArrowLeft,
@@ -42,6 +43,8 @@ function CheckoutContent() {
   const [walletBalance, setWalletBalance] = useState<number | null>(null);
   const [loadingWallet, setLoadingWallet] = useState(false);
   const [shippingAddress, setShippingAddress] = useState('');
+  const [whatsappNumber, setWhatsappNumber] = useState('');
+  const whatsappEdited = useRef(false);
   const [loadingAddress, setLoadingAddress] = useState(false);
   const [savingAddress, setSavingAddress] = useState(false);
 
@@ -67,6 +70,11 @@ function CheckoutContent() {
       fetchWalletBalance();
       fetchShippingAddress();
     }
+  }, [user]);
+
+  useEffect(() => {
+    if (user && !whatsappEdited.current)
+      setWhatsappNumber(user.userPhone || user.phone || '');
   }, [user]);
 
   const fetchWalletBalance = async () => {
@@ -154,7 +162,7 @@ function CheckoutContent() {
     retryQuote,
     handlePaystackPayment,
     handleWalletPayment,
-  } = useShopPayment(user?.pidUser, shippingAddress, true);
+  } = useShopPayment(user?.pidUser, shippingAddress, whatsappNumber, true);
 
   if (!cartHydrated || cart.length === 0) return null;
 
@@ -335,14 +343,30 @@ function CheckoutContent() {
                       {user?.userEmail}
                     </span>
                   </div>
-                  {user?.phone && (
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
-                      <span className="text-slate-500">Phone Number</span>
-                      <span className="font-medium text-slate-900 dark:text-white">
-                        {user.phone}
-                      </span>
-                    </div>
-                  )}
+                </div>
+
+                <div className="mb-6 space-y-2 text-sm">
+                  <label htmlFor="dashboard-shop-whatsapp-number" className="font-semibold text-slate-900 dark:text-white">
+                    WhatsApp number <span className="text-rose-500">*</span>
+                  </label>
+                  <Input
+                    id="dashboard-shop-whatsapp-number"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    value={whatsappNumber}
+                    onChange={(event) => {
+                      whatsappEdited.current = true;
+                      setWhatsappNumber(event.target.value);
+                    }}
+                    maxLength={24}
+                    placeholder="0803 123 4567"
+                    aria-describedby="dashboard-shop-whatsapp-help"
+                    required
+                  />
+                  <p id="dashboard-shop-whatsapp-help" className="text-xs text-slate-500 dark:text-slate-400">
+                    Use a Nigerian number that receives WhatsApp. We will send order status updates here and receipts by email.
+                  </p>
                 </div>
 
                 <div className="space-y-3">
