@@ -19,6 +19,19 @@ export const SUPPLIER_VERIFICATION_RESUME_PATH =
 export const SUPPLIER_INTELLIGENCE_PATH = '/supplier-intelligence';
 export const WHOLESALE_CARTON_RESUME_PATH = '/shop/wholesale/build-carton?resumeCarton=1';
 
+export function shouldHydrateAuthPath(pathname: string): boolean {
+  return pathname.startsWith('/dashboard') ||
+    pathname.startsWith('/checkout/') ||
+    pathname.startsWith('/buy-from-chinese-websites') ||
+    pathname.startsWith('/ship-with-us') ||
+    pathname.startsWith('/intelligence') ||
+    pathname.startsWith('/auth') ||
+    pathname === '/login' ||
+    pathname.startsWith('/shop/checkout') ||
+    pathname.startsWith('/shop/order-success') ||
+    pathname === '/shop/wholesale/build-carton';
+}
+
 export function getSupplierReportResumePath(reportSlug: string) {
   return `${SUPPLIER_INTELLIGENCE_PATH}/reports/${encodeURIComponent(reportSlug)}?resumeCheckout=1`;
 }

@@ -8,6 +8,7 @@ import { createContext, useContext, useState, useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   getSafeLoginRedirect,
+  shouldHydrateAuthPath,
   POST_AUTH_REDIRECT_KEY,
   POST_LOGOUT_REDIRECT_KEY,
 } from '@/lib/auth/loginRedirect';
@@ -92,18 +93,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   //////////////////////////////////// RUN AUTH-CHECK
   useEffect(() => {
-    const shouldHydrateAuth =
-      pathname.startsWith('/dashboard') ||
-      pathname.startsWith('/checkout/') ||
-      pathname.startsWith('/buy-from-chinese-websites') ||
-      pathname.startsWith('/ship-with-us') ||
-      pathname.startsWith('/intelligence') ||
-      pathname.startsWith('/auth') ||
-      pathname === '/login' ||
-      pathname.startsWith('/shop/checkout') ||
-      pathname.startsWith('/shop/order-success');
-
-    if (!shouldHydrateAuth) {
+    if (!shouldHydrateAuthPath(pathname)) {
       setUser(null);
       return;
     }

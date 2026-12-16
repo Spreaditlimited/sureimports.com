@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { Plus, Trash2 } from 'lucide-react';
 import { useAuth } from '@/app/context/AuthContext';
 import { WHOLESALE_CARTON_RESUME_PATH } from '@/lib/auth/loginRedirect';
@@ -25,7 +24,6 @@ export default function CartonBuilder({ offers, initialOfferId }: {
   const nextId = useRef(initialOfferId ? 2 : 1);
   const byId = useMemo(() => new Map(offers.map(offer => [offer.offerId, offer])), [offers]);
   const { user, checkAuth } = useAuth();
-  const router = useRouter();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [whatsappNumber, setWhatsappNumber] = useState('');
@@ -114,7 +112,9 @@ export default function CartonBuilder({ offers, initialOfferId }: {
           whatsappNumber, requestKey: requestKey.current,
           rows: rows.map(({ offerId, color, quantity }) => ({ offerId, color, quantity })) });
         if (saved) {
-          router.push(`/auth/login?next=${encodeURIComponent(WHOLESALE_CARTON_RESUME_PATH)}`);
+          // Reload the auth boundary so the login form and post-login carton use fresh session state.
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+          window.location.assign(`/auth/login?next=${encodeURIComponent(WHOLESALE_CARTON_RESUME_PATH)}`);
           return;
         }
         setSignInRequired(true);

@@ -10,6 +10,7 @@ import {
   PROCUREMENT_RESUME_CHECKOUT_PATH,
   SHIPPING_ONLY_RESUME_PATH,
   WHOLESALE_CARTON_RESUME_PATH,
+  shouldHydrateAuthPath,
 } from '../lib/auth/loginRedirect.ts';
 
 test('ordinary sign-in defaults to the dashboard overview', () => {
@@ -75,6 +76,8 @@ test('allows the exact shipping-only resume route', () => {
 test('returns a signed-in wholesale customer to the carton builder', () => {
   assert.equal(getSafeLoginRedirect(WHOLESALE_CARTON_RESUME_PATH), WHOLESALE_CARTON_RESUME_PATH);
   assert.equal(getSafeLoginRedirect('/shop/wholesale/build-carton'), DEFAULT_LOGIN_REDIRECT);
+  assert.equal(shouldHydrateAuthPath('/shop/wholesale/build-carton'), true);
+  assert.equal(shouldHydrateAuthPath('/shop/wholesale'), false);
 });
 
 test('does not allow an ordinary public page as a post-login redirect', () => {
