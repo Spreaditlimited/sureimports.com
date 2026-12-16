@@ -95,6 +95,16 @@ test('Pixel 9 Pro storage variants have distinct, useful buyer guidance', () => 
   assert.match(large.description, /extra capacity is a convenience/);
 });
 
+test('Galaxy S22 Ultra guide addresses its distinct refurbished unit checks', () => {
+  const copy = phoneEditorialCopy(
+    product('Samsung Galaxy S22 Ultra 256GB - 2 SIMs - Refurbished'),
+  );
+  assert.match(copy.description, /built-in S Pen/);
+  assert.match(copy.description, /3x and 10x telephoto cameras/);
+  assert.match(copy.description, /battery health, screen wear/);
+  assert.match(copy.specifications, /SIM: 2 SIMs/);
+});
+
 test('the exact storage, colour, SIM and condition appear only when supported', () => {
   const copy = phoneEditorialCopy(
     product('iPhone 18 Pro Max 512GB — Burgundy — Brand new', 'BRAND_NEW'),

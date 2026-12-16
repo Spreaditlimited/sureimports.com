@@ -10,6 +10,7 @@ import { resolveMediaUrl } from '@/lib/cloudinary/url';
 import { shopCategories, shopProductUrl } from '@/lib/shop/discovery';
 import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
 import { pixel9ProDuplicate256Id, pixel9ProPath } from '@/lib/shop/pixel-9-pro';
+import { galaxyS22UltraPath } from '@/lib/shop/galaxy-s22-ultra';
 import { unavailablePhoneIds } from '@/lib/shop/unavailable-phone-archive';
 import { wholesaleModels } from '@/lib/shop/wholesale/models';
 import {
@@ -316,6 +317,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}${pixel9ProPath}`,
+      changeFrequency: 'daily',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}${galaxyS22UltraPath}`,
       changeFrequency: 'daily',
       priority: 0.85,
     },

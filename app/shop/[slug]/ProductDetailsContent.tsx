@@ -48,6 +48,11 @@ import {
   pixel9ProStorage,
   pixel9ProVariantGuides,
 } from '@/lib/shop/pixel-9-pro';
+import {
+  galaxyS22UltraGuide,
+  galaxyS22UltraPath,
+  isGalaxyS22Ultra,
+} from '@/lib/shop/galaxy-s22-ultra';
 
 export default function ProductDetailsContent({
   product,
@@ -118,16 +123,29 @@ export default function ProductDetailsContent({
   const guidance = buyingGuidance(product.productCategory);
   const is14ProMax = isIphone14ProMax(product.productName);
   const is9Pro = isPixel9Pro(product.productName);
+  const isS22Ultra = isGalaxyS22Ultra(product.productName);
   const modelStorage = is14ProMax
     ? iphone14ProMaxStorage(product.productName)
-    : pixel9ProStorage(product.productName);
+    : is9Pro
+      ? pixel9ProStorage(product.productName)
+      : 256;
   const variantGuide = is14ProMax
     ? iphone14ProMaxVariantGuides[modelStorage]
     : is9Pro
       ? pixel9ProVariantGuides[modelStorage]
-      : undefined;
-  const modelGuidePath = is14ProMax ? iphone14ProMaxPath : pixel9ProPath;
-  const modelName = is14ProMax ? 'iPhone 14 Pro Max' : 'Google Pixel 9 Pro';
+      : isS22Ultra
+        ? galaxyS22UltraGuide
+        : undefined;
+  const modelGuidePath = is14ProMax
+    ? iphone14ProMaxPath
+    : is9Pro
+      ? pixel9ProPath
+      : galaxyS22UltraPath;
+  const modelName = is14ProMax
+    ? 'iPhone 14 Pro Max'
+    : is9Pro
+      ? 'Google Pixel 9 Pro'
+      : 'Samsung Galaxy S22 Ultra';
 
   return (
     <>
@@ -259,7 +277,7 @@ export default function ProductDetailsContent({
                   <>
                     Sourced from China after you order. Prices and delivery are
                     for Nigeria only.{' '}
-                    {is14ProMax || is9Pro
+                    {is14ProMax || is9Pro || isS22Ultra
                       ? 'Available to order, subject to supplier confirmation. Procurement time depends on supplier availability and dispatch to our China office; shipping timelines begin after procurement.'
                       : product.productStatus === 'available'
                         ? 'Available to order, subject to supplier confirmation. Estimated delivery to your address in Nigeria: 10–15 business days after payment.'
@@ -478,7 +496,9 @@ export default function ProductDetailsContent({
                       href={modelGuidePath}
                       className="mt-5 inline-block text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
                     >
-                      Compare all {modelName} prices and variants
+                      {isS22Ultra
+                        ? 'Read the Samsung Galaxy S22 Ultra buying guide'
+                        : `Compare all ${modelName} prices and variants`}
                     </Link>
                   </section>
                 )}

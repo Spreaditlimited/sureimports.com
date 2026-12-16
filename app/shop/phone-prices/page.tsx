@@ -8,6 +8,7 @@ import { phonePriceGroups } from '@/lib/shop/phone-price-groups';
 import { productConditionLabel, shopProductUrl } from '@/lib/shop/discovery';
 import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
 import { pixel9ProDuplicate256Id, pixel9ProPath } from '@/lib/shop/pixel-9-pro';
+import { galaxyS22UltraPath } from '@/lib/shop/galaxy-s22-ultra';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -186,6 +187,14 @@ export default async function PhonePricesPage() {
                         className="mt-4 inline-block text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
                       >
                         Read the Google Pixel 9 Pro buying guide
+                      </Link>
+                    )}
+                    {section.model === 'Samsung Galaxy S22 Ultra' && (
+                      <Link
+                        href={galaxyS22UltraPath}
+                        className="mt-4 inline-block text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                      >
+                        Read the Galaxy S22 Ultra buying guide
                       </Link>
                     )}
                   </div>

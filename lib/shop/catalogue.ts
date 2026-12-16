@@ -8,6 +8,7 @@ import { SHOP_PAGE_SIZE, type ShopProduct, type ShopQuery } from './discovery';
 import { phoneEditorialCopy } from './phone-editorial';
 import { isIphone14ProMax } from './iphone-14-pro-max';
 import { isPixel9Pro, pixel9ProDuplicate256Id } from './pixel-9-pro';
+import { isGalaxyS22Ultra } from './galaxy-s22-ultra';
 import phoneCopyBaseline from './phone-copy-baseline.json';
 import {
   unavailablePhoneIds,
@@ -65,6 +66,10 @@ export const getShopProduct = cache(
           )) ||
         (isPixel9Pro(product.productName) &&
           /The Pixel 9 Pro puts a Pro triple-camera system|<p>Refurbished Google Pixel 9 Pro/i.test(
+            product.productDescription || '',
+          )) ||
+        (isGalaxyS22Ultra(product.productName) &&
+          /The Galaxy S22 Ultra combines a 6.8-inch display|<p>Refurbished Samsung Galaxy S22 Ultra/i.test(
             product.productDescription || '',
           ))
           ? phoneEditorialCopy(product)
