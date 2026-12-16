@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { getSafeLoginRedirect } from '@/lib/auth/loginRedirect';
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -17,18 +16,9 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  if (
-    (pathname === '/auth/login' || pathname === '/login') &&
-    isAuthenticated && request.nextUrl.searchParams.get('next') !== '/connect-social'
-  ) {
-    const nextParam = request.nextUrl.searchParams.get('next');
-    const safeNextPath = getSafeLoginRedirect(nextParam);
-    return NextResponse.redirect(new URL(safeNextPath, request.url));
-  }
-
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/auth/login', '/login'],
+  matcher: ['/dashboard/:path*'],
 };

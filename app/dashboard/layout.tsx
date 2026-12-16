@@ -1,7 +1,7 @@
 import '../dashboard-refinements.css';
 import { redirect } from 'next/navigation';
 import DashboardLayoutProvider from './providers';
-import { checkAuth } from '@/lib/auth/checkAuth';
+import { currentUser } from '@/lib/auth/current-user';
 import type { Metadata } from 'next';
 import { getAccountCountry, getFeatureRules } from '@/lib/features/server';
 import { FeatureAvailabilityProvider } from '@/components/dashboard/features/FeatureAvailability';
@@ -22,7 +22,7 @@ export default async function ProtectedLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const check = await checkAuth();
+  const check = await currentUser();
   if (!check) {
     redirect('/auth/login');
   }
