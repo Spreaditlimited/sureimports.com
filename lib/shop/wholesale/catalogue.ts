@@ -1,8 +1,10 @@
 import 'server-only';
 import { prisma } from '@/lib/prisma';
 import offersSource from './offers.json';
+import research from './retail-research.json';
 import { wholesaleModels } from './models';
 import { calculateWholesalePrice, publicWholesalePrice } from './pricing';
+import { sortWholesaleOffersByObservedValue, type RetailObservation } from './merchandising';
 
 type SourceOffer = {
   offerId: string; model: string; modelSlug: string; ramStorage: string;
@@ -63,7 +65,10 @@ export async function getWholesalePricing(): Promise<WholesalePricing> {
 
 export async function getWholesaleCatalogue() {
   const pricing = await getWholesalePricing();
-  const overrides = await prisma.$queryRaw<Array<{offerId:string;publishedSupplierUsdOverride:string|null;availability:string;leadTime:string|null}>>`SELECT offerId,publishedSupplierUsdOverride,availability,leadTime FROM wholesale_phone_offers`.catch(()=>[]);
+  const [overrides, benchmarks] = await Promise.all([
+    prisma.$queryRaw<Array<{offerId:string;publishedSupplierUsdOverride:string|null;availability:string;leadTime:string|null}>>`SELECT offerId,publishedSupplierUsdOverride,availability,leadTime FROM wholesale_phone_offers`.catch(()=>[]),
+    prisma.$queryRaw<Array<{offerId:string;amountNgn:string;retailer:string;sourceUrl:string;checkedAt:Date;ramStorage:string}>>`SELECT offerId,amountNgn,retailer,sourceUrl,checkedAt,ramStorage FROM wholesale_phone_benchmarks`.catch(()=>[]),
+  ]);
   const byOverride = new Map(overrides.map(row=>[row.offerId,row]));
   const offers: WholesaleOffer[] = (offersSource as SourceOffer[]).map((offer) => {
     const model = wholesaleModels[offer.modelSlug];
@@ -79,7 +84,16 @@ export async function getWholesaleCatalogue() {
       image: model.image, brand: model.brand, availability, leadTime:override?.leadTime||null,
       ...visiblePrice };
   });
-  return { offers, pricing };
+  const observations: RetailObservation[] = [
+    ...Object.entries(research.offers).flatMap(([offerId, entries]) => entries.map(entry => ({
+      offerId, retailer: entry.retailer, amountNgn: entry.amountNgn, url: entry.url,
+      checkedAt: research.checkedAt,
+    }))),
+    ...benchmarks.map(row => ({ offerId: row.offerId, retailer: row.retailer,
+      amountNgn: Number(row.amountNgn), url: row.sourceUrl,
+      checkedAt: row.checkedAt.toISOString().slice(0, 10), ramStorage: row.ramStorage })),
+  ];
+  return { offers: sortWholesaleOffersByObservedValue(offers, observations), pricing };
 }
 
 export function getWholesaleModel(slug: string) { return wholesaleModels[slug] ?? null; }

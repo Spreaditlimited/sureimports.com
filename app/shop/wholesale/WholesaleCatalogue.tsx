@@ -15,7 +15,8 @@ export default function WholesaleCatalogue({ offers }: { offers: WholesaleOffer[
   const [ram, setRam] = useState('all');
   const [capacity, setCapacity] = useState('all');
   const [maxPrice, setMaxPrice] = useState('');
-  const [sort, setSort] = useState('price-low');
+  const [sort, setSort] = useState('recommended');
+  const recommendedOrder = useMemo(() => new Map(offers.map((offer, index) => [offer.offerId, index])), [offers]);
   const ramOptions = useMemo(() => [...new Set(offers.map((o) => o.ramStorage.split('+')[0]))].sort((a,b) => Number(a)-Number(b)), [offers]);
   const storageOptions = useMemo(() => [...new Set(offers.map((o) => storage(o.ramStorage)))].sort((a,b) => Number(a.replace(/\D/g,''))-Number(b.replace(/\D/g,''))), [offers]);
   const filtered = useMemo(() => offers.filter((offer) => {
@@ -26,11 +27,12 @@ export default function WholesaleCatalogue({ offers }: { offers: WholesaleOffer[
       (capacity === 'all' || storage(offer.ramStorage) === capacity) &&
       (!maxPrice || (offer.cartonNgn !== null && offer.cartonNgn <= Number(maxPrice)));
   }).sort((a,b) => {
+    if (sort === 'recommended') return (recommendedOrder.get(a.offerId) ?? Infinity) - (recommendedOrder.get(b.offerId) ?? Infinity);
     if (sort === 'model') return a.model.localeCompare(b.model) || a.ramStorage.localeCompare(b.ramStorage);
     if (a.cartonNgn === null) return b.cartonNgn === null ? a.model.localeCompare(b.model) : 1;
     if (b.cartonNgn === null) return -1;
     return sort === 'price-high' ? b.cartonNgn-a.cartonNgn : a.cartonNgn-b.cartonNgn;
-  }), [offers, submitted, brand, ram, capacity, maxPrice, sort]);
+  }), [offers, submitted, brand, ram, capacity, maxPrice, sort, recommendedOrder]);
 
   return <section id="wholesale-offers" className="mx-auto max-w-[1440px] scroll-mt-28 px-4 py-12 sm:px-6 lg:px-8">
     <div className="flex flex-wrap items-end justify-between gap-4">
@@ -48,7 +50,7 @@ export default function WholesaleCatalogue({ offers }: { offers: WholesaleOffer[
         <label className="text-xs font-semibold text-[var(--si-muted)]">RAM<select value={ram} onChange={(event)=>setRam(event.target.value)} className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-3 py-3 text-sm text-[var(--si-ink)]"><option value="all">Any RAM</option>{ramOptions.map(v=><option key={v}>{v}</option>)}</select></label>
         <label className="text-xs font-semibold text-[var(--si-muted)]">Storage<select value={capacity} onChange={(event)=>setCapacity(event.target.value)} className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-3 py-3 text-sm text-[var(--si-ink)]"><option value="all">Any storage</option>{storageOptions.map(v=><option key={v}>{v}</option>)}</select></label>
         <label className="text-xs font-semibold text-[var(--si-muted)]">Maximum displayed price<input value={maxPrice} onChange={(event)=>setMaxPrice(event.target.value)} type="number" min="0" step="1000" placeholder="Any price" className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-3 py-3 text-sm text-[var(--si-ink)]" /></label>
-        <label className="text-xs font-semibold text-[var(--si-muted)]">Order by<select value={sort} onChange={(event)=>setSort(event.target.value)} className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-3 py-3 text-sm text-[var(--si-ink)]"><option value="price-low">Lowest carton price</option><option value="price-high">Highest carton price</option><option value="model">Model name</option></select></label>
+        <label className="text-xs font-semibold text-[var(--si-muted)]">Order by<select value={sort} onChange={(event)=>setSort(event.target.value)} className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-3 py-3 text-sm text-[var(--si-ink)]"><option value="recommended">Recommended</option><option value="price-low">Lowest carton price</option><option value="price-high">Highest carton price</option><option value="model">Model name</option></select></label>
       </div>
     </div>
     <p className="mt-5 text-xs leading-5 text-[var(--si-muted)]">Displayed full-carton prices are indicative for 20 phones of the listed offer. You may combine offers in one 20-phone carton; we check stock and send a final itemised quote.</p>

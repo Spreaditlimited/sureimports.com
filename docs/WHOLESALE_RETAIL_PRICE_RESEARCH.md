@@ -1,40 +1,34 @@
-# Wholesale phone resale price research
+# Wholesale phone retail comparison and catalogue order
 
-Checked: 15 December 2026. The source records and exact prices are in
-[`retail-research.json`](../lib/shop/wholesale/retail-research.json).
+Research snapshot: 15 December 2026. The dated observations and their source
+URLs are in [`retail-research.json`](../lib/shop/wholesale/retail-research.json).
+They are internal merchandising evidence, not public resale prices or promises
+of stock, a selling price or reseller profit. Marketplace listings can differ
+in region, warranty, seller and delivery cost.
 
-We compared the supplier's exact RAM and storage variants with listings at
-SLOT, Pointek, Jumia and Konga. A retailer's category page is linked where a
-stable product URL was unavailable; the displayed price is a dated observation,
-not a live feed. Jumia and Konga are marketplaces, so sellers, promotions,
-regional versions and warranty terms can differ from those of other retailers.
+All offers with a published wholesale price remain visible, regardless of
+their comparison with a Nigerian retailer. The default **Recommended** order
+puts offers with a stronger observed price gap first only when:
 
-The site uses one observation per retailer. It requires two independent
-retailers, ignores observations older than 30 days and rejects a set of prices
-that differs by over 25% from lowest to highest. It caps the suggested price
-at the lowest matching listing, rounded down to the nearest ₦1,000. This is a
-conservative planning price, not an instruction to undercut a short promotion.
-The suggested price and wholesale carton amount are shown only when the
-conservatively rounded retail price exceeds the current wholesale equivalent
-by at least ₦30,000 per phone. Other offers remain listed with a request for
-a current quote; their wholesale amounts are omitted from public page data.
-Gross profit
-assumes all 20 phones sell at that price and excludes the reseller's own costs.
-Supplier offers awaiting exact-variant confirmation also get no displayed
-price. Retail research expires unless refreshed.
+- The supplier variant is confirmed and the offer is not marked unavailable.
+- The comparison is a dated product page for the exact listed memory variant.
+  Category pages do not qualify.
+- The observation is at most 30 days old and the lowest exact-listing price
+  exceeds the current published wholesale price by at least ₦30,000 per phone.
+- If two or more independent exact listings exist, their highest and lowest
+  prices differ by no more than 25%.
 
-Research was recorded for 18 of the 37 supplier offers. The other variants did
-not yield two sufficiently reliable, exact-match Nigerian retailer prices in
-this check. All 37 offers remain visible; their pages say when research is
-pending. This avoids treating a different memory configuration or model as a
-valid comparable.
+Offers with two matching retailer product pages come before offers with only
+one. Within each group, the larger percentage difference comes first, followed
+by the Naira difference. The other offers remain in the catalogue, ordered by
+wholesale price. A current exact-variant benchmark saved in admin can supplement
+the research snapshot. Stale observations automatically stop influencing the
+order; refreshing the snapshot requires review and a Git release.
 
-At the local rate of ₦1,500 per USD and default wholesale settings, the
-Redmi Note 17 6GB/128GB (LT-25) has an indicative wholesale equivalent of
-₦324,000 per phone. The lowest observed matching listing is ₦356,999, so the
-site suggests ₦356,000 and shows ₦32,000 estimated gross profit per phone.
-Conversely, the Redmi A7 Pro 4GB/128GB (LT-05) calculates to ₦222,000 per
-phone while the lowest observed matching listing is ₦169,299. Its wholesale
-price is withheld from public pages and customers can request a current quote.
-The team should renegotiate or check the supplier quote before promoting that
-carton as a reseller opportunity.
+At the published ₦1,500/USD rate and ₦20,000 allowance plus ₦25,000 markup,
+LT-58 (POCO F8 Ultra 16GB/512GB) calculates to ₦1,020,000 per phone. The
+15 December observations were ₦1,200,000 at Konga and ₦1,350,000 at Jumia.
+This explains why it precedes LT-28, LT-40, LT-25 and LT-54 in the local
+preview on 16 December 2026. These are observed asking prices, not confirmed
+resale proceeds; the order will change if the published wholesale price or
+benchmark evidence changes.
