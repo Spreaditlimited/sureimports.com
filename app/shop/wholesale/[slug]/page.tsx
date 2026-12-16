@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const model = getWholesaleModel(slug);
   if (!model) return {};
   const title = `${model.name} Wholesale Cartons for Nigerian Resellers | Sure Imports`;
-  const description = `Choose a ${model.name} memory configuration for a 20-phone carton. See the listed price where available and ask Sure Imports to confirm stock and the final quote.`;
+  const description = `Explore ${model.name} wholesale offers. Order 20 of this variant or request a mixed 20-phone carton with other models and colours, subject to supplier availability.`;
   const url = `https://www.sureimports.com/shop/wholesale/${slug}`;
   return {
     title, description, alternates: { canonical: url },
@@ -60,6 +60,8 @@ export default async function WholesaleModelPage({ params, searchParams }: Props
   const shownPrice = selected.cartonNgn === null ? '' : ` The listed carton price is ${naira(selected.cartonNgn)}.`;
   const whatsappMessage = `Hello Sure Imports. I want a carton of 20 ${model.name} phones, ${selected.ramStorage}, offer ${selected.offerId}.${shownPrice} Please confirm stock, exact regional variant, colour options, final price and delivery terms.`;
   const whatsappHref = `https://wa.me/message/CUR7YKW3K3RBA1?text=${encodeURIComponent(whatsappMessage)}`;
+  const mixedCartonMessage = `Hello Sure Imports. I want a mixed carton of 20 phones and am interested in ${model.name} ${selected.ramStorage} (offer ${selected.offerId}). Please help me confirm available models, quantities and colours, then send an itemised final quote before payment.`;
+  const mixedCartonHref = `https://wa.me/message/CUR7YKW3K3RBA1?text=${encodeURIComponent(mixedCartonMessage)}`;
   const url = `https://www.sureimports.com/shop/wholesale/${slug}`;
 
   return <>
@@ -98,19 +100,19 @@ export default async function WholesaleModelPage({ params, searchParams }: Props
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[var(--si-accent)]">Wholesale carton offer · {selected.offerId}</p>
             <h1 className="mt-3 text-4xl font-semibold tracking-tight text-[var(--si-ink)] sm:text-5xl">{model.name}</h1>
             <p className="mt-3 text-lg font-semibold text-[var(--si-ink)]">{memoryLabel(selected.ramStorage)}</p>
-            <p className="mt-4 text-sm leading-6 text-[var(--si-muted)]">This offer is one carton of 20 phones in the memory configuration shown above.</p>
+            <p className="mt-4 text-sm leading-6 text-[var(--si-muted)]">This listed offer is priced for 20 phones of the memory configuration shown. You can instead mix models, memory options and colours in one 20-phone carton, subject to supplier availability. We quote a mixed carton separately.</p>
 
             <div className="mt-6 rounded-2xl border border-[var(--si-border)] bg-[var(--si-canvas)] p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--si-muted)]">Indicative carton price</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--si-muted)]">Indicative price · 20 of this exact offer</p>
               <p className="mt-1 text-3xl font-bold tracking-tight text-[var(--si-ink)]">{selected.cartonNgn === null ? 'Ask for pricing' : naira(selected.cartonNgn)}</p>
               {selected.perPhoneNgn !== null && <p className="mt-1 text-sm text-[var(--si-muted)]">{naira(selected.perPhoneNgn)} per phone equivalent · 20 phones in the carton</p>}
             </div>
 
-            <p className="mt-5 text-sm leading-6 text-[var(--si-muted)]"><strong className="text-[var(--si-ink)]">Colour options:</strong> {selected.colors.join(', ')}</p>
+            <p className="mt-5 text-sm leading-6 text-[var(--si-muted)]"><strong className="text-[var(--si-ink)]">Possible colours:</strong> {selected.colors.join(', ')}. You can request a colour mix; we confirm what is available.</p>
             {selected.supplierNote && <p className="mt-2 text-sm leading-6 text-[var(--si-muted)]"><strong className="text-[var(--si-ink)]">Supplier note:</strong> {selected.supplierNote}</p>}
             {selected.variantConfirmationRequired && <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-900/20 dark:text-amber-200">Exact variant requires supplier confirmation before payment.</p>}
             <p className="mt-4 text-xs leading-5 text-[var(--si-muted)]">We confirm supplier stock, carton contents and the final quote before payment.</p>
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex w-fit items-center justify-center rounded-xl bg-[var(--si-primary)] px-6 py-3.5 text-sm font-bold text-[var(--si-on-primary)] transition hover:brightness-95">Ask about this exact offer</a>
+            <div className="mt-6 flex flex-wrap gap-3"><a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-xl bg-[var(--si-primary)] px-6 py-3.5 text-sm font-bold text-[var(--si-on-primary)] transition hover:brightness-95">Ask about this offer</a><a href={mixedCartonHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-6 py-3.5 text-sm font-bold text-[var(--si-accent)] transition hover:border-[var(--si-primary)] hover:bg-[var(--si-soft)]">Plan a mixed carton</a></div>
           </div>
         </header>
 
@@ -128,7 +130,7 @@ export default async function WholesaleModelPage({ params, searchParams }: Props
           <aside className="rounded-[1.5rem] border border-[var(--si-border)] bg-[var(--si-surface)] p-6 sm:p-8">
             <h2 className="text-2xl font-semibold text-[var(--si-ink)]">Before you order</h2>
             <ul className="mt-5 space-y-4 text-sm leading-6 text-[var(--si-muted)]">
-              <li>Confirm this memory configuration and your preferred colours.</li>
+              <li>Tell us if you want 20 of this offer or a mix of models and colours adding up to 20.</li>
               <li>We check supplier stock and the exact regional version.</li>
               <li>We send the final quote and delivery terms before payment.</li>
             </ul>
@@ -138,7 +140,7 @@ export default async function WholesaleModelPage({ params, searchParams }: Props
         {otherVariants.length > 0 && <section aria-labelledby="other-memory-title" className="mt-12 rounded-[1.5rem] border border-[var(--si-border)] bg-[var(--si-surface)] p-6 sm:p-8">
           <p className="text-xs font-bold uppercase tracking-[.18em] text-[var(--si-accent)]">Same phone, different memory</p>
           <h2 id="other-memory-title" className="mt-2 text-2xl font-semibold text-[var(--si-ink)]">Other {model.name} configurations</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--si-muted)]">These are other memory versions of the same phone model. Each is a separate 20-phone carton; select one to see that exact offer.</p>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--si-muted)]">These memory versions have different prices when bought as 20 of one offer. You can request a mix of variants in one carton; we confirm availability and quote the combination separately.</p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {otherVariants.map(offer => <Link key={offer.offerId} href={`/shop/wholesale/${slug}?offer=${offer.offerId}`} className="flex min-h-20 items-center justify-between gap-4 rounded-xl border border-[var(--si-border)] bg-[var(--si-canvas)] px-4 py-3 transition hover:border-[var(--si-primary)] hover:bg-[var(--si-soft)]">
               <span><strong className="block text-sm text-[var(--si-ink)]">{memoryLabel(offer.ramStorage)}</strong><span className="mt-1 block text-xs text-[var(--si-muted)]">Offer {offer.offerId} · 20 phones</span></span>
