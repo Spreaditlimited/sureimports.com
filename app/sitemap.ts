@@ -284,6 +284,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const shopPages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/shop`, changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/shop/wholesale`, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/shop/wholesale/build-carton`, changeFrequency: 'weekly', priority: 0.75 },
     ...Object.entries(wholesaleModels).filter(([slug])=>slug!=='poco-c95').map(([slug,model])=>({
       url: `${baseUrl}/shop/wholesale/${slug}`,
       changeFrequency: 'weekly' as const,

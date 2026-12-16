@@ -8,7 +8,6 @@ import type { WholesaleOffer } from '@/lib/shop/wholesale/catalogue';
 
 const naira = (value: number) => new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(value);
 const storage = (value: string) => value.split('+')[1]?.trim().toUpperCase() || '';
-const mixedCartonHref = `https://wa.me/message/CUR7YKW3K3RBA1?text=${encodeURIComponent('Hello Sure Imports. I want to order one mixed carton of 20 phones. Please help me confirm the models, memory options, quantities and colours available, then send an itemised final quote before payment.')}`;
 export default function WholesaleCatalogue({ offers }: { offers: WholesaleOffer[] }) {
   const [search, setSearch] = useState('');
   const [submitted, setSubmitted] = useState('');
@@ -39,8 +38,8 @@ export default function WholesaleCatalogue({ offers }: { offers: WholesaleOffer[
       <p className="rounded-full border border-[var(--si-border)] bg-[var(--si-surface)] px-4 py-2 text-sm font-semibold text-[var(--si-accent)]">{filtered.length} of {offers.length} offers</p>
     </div>
     <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[1.5rem] border border-[var(--si-border)] bg-[var(--si-surface)] p-5 sm:p-6">
-      <div><h3 className="text-lg font-semibold text-[var(--si-ink)]">Want different phones in one carton?</h3><p className="mt-1 max-w-2xl text-sm leading-6 text-[var(--si-muted)]">Send us your preferred models, memory options, quantities and colours. We will check stock and quote your 20-phone mix before payment.</p></div>
-      <a href={mixedCartonHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--si-primary)] px-5 py-3 text-sm font-bold text-[var(--si-on-primary)] transition hover:brightness-95">Plan a mixed carton</a>
+      <div><h3 className="text-lg font-semibold text-[var(--si-ink)]">Want different phones in one carton?</h3><p className="mt-1 max-w-2xl text-sm leading-6 text-[var(--si-muted)]">Choose models, colours and quantities, and see your phone total where prices are available. We confirm stock and the final quote before payment.</p></div>
+      <Link href="/shop/wholesale/build-carton" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--si-primary)] px-5 py-3 text-sm font-bold text-[var(--si-on-primary)] transition hover:brightness-95">Build your carton</Link>
     </div>
     <div className="mt-7 rounded-[1.5rem] border border-[var(--si-border)] bg-[var(--si-surface)] p-4 shadow-[0_14px_45px_rgba(24,36,59,.06)] sm:p-6">
       <CatalogueSearch label="Search wholesale phones" placeholder="Search model or storage…" value={search} onChange={setSearch} onClear={() => {setSearch('');setSubmitted('')}} helper="Search a phone model, RAM or storage to narrow the carton offers." action="/shop/wholesale" onSubmit={(event) => {event.preventDefault();setSubmitted(search.trim())}} />

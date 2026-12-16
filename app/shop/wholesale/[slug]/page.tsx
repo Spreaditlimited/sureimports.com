@@ -60,8 +60,7 @@ export default async function WholesaleModelPage({ params, searchParams }: Props
   const shownPrice = selected.cartonNgn === null ? '' : ` The listed carton price is ${naira(selected.cartonNgn)}.`;
   const whatsappMessage = `Hello Sure Imports. I want a carton of 20 ${model.name} phones, ${selected.ramStorage}, offer ${selected.offerId}.${shownPrice} Please confirm stock, exact regional variant, colour options, final price and delivery terms.`;
   const whatsappHref = `https://wa.me/message/CUR7YKW3K3RBA1?text=${encodeURIComponent(whatsappMessage)}`;
-  const mixedCartonMessage = `Hello Sure Imports. I want a mixed carton of 20 phones and am interested in ${model.name} ${selected.ramStorage} (offer ${selected.offerId}). Please help me confirm available models, quantities and colours, then send an itemised final quote before payment.`;
-  const mixedCartonHref = `https://wa.me/message/CUR7YKW3K3RBA1?text=${encodeURIComponent(mixedCartonMessage)}`;
+  const mixedCartonHref = `/shop/wholesale/build-carton?offer=${selected.offerId}`;
   const url = `https://www.sureimports.com/shop/wholesale/${slug}`;
 
   return <>
@@ -112,7 +111,7 @@ export default async function WholesaleModelPage({ params, searchParams }: Props
             {selected.supplierNote && <p className="mt-2 text-sm leading-6 text-[var(--si-muted)]"><strong className="text-[var(--si-ink)]">Supplier note:</strong> {selected.supplierNote}</p>}
             {selected.variantConfirmationRequired && <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-900/20 dark:text-amber-200">Exact variant requires supplier confirmation before payment.</p>}
             <p className="mt-4 text-xs leading-5 text-[var(--si-muted)]">We confirm supplier stock, carton contents and the final quote before payment.</p>
-            <div className="mt-6 flex flex-wrap gap-3"><a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-xl bg-[var(--si-primary)] px-6 py-3.5 text-sm font-bold text-[var(--si-on-primary)] transition hover:brightness-95">Ask about this offer</a><a href={mixedCartonHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-6 py-3.5 text-sm font-bold text-[var(--si-accent)] transition hover:border-[var(--si-primary)] hover:bg-[var(--si-soft)]">Plan a mixed carton</a></div>
+            <div className="mt-6 flex flex-wrap gap-3"><a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-xl bg-[var(--si-primary)] px-6 py-3.5 text-sm font-bold text-[var(--si-on-primary)] transition hover:brightness-95">Ask about this offer</a><Link href={mixedCartonHref} className="inline-flex items-center justify-center rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-6 py-3.5 text-sm font-bold text-[var(--si-accent)] transition hover:border-[var(--si-primary)] hover:bg-[var(--si-soft)]">Build your carton</Link></div>
           </div>
         </header>
 
