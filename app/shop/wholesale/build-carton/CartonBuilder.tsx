@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Plus, Trash2 } from 'lucide-react';
+import { useAuth } from '@/app/context/AuthContext';
 import type { WholesaleOffer } from '@/lib/shop/wholesale/catalogue';
 import { CARTON_SIZE, summarizeCarton } from '@/lib/shop/wholesale/carton';
 
@@ -20,6 +21,14 @@ export default function CartonBuilder({ offers, initialOfferId }: {
   const [rows, setRows] = useState<Row[]>(initialOfferId ? [{ id: 1, offerId: initialOfferId, color: '', quantity: 1 }] : []);
   const nextId = useRef(initialOfferId ? 2 : 1);
   const byId = useMemo(() => new Map(offers.map(offer => [offer.offerId, offer])), [offers]);
+  const { user } = useAuth();
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [whatsappNumber, setWhatsappNumber] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [submitted, setSubmitted] = useState<{ requestNumber: string; accountSetupRequired: boolean; emailWarnings?: string[] } | null>(null);
+  const requestKey = useRef<string | null>(null);
   const summary = summarizeCarton(rows, offers);
   const remaining = CARTON_SIZE - summary.quantity;
   const canSend = summary.valid && summary.quantity === CARTON_SIZE;
@@ -36,16 +45,27 @@ export default function CartonBuilder({ offers, initialOfferId }: {
     setRows(current => [...current, { id, offerId: firstOffer.offerId, color: '', quantity: 1 }]);
   }
 
-  const message = canSend ? [
-    'Hello Sure Imports. I have built a wholesale carton of 20 phones:',
-    ...rows.map((row, index) => {
-      const offer = byId.get(row.offerId)!;
-      return `${index + 1}. ${offer.model} ${offer.ramStorage} (${offer.offerId}) — ${row.quantity} × ${row.color || 'any available colour'}${offer.perPhoneNgn === null ? ' — price to confirm' : ` — ${naira(offer.perPhoneNgn * row.quantity)} indicative`}${offer.availability === 'UNAVAILABLE' ? ' — stock unavailable now' : ''}`;
-    }),
-    summary.totalNgn === null ? 'Phone total: please confirm the complete mixed-carton quote.' : `Indicative phone total: ${naira(summary.totalNgn)}.`,
-    'Please confirm each model, colour and quantity with the supplier, then send the final itemised quote including delivery before payment.',
-  ].join('\n') : '';
-  const whatsappHref = `https://wa.me/message/CUR7YKW3K3RBA1?text=${encodeURIComponent(message)}`;
+  async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!canSend || submitting) return;
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      requestKey.current ||= crypto.randomUUID();
+      const response = await fetch('/api/shop/wholesale/requests', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ requestKey: requestKey.current,
+          name,
+          email: user?.userEmail || email, whatsappNumber,
+          lines: rows.map(({ offerId, color, quantity }) => ({ offerId, color, quantity })) }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Could not save your request.');
+      setSubmitted(data);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Could not save your request.');
+    } finally { setSubmitting(false); }
+  }
 
   return <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.42fr)] lg:items-start">
     <div className="space-y-4">
@@ -91,7 +111,15 @@ export default function CartonBuilder({ offers, initialOfferId }: {
       <div className="mt-5"><p className="text-xs font-semibold uppercase tracking-wider text-[var(--si-muted)]">{summary.totalNgn !== null ? 'Indicative phone total' : 'Priced phones subtotal'}</p><p className="mt-1 text-3xl font-bold tracking-tight text-[var(--si-ink)]">{naira(summary.knownSubtotalNgn)}</p></div>
       {summary.needsQuote && <p className="mt-3 text-sm leading-6 text-[var(--si-muted)]">At least one selected offer needs a price or stock check, so the complete phone total is available by quote.</p>}
       <p className="mt-4 text-sm leading-6 text-[var(--si-muted)]">Delivery to your address is confirmed separately. The final payable amount follows our supplier stock check and itemised quote.</p>
-      {canSend ? <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--si-primary)] px-5 py-3 text-center text-sm font-bold text-[var(--si-on-primary)] transition hover:brightness-95">{summary.needsQuote ? 'Request itemised quote' : 'Send carton for review'}</a> : <span className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--si-primary)] px-5 py-3 text-center text-sm font-bold text-[var(--si-on-primary)] opacity-50">Complete 20 phones to continue</span>}
+      {submitted ? <div className="mt-6 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-100"><strong>Request {submitted.requestNumber} received.</strong><p className="mt-2">We will review your carton and email you when the quote is ready. No payment is due yet.</p>{submitted.accountSetupRequired && <p className="mt-2">Check your email for the link to set up your account.</p>}{submitted.emailWarnings?.length ? <p className="mt-2">One or more emails are delayed. Save this request number and contact Support if the account link does not arrive.</p> : null}</div> : <form onSubmit={submitRequest} className="mt-6 space-y-3">
+        <label className="block text-sm font-semibold text-[var(--si-ink)]">Full name<input required minLength={2} maxLength={191} value={name} onChange={event => setName(event.target.value)} placeholder={user ? `${user.userFirstname || ''} ${user.userLastname || ''}`.trim() : ''} className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-4 py-3 text-[var(--si-ink)]" /></label>
+        {!user && <label className="block text-sm font-semibold text-[var(--si-ink)]">Email<input required type="email" value={email} onChange={event => setEmail(event.target.value)} className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-4 py-3 text-[var(--si-ink)]" /></label>}
+        {user && <p className="text-xs text-[var(--si-muted)]">We will email {user.userEmail} about this request.</p>}
+        <label className="block text-sm font-semibold text-[var(--si-ink)]">WhatsApp number<input required type="tel" minLength={10} maxLength={24} value={whatsappNumber} onChange={event => setWhatsappNumber(event.target.value)} placeholder="For stock and delivery follow-up" className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-4 py-3 text-[var(--si-ink)]" /></label>
+        {submitError && <p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{submitError}</p>}
+        <button type="submit" disabled={!canSend || submitting} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--si-primary)] px-5 py-3 text-sm font-bold text-[var(--si-on-primary)] transition hover:brightness-95 disabled:opacity-50">{submitting ? 'Saving request…' : canSend ? 'Send for review' : 'Complete 20 phones'}</button>
+        <p className="text-xs leading-5 text-[var(--si-muted)]">Submitting this carton does not reserve stock or create a payment obligation.</p>
+      </form>}
       <Link href="/shop/wholesale" className="mt-4 inline-block text-sm font-semibold text-[var(--si-accent)] underline underline-offset-4">Back to wholesale offers</Link>
     </aside>
   </div>;

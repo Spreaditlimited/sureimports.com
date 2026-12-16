@@ -22,6 +22,7 @@ import {
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { useRouter } from 'next/navigation';
+import WholesaleRequests from './WholesaleRequests';
 
 // Types remain the same as your logic
 interface Order {
@@ -71,6 +72,8 @@ export default function MyOrdersPage() {
   const [groupedOrders, setGroupedOrders] = useState<GroupedOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<OrderCategory>('active');
+  const [orderView, setOrderView] = useState<'retail' | 'wholesale'>('retail');
+  useEffect(() => { if (new URLSearchParams(window.location.search).get('view') === 'wholesale') setOrderView('wholesale'); }, []);
 
   // Logic remains untouched (fetchOrders, groupOrdersByTransaction, categorizeOrders)
   useEffect(() => { if (user?.pidUser) fetchOrders(); }, [user]);
@@ -151,15 +154,15 @@ export default function MyOrdersPage() {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <span className="bg-blue-500/10 text-blue-400 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border border-blue-500/20">
-                  Store Purchases
+                  {orderView === 'wholesale' ? 'Wholesale requests' : 'Store purchases'}
                 </span>
               </div>
-              <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Order History</h1>
-              <p className="mt-2 text-slate-400">Track and manage your products purchased from our store.</p>
+              <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{orderView === 'wholesale' ? 'Wholesale orders' : 'Order History'}</h1>
+              <p className="mt-2 text-slate-400">{orderView === 'wholesale' ? 'Review carton requests, quotes, invoices and fulfilment.' : 'Track and manage your products purchased from our store.'}</p>
             </div>
 
 
-            <div className="flex items-center gap-6 rounded-3xl bg-white/5 p-6 backdrop-blur-md border border-white/10 shrink-0">
+            {orderView === 'retail' && <div className="flex items-center gap-6 rounded-3xl bg-white/5 p-6 backdrop-blur-md border border-white/10 shrink-0">
                <div className="flex flex-col border-r border-white/10 pr-6">
                 <span className="text-[10px] font-bold uppercase text-slate-500 mb-1">In Transit</span>
                 <span className="text-2xl font-black">{category.active.length}</span>
@@ -171,12 +174,17 @@ export default function MyOrdersPage() {
               <div className="h-10 w-10 flex items-center justify-center rounded-full bg-blue-600 ml-2">
                 <ShoppingBag className="h-5 w-5" />
               </div>
-            </div>
+            </div>}
           </div>
         </div>
       </div>
 
       <main className="si-workspace-body">
+        <div className="mb-6 flex flex-wrap gap-2" aria-label="Shop order type">
+          <button type="button" onClick={() => setOrderView('retail')} aria-pressed={orderView === 'retail'} className={`rounded-xl px-5 py-3 text-sm font-bold ${orderView === 'retail' ? 'bg-indigo-700 text-white' : 'border border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'}`}>Store purchases</button>
+          <button type="button" onClick={() => setOrderView('wholesale')} aria-pressed={orderView === 'wholesale'} className={`rounded-xl px-5 py-3 text-sm font-bold ${orderView === 'wholesale' ? 'bg-indigo-700 text-white' : 'border border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'}`}>Shop wholesale requests</button>
+        </div>
+        {orderView === 'wholesale' ? <WholesaleRequests /> : <>
         {/* Navigation Tabs */}
         <div className="mb-10 flex items-center gap-2 overflow-x-auto no-scrollbar rounded-2xl bg-white p-2 shadow-lg shadow-slate-200/40 border border-slate-200 dark:bg-slate-900 dark:border-slate-800 dark:shadow-none">
           {[
@@ -307,6 +315,7 @@ export default function MyOrdersPage() {
             </div>
           )}
         </div>
+        </>}
       </main>
     </div>
   );
