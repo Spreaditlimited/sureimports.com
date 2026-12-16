@@ -9,6 +9,7 @@ import { phoneEditorialCopy } from './phone-editorial';
 import { isIphone14ProMax } from './iphone-14-pro-max';
 import { isPixel9Pro, pixel9ProDuplicate256Id } from './pixel-9-pro';
 import { isGalaxyS22Ultra } from './galaxy-s22-ultra';
+import { priorityTwoGuideForName } from './priority-two-guides';
 import phoneCopyBaseline from './phone-copy-baseline.json';
 import {
   unavailablePhoneIds,
@@ -70,6 +71,10 @@ export const getShopProduct = cache(
           )) ||
         (isGalaxyS22Ultra(product.productName) &&
           /The Galaxy S22 Ultra combines a 6.8-inch display|<p>Refurbished Samsung Galaxy S22 Ultra/i.test(
+            product.productDescription || '',
+          )) ||
+        (priorityTwoGuideForName(product.productName) &&
+          /The iPhone 16 adds Camera Control|The iPhone 15 brings USB-C|The iPhone 14 Pro introduces Dynamic Island|The Pixel 8 Pro brings a 6.7-inch|The Pixel 8 is a compact|Unleash|<p>Refurbished (?:iPhone|Google Pixel)/i.test(
             product.productDescription || '',
           ))
           ? phoneEditorialCopy(product)

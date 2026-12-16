@@ -10,6 +10,10 @@ type PhoneInput = {
 import { iphone14ProMaxVariantGuides } from './iphone-14-pro-max.ts';
 import { pixel9ProVariantGuides } from './pixel-9-pro.ts';
 import { galaxyS22UltraGuide } from './galaxy-s22-ultra.ts';
+import {
+  priorityTwoGuideForName,
+  priorityTwoStorage,
+} from './priority-two-guides.ts';
 
 type Profile = {
   overview: string;
@@ -432,7 +436,8 @@ export function phoneEditorialCopy(product: PhoneInput) {
         ? pixel9ProVariantGuides[storage]?.overview
         : model === 'Samsung Galaxy S22 Ultra'
           ? galaxyS22UltraGuide.overview
-          : null;
+          : priorityTwoGuideForName(name)?.variants[priorityTwoStorage(name)]
+              ?.overview;
   const description =
     modelOverview ||
     [

@@ -10,6 +10,10 @@ import {
   pixel9ProVariantGuides,
 } from './pixel-9-pro';
 import { galaxyS22UltraGuide, isGalaxyS22Ultra } from './galaxy-s22-ultra';
+import {
+  priorityTwoGuideForName,
+  priorityTwoStorage,
+} from './priority-two-guides';
 
 export const SHOP_ORIGIN = 'https://www.sureimports.com';
 export const SHOP_PAGE_SIZE = 24;
@@ -108,6 +112,12 @@ export function productDescription(product: ShopProduct) {
     if (guide) return guide.meta;
   }
   if (isGalaxyS22Ultra(product.productName)) return galaxyS22UltraGuide.meta;
+  const priorityGuide = priorityTwoGuideForName(product.productName);
+  if (priorityGuide) {
+    const variant =
+      priorityGuide.variants[priorityTwoStorage(product.productName)];
+    if (variant) return variant.meta;
+  }
   return cleanProductCopy(
     product.productDescription ||
       `Compare specifications, condition and pricing for ${product.productName || 'this product'} from Sure Imports. Review order quantity, shipping and warranty details before buying.`,

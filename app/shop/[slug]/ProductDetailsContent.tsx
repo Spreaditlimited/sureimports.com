@@ -53,6 +53,11 @@ import {
   galaxyS22UltraPath,
   isGalaxyS22Ultra,
 } from '@/lib/shop/galaxy-s22-ultra';
+import {
+  priorityTwoGuideForName,
+  priorityTwoPath,
+  priorityTwoStorage,
+} from '@/lib/shop/priority-two-guides';
 
 export default function ProductDetailsContent({
   product,
@@ -124,28 +129,37 @@ export default function ProductDetailsContent({
   const is14ProMax = isIphone14ProMax(product.productName);
   const is9Pro = isPixel9Pro(product.productName);
   const isS22Ultra = isGalaxyS22Ultra(product.productName);
+  const priorityGuide = priorityTwoGuideForName(product.productName);
   const modelStorage = is14ProMax
     ? iphone14ProMaxStorage(product.productName)
     : is9Pro
       ? pixel9ProStorage(product.productName)
-      : 256;
+      : isS22Ultra
+        ? 256
+        : priorityTwoStorage(product.productName);
   const variantGuide = is14ProMax
     ? iphone14ProMaxVariantGuides[modelStorage]
     : is9Pro
       ? pixel9ProVariantGuides[modelStorage]
       : isS22Ultra
         ? galaxyS22UltraGuide
-        : undefined;
+        : priorityGuide?.variants[modelStorage];
   const modelGuidePath = is14ProMax
     ? iphone14ProMaxPath
     : is9Pro
       ? pixel9ProPath
-      : galaxyS22UltraPath;
+      : isS22Ultra
+        ? galaxyS22UltraPath
+        : priorityGuide
+          ? priorityTwoPath(priorityGuide.slug)
+          : '/shop/phone-prices';
   const modelName = is14ProMax
     ? 'iPhone 14 Pro Max'
     : is9Pro
       ? 'Google Pixel 9 Pro'
-      : 'Samsung Galaxy S22 Ultra';
+      : isS22Ultra
+        ? 'Samsung Galaxy S22 Ultra'
+        : priorityGuide?.model || '';
 
   return (
     <>
@@ -277,7 +291,7 @@ export default function ProductDetailsContent({
                   <>
                     Sourced from China after you order. Prices and delivery are
                     for Nigeria only.{' '}
-                    {is14ProMax || is9Pro || isS22Ultra
+                    {is14ProMax || is9Pro || isS22Ultra || priorityGuide
                       ? 'Available to order, subject to supplier confirmation. Procurement time depends on supplier availability and dispatch to our China office; shipping timelines begin after procurement.'
                       : product.productStatus === 'available'
                         ? 'Available to order, subject to supplier confirmation. Estimated delivery to your address in Nigeria: 10–15 business days after payment.'

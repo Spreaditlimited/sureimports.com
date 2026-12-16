@@ -6,6 +6,10 @@ import { prisma } from '@/lib/prisma';
 import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
 import { pixel9ProPath } from '@/lib/shop/pixel-9-pro';
 import { galaxyS22UltraPath } from '@/lib/shop/galaxy-s22-ultra';
+import {
+  priorityTwoGuideForName,
+  priorityTwoPath,
+} from '@/lib/shop/priority-two-guides';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,28 +43,117 @@ const comparisons = [
     source:
       'https://www.apple.com/uk/iphone/compare/?modelList=iphone-14%2Ciphone-12%2Ciphone-13',
     sourceLabel: 'Apple model comparison',
+    decision: [
+      'At the same storage and a similar refurbished grade, the iPhone 14 is worth more only if its camera improvements matter to you. Ask for battery and display checks on both units. A lower price on a worn phone is not a useful saving.',
+    ],
   },
   {
-    title: 'Galaxy S22 Ultra vs Galaxy S23 Ultra',
+    title: 'iPhone 14 vs iPhone 15',
     intro:
-      'These are large Galaxy phones with a built-in S Pen and a 6.8-inch display. The S23 Ultra has a newer processor and a 200MP main camera; the S22 Ultra has a 108MP main camera. Check the actual unit and price before treating a specification difference as a better buy.',
-    models: [
-      'Samsung Galaxy S22 Ultra 256GB',
-      'Samsung Galaxy S23 Ultra 256GB',
-    ],
+      'The iPhone 15 adds USB-C, Dynamic Island and a 48MP main camera to the standard 6.1-inch format. Compare the current 128GB prices, then decide whether those changes are worth the gap for the way you charge, photograph and use your phone.',
+    models: ['iPhone 14 128GB', 'iPhone 15 128GB'],
     rows: [
-      ['Display', '6.8-inch Dynamic AMOLED 2X', '6.8-inch Dynamic AMOLED 2X'],
-      ['Main camera', '108MP', '200MP'],
-      ['Built-in S Pen', 'Yes', 'Yes'],
+      ['Display', '6.1-inch OLED', '6.1-inch OLED with Dynamic Island'],
+      ['Connector', 'Lightning', 'USB-C'],
+      ['Main camera', '12MP', '48MP'],
       [
         'Best reason to choose',
-        'Lower entry price for the Ultra format',
-        'Newer processing and main camera hardware',
+        'Lower price if these upgrades are not useful',
+        'USB-C and later camera hardware',
       ],
     ],
     source:
-      'https://www.samsung.com/au/mobile/buying-guide/samsung-s22-ultra-vs-s23-ultra/',
-    sourceLabel: 'Samsung model comparison',
+      'https://www.apple.com/uk/iphone/compare/?modelList=iphone-14,iphone-15',
+    sourceLabel: 'Apple model comparison',
+    decision: [
+      'USB-C is a real convenience if your laptop or other devices already use it. The 48MP main camera and Dynamic Island may also matter to you. If you mainly message, browse and take casual photos, compare the live price difference before assuming the newer phone is better value.',
+      'Check the same storage capacity and the actual battery, display and camera condition of both refurbished units. Also confirm regional SIM arrangements; a stock photo cannot establish the configuration of a China-sourced phone.',
+    ],
+  },
+  {
+    title: 'iPhone 15 vs iPhone 16',
+    intro:
+      'Both standard phones have a 6.1-inch OLED display, USB-C, Dynamic Island and a 48MP main camera. The iPhone 16 adds Camera Control, the Action button, an A18 chip and macro photography. Check whether those additions justify its current price step.',
+    models: ['iPhone 15 128GB', 'iPhone 16 128GB'],
+    rows: [
+      ['Display', '6.1-inch OLED', '6.1-inch OLED'],
+      ['Processor', 'A16 Bionic', 'A18'],
+      ['Camera controls', 'On-screen controls', 'Camera Control button'],
+      [
+        'Best reason to choose',
+        'Core features at a lower price',
+        'Newer controls and macro photography',
+      ],
+    ],
+    source:
+      'https://www.apple.com/uk/iphone/compare/?modelList=iphone-15,iphone-16',
+    sourceLabel: 'Apple model comparison',
+    decision: [
+      'If you shoot close-up photos or want a dedicated camera control, the 16 has a practical advantage. If you want USB-C and the 48MP main camera without paying for those newer controls, the 15 already supplies them.',
+      'Compare 128GB to 128GB first. Then check whether a 256GB iPhone 15 at a similar price would serve your storage needs better than a 128GB iPhone 16. Confirm battery health and condition of the exact available unit before deciding.',
+    ],
+  },
+  {
+    title: 'iPhone 14 Pro vs iPhone 15',
+    intro:
+      'An older Pro phone and a newer standard phone can cost similar amounts. The 14 Pro offers ProMotion and a dedicated telephoto camera; the 15 offers USB-C in a lighter standard-phone format. Compare what you will use rather than buying by year alone.',
+    models: ['iPhone 14 Pro 128GB', 'iPhone 15 128GB'],
+    rows: [
+      ['Display', '6.1-inch ProMotion, up to 120Hz', '6.1-inch OLED, 60Hz'],
+      ['Connector', 'Lightning', 'USB-C'],
+      ['Telephoto camera', 'Dedicated lens', 'No dedicated telephoto lens'],
+      [
+        'Best reason to choose',
+        'Pro display and optical zoom',
+        'USB-C and standard-phone weight',
+      ],
+    ],
+    source:
+      'https://www.apple.com/uk/iphone/compare/?modelList=iphone-14-pro,iphone-15',
+    sourceLabel: 'Apple model comparison',
+    decision: [
+      'Choose the 14 Pro if smoother scrolling and optical zoom matter more than a shared USB-C cable. Choose the 15 if those Pro features will be little used and you prefer USB-C. The 14 Pro 128GB also has a lower ProRes recording ceiling than its 256GB sibling, which matters only if you record ProRes.',
+      'Refurbished condition can outweigh model features. Compare battery health, display wear, camera function, repairs and regional SIM support on the exact supplier units, along with their current delivered prices.',
+    ],
+  },
+  {
+    title: 'Galaxy S22 Ultra vs Galaxy S23 Ultra vs Galaxy S24 Ultra',
+    intro:
+      'All three are large Galaxy phones with a built-in S Pen. The S22 Ultra has a 108MP main camera; the S23 and S24 Ultra use 200MP main cameras. The biggest zoom change is between the S23 Ultra’s 10x optical telephoto and the S24 Ultra’s 5x optical telephoto with a higher-resolution sensor. Compare current 256GB prices and the condition of the exact phones.',
+    models: [
+      'Samsung Galaxy S22 Ultra 256GB',
+      'Samsung Galaxy S23 Ultra 256GB',
+      'Samsung Galaxy S24 Ultra 256GB',
+    ],
+    rows: [
+      [
+        'Display',
+        '6.8-inch Dynamic AMOLED 2X',
+        '6.8-inch Dynamic AMOLED 2X',
+        '6.8-inch Dynamic AMOLED 2X',
+      ],
+      ['Main camera', '108MP', '200MP', '200MP'],
+      [
+        'Long telephoto',
+        '10x optical',
+        '10x optical',
+        '5x optical, 50MP sensor',
+      ],
+      ['Built-in S Pen', 'Yes', 'Yes', 'Yes'],
+      [
+        'Best reason to choose',
+        'Lower entry price for the Ultra format',
+        '200MP camera with 10x optical reach',
+        'Later model with 5x high-resolution telephoto',
+      ],
+    ],
+    source:
+      'https://www.samsung.com/ie/support/mobile-devices/comparison-between-the-galaxy-s24-and-s23-series/',
+    sourceLabel: 'Samsung S24 and S23 comparison',
+    decision: [
+      'The S22 Ultra can be better value when its S Pen and camera range meet your needs at the lower current price. The S23 Ultra raises the main-camera resolution and keeps a dedicated 10x optical lens. The S24 Ultra changes that long telephoto to a 50MP 5x lens; Samsung describes optical-quality results at 10x, which is not the same hardware as a 10x optical lens. Choose by the distances you actually photograph, not just the largest zoom number.',
+      'Compare the three 256GB listings at similar refurbished grades. Ask for the screen, S Pen, battery, cameras, regional SIM configuration and repairs to be checked on each supplier unit. A more recent model with a worn display or weak battery may be worse value than an older phone in better condition.',
+    ],
   },
   {
     title: 'Google Pixel 8 vs Pixel 8 Pro',
@@ -83,6 +176,10 @@ const comparisons = [
     ],
     source: 'https://support.google.com/pixelphone/answer/7158570?hl=en',
     sourceLabel: 'Google Pixel specifications',
+    decision: [
+      'The Pixel 8 is easier to carry and costs less in the current catalogue. The Pro adds a 6.7-inch screen, 12GB rather than 8GB RAM, and a dedicated 5x telephoto camera. If you rarely zoom or need a large viewing area, the standard phone may be enough.',
+      'Compare the same storage size and ask for battery, display, fingerprint and camera checks on the particular refurbished unit. The Pro’s telephoto specification is useful only if the offered lens functions properly. Confirm SIM, eSIM and carrier compatibility for Nigeria before payment.',
+    ],
   },
 ];
 
@@ -91,6 +188,12 @@ function money(value: number | null) {
     ? `₦${value.toLocaleString('en-NG')}`
     : 'Check current price';
 }
+
+const anchor = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/-$/, '');
 
 export default async function ComparePhonesPage() {
   const products = await prisma.store.findMany({
@@ -249,7 +352,8 @@ export default async function ComparePhonesPage() {
             {comparisons.map((comparison) => (
               <section
                 key={comparison.title}
-                className="overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+                id={anchor(comparison.title)}
+                className="scroll-mt-28 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
               >
                 <div className="p-6 sm:p-8">
                   <h2 className="text-2xl font-bold">{comparison.title}</h2>
@@ -258,7 +362,9 @@ export default async function ComparePhonesPage() {
                   </p>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[620px] border-collapse text-left text-sm">
+                  <table
+                    className={`w-full border-collapse text-left text-sm ${comparison.models.length === 3 ? 'min-w-[820px]' : 'min-w-[620px]'}`}
+                  >
                     <thead className="bg-[#48439B]/[0.06] dark:bg-[#48439B]/20">
                       <tr>
                         <th className="p-4">Compare</th>
@@ -270,14 +376,17 @@ export default async function ComparePhonesPage() {
                       </tr>
                     </thead>
                     <tbody>
-                      {comparison.rows.map(([label, first, second]) => (
+                      {comparison.rows.map(([label, ...values]) => (
                         <tr
                           key={label}
                           className="border-t border-slate-100 dark:border-slate-800"
                         >
                           <th className="p-4 font-semibold">{label}</th>
-                          <td className="p-4">{first}</td>
-                          <td className="p-4">{second}</td>
+                          {values.map((value, index) => (
+                            <td key={`${label}-${index}`} className="p-4">
+                              {value}
+                            </td>
+                          ))}
                         </tr>
                       ))}
                       <tr className="border-t border-slate-100 dark:border-slate-800">
@@ -293,6 +402,30 @@ export default async function ComparePhonesPage() {
                     </tbody>
                   </table>
                 </div>
+                <div className="space-y-3 border-t border-slate-100 px-6 py-5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  {comparison.decision.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                  {(() => {
+                    const first =
+                      findProduct(comparison.models[0])?.productPrice || 0;
+                    const second =
+                      findProduct(comparison.models[1])?.productPrice || 0;
+                    return comparison.models.length === 2 &&
+                      first > 0 &&
+                      second > 0 ? (
+                      <p className="font-semibold text-slate-900 dark:text-white">
+                        At the current listed comparison prices, the difference
+                        is{' '}
+                        {first === second
+                          ? '₦0'
+                          : money(Math.abs(second - first))}
+                        . Check both exact units before treating that gap as the
+                        cost of an upgrade.
+                      </p>
+                    ) : null;
+                  })()}
+                </div>
                 <div className="flex flex-wrap gap-3 border-t border-slate-100 p-6 dark:border-slate-800">
                   {comparison.models.map((model) => {
                     const item = findProduct(model);
@@ -303,6 +436,18 @@ export default async function ComparePhonesPage() {
                         className="rounded-full bg-[#48439B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#38337c]"
                       >
                         View {model}
+                      </Link>
+                    ) : null;
+                  })}
+                  {comparison.models.map((name) => {
+                    const guide = priorityTwoGuideForName(name);
+                    return guide ? (
+                      <Link
+                        key={`${name}-guide`}
+                        href={priorityTwoPath(guide.slug)}
+                        className="self-center text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                      >
+                        {guide.model} buying guide
                       </Link>
                     ) : null;
                   })}

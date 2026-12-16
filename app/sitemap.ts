@@ -11,6 +11,10 @@ import { shopCategories, shopProductUrl } from '@/lib/shop/discovery';
 import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
 import { pixel9ProDuplicate256Id, pixel9ProPath } from '@/lib/shop/pixel-9-pro';
 import { galaxyS22UltraPath } from '@/lib/shop/galaxy-s22-ultra';
+import {
+  priorityTwoPath,
+  priorityTwoSlugs,
+} from '@/lib/shop/priority-two-guides';
 import { unavailablePhoneIds } from '@/lib/shop/unavailable-phone-archive';
 import { wholesaleModels } from '@/lib/shop/wholesale/models';
 import {
@@ -325,6 +329,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily',
       priority: 0.85,
     },
+    ...priorityTwoSlugs.map((slug) => ({
+      url: `${baseUrl}${priorityTwoPath(slug)}`,
+      changeFrequency: 'daily' as const,
+      priority: 0.85,
+    })),
     {
       url: `${baseUrl}/shop/compare-phones`,
       changeFrequency: 'weekly',

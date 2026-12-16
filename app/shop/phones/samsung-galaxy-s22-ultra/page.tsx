@@ -245,7 +245,7 @@ export default async function GalaxyS22UltraPage() {
             </p>
             <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold text-[#48439B] dark:text-indigo-300">
               <Link
-                href="/shop/compare-phones"
+                href="/shop/compare-phones#galaxy-s22-ultra-vs-galaxy-s23-ultra-vs-galaxy-s24-ultra"
                 className="underline underline-offset-4"
               >
                 Compare S22 and S23 Ultra
