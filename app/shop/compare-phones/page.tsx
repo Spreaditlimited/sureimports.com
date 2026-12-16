@@ -6,6 +6,7 @@ import { prisma } from '@/lib/prisma';
 import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
 import { pixel9ProPath } from '@/lib/shop/pixel-9-pro';
 import { galaxyS22UltraPath } from '@/lib/shop/galaxy-s22-ultra';
+import { iphone13Path, isIphone13 } from '@/lib/shop/iphone-13';
 import {
   priorityTwoGuideForName,
   priorityTwoPath,
@@ -44,7 +45,8 @@ const comparisons = [
       'https://www.apple.com/uk/iphone/compare/?modelList=iphone-14%2Ciphone-12%2Ciphone-13',
     sourceLabel: 'Apple model comparison',
     decision: [
-      'At the same storage and a similar refurbished grade, the iPhone 14 is worth more only if its camera improvements matter to you. Ask for battery and display checks on both units. A lower price on a worn phone is not a useful saving.',
+      'The iPhone 13 and 14 share a 6.1-inch OLED size and an A15-series chip. The iPhone 14 adds the Photonic Engine, front-camera autofocus and Action mode for handheld video. Those are most useful if you take many selfies, photograph in difficult light or shoot moving scenes. If you mainly message, browse and take everyday photos, judge the 14’s current price premium against how often you would use these additions.',
+      'Compare like-for-like storage and a similar refurbished grade. A 256GB iPhone 13 is a different storage decision from a 128GB iPhone 14. Ask for battery-health, display, camera and Face ID checks on the exact offered units, and confirm SIM and eSIM arrangements for your Nigerian network. A lower price on a worn phone is not a useful saving.',
     ],
   },
   {
@@ -345,6 +347,12 @@ export default async function ComparePhonesPage() {
               >
                 Galaxy S22 Ultra buying guide
               </Link>
+              <Link
+                href={iphone13Path}
+                className="underline underline-offset-4"
+              >
+                iPhone 13 buying guide
+              </Link>
             </div>
           </section>
 
@@ -441,7 +449,15 @@ export default async function ComparePhonesPage() {
                   })}
                   {comparison.models.map((name) => {
                     const guide = priorityTwoGuideForName(name);
-                    return guide ? (
+                    return isIphone13(name) ? (
+                      <Link
+                        key={`${name}-guide`}
+                        href={iphone13Path}
+                        className="self-center text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                      >
+                        iPhone 13 buying guide
+                      </Link>
+                    ) : guide ? (
                       <Link
                         key={`${name}-guide`}
                         href={priorityTwoPath(guide.slug)}

@@ -58,6 +58,12 @@ import {
   priorityTwoPath,
   priorityTwoStorage,
 } from '@/lib/shop/priority-two-guides';
+import {
+  iphone13Path,
+  iphone13Storage,
+  iphone13VariantGuides,
+  isIphone13,
+} from '@/lib/shop/iphone-13';
 
 export default function ProductDetailsContent({
   product,
@@ -127,39 +133,48 @@ export default function ProductDetailsContent({
   const details = productCopyLines(product.productSpecification);
   const guidance = buyingGuidance(product.productCategory);
   const is14ProMax = isIphone14ProMax(product.productName);
+  const is13 = isIphone13(product.productName);
   const is9Pro = isPixel9Pro(product.productName);
   const isS22Ultra = isGalaxyS22Ultra(product.productName);
   const priorityGuide = priorityTwoGuideForName(product.productName);
-  const modelStorage = is14ProMax
-    ? iphone14ProMaxStorage(product.productName)
-    : is9Pro
-      ? pixel9ProStorage(product.productName)
-      : isS22Ultra
-        ? 256
-        : priorityTwoStorage(product.productName);
-  const variantGuide = is14ProMax
-    ? iphone14ProMaxVariantGuides[modelStorage]
-    : is9Pro
-      ? pixel9ProVariantGuides[modelStorage]
-      : isS22Ultra
-        ? galaxyS22UltraGuide
-        : priorityGuide?.variants[modelStorage];
-  const modelGuidePath = is14ProMax
-    ? iphone14ProMaxPath
-    : is9Pro
-      ? pixel9ProPath
-      : isS22Ultra
-        ? galaxyS22UltraPath
-        : priorityGuide
-          ? priorityTwoPath(priorityGuide.slug)
-          : '/shop/phone-prices';
-  const modelName = is14ProMax
-    ? 'iPhone 14 Pro Max'
-    : is9Pro
-      ? 'Google Pixel 9 Pro'
-      : isS22Ultra
-        ? 'Samsung Galaxy S22 Ultra'
-        : priorityGuide?.model || '';
+  const modelStorage = is13
+    ? iphone13Storage(product.productName)
+    : is14ProMax
+      ? iphone14ProMaxStorage(product.productName)
+      : is9Pro
+        ? pixel9ProStorage(product.productName)
+        : isS22Ultra
+          ? 256
+          : priorityTwoStorage(product.productName);
+  const variantGuide = is13
+    ? iphone13VariantGuides[modelStorage]
+    : is14ProMax
+      ? iphone14ProMaxVariantGuides[modelStorage]
+      : is9Pro
+        ? pixel9ProVariantGuides[modelStorage]
+        : isS22Ultra
+          ? galaxyS22UltraGuide
+          : priorityGuide?.variants[modelStorage];
+  const modelGuidePath = is13
+    ? iphone13Path
+    : is14ProMax
+      ? iphone14ProMaxPath
+      : is9Pro
+        ? pixel9ProPath
+        : isS22Ultra
+          ? galaxyS22UltraPath
+          : priorityGuide
+            ? priorityTwoPath(priorityGuide.slug)
+            : '/shop/phone-prices';
+  const modelName = is13
+    ? 'iPhone 13'
+    : is14ProMax
+      ? 'iPhone 14 Pro Max'
+      : is9Pro
+        ? 'Google Pixel 9 Pro'
+        : isS22Ultra
+          ? 'Samsung Galaxy S22 Ultra'
+          : priorityGuide?.model || '';
 
   return (
     <>
@@ -291,7 +306,7 @@ export default function ProductDetailsContent({
                   <>
                     Sourced from China after you order. Prices and delivery are
                     for Nigeria only.{' '}
-                    {is14ProMax || is9Pro || isS22Ultra || priorityGuide
+                    {is13 || is14ProMax || is9Pro || isS22Ultra || priorityGuide
                       ? 'Available to order, subject to supplier confirmation. Procurement time depends on supplier availability and dispatch to our China office; shipping timelines begin after procurement.'
                       : product.productStatus === 'available'
                         ? 'Available to order, subject to supplier confirmation. Estimated delivery to your address in Nigeria: 10–15 business days after payment.'

@@ -10,6 +10,7 @@ type PhoneInput = {
 import { iphone14ProMaxVariantGuides } from './iphone-14-pro-max.ts';
 import { pixel9ProVariantGuides } from './pixel-9-pro.ts';
 import { galaxyS22UltraGuide } from './galaxy-s22-ultra.ts';
+import { iphone13VariantGuides } from './iphone-13.ts';
 import {
   priorityTwoGuideForName,
   priorityTwoStorage,
@@ -430,14 +431,16 @@ export function phoneEditorialCopy(product: PhoneInput) {
       : `This listing specifies ${sim}; we will verify the supplier variant before fulfilment.`
     : 'We will confirm the SIM arrangement and Nigerian network compatibility of the supplier variant before fulfilment.';
   const modelOverview =
-    model === 'iPhone 14 Pro Max'
-      ? iphone14ProMaxVariantGuides[storage]?.overview
-      : model === 'Google Pixel 9 Pro'
-        ? pixel9ProVariantGuides[storage]?.overview
-        : model === 'Samsung Galaxy S22 Ultra'
-          ? galaxyS22UltraGuide.overview
-          : priorityTwoGuideForName(name)?.variants[priorityTwoStorage(name)]
-              ?.overview;
+    model === 'iPhone 13'
+      ? iphone13VariantGuides[storage]?.overview
+      : model === 'iPhone 14 Pro Max'
+        ? iphone14ProMaxVariantGuides[storage]?.overview
+        : model === 'Google Pixel 9 Pro'
+          ? pixel9ProVariantGuides[storage]?.overview
+          : model === 'Samsung Galaxy S22 Ultra'
+            ? galaxyS22UltraGuide.overview
+            : priorityTwoGuideForName(name)?.variants[priorityTwoStorage(name)]
+                ?.overview;
   const description =
     modelOverview ||
     [

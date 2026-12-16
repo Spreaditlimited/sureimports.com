@@ -11,6 +11,11 @@ import {
 } from './pixel-9-pro';
 import { galaxyS22UltraGuide, isGalaxyS22Ultra } from './galaxy-s22-ultra';
 import {
+  iphone13Storage,
+  iphone13VariantGuides,
+  isIphone13,
+} from './iphone-13';
+import {
   priorityTwoGuideForName,
   priorityTwoStorage,
 } from './priority-two-guides';
@@ -102,6 +107,10 @@ export type ShopCardProduct = Pick<
 export const shopProductUrl = (id: string) =>
   `${SHOP_ORIGIN}/shop/${encodeURIComponent(id)}`;
 export function productDescription(product: ShopProduct) {
+  if (isIphone13(product.productName)) {
+    const guide = iphone13VariantGuides[iphone13Storage(product.productName)];
+    if (guide) return guide.meta;
+  }
   if (isIphone14ProMax(product.productName)) {
     const guide =
       iphone14ProMaxVariantGuides[iphone14ProMaxStorage(product.productName)];

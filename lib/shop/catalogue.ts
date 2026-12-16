@@ -9,6 +9,7 @@ import { phoneEditorialCopy } from './phone-editorial';
 import { isIphone14ProMax } from './iphone-14-pro-max';
 import { isPixel9Pro, pixel9ProDuplicate256Id } from './pixel-9-pro';
 import { isGalaxyS22Ultra } from './galaxy-s22-ultra';
+import { isIphone13 } from './iphone-13';
 import { priorityTwoGuideForName } from './priority-two-guides';
 import phoneCopyBaseline from './phone-copy-baseline.json';
 import {
@@ -71,6 +72,10 @@ export const getShopProduct = cache(
           )) ||
         (isGalaxyS22Ultra(product.productName) &&
           /The Galaxy S22 Ultra combines a 6.8-inch display|<p>Refurbished Samsung Galaxy S22 Ultra/i.test(
+            product.productDescription || '',
+          )) ||
+        (isIphone13(product.productName) &&
+          /The iPhone 13 is a 6.1-inch iPhone|One-year Sure Imports limited warranty from delivery|<p>Refurbished iPhone 13/i.test(
             product.productDescription || '',
           )) ||
         (priorityTwoGuideForName(product.productName) &&

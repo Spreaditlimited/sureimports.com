@@ -11,6 +11,7 @@ import { shopCategories, shopProductUrl } from '@/lib/shop/discovery';
 import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
 import { pixel9ProDuplicate256Id, pixel9ProPath } from '@/lib/shop/pixel-9-pro';
 import { galaxyS22UltraPath } from '@/lib/shop/galaxy-s22-ultra';
+import { iphone13Path } from '@/lib/shop/iphone-13';
 import {
   priorityTwoPath,
   priorityTwoSlugs,
@@ -326,6 +327,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}${galaxyS22UltraPath}`,
+      changeFrequency: 'daily',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}${iphone13Path}`,
       changeFrequency: 'daily',
       priority: 0.85,
     },

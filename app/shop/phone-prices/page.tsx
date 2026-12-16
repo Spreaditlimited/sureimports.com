@@ -9,6 +9,7 @@ import { productConditionLabel, shopProductUrl } from '@/lib/shop/discovery';
 import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
 import { pixel9ProDuplicate256Id, pixel9ProPath } from '@/lib/shop/pixel-9-pro';
 import { galaxyS22UltraPath } from '@/lib/shop/galaxy-s22-ultra';
+import { iphone13Path } from '@/lib/shop/iphone-13';
 import {
   priorityTwoGuides,
   priorityTwoPath,
@@ -186,6 +187,14 @@ export default async function PhonePricesPage() {
                         className="mt-4 inline-block text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
                       >
                         Read the iPhone 14 Pro Max buying guide
+                      </Link>
+                    )}
+                    {section.model === 'iPhone 13' && (
+                      <Link
+                        href={iphone13Path}
+                        className="mt-4 inline-block text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                      >
+                        Read the iPhone 13 buying guide
                       </Link>
                     )}
                     {section.model === 'Google Pixel 9 Pro' && (
