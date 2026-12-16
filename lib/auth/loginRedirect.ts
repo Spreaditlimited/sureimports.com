@@ -17,6 +17,7 @@ export const SUPPLIER_VERIFICATION_DRAFT_VERSION = 1;
 export const SUPPLIER_VERIFICATION_RESUME_PATH =
   '/checkout/resume-supplier-verification';
 export const SUPPLIER_INTELLIGENCE_PATH = '/supplier-intelligence';
+export const WHOLESALE_CARTON_RESUME_PATH = '/shop/wholesale/build-carton?resumeCarton=1';
 
 export function getSupplierReportResumePath(reportSlug: string) {
   return `${SUPPLIER_INTELLIGENCE_PATH}/reports/${encodeURIComponent(reportSlug)}?resumeCheckout=1`;
@@ -47,6 +48,9 @@ export function getSafeLoginRedirect(redirectCandidate: string | null): string {
     const isShopCheckoutResume =
       url.pathname === '/shop/checkout' &&
       url.searchParams.get('resumeCheckout') === '1';
+    const isWholesaleCartonResume =
+      url.pathname === '/shop/wholesale/build-carton' &&
+      url.searchParams.get('resumeCarton') === '1';
     const isProcurementCheckoutResume =
       url.pathname === PROCUREMENT_RESUME_CHECKOUT_PATH;
     const isCorporateSourcingResume =
@@ -69,6 +73,7 @@ export function getSafeLoginRedirect(redirectCandidate: string | null): string {
       isVehicleModel ||
       url.pathname === VEHICLE_RESUME_PATH ||
       isShopCheckoutResume ||
+      isWholesaleCartonResume ||
       isProcurementCheckoutResume ||
       isCorporateSourcingResume ||
       isShippingCheckoutResume ||

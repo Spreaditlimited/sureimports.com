@@ -1,12 +1,15 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Plus, Trash2 } from 'lucide-react';
 import { useAuth } from '@/app/context/AuthContext';
+import { WHOLESALE_CARTON_RESUME_PATH } from '@/lib/auth/loginRedirect';
 import type { WholesaleOffer } from '@/lib/shop/wholesale/catalogue';
 import { CARTON_SIZE, summarizeCarton } from '@/lib/shop/wholesale/carton';
+import { clearWholesaleCartonDraft, readWholesaleCartonDraft, saveWholesaleCartonDraft } from '@/lib/shop/wholesale/cartonDraft';
 
 type Row = { id: number; offerId: string; color: string; quantity: number };
 const naira = (amount: number) => new Intl.NumberFormat('en-NG', {
@@ -21,17 +24,59 @@ export default function CartonBuilder({ offers, initialOfferId }: {
   const [rows, setRows] = useState<Row[]>(initialOfferId ? [{ id: 1, offerId: initialOfferId, color: '', quantity: 1 }] : []);
   const nextId = useRef(initialOfferId ? 2 : 1);
   const byId = useMemo(() => new Map(offers.map(offer => [offer.offerId, offer])), [offers]);
-  const { user } = useAuth();
+  const { user, checkAuth } = useAuth();
+  const router = useRouter();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [whatsappNumber, setWhatsappNumber] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [resumeNotice, setResumeNotice] = useState(false);
+  const [signInRequired, setSignInRequired] = useState(false);
   const [submitted, setSubmitted] = useState<{ requestNumber: string; accountSetupRequired: boolean; emailWarnings?: string[] } | null>(null);
   const requestKey = useRef<string | null>(null);
   const summary = summarizeCarton(rows, offers);
   const remaining = CARTON_SIZE - summary.quantity;
   const canSend = summary.valid && summary.quantity === CARTON_SIZE;
+  const accountMismatch = Boolean(user && email && user.userEmail.toLowerCase() !== email.toLowerCase());
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('resumeCarton') !== '1') return;
+    const draft = readWholesaleCartonDraft();
+    if (!draft) {
+      setSubmitError('Your saved carton has expired. Please rebuild it to continue.');
+      return;
+    }
+    const restored = draft.rows.map((row, index) => ({ ...row, id: index + 1 }));
+    const restoredSummary = summarizeCarton(restored, offers);
+    if (!restoredSummary.valid || restoredSummary.quantity !== CARTON_SIZE) {
+      clearWholesaleCartonDraft();
+      setSubmitError('Some phone options have changed. Please rebuild your carton.');
+      return;
+    }
+    setRows(restored);
+    nextId.current = restored.length + 1;
+    setName(draft.name);
+    setEmail(draft.email);
+    setWhatsappNumber(draft.whatsappNumber);
+    requestKey.current = draft.requestKey;
+    setResumeNotice(true);
+  }, [offers]);
+
+  useEffect(() => {
+    if (!signInRequired) return;
+    const refreshAccount = () => {
+      void checkAuth().then(valid => {
+        if (valid) {
+          setSignInRequired(false);
+          setSubmitError('');
+          setResumeNotice(true);
+        }
+      });
+    };
+    window.addEventListener('focus', refreshAccount);
+    return () => window.removeEventListener('focus', refreshAccount);
+  }, [signInRequired, checkAuth]);
 
   function updateRow(id: number, change: Partial<Row>) {
     setRows(current => current.map(row => row.id !== id ? row : {
@@ -48,6 +93,10 @@ export default function CartonBuilder({ offers, initialOfferId }: {
   async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!canSend || submitting) return;
+    if (accountMismatch) {
+      setSubmitError(`This carton was started with ${email}. Sign in using that account to continue.`);
+      return;
+    }
     setSubmitting(true);
     setSubmitError('');
     try {
@@ -60,7 +109,19 @@ export default function CartonBuilder({ offers, initialOfferId }: {
           lines: rows.map(({ offerId, color, quantity }) => ({ offerId, color, quantity })) }),
       });
       const data = await response.json();
+      if (response.status === 409 && data.code === 'SIGN_IN_REQUIRED') {
+        const saved = saveWholesaleCartonDraft({ name, email: user?.userEmail || email,
+          whatsappNumber, requestKey: requestKey.current,
+          rows: rows.map(({ offerId, color, quantity }) => ({ offerId, color, quantity })) });
+        if (saved) {
+          router.push(`/auth/login?next=${encodeURIComponent(WHOLESALE_CARTON_RESUME_PATH)}`);
+          return;
+        }
+        setSignInRequired(true);
+        throw new Error('Your browser could not save this carton for sign-in. Open sign-in in another tab, then return here to send it.');
+      }
       if (!response.ok) throw new Error(data.message || 'Could not save your request.');
+      clearWholesaleCartonDraft();
       setSubmitted(data);
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : 'Could not save your request.');
@@ -112,12 +173,15 @@ export default function CartonBuilder({ offers, initialOfferId }: {
       {summary.needsQuote && <p className="mt-3 text-sm leading-6 text-[var(--si-muted)]">At least one selected offer needs a price or stock check, so the complete phone total is available by quote.</p>}
       <p className="mt-4 text-sm leading-6 text-[var(--si-muted)]">Delivery to your address is confirmed separately. The final payable amount follows our supplier stock check and itemised quote.</p>
       {submitted ? <div className="mt-6 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-100"><strong>Request {submitted.requestNumber} received.</strong><p className="mt-2">We will review your carton and email you when the quote is ready. No payment is due yet.</p>{submitted.accountSetupRequired && <p className="mt-2">Check your email for the link to set up your account.</p>}{submitted.emailWarnings?.length ? <p className="mt-2">One or more emails are delayed. Save this request number and contact Support if the account link does not arrive.</p> : null}</div> : <form onSubmit={submitRequest} className="mt-6 space-y-3">
+        {resumeNotice && <p role="status" className="rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-950 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-100">Your carton was restored. Review it, then send it for review.</p>}
         <label className="block text-sm font-semibold text-[var(--si-ink)]">Full name<input required minLength={2} maxLength={191} value={name} onChange={event => setName(event.target.value)} placeholder={user ? `${user.userFirstname || ''} ${user.userLastname || ''}`.trim() : ''} className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-4 py-3 text-[var(--si-ink)]" /></label>
         {!user && <label className="block text-sm font-semibold text-[var(--si-ink)]">Email<input required type="email" value={email} onChange={event => setEmail(event.target.value)} className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-4 py-3 text-[var(--si-ink)]" /></label>}
         {user && <p className="text-xs text-[var(--si-muted)]">We will email {user.userEmail} about this request.</p>}
         <label className="block text-sm font-semibold text-[var(--si-ink)]">WhatsApp number<input required type="tel" minLength={10} maxLength={24} value={whatsappNumber} onChange={event => setWhatsappNumber(event.target.value)} placeholder="For stock and delivery follow-up" className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-4 py-3 text-[var(--si-ink)]" /></label>
+        {accountMismatch && <p role="alert" className="text-sm text-rose-700 dark:text-rose-300">This carton was started with {email}. You are signed in as {user?.userEmail}.</p>}
         {submitError && <p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{submitError}</p>}
-        <button type="submit" disabled={!canSend || submitting} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--si-primary)] px-5 py-3 text-sm font-bold text-[var(--si-on-primary)] transition hover:brightness-95 disabled:opacity-50">{submitting ? 'Saving request…' : canSend ? 'Send for review' : 'Complete 20 phones'}</button>
+        {signInRequired && <Link href="/auth/login" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--si-accent)] underline">Open sign-in in another tab</Link>}
+        <button type="submit" disabled={!canSend || submitting || accountMismatch} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--si-primary)] px-5 py-3 text-sm font-bold text-[var(--si-on-primary)] transition hover:brightness-95 disabled:opacity-50">{submitting ? 'Saving request…' : canSend ? 'Send for review' : 'Complete 20 phones'}</button>
         <p className="text-xs leading-5 text-[var(--si-muted)]">Submitting this carton does not reserve stock or create a payment obligation.</p>
       </form>}
       <Link href="/shop/wholesale" className="mt-4 inline-block text-sm font-semibold text-[var(--si-accent)] underline underline-offset-4">Back to wholesale offers</Link>

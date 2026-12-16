@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
       phone: whatsappNumber, country: 'Nigeria', accountSetupKey: `wholesale:${id}`,
     });
     if (account.status === 'login_required')
-      return NextResponse.json({ message: 'An account already uses this email. Please sign in before submitting.' }, { status: 409 });
+      return NextResponse.json({ code: 'SIGN_IN_REQUIRED', message: 'Sign in to continue with this carton.' }, { status: 409 });
 
     await prisma.$transaction(async tx => {
       await tx.$executeRaw`
@@ -132,6 +132,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ id, requestNumber, accountSetupRequired: account.createdNewAccount,
       emailWarnings: failures.length ? failures : undefined }, { status: 201 });
   } catch (error) {
+    if (error instanceof ShopError) return NextResponse.json({ message: error.message }, { status: error.status });
     if (error instanceof z.ZodError) return NextResponse.json({ message: 'Check your contact details, models, colours and quantities.' }, { status: 400 });
     console.error('Wholesale request creation failed', error);
     return NextResponse.json({ message: 'Could not save your request. Please try again.' }, { status: 503 });

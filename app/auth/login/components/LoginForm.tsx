@@ -5,6 +5,8 @@ import {
   readShopCheckoutDraft,
   SHOP_CHECKOUT_RESUME,
 } from '@/lib/shop/checkoutDraft';
+import { readWholesaleCartonDraft } from '@/lib/shop/wholesale/cartonDraft';
+import { WHOLESALE_CARTON_RESUME_PATH } from '@/lib/auth/loginRedirect';
 
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -22,8 +24,11 @@ export default function LoginForm() {
   const executeRecaptcha = useRecaptchaV3();
   const nextParam = searchParams.get('next');
   useEffect(() => {
-    if (nextParam !== SHOP_CHECKOUT_RESUME) return;
-    const draft = readShopCheckoutDraft();
+    const draft = nextParam === SHOP_CHECKOUT_RESUME
+      ? readShopCheckoutDraft()
+      : nextParam === WHOLESALE_CARTON_RESUME_PATH
+        ? readWholesaleCartonDraft()
+        : null;
     if (draft) setEmail((current) => current || draft.email);
   }, [nextParam]);
   const signUpHref = nextParam
