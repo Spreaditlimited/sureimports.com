@@ -36,6 +36,12 @@ import {
   productCopyLines,
 } from '@/lib/shop/product-copy';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import {
+  iphone14ProMaxPath,
+  iphone14ProMaxStorage,
+  iphone14ProMaxVariantGuides,
+  isIphone14ProMax,
+} from '@/lib/shop/iphone-14-pro-max';
 
 export default function ProductDetailsContent({
   product,
@@ -104,6 +110,9 @@ export default function ProductDetailsContent({
   }
   const details = productCopyLines(product.productSpecification);
   const guidance = buyingGuidance(product.productCategory);
+  const is14ProMax = isIphone14ProMax(product.productName);
+  const modelStorage = iphone14ProMaxStorage(product.productName);
+  const variantGuide = iphone14ProMaxVariantGuides[modelStorage];
 
   return (
     <>
@@ -235,9 +244,11 @@ export default function ProductDetailsContent({
                   <>
                     Sourced from China after you order. Prices and delivery are
                     for Nigeria only.{' '}
-                    {product.productStatus === 'available'
-                      ? 'Available to order, subject to supplier confirmation. Estimated delivery to your address in Nigeria: 10–15 business days after payment.'
-                      : 'Confirm availability before ordering.'}{' '}
+                    {is14ProMax
+                      ? 'Available to order, subject to supplier confirmation. Procurement time depends on supplier availability and dispatch to our China office; shipping timelines begin after procurement.'
+                      : product.productStatus === 'available'
+                        ? 'Available to order, subject to supplier confirmation. Estimated delivery to your address in Nigeria: 10–15 business days after payment.'
+                        : 'Confirm availability before ordering.'}{' '}
                     Nigeria doorstep delivery is included in the displayed
                     price.
                   </>
@@ -431,6 +442,30 @@ export default function ProductDetailsContent({
                       ))}
                     </div>
                   </div>
+                )}
+                {is14ProMax && variantGuide && (
+                  <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+                    <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                      Who should choose the {modelStorage}GB iPhone 14 Pro Max?
+                    </h2>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                      {variantGuide.decision}
+                    </p>
+                    <h3 className="mt-5 font-bold text-slate-900 dark:text-white">
+                      Check these details before ordering
+                    </h3>
+                    <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                      {variantGuide.checks.map((check) => (
+                        <li key={check}>{check}</li>
+                      ))}
+                    </ul>
+                    <Link
+                      href={iphone14ProMaxPath}
+                      className="mt-5 inline-block text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                    >
+                      Compare all iPhone 14 Pro Max prices and variants
+                    </Link>
+                  </section>
                 )}
                 <aside className="rounded-2xl border border-[#48439B]/15 bg-[#48439B]/[0.04] p-5 dark:bg-[#48439B]/10">
                   <h2 className="text-sm font-bold text-slate-900 dark:text-white">

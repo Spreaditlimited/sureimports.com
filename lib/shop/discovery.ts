@@ -1,4 +1,9 @@
 import { cleanProductCopy } from './product-copy';
+import {
+  iphone14ProMaxStorage,
+  iphone14ProMaxVariantGuides,
+  isIphone14ProMax,
+} from './iphone-14-pro-max';
 
 export const SHOP_ORIGIN = 'https://www.sureimports.com';
 export const SHOP_PAGE_SIZE = 24;
@@ -87,6 +92,11 @@ export type ShopCardProduct = Pick<
 export const shopProductUrl = (id: string) =>
   `${SHOP_ORIGIN}/shop/${encodeURIComponent(id)}`;
 export function productDescription(product: ShopProduct) {
+  if (isIphone14ProMax(product.productName)) {
+    const guide =
+      iphone14ProMaxVariantGuides[iphone14ProMaxStorage(product.productName)];
+    if (guide) return guide.meta;
+  }
   return cleanProductCopy(
     product.productDescription ||
       `Compare specifications, condition and pricing for ${product.productName || 'this product'} from Sure Imports. Review order quantity, shipping and warranty details before buying.`,

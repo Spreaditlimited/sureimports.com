@@ -6,6 +6,7 @@ import { prisma } from '@/lib/prisma';
 import { shopSearchPatterns } from './search';
 import { SHOP_PAGE_SIZE, type ShopProduct, type ShopQuery } from './discovery';
 import { phoneEditorialCopy } from './phone-editorial';
+import { isIphone14ProMax } from './iphone-14-pro-max';
 import phoneCopyBaseline from './phone-copy-baseline.json';
 import {
   unavailablePhoneIds,
@@ -56,7 +57,11 @@ export const getShopProduct = cache(
         .update(product.productDescription || '')
         .digest('hex');
       const editorial =
-        baseline && baseline === currentHash
+        (baseline && baseline === currentHash) ||
+        (isIphone14ProMax(product.productName) &&
+          /One-year Sure Imports limited warranty from delivery|The iPhone 14 Pro Max gives you the 14 Pro camera system/i.test(
+            product.productDescription || '',
+          ))
           ? phoneEditorialCopy(product)
           : null;
       return editorial

@@ -7,6 +7,7 @@ type PhoneInput = {
   productCondition: string | null;
   productStatus: string | null;
 };
+import { iphone14ProMaxVariantGuides } from './iphone-14-pro-max.ts';
 
 type Profile = {
   overview: string;
@@ -422,10 +423,16 @@ export function phoneEditorialCopy(product: PhoneInput) {
       ? 'The SIM arrangement will be confirmed for the available unit.'
       : `This listing specifies ${sim}; we will verify the supplier variant before fulfilment.`
     : 'We will confirm the SIM arrangement and Nigerian network compatibility of the supplier variant before fulfilment.';
-  const description = [
-    profile.overview,
-    `${variant} ${storageAdvice[storage]} ${configuration} Sure Imports sources this phone from China on order. The displayed Naira price includes delivery to your address in Nigeria. A screen protector and phone case are included at no extra cost.`,
-  ].join('\n\n');
+  const modelOverview =
+    model === 'iPhone 14 Pro Max'
+      ? iphone14ProMaxVariantGuides[storage]?.overview
+      : null;
+  const description =
+    modelOverview ||
+    [
+      profile.overview,
+      `${variant} ${storageAdvice[storage]} ${configuration} Sure Imports sources this phone from China on order. The displayed Naira price includes delivery to your address in Nigeria. A screen protector and phone case are included at no extra cost.`,
+    ].join('\n\n');
   const features = [
     ...profile.features,
     `${storage}GB storage`,

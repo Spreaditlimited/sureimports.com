@@ -63,7 +63,7 @@ test('every active phone model family has substantive model-specific copy', () =
     assert.ok(copy.description.length > 500, model);
     assert.match(
       copy.description,
-      /sourc(es|ed) this phone from China on order/,
+      /sourc(?:es|ed) (?:this phone )?from China (?:on order|after ordering)/i,
     );
     assert.match(
       copy.features,
@@ -71,6 +71,16 @@ test('every active phone model family has substantive model-specific copy', () =
     );
     assert.doesNotMatch(copy.description, /<\/?[a-z][^>]*>/i);
   }
+});
+
+test('iPhone 14 Pro Max storage variants explain distinct buying decisions', () => {
+  const copies = [128, 256, 512].map((storage) =>
+    phoneEditorialCopy(product(`iPhone 14 Pro Max ${storage}GB — Refurbished`)),
+  );
+  assert.equal(new Set(copies.map((copy) => copy.description)).size, 3);
+  assert.match(copies[0].description, /1080p at 30 frames per second/);
+  assert.match(copies[1].description, /ProRes recording up to 4K/);
+  assert.match(copies[2].description, /large local libraries|4K footage/i);
 });
 
 test('the exact storage, colour, SIM and condition appear only when supported', () => {

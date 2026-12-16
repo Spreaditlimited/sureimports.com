@@ -6,6 +6,7 @@ import { JsonLdScript } from '@/components/seo/JsonLd';
 import { prisma } from '@/lib/prisma';
 import { phonePriceGroups } from '@/lib/shop/phone-price-groups';
 import { productConditionLabel, shopProductUrl } from '@/lib/shop/discovery';
+import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -169,6 +170,14 @@ export default async function PhonePricesPage() {
                     <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                       {section.note}
                     </p>
+                    {section.model === 'iPhone 14 Pro Max' && (
+                      <Link
+                        href={iphone14ProMaxPath}
+                        className="mt-4 inline-block text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                      >
+                        Read the iPhone 14 Pro Max buying guide
+                      </Link>
+                    )}
                   </div>
                   <div className="border-t border-slate-100 dark:border-slate-800">
                     {section.products.map((product) => (

@@ -8,6 +8,7 @@ import { isRedirectedBlogSlug } from '@/lib/blogRedirects';
 import { vehicleCatalogue } from '@/lib/vehicles/data';
 import { resolveMediaUrl } from '@/lib/cloudinary/url';
 import { shopCategories, shopProductUrl } from '@/lib/shop/discovery';
+import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
 import { unavailablePhoneIds } from '@/lib/shop/unavailable-phone-archive';
 import { wholesaleModels } from '@/lib/shop/wholesale/models';
 import {
@@ -293,6 +294,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     {
       url: `${baseUrl}/shop/phone-prices`,
+      changeFrequency: 'daily',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}${iphone14ProMaxPath}`,
       changeFrequency: 'daily',
       priority: 0.85,
     },
