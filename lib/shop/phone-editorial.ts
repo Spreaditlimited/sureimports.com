@@ -8,6 +8,7 @@ type PhoneInput = {
   productStatus: string | null;
 };
 import { iphone14ProMaxVariantGuides } from './iphone-14-pro-max.ts';
+import { pixel9ProVariantGuides } from './pixel-9-pro.ts';
 
 type Profile = {
   overview: string;
@@ -426,7 +427,9 @@ export function phoneEditorialCopy(product: PhoneInput) {
   const modelOverview =
     model === 'iPhone 14 Pro Max'
       ? iphone14ProMaxVariantGuides[storage]?.overview
-      : null;
+      : model === 'Google Pixel 9 Pro'
+        ? pixel9ProVariantGuides[storage]?.overview
+        : null;
   const description =
     modelOverview ||
     [

@@ -4,6 +4,11 @@ import {
   iphone14ProMaxVariantGuides,
   isIphone14ProMax,
 } from './iphone-14-pro-max';
+import {
+  isPixel9Pro,
+  pixel9ProStorage,
+  pixel9ProVariantGuides,
+} from './pixel-9-pro';
 
 export const SHOP_ORIGIN = 'https://www.sureimports.com';
 export const SHOP_PAGE_SIZE = 24;
@@ -95,6 +100,10 @@ export function productDescription(product: ShopProduct) {
   if (isIphone14ProMax(product.productName)) {
     const guide =
       iphone14ProMaxVariantGuides[iphone14ProMaxStorage(product.productName)];
+    if (guide) return guide.meta;
+  }
+  if (isPixel9Pro(product.productName)) {
+    const guide = pixel9ProVariantGuides[pixel9ProStorage(product.productName)];
     if (guide) return guide.meta;
   }
   return cleanProductCopy(

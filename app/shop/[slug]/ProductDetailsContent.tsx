@@ -42,6 +42,12 @@ import {
   iphone14ProMaxVariantGuides,
   isIphone14ProMax,
 } from '@/lib/shop/iphone-14-pro-max';
+import {
+  isPixel9Pro,
+  pixel9ProPath,
+  pixel9ProStorage,
+  pixel9ProVariantGuides,
+} from '@/lib/shop/pixel-9-pro';
 
 export default function ProductDetailsContent({
   product,
@@ -111,8 +117,17 @@ export default function ProductDetailsContent({
   const details = productCopyLines(product.productSpecification);
   const guidance = buyingGuidance(product.productCategory);
   const is14ProMax = isIphone14ProMax(product.productName);
-  const modelStorage = iphone14ProMaxStorage(product.productName);
-  const variantGuide = iphone14ProMaxVariantGuides[modelStorage];
+  const is9Pro = isPixel9Pro(product.productName);
+  const modelStorage = is14ProMax
+    ? iphone14ProMaxStorage(product.productName)
+    : pixel9ProStorage(product.productName);
+  const variantGuide = is14ProMax
+    ? iphone14ProMaxVariantGuides[modelStorage]
+    : is9Pro
+      ? pixel9ProVariantGuides[modelStorage]
+      : undefined;
+  const modelGuidePath = is14ProMax ? iphone14ProMaxPath : pixel9ProPath;
+  const modelName = is14ProMax ? 'iPhone 14 Pro Max' : 'Google Pixel 9 Pro';
 
   return (
     <>
@@ -244,7 +259,7 @@ export default function ProductDetailsContent({
                   <>
                     Sourced from China after you order. Prices and delivery are
                     for Nigeria only.{' '}
-                    {is14ProMax
+                    {is14ProMax || is9Pro
                       ? 'Available to order, subject to supplier confirmation. Procurement time depends on supplier availability and dispatch to our China office; shipping timelines begin after procurement.'
                       : product.productStatus === 'available'
                         ? 'Available to order, subject to supplier confirmation. Estimated delivery to your address in Nigeria: 10–15 business days after payment.'
@@ -443,10 +458,10 @@ export default function ProductDetailsContent({
                     </div>
                   </div>
                 )}
-                {is14ProMax && variantGuide && (
+                {variantGuide && (
                   <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
                     <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                      Who should choose the {modelStorage}GB iPhone 14 Pro Max?
+                      Who should choose the {modelStorage}GB {modelName}?
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                       {variantGuide.decision}
@@ -460,10 +475,10 @@ export default function ProductDetailsContent({
                       ))}
                     </ul>
                     <Link
-                      href={iphone14ProMaxPath}
+                      href={modelGuidePath}
                       className="mt-5 inline-block text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
                     >
-                      Compare all iPhone 14 Pro Max prices and variants
+                      Compare all {modelName} prices and variants
                     </Link>
                   </section>
                 )}

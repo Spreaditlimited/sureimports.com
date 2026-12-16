@@ -83,6 +83,18 @@ test('iPhone 14 Pro Max storage variants explain distinct buying decisions', () 
   assert.match(copies[2].description, /large local libraries|4K footage/i);
 });
 
+test('Pixel 9 Pro storage variants have distinct, useful buyer guidance', () => {
+  const small = phoneEditorialCopy(
+    product('Google Pixel 9 Pro 128GB — Refurbished'),
+  );
+  const large = phoneEditorialCopy(
+    product('Google Pixel 9 Pro 256GB — Refurbished'),
+  );
+  assert.notEqual(small.description, large.description);
+  assert.match(small.description, /Check the storage already used/);
+  assert.match(large.description, /extra capacity is a convenience/);
+});
+
 test('the exact storage, colour, SIM and condition appear only when supported', () => {
   const copy = phoneEditorialCopy(
     product('iPhone 18 Pro Max 512GB — Burgundy — Brand new', 'BRAND_NEW'),

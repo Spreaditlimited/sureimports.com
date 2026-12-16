@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { prisma } from '@/lib/prisma';
 import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
+import { pixel9ProPath } from '@/lib/shop/pixel-9-pro';
 
 export const dynamic = 'force-dynamic';
 
@@ -227,6 +228,12 @@ export default async function ComparePhonesPage() {
                 className="underline underline-offset-4"
               >
                 iPhone 14 Pro Max buying guide
+              </Link>
+              <Link
+                href={pixel9ProPath}
+                className="underline underline-offset-4"
+              >
+                Google Pixel 9 Pro buying guide
               </Link>
             </div>
           </section>

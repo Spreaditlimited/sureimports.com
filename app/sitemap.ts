@@ -9,6 +9,7 @@ import { vehicleCatalogue } from '@/lib/vehicles/data';
 import { resolveMediaUrl } from '@/lib/cloudinary/url';
 import { shopCategories, shopProductUrl } from '@/lib/shop/discovery';
 import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
+import { pixel9ProDuplicate256Id, pixel9ProPath } from '@/lib/shop/pixel-9-pro';
 import { unavailablePhoneIds } from '@/lib/shop/unavailable-phone-archive';
 import { wholesaleModels } from '@/lib/shop/wholesale/models';
 import {
@@ -269,6 +270,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   const products = await prisma.store.findMany({
     where: {
+      pidProduct: { not: pixel9ProDuplicate256Id },
       OR: [
         { productVisibility: true },
         { pidProduct: { in: unavailablePhoneIds }, productCategory: 'phone' },
@@ -284,14 +286,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
   const shopPages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/shop`, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${baseUrl}/shop/wholesale`, changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${baseUrl}/shop/wholesale/build-carton`, changeFrequency: 'weekly', priority: 0.75 },
-    ...Object.entries(wholesaleModels).filter(([slug])=>slug!=='poco-c95').map(([slug,model])=>({
-      url: `${baseUrl}/shop/wholesale/${slug}`,
-      changeFrequency: 'weekly' as const,
-      priority: 0.7,
-      ...(model.image?{images:[`${baseUrl}${model.image}`]}:{}),
-    })),
+    {
+      url: `${baseUrl}/shop/wholesale`,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/shop/wholesale/build-carton`,
+      changeFrequency: 'weekly',
+      priority: 0.75,
+    },
+    ...Object.entries(wholesaleModels)
+      .filter(([slug]) => slug !== 'poco-c95')
+      .map(([slug, model]) => ({
+        url: `${baseUrl}/shop/wholesale/${slug}`,
+        changeFrequency: 'weekly' as const,
+        priority: 0.7,
+        ...(model.image ? { images: [`${baseUrl}${model.image}`] } : {}),
+      })),
     {
       url: `${baseUrl}/shop/phone-prices`,
       changeFrequency: 'daily',
@@ -299,6 +311,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}${iphone14ProMaxPath}`,
+      changeFrequency: 'daily',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}${pixel9ProPath}`,
       changeFrequency: 'daily',
       priority: 0.85,
     },

@@ -7,6 +7,7 @@ import { prisma } from '@/lib/prisma';
 import { phonePriceGroups } from '@/lib/shop/phone-price-groups';
 import { productConditionLabel, shopProductUrl } from '@/lib/shop/discovery';
 import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
+import { pixel9ProDuplicate256Id, pixel9ProPath } from '@/lib/shop/pixel-9-pro';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default async function PhonePricesPage() {
       productVisibility: true,
       productCategory: 'phone',
       productPrice: { gt: 0 },
+      pidProduct: { not: pixel9ProDuplicate256Id },
     },
     select: {
       pidProduct: true,
@@ -176,6 +178,14 @@ export default async function PhonePricesPage() {
                         className="mt-4 inline-block text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
                       >
                         Read the iPhone 14 Pro Max buying guide
+                      </Link>
+                    )}
+                    {section.model === 'Google Pixel 9 Pro' && (
+                      <Link
+                        href={pixel9ProPath}
+                        className="mt-4 inline-block text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                      >
+                        Read the Google Pixel 9 Pro buying guide
                       </Link>
                     )}
                   </div>

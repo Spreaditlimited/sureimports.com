@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getShopProduct, getRelatedProducts } from '@/lib/shop/catalogue';
 import {
   productDescription,
@@ -12,11 +12,18 @@ import { resolveMediaUrl } from '@/lib/cloudinary/url';
 import { JsonLdScript } from '@/components/seo/JsonLd';
 import { generateBreadcrumbSchema } from '@/lib/seo/schema';
 import ProductDetailsContent from './ProductDetailsContent';
+import {
+  pixel9ProDuplicate256Id,
+  pixel9ProPrimary256Id,
+} from '@/lib/shop/pixel-9-pro';
 
 export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const product = await getShopProduct((await params).slug);
+  const slug = (await params).slug;
+  if (slug === pixel9ProDuplicate256Id)
+    permanentRedirect(`/shop/${pixel9ProPrimary256Id}`);
+  const product = await getShopProduct(slug);
   if (!product) notFound();
   const title = `${product.productName} in Nigeria`;
   const description = productDescription(product);
@@ -45,7 +52,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 export default async function ProductPage({ params }: Props) {
-  const product = await getShopProduct((await params).slug);
+  const slug = (await params).slug;
+  if (slug === pixel9ProDuplicate256Id)
+    permanentRedirect(`/shop/${pixel9ProPrimary256Id}`);
+  const product = await getShopProduct(slug);
   if (!product) notFound();
   const relatedProducts = await getRelatedProducts(product);
   const rawImage = resolveMediaUrl(product.productImage);
