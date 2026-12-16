@@ -23,7 +23,7 @@ test('mixing models and colours produces a total only at exactly 20 phones', () 
   assert.equal(summarizeCarton(selection.slice(0, 2), offers).totalNgn, null);
 });
 
-test('unpriced or unavailable offers cannot produce a complete public total', () => {
+test('unpriced or unavailable offers need review even when an indicative price exists', () => {
   for (const offerId of ['LT-05', 'LT-40']) {
     const result = summarizeCarton([
       { offerId: 'LT-25', color: 'Black', quantity: 19 },
@@ -32,7 +32,7 @@ test('unpriced or unavailable offers cannot produce a complete public total', ()
     assert.equal(result.quantity, 20);
     assert.equal(result.totalNgn, null);
     assert.equal(result.needsQuote, true);
-    assert.equal(result.knownSubtotalNgn, 6156000);
+    assert.equal(result.knownSubtotalNgn, offerId === 'LT-40' ? 6831000 : 6156000);
   }
 });
 

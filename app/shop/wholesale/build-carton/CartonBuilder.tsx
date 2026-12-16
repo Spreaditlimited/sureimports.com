@@ -40,7 +40,7 @@ export default function CartonBuilder({ offers, initialOfferId }: {
     'Hello Sure Imports. I have built a wholesale carton of 20 phones:',
     ...rows.map((row, index) => {
       const offer = byId.get(row.offerId)!;
-      return `${index + 1}. ${offer.model} ${offer.ramStorage} (${offer.offerId}) — ${row.quantity} × ${row.color || 'any available colour'}${offer.perPhoneNgn === null || offer.availability === 'UNAVAILABLE' ? ' — price/stock to confirm' : ` — ${naira(offer.perPhoneNgn * row.quantity)} indicative`}`;
+      return `${index + 1}. ${offer.model} ${offer.ramStorage} (${offer.offerId}) — ${row.quantity} × ${row.color || 'any available colour'}${offer.perPhoneNgn === null ? ' — price to confirm' : ` — ${naira(offer.perPhoneNgn * row.quantity)} indicative`}${offer.availability === 'UNAVAILABLE' ? ' — stock unavailable now' : ''}`;
     }),
     summary.totalNgn === null ? 'Phone total: please confirm the complete mixed-carton quote.' : `Indicative phone total: ${naira(summary.totalNgn)}.`,
     'Please confirm each model, colour and quantity with the supplier, then send the final itemised quote including delivery before payment.',
@@ -58,7 +58,7 @@ export default function CartonBuilder({ offers, initialOfferId }: {
 
       {rows.map((row, index) => {
         const offer = byId.get(row.offerId)!;
-        const priced = offer.perPhoneNgn !== null && offer.availability !== 'UNAVAILABLE';
+        const priced = offer.perPhoneNgn !== null;
         return <div key={row.id} className="rounded-[1.5rem] border border-[var(--si-border)] bg-[var(--si-surface)] p-5 sm:p-6">
           <div className="flex items-start gap-4">
             {offer.image && <div className="relative h-16 w-16 shrink-0 rounded-xl bg-[var(--si-inset)]"><Image src={offer.image} alt="" fill sizes="64px" className="object-contain p-1" /></div>}
@@ -66,7 +66,7 @@ export default function CartonBuilder({ offers, initialOfferId }: {
             <button type="button" onClick={() => setRows(current => current.filter(item => item.id !== row.id))} aria-label={`Remove ${offer.model} row ${index + 1}`} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--si-border)] text-[var(--si-muted)] hover:text-[var(--si-ink)]"><Trash2 size={17} aria-hidden="true" /></button>
           </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,.7fr)_110px]">
-            <label className="text-xs font-semibold text-[var(--si-muted)]">Model and memory<select value={row.offerId} onChange={event => updateRow(row.id, { offerId: event.target.value })} className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-3 py-3 text-sm text-[var(--si-ink)]">{offers.map(option => <option key={option.offerId} value={option.offerId}>{option.model} · {option.ramStorage} · {option.perPhoneNgn !== null && option.availability !== 'UNAVAILABLE' ? naira(option.perPhoneNgn) : 'Quote needed'}</option>)}</select></label>
+            <label className="text-xs font-semibold text-[var(--si-muted)]">Model and memory<select value={row.offerId} onChange={event => updateRow(row.id, { offerId: event.target.value })} className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-3 py-3 text-sm text-[var(--si-ink)]">{offers.map(option => <option key={option.offerId} value={option.offerId}>{option.model} · {option.ramStorage} · {option.perPhoneNgn !== null ? naira(option.perPhoneNgn) : 'Quote needed'}{option.availability === 'UNAVAILABLE' ? ' · unavailable now' : ''}</option>)}</select></label>
             <label className="text-xs font-semibold text-[var(--si-muted)]">Colour<select value={row.color} onChange={event => updateRow(row.id, { color: event.target.value })} className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-3 py-3 text-sm text-[var(--si-ink)]"><option value="">Any available colour</option>{offer.colors.map(color => <option key={color} value={color}>{color}</option>)}</select></label>
             <label className="text-xs font-semibold text-[var(--si-muted)]">Quantity<input type="number" min="1" max={CARTON_SIZE} step="1" inputMode="numeric" value={row.quantity} onChange={event => updateRow(row.id, { quantity: Number(event.target.value) })} className="mt-1.5 w-full rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-3 py-3 text-sm text-[var(--si-ink)]" /></label>
           </div>

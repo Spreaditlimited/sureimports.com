@@ -2,8 +2,7 @@ import 'server-only';
 import { prisma } from '@/lib/prisma';
 import offersSource from './offers.json';
 import { wholesaleModels } from './models';
-import { calculateWholesalePrice } from './pricing';
-import { assessRetailPrice, publicWholesalePrice } from './retail';
+import { calculateWholesalePrice, publicWholesalePrice } from './pricing';
 
 type SourceOffer = {
   offerId: string; model: string; modelSlug: string; ramStorage: string;
@@ -65,25 +64,15 @@ export async function getWholesalePricing(): Promise<WholesalePricing> {
 export async function getWholesaleCatalogue() {
   const pricing = await getWholesalePricing();
   const overrides = await prisma.$queryRaw<Array<{offerId:string;publishedSupplierUsdOverride:string|null;availability:string;leadTime:string|null}>>`SELECT offerId,publishedSupplierUsdOverride,availability,leadTime FROM wholesale_phone_offers`.catch(()=>[]);
-  const benchmarks = await prisma.$queryRaw<Array<{offerId:string;amountNgn:string;retailer:string;sourceUrl:string;checkedAt:Date;ramStorage:string}>>`SELECT offerId,amountNgn,retailer,sourceUrl,checkedAt,ramStorage FROM wholesale_phone_benchmarks`.catch(()=>[]);
   const byOverride = new Map(overrides.map(row=>[row.offerId,row]));
-  const byBenchmark = new Map(benchmarks.map(row=>[row.offerId,row]));
   const offers: WholesaleOffer[] = (offersSource as SourceOffer[]).map((offer) => {
     const model = wholesaleModels[offer.modelSlug];
     if (!model) throw new Error(`Unknown wholesale model ${offer.modelSlug}`);
     const override=byOverride.get(offer.offerId);
-    const benchmark=byBenchmark.get(offer.offerId);
-    const benchmarkFresh = benchmark && benchmark.ramStorage === offer.ramStorage &&
-      Date.now() - benchmark.checkedAt.getTime() <= 30 * 24 * 60 * 60 * 1000 &&
-      benchmark.checkedAt.getTime() <= Date.now();
     const supplierUsd=override?.publishedSupplierUsdOverride && Number(override.publishedSupplierUsdOverride)>0 ? String(override.publishedSupplierUsdOverride) : offer.supplierUsd;
     const availability=override?.availability==='AVAILABLE'||override?.availability==='UNAVAILABLE'?override.availability:'ENQUIRY';
     const amounts = cartonPriceNgn(supplierUsd, pricing);
-    const retail = assessRetailPrice(offer.offerId, amounts.perPhoneNgn,
-      offer.variantConfirmationRequired, benchmarkFresh ? { retailer: benchmark.retailer,
-        amountNgn: Number(benchmark.amountNgn), url: benchmark.sourceUrl,
-        checkedAt: benchmark.checkedAt.toISOString().slice(0,10) } : null);
-    const visiblePrice = publicWholesalePrice(amounts, retail, pricing.reviewed);
+    const visiblePrice = publicWholesalePrice(amounts, pricing.reviewed);
     return { offerId: offer.offerId, model: offer.model, modelSlug: offer.modelSlug,
       ramStorage: offer.ramStorage, colors: offer.colors, supplierNote: offer.supplierNote,
       variantConfirmationRequired: offer.variantConfirmationRequired,

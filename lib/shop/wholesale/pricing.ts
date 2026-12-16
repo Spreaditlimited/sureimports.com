@@ -11,6 +11,9 @@ export function calculateWholesalePrice(input:WholesalePriceInputs){
  if(each<=0||carton>BigInt(Number.MAX_SAFE_INTEGER))throw new Error('Wholesale price is outside the supported range');
  return {perPhoneNgn:Number(each)/100,cartonNgn:Number(carton)/100};
 }
+export function publicWholesalePrice(amounts:{perPhoneNgn:number;cartonNgn:number},reviewed:boolean){
+ return reviewed?amounts:{perPhoneNgn:null,cartonNgn:null};
+}
 export function calculateResellerMargin(perPhoneNgn:number,cartonNgn:number,resaleNgn:number){
  return {perPhoneNgn:resaleNgn-perPhoneNgn,perCartonNgn:resaleNgn*20-cartonNgn};
 }

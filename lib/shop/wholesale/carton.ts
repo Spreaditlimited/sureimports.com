@@ -29,11 +29,12 @@ export function summarizeCarton(selections: CartonSelection[], offers: CartonOff
       return { quantity: 0, knownSubtotalNgn: 0, totalNgn: null, needsQuote: true, valid: false };
     }
     quantity += selection.quantity;
-    if (offer.perPhoneNgn === null || offer.availability === 'UNAVAILABLE') {
+    if (offer.perPhoneNgn === null) {
       needsQuote = true;
     } else {
       knownSubtotalNgn += offer.perPhoneNgn * selection.quantity;
     }
+    if (offer.availability === 'UNAVAILABLE') needsQuote = true;
   }
 
   const valid = quantity <= CARTON_SIZE;
