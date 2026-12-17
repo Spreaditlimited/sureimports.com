@@ -74,7 +74,7 @@ export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
           </h1>
           <p className={styles.heroDescription}>
             Discover phones, laptops and watches for your next chapter. Sourced
-            from China, delivered to your door in Nigeria.
+            from China, delivered to your door in Nigeria with a warranty.
           </p>
           <div className={styles.heroActions}>
             <a
