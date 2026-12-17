@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import ServiceHero from '@/components/home/ServiceHero';
 import { JsonLdScript } from '@/components/seo/JsonLd';
 import { generateBreadcrumbSchema } from '@/lib/seo/schema';
 import { getWholesaleCatalogue } from '@/lib/shop/wholesale/catalogue';
 import WholesaleCatalogue from './WholesaleCatalogue';
-import ShopSectionNav from '../ShopSectionNav';
 import WholesaleBuyingGuide from './WholesaleBuyingGuide';
+import WholesaleNavigation from './WholesaleNavigation';
+import WholesaleStorefront from './WholesaleStorefront';
+import styles from './WholesaleStorefront.module.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -30,15 +31,22 @@ export const metadata: Metadata = {
     images: ['/images/sure-imports-social-card.png'],
   },
 };
-export default async function WholesalePage() {
+export default async function WholesalePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ brand?: string | string[] }>;
+}) {
+  const requestedBrand = (await searchParams).brand;
+  const initialBrand =
+    typeof requestedBrand === 'string' &&
+    ['Redmi', 'POCO', 'Xiaomi'].includes(requestedBrand)
+      ? requestedBrand
+      : 'all';
   const { offers } = await getWholesaleCatalogue();
   return (
     <>
       <Navbar />
-      <main
-        className="min-h-screen bg-[var(--si-canvas)]"
-        data-si-page-theme="service"
-      >
+      <main className={styles.page} data-si-page-theme="service">
         <JsonLdScript
           data={[
             {
@@ -66,65 +74,13 @@ export default async function WholesalePage() {
             ]),
           ]}
         />
-        <ServiceHero
-          eyebrow="For Nigerian phone resellers"
-          title="Wholesale phones from China, by the carton."
-          description="Build a 20-phone carton with different models and colours, subject to supplier availability. Compare individual offers, then ask us to confirm your mix and final quote before payment."
-          primary={{
-            href: '/shop/wholesale/build-carton',
-            label: 'Build a mixed carton',
-          }}
-          secondary={{ href: '#wholesale-offers', label: 'Explore phones' }}
-          summaryTitle="A clearer way to plan your next stock order."
-          steps={[
-            {
-              title: 'Compare offers',
-              description:
-                'Filter phones by model, memory and published carton price.',
-            },
-            {
-              title: 'Choose your mix',
-              description:
-                'Tell us the models, quantities and colours you want in your 20-phone carton.',
-            },
-            {
-              title: 'Confirm before payment',
-              description:
-                'We verify supplier stock and send the final itemised quote.',
-            },
-          ]}
+        <WholesaleNavigation />
+        <WholesaleStorefront offers={offers} />
+        <WholesaleCatalogue
+          key={initialBrand}
+          offers={offers}
+          initialBrand={initialBrand}
         />
-        <ShopSectionNav current="wholesale" />
-        <nav
-          aria-label="Wholesale buying guidance"
-          className="mx-auto flex max-w-[1440px] flex-wrap gap-x-6 gap-y-2 px-4 pt-6 text-sm font-semibold text-[var(--si-accent)] sm:px-6 lg:px-8"
-        >
-          <a
-            href="#mixed-phone-cartons"
-            className="inline-flex min-h-11 items-center underline underline-offset-4"
-          >
-            Mixing a carton
-          </a>
-          <a
-            href="#wholesale-phone-prices"
-            className="inline-flex min-h-11 items-center underline underline-offset-4"
-          >
-            Understanding prices
-          </a>
-          <a
-            href="#wholesale-order-process"
-            className="inline-flex min-h-11 items-center underline underline-offset-4"
-          >
-            Quotes and ordering
-          </a>
-          <a
-            href="#wholesale-delivery"
-            className="inline-flex min-h-11 items-center underline underline-offset-4"
-          >
-            Delivery
-          </a>
-        </nav>
-        <WholesaleCatalogue offers={offers} />
         <WholesaleBuyingGuide offers={offers} />
       </main>
       <Footer />

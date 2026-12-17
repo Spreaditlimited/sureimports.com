@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { unstable_cache } from 'next/cache';
-import VehicleCatalogueHero from './VehicleCatalogueHero';
-import VehicleHeroCarousel from './VehicleHeroCarousel';
+import VehicleStorefront from './VehicleStorefront';
+import styles from './VehicleStorefront.module.css';
+import { ChevronDown } from 'lucide-react';
 import type { PublicVehicle } from '@/lib/vehicles/data';
 import {
   vehicleCatalogue,
@@ -67,7 +68,7 @@ const publicCatalogueSnapshot = unstable_cache(
 
 type CatalogueData = { modelsPromise: Promise<PublicVehicle[]> };
 async function HeroModels({ modelsPromise }: CatalogueData) {
-  return <VehicleHeroCarousel models={await modelsPromise} />;
+  return <VehicleStorefront models={await modelsPromise} />;
 }
 async function CatalogueResults({ modelsPromise }: CatalogueData) {
   const models = await modelsPromise;
@@ -105,49 +106,62 @@ async function CatalogueResults({ modelsPromise }: CatalogueData) {
 export default function CarsPage() {
   const modelsPromise = publicCatalogueSnapshot();
   return (
-    <main className="vehicle-catalogue">
-      <VehicleCatalogueHero>
-        <Suspense
-          fallback={<div className="vehicle-hero-image" aria-hidden="true" />}
+    <main className="vehicle-catalogue vehicle-storefront-page">
+      <Suspense
+        fallback={
+          <div className={styles.loading} role="status">
+            Loading vehicles and current estimates…
+          </div>
+        }
+      >
+        <HeroModels modelsPromise={modelsPromise} />
+      </Suspense>
+      <details className={styles.buyingInformation}>
+        <summary>
+          <span>
+            Before you choose<strong>What the landed estimate includes</strong>
+          </span>
+          <ChevronDown size={19} aria-hidden="true" />
+        </summary>
+        <section
+          className="vehicle-intro"
+          aria-labelledby="vehicle-intro-title"
         >
-          <HeroModels modelsPromise={modelsPromise} />
-        </Suspense>
-      </VehicleCatalogueHero>
-      <section className="vehicle-intro" aria-labelledby="vehicle-intro-title">
-        <div>
-          <p className="vehicle-eyebrow">CHOOSE WITH THE FULL COST IN VIEW</p>
-          <h2 id="vehicle-intro-title">
-            Buying an electric car from China for Nigeria
-          </h2>
-        </div>
-        <div className="vehicle-intro-copy">
-          <p>
-            If you are comparing electric cars in Nigeria, start with the exact
-            model and configuration, then check the estimated landed price. The
-            Naira figures here combine the vehicle estimate with shipping and
-            clearing to Lagos, including estimated duties and taxes. They are
-            for Nigerian buyers only and can change with the supplier quote,
-            exchange rate and configuration.
-          </p>
-          <p>
-            These Chinese electric cars and commercial vehicles are sourced
-            after an order; they are not local showroom stock. Select a model
-            below to compare its battery, stated range and available variants.
-            Tell us the specification you need and we will confirm supplier
-            availability, final price and delivery terms in a quotation before
-            payment. Collection and onward delivery from Lagos, registration and
-            insurance need separate arrangements.
-          </p>
-          <p>
-            Planning how to import an electric car from China? Read the{' '}
-            <Link href="/cars#faqs">vehicle importing FAQs</Link> and our{' '}
-            <Link href="/blog/ev-home-charging-nigeria">
-              guide to charging an EV in Nigeria
-            </Link>{' '}
-            before choosing a model.
-          </p>
-        </div>
-      </section>
+          <div>
+            <p className="vehicle-eyebrow">CHOOSE WITH THE FULL COST IN VIEW</p>
+            <h2 id="vehicle-intro-title">
+              Buying an electric car from China for Nigeria
+            </h2>
+          </div>
+          <div className="vehicle-intro-copy">
+            <p>
+              If you are comparing electric cars in Nigeria, start with the
+              exact model and configuration, then check the estimated landed
+              price. The Naira figures here combine the vehicle estimate with
+              shipping and clearing to Lagos, including estimated duties and
+              taxes. They are for Nigerian buyers only and can change with the
+              supplier quote, exchange rate and configuration.
+            </p>
+            <p>
+              These Chinese electric cars and commercial vehicles are sourced
+              after an order; they are not local showroom stock. Select a model
+              below to compare its battery, stated range and available variants.
+              Tell us the specification you need and we will confirm supplier
+              availability, final price and delivery terms in a quotation before
+              payment. Collection and onward delivery from Lagos, registration
+              and insurance need separate arrangements.
+            </p>
+            <p>
+              Planning how to import an electric car from China? Read the{' '}
+              <Link href="/cars#faqs">vehicle importing FAQs</Link> and our{' '}
+              <Link href="/blog/ev-home-charging-nigeria">
+                guide to charging an EV in Nigeria
+              </Link>{' '}
+              before choosing a model.
+            </p>
+          </div>
+        </section>
+      </details>
       <Suspense
         fallback={
           <section id="range" className="vehicle-range">

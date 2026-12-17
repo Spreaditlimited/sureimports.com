@@ -220,15 +220,6 @@ export default function VehicleSearchFilters({
   };
   return (
     <div className="vehicle-discovery">
-      <aside className="vehicle-filter-sidebar" aria-label="Filter vehicles">
-        <div className="vehicle-sidebar-heading">
-          <h3>Filters</h3>
-          {active.length > 0 && (
-            <button onClick={() => onChange(emptyFilters)}>Clear all</button>
-          )}
-        </div>
-        {panel()}
-      </aside>
       <div className="vehicle-search-results">
         <CatalogueSearch
           label="Search catalogue"
@@ -243,7 +234,6 @@ export default function VehicleSearchFilters({
             event.preventDefault();
             onChange({ q: searchQuery.trim() });
           }}
-          helper="Enter a brand or model, then select Search."
         />
         <div className="vehicle-catalogue-controls">
           <Sheet open={open} onOpenChange={setOpen}>

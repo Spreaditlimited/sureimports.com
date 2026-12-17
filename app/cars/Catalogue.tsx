@@ -3,18 +3,16 @@ import { useState, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowUpRight, Zap, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import type { PublicVehicle } from '@/lib/vehicles/data';
-import { naira } from '@/lib/vehicles/policy';
 import guides from '@/content/vehicle-guides/manifest.json';
 import VehicleFaqs from './VehicleFaqs';
 import VehicleSearchFilters from './VehicleSearchFilters';
+import VehicleCard from './VehicleCard';
 import {
   emptyFilters,
   readVehicleFilters,
   searchVehicles,
-  landedBounds,
   type VehicleFilters,
 } from '@/lib/vehicles/search';
 
@@ -50,28 +48,11 @@ export default function Catalogue({ models }: { models: PublicVehicle[] }) {
   }
   return (
     <div>
-      <section className="vehicle-trust" aria-label="Buying with Sure Imports">
-        <div>
-          <span>01</span>
-          <strong>Priced in Naira</strong>
-          <p>Know your vehicle and estimated landed cost.</p>
-        </div>
-        <div>
-          <span>02</span>
-          <strong>Clearing included</strong>
-          <p>Shipping estimates include duties and taxes.</p>
-        </div>
-        <div>
-          <span>03</span>
-          <strong>Every step, visible</strong>
-          <p>Order updates in your dashboard, email and WhatsApp.</p>
-        </div>
-      </section>
       <section id="range" className="vehicle-range">
         <div className="vehicle-section-heading">
           <div>
             <p className="vehicle-eyebrow">FIND YOUR FIT</p>
-            <h2>Find your next electric vehicle.</h2>
+            <h2>Explore the vehicle range.</h2>
           </div>
           <p>
             From your everyday commute
@@ -90,111 +71,30 @@ export default function Catalogue({ models }: { models: PublicVehicle[] }) {
               // The default collection links to each canonical model page. A
               // filtered match may deep-link to the matching configuration.
               const href = `/cars/models/${m.slug}${params.size ? `?configuration=${encodeURIComponent(variants[0].id)}` : ''}`;
-              const bounds = variants
-                .map(landedBounds)
-                .filter(
-                  (p): p is NonNullable<ReturnType<typeof landedBounds>> =>
-                    p !== null,
-                );
-              const indicative = bounds.some((p) => p.indicative);
-              const minimum = bounds.length
-                ? Math.min(...bounds.map((p) => p.min))
-                : null;
-              const maximum = bounds.length
-                ? Math.max(...bounds.map((p) => p.max))
-                : null;
-              const ranges = variants
-                .map((v) => v.rangeKm)
-                .filter((n): n is number => n !== null);
               return (
-                <article className="vehicle-card" key={m.slug}>
-                  <Link href={href} className="vehicle-card-image">
-                    {m.images[0] ? (
-                      <Image
-                        src={m.images[0]}
-                        alt={m.name}
-                        fill
-                        sizes="(max-width: 650px) 100vw, (max-width: 1000px) 50vw, 33vw"
-                      />
-                    ) : (
-                      <div className="vehicle-image-placeholder">{m.name}</div>
-                    )}
-                    <span className="vehicle-tag">
-                      <Zap size={12} />
-                      {m.powertrain}
-                    </span>
-                  </Link>
-                  <div className="vehicle-card-body">
-                    <p className="vehicle-eyebrow">{m.category}</p>
-                    <Link href={href}>
-                      <h3>
-                        {m.name}
-                        <ArrowUpRight size={21} />
-                      </h3>
-                    </Link>
-                    <div className="vehicle-card-specs">
-                      <span>
-                        {ranges.length
-                          ? `Up to ${Math.max(...ranges)} km*`
-                          : 'Specifications on request'}
-                      </span>
-                      <span>
-                        {variants.length}{' '}
-                        {variants.length === 1
-                          ? 'configuration'
-                          : 'configurations'}
-                        {variants.length < m.variants.length ? ' match' : ''}
-                      </span>
-                    </div>
-                    {budgetOverlap && (
-                      <p className="vehicle-budget-note">
-                        Lower estimate fits your budget; some configurations
-                        cost more.
-                      </p>
-                    )}
-                    <div className="vehicle-card-bottom">
-                      <div>
-                        <small>
-                          {minimum !== null
-                            ? indicative
-                              ? 'Indicative landed price range'
-                              : 'Estimated landed price from'
-                            : 'Supplier pricing being confirmed'}
-                        </small>
-                        <strong>
-                          {minimum !== null
-                            ? indicative && maximum !== null
-                              ? `${naira(minimum)} – ${naira(maximum)}`
-                              : naira(minimum)
-                            : 'Request a quotation'}
-                        </strong>
-                      </div>
-                      <label>
-                        <input
-                          type="checkbox"
-                          aria-label={`Compare ${m.name}`}
-                          checked={compare.includes(m.slug)}
-                          disabled={
-                            !compare.includes(m.slug) && compare.length === 3
-                          }
-                          onChange={(e) => {
-                            if (e.target.checked)
-                              setCompareVariants((current) => ({
-                                ...current,
-                                [m.slug]: variants[0].id,
-                              }));
-                            setCompare(
-                              e.target.checked
-                                ? [...compare, m.slug]
-                                : compare.filter((s) => s !== m.slug),
-                            );
-                          }}
-                        />
-                        Compare
-                      </label>
-                    </div>
-                  </div>
-                </article>
+                <VehicleCard
+                  key={m.slug}
+                  model={m}
+                  variants={variants}
+                  href={href}
+                  budgetOverlap={budgetOverlap}
+                  compare={{
+                    checked: compare.includes(m.slug),
+                    disabled: !compare.includes(m.slug) && compare.length === 3,
+                    onChange: (checked) => {
+                      if (checked)
+                        setCompareVariants((current) => ({
+                          ...current,
+                          [m.slug]: variants[0].id,
+                        }));
+                      setCompare(
+                        checked
+                          ? [...compare, m.slug]
+                          : compare.filter((slug) => slug !== m.slug),
+                      );
+                    },
+                  }}
+                />
               );
             })}
           </div>
@@ -221,7 +121,7 @@ export default function Catalogue({ models }: { models: PublicVehicle[] }) {
           vehicle.
         </p>
       </section>
-      <section className="vehicle-how">
+      <section id="vehicle-how" className="vehicle-how">
         <div>
           <p className="vehicle-eyebrow">CHINA TO NIGERIA, MADE CLEAR</p>
           <h2>

@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { JsonLdScript } from '@/components/seo/JsonLd';
 import { generateBreadcrumbSchema } from '@/lib/seo/schema';
 import { getWholesaleCatalogue } from '@/lib/shop/wholesale/catalogue';
 import CartonBuilder from './CartonBuilder';
+import WholesaleNavigation from '../WholesaleNavigation';
+import styles from '../WholesaleStorefront.module.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -48,10 +49,7 @@ export default async function BuildCartonPage({
   return (
     <>
       <Navbar />
-      <main
-        className="min-h-screen bg-[var(--si-canvas)] pb-20"
-        data-si-page-theme="service"
-      >
+      <main className={`${styles.page} pb-20`} data-si-page-theme="service">
         <JsonLdScript
           data={generateBreadcrumbSchema([
             { name: 'Home', url: '/' },
@@ -60,14 +58,17 @@ export default async function BuildCartonPage({
             { name: 'Build a carton', url: '/shop/wholesale/build-carton' },
           ])}
         />
-        <div className="mx-auto max-w-[1440px] px-4 pt-8 sm:px-6 lg:px-8">
-          <Link
-            href="/shop/wholesale"
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--si-border)] bg-[var(--si-surface)] px-4 py-2 text-sm font-semibold text-[var(--si-accent)] transition hover:border-[var(--si-primary)] hover:bg-[var(--si-soft)]"
+        <WholesaleNavigation current="builder" />
+        <div className="mx-auto max-w-[1440px] px-4 pt-2 sm:px-6 lg:px-8">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex min-h-11 flex-wrap items-center gap-2 text-xs text-[var(--si-muted)]"
           >
-            <ArrowLeft size={17} aria-hidden="true" /> Back to wholesale phones
-          </Link>
-          <header className="mt-7 max-w-3xl">
+            <Link href="/shop/wholesale">Wholesale phones</Link>
+            <span>/</span>
+            <span className="text-[var(--si-ink)]">Build your carton</span>
+          </nav>
+          <header className={styles.builderHeader}>
             <p className="text-xs font-bold uppercase tracking-[.2em] text-[var(--si-accent)]">
               Wholesale phone shop
             </p>
@@ -75,37 +76,39 @@ export default async function BuildCartonPage({
               Build your carton
             </h1>
             <p className="mt-4 text-base leading-7 text-[var(--si-muted)]">
-              Choose any combination of phone models and colours adding up to
-              20. We calculate the phone total for publicly priced offers.
-              Supplier availability, delivery and the final amount are confirmed
-              before payment.
+              Choose 20 phones across models, memory options and colours. Review
+              the indicative phone total, then request a confirmed quote for
+              supplier stock and delivery.
             </p>
-            <ol className="mt-5 list-decimal space-y-2 pl-5 text-sm leading-6 text-[var(--si-muted)]">
-              <li>
-                Add an offer, then choose its colour and quantity. Add a
-                separate row for each memory option or colour allocation.
-              </li>
-              <li>
-                Reach exactly 20 phones. Check whether the shown amount is a
-                complete phone total or a partial subtotal; delivery is
-                confirmed separately.
-              </li>
-              <li>
-                Send your contact details for review. Check the itemised quote
-                before approving it and requesting an invoice.
-              </li>
-            </ol>
-            <p className="mt-4 text-sm leading-6 text-[var(--si-muted)]">
-              Sending a request does not reserve stock or create a payment
-              obligation. Read the{' '}
-              <Link
-                href="/shop/wholesale#wholesale-buying-guide"
-                className="font-semibold text-[var(--si-accent)] underline underline-offset-4"
-              >
-                carton, quote and delivery guide
-              </Link>{' '}
-              if you need help choosing your mix.
-            </p>
+            <details className={styles.builderHelp}>
+              <summary>How to build your carton</summary>
+              <ol className="mt-5 list-decimal space-y-2 pl-5 text-sm leading-6 text-[var(--si-muted)]">
+                <li>
+                  Add an offer, then choose its colour and quantity. Add a
+                  separate row for each memory option or colour allocation.
+                </li>
+                <li>
+                  Reach exactly 20 phones. Check whether the shown amount is a
+                  complete phone total or a partial subtotal; delivery is
+                  confirmed separately.
+                </li>
+                <li>
+                  Send your contact details for review. Check the itemised quote
+                  before approving it and requesting an invoice.
+                </li>
+              </ol>
+              <p className="mt-4 text-sm leading-6 text-[var(--si-muted)]">
+                Sending a request does not reserve stock or create a payment
+                obligation. Read the{' '}
+                <Link
+                  href="/shop/wholesale#wholesale-buying-guide"
+                  className="font-semibold text-[var(--si-accent)] underline underline-offset-4"
+                >
+                  carton, quote and delivery guide
+                </Link>{' '}
+                if you need help choosing your mix.
+              </p>
+            </details>
           </header>
           <div className="mt-8">
             <CartonBuilder offers={offers} initialOfferId={initialOfferId} />

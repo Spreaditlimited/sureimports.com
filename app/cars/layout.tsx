@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import './vehicles.css';
 import Navbar from '@/components/Navbar';
@@ -24,12 +25,17 @@ export default function CarsLayout({
       <Navbar />
       <div className="vehicles-site min-h-screen pt-20">
         <div className="vehicle-subnav">
-          <strong>Cars & commercial vehicles</strong>
+          <Link href="/cars" className="vehicle-shop-name">
+            Vehicles<span>Cars &amp; commercial EVs</span>
+          </Link>
           <nav aria-label="Vehicle navigation">
-            <Link href="/cars">Explore</Link>
+            <Link href="/cars#range">All vehicles</Link>
+            <Link href="/cars#ownership-guides">Ownership guides</Link>
             <Link href="/cars#faqs">FAQs</Link>
-            <Link href="/dashboard/vehicles">My vehicle orders ↗</Link>
           </nav>
+          <Link href="/dashboard/vehicles" className="vehicle-orders-link">
+            My vehicle orders <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
         </div>
         {children}
       </div>

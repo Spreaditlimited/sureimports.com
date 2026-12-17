@@ -2212,3 +2212,161 @@
 .vehicle-hero-copy .vehicle-hero-note {
   justify-content: center;
 }
+
+/* Vehicle storefront: keep the catalogue spacious and reveal filters on demand. */
+.vehicles-site .vehicle-subnav {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 20px 32px;
+  gap: 24px;
+  border: 0;
+  background: var(--si-canvas);
+}
+.vehicle-subnav .vehicle-shop-name {
+  flex-shrink: 0;
+  color: var(--si-ink);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.vehicle-shop-name span {
+  display: block;
+  margin-top: 3px;
+  color: var(--si-muted);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.vehicle-subnav nav {
+  gap: 24px;
+  align-items: center;
+  margin-left: auto;
+}
+.vehicle-subnav nav a,
+.vehicle-subnav .vehicle-orders-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--si-muted);
+  font-size: 12px;
+}
+.vehicle-subnav .vehicle-orders-link {
+  padding: 8px 14px;
+  border: 1px solid var(--si-border);
+  border-radius: 10px;
+  color: var(--si-accent);
+  background: var(--si-surface);
+  font-weight: 600;
+}
+.vehicle-storefront-page .vehicle-discovery {
+  display: block;
+}
+.vehicle-storefront-page .vehicle-mobile-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--si-border);
+  border-radius: 10px;
+  background: var(--si-surface);
+  color: var(--si-ink);
+  font-size: 12px;
+}
+.vehicle-storefront-page .vehicle-mobile-filters span {
+  color: var(--si-accent);
+  font-weight: 600;
+}
+.vehicle-storefront-page .vehicle-range {
+  max-width: 1440px;
+  padding: 48px 32px;
+  scroll-margin-top: 100px;
+}
+.vehicle-storefront-page .vehicle-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.vehicle-storefront-page .vehicle-section-heading {
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+.vehicle-storefront-page .vehicle-section-heading h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.vehicle-storefront-page .vehicle-section-heading .vehicle-eyebrow {
+  margin-bottom: 8px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--si-accent);
+}
+.vehicle-storefront-page .vehicle-section-heading > p {
+  color: var(--si-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.vehicle-storefront-page .vehicle-how,
+.vehicle-storefront-page .vehicle-guides,
+.vehicle-storefront-page .vehicle-faqs {
+  max-width: 1440px;
+  padding-inline: 32px;
+}
+.vehicle-storefront-page .vehicle-how {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 1023px) {
+  .vehicles-site .vehicle-subnav {
+    padding-inline: 24px;
+  }
+  .vehicle-storefront-page .vehicle-range,
+  .vehicle-storefront-page .vehicle-how,
+  .vehicle-storefront-page .vehicle-guides,
+  .vehicle-storefront-page .vehicle-faqs {
+    padding-inline: 24px;
+  }
+  .vehicle-storefront-page .vehicle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+@media (max-width: 639px) {
+  .vehicles-site .vehicle-subnav {
+    padding: 12px 16px 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+  }
+  .vehicle-subnav nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 8px 18px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .vehicle-subnav nav a {
+    font-size: 11px;
+  }
+  .vehicle-subnav .vehicle-orders-link {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+  .vehicle-storefront-page .vehicle-range {
+    padding: 36px 16px;
+  }
+  .vehicle-storefront-page .vehicle-how,
+  .vehicle-storefront-page .vehicle-guides,
+  .vehicle-storefront-page .vehicle-faqs {
+    padding-inline: 16px;
+  }
+  .vehicle-storefront-page .vehicle-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .vehicle-storefront-page .vehicle-section-heading > p {
+    display: none;
+  }
+}
