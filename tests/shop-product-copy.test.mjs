@@ -24,3 +24,17 @@ test('features and specifications become distinct readable lines', () => {
 test('markup is not executable content', () => {
   assert.equal(cleanProductCopy('<script>alert(1)</script>safe'), 'safe');
 });
+
+test('screen sizes and decimal specifications are not mistaken for numbered list markers', () => {
+  assert.deepEqual(
+    productCopyLines(
+      '13.3-inch Retina display\n6.1-inch OLED\n1. 256GB storage\n4.Crisp display',
+    ),
+    [
+      '13.3-inch Retina display',
+      '6.1-inch OLED',
+      '256GB storage',
+      'Crisp display',
+    ],
+  );
+});

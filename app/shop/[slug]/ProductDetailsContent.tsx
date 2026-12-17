@@ -123,20 +123,15 @@ export default function ProductDetailsContent({
   const overview = cleanProductCopy(product.productDescription);
   const unavailable = product.productStatus === 'unavailable';
   const features = productCopyLines(product.productFeature);
-  if (
-    product.productCategory?.toLowerCase() === 'phone' &&
-    !features.some((feature) =>
-      /complimentary.*(?:screen protector|phone case)/i.test(feature),
-    )
-  ) {
-    features.push(
-      unavailable
-        ? 'If sourced and confirmed: complimentary screen protector and phone case'
-        : 'Complimentary screen protector and phone case included',
-    );
-  }
   const details = productCopyLines(product.productSpecification);
-  const guidance = buyingGuidance(product.productCategory);
+  const guidance = unavailable
+    ? {
+        heading: 'Let us help you find your next phone',
+        points: [
+          'This product is currently unavailable. Explore our available phones or contact our team for help finding another model.',
+        ],
+      }
+    : buyingGuidance(product.productCategory);
   const is14ProMax = isIphone14ProMax(product.productName);
   const is13 = isIphone13(product.productName);
   const is9Pro = isPixel9Pro(product.productName);
@@ -458,7 +453,9 @@ export default function ProductDetailsContent({
                         Delivery
                       </p>
                       <p className="mt-0.5 text-xs text-slate-500">
-                        {/iphone/i.test(product.productName || '')
+                        {['phone', 'laptop'].includes(
+                          product.productCategory || '',
+                        )
                           ? 'Nigeria doorstep delivery included'
                           : 'Pickup & nationwide delivery'}
                       </p>
@@ -519,22 +516,16 @@ export default function ProductDetailsContent({
                     </div>
                   </div>
                 )}
-                {variantGuide && (
+                {variantGuide && !unavailable && (
                   <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
                     <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                      Who should choose the {modelStorage}GB {modelName}?
+                      Find your {modelName}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                      {variantGuide.decision}
+                      Want more storage or another configuration? Explore our
+                      {` ${modelName} `}range, then order your preferred phone
+                      directly from Sure Imports.
                     </p>
-                    <h3 className="mt-5 font-bold text-slate-900 dark:text-white">
-                      Check these details before ordering
-                    </h3>
-                    <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                      {variantGuide.checks.map((check) => (
-                        <li key={check}>{check}</li>
-                      ))}
-                    </ul>
                     <Link
                       href={modelGuidePath}
                       className="mt-5 inline-block text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
@@ -554,6 +545,24 @@ export default function ProductDetailsContent({
                       <li key={point}>{point}</li>
                     ))}
                   </ul>
+                  {['phone', 'laptop'].includes(
+                    product.productCategory?.toLowerCase() || '',
+                  ) &&
+                    !unavailable && (
+                      <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        We accept eligible returns for assessment, repair or
+                        replacement in China. Return shipping and applicable
+                        fees may be payable by you. Contact us first so we can
+                        guide you through the process.{' '}
+                        <Link
+                          href="/warranty-policy"
+                          className="font-semibold underline underline-offset-4"
+                        >
+                          View warranty and returns terms
+                        </Link>
+                        .
+                      </p>
+                    )}
                   {product.productCategory?.toLowerCase() === 'phone' && (
                     <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-[#48439B] dark:text-indigo-300">
                       <Link

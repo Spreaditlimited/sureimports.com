@@ -1,26 +1,4 @@
-import { cleanProductCopy } from './product-copy';
-import { iphone12ProGuideForName, iphone12ProStorage } from './iphone-12-pro';
-import {
-  iphone14ProMaxStorage,
-  iphone14ProMaxVariantGuides,
-  isIphone14ProMax,
-} from './iphone-14-pro-max';
-import {
-  isPixel9Pro,
-  pixel9ProStorage,
-  pixel9ProVariantGuides,
-} from './pixel-9-pro';
-import { galaxyS22UltraGuide, isGalaxyS22Ultra } from './galaxy-s22-ultra';
-import {
-  iphone13Storage,
-  iphone13VariantGuides,
-  isIphone13,
-} from './iphone-13';
-import {
-  priorityTwoGuideForName,
-  priorityTwoStorage,
-} from './priority-two-guides';
-
+import { cleanProductCopy } from './product-copy.ts';
 export const SHOP_ORIGIN = 'https://www.sureimports.com';
 export const SHOP_PAGE_SIZE = 24;
 
@@ -108,32 +86,21 @@ export type ShopCardProduct = Pick<
 export const shopProductUrl = (id: string) =>
   `${SHOP_ORIGIN}/shop/${encodeURIComponent(id)}`;
 export function productDescription(product: ShopProduct) {
-  const iphone12Guide = iphone12ProGuideForName(product.productName);
-  if (iphone12Guide)
-    return iphone12Guide.variants[iphone12ProStorage(product.productName)].meta;
-  if (isIphone13(product.productName)) {
-    const guide = iphone13VariantGuides[iphone13Storage(product.productName)];
-    if (guide) return guide.meta;
-  }
-  if (isIphone14ProMax(product.productName)) {
-    const guide =
-      iphone14ProMaxVariantGuides[iphone14ProMaxStorage(product.productName)];
-    if (guide) return guide.meta;
-  }
-  if (isPixel9Pro(product.productName)) {
-    const guide = pixel9ProVariantGuides[pixel9ProStorage(product.productName)];
-    if (guide) return guide.meta;
-  }
-  if (isGalaxyS22Ultra(product.productName)) return galaxyS22UltraGuide.meta;
-  const priorityGuide = priorityTwoGuideForName(product.productName);
-  if (priorityGuide) {
-    const variant =
-      priorityGuide.variants[priorityTwoStorage(product.productName)];
-    if (variant) return variant.meta;
+  if (
+    ['phone', 'laptop'].includes(product.productCategory || '') &&
+    product.productStatus !== 'unavailable'
+  ) {
+    const name = (product.productName || 'your next device')
+      .split(/\s[–|—]\s/)[0]
+      .trim();
+    return `Buy ${name} from Sure Imports. Nigeria doorstep delivery included. Limited warranty; terms apply.`.slice(
+      0,
+      170,
+    );
   }
   return cleanProductCopy(
     product.productDescription ||
-      `Compare specifications, condition and pricing for ${product.productName || 'this product'} from Sure Imports. Review order quantity, shipping and warranty details before buying.`,
+      `Shop ${product.productName || 'this product'} directly from Sure Imports. View product features, delivery and warranty information.`,
   )
     .replace(/\s+/g, ' ')
     .trim()

@@ -1,0 +1,1322 @@
+{
+  "STORE1750672087760": {
+    "hash": "9e19a5cc14c91e05424e6a0a98ae99005c67c6feca040cd559076276f70e4521",
+    "category": "laptop",
+    "profile": "air-m1",
+    "model": "MacBook Air 13.3-inch M1 (2020)",
+    "processor": "Apple M1",
+    "ram": "8GB",
+    "storage": "256GB",
+    "year": "2020"
+  },
+  "STORE1756495123175": {
+    "hash": "c71dc8a9970ae36361a82d197cee6f5a0ccd91ff0de2ffa54bdc25bed117fe57",
+    "category": "laptop",
+    "profile": "air-13-intel",
+    "model": "MacBook Air 13.3-inch (2015)",
+    "processor": "Intel Core i5",
+    "ram": "4GB",
+    "storage": "128GB",
+    "year": "2015"
+  },
+  "STORE1755879914301": {
+    "hash": "9cd4ded38be7c1175a4a08cc30a4a23e17bb34e31d2b42416286359f7f80e38e",
+    "category": "laptop",
+    "profile": "pro-2015",
+    "model": "MacBook Pro 13.3-inch Retina (2015)",
+    "processor": "Intel Core i5",
+    "ram": "8GB",
+    "storage": "128GB",
+    "year": "2015"
+  },
+  "STORE1755880943200": {
+    "hash": "19c2f16b2ca9434daf05bca637d9fdcd4e44e75c75a766c882d70e310a24ab76",
+    "category": "laptop",
+    "profile": "pro-2015",
+    "model": "MacBook Pro 13.3-inch Retina (2015)",
+    "processor": "Intel Core i5",
+    "ram": "8GB",
+    "storage": "256GB",
+    "year": "2015"
+  },
+  "STORE1755881119249": {
+    "hash": "d890552a354e94edc7643615fdb0e606eb6dfe22bcdbbbe76ca1d890c9a62e1a",
+    "category": "laptop",
+    "profile": "pro-2015",
+    "model": "MacBook Pro 13.3-inch Retina (2015)",
+    "processor": "Intel Core i5",
+    "ram": "8GB",
+    "storage": "512GB",
+    "year": "2015"
+  },
+  "STORE1755881216572": {
+    "hash": "e69fdd445125ca2492f856436c8c6b196c69c5597c0a21052963c5f2a6a8830c",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2018)",
+    "processor": "Intel Core i5",
+    "ram": "8GB",
+    "storage": "256GB",
+    "year": "2018"
+  },
+  "STORE1755881349105": {
+    "hash": "fc4b8d67f069e229ebc9765d025a7b8148c823babfb0ba73d453dcc4e6cd0d37",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2018)",
+    "processor": "Intel Core i5",
+    "ram": "8GB",
+    "storage": "512GB",
+    "year": "2018"
+  },
+  "STORE1755882619794": {
+    "hash": "2dc3c376d068416746b8096efc0fc453feafe5dd97c544bda650d4adb7aa63ce",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2019)",
+    "processor": "Intel Core i5",
+    "ram": "16GB",
+    "storage": "256GB",
+    "year": "2019"
+  },
+  "STORE1755882712904": {
+    "hash": "89761812dfca81ff0d9defd7f517ecced7b3f7f34c043458b7e45bd4659ccc98",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2019)",
+    "processor": "Intel Core i5",
+    "ram": "16GB",
+    "storage": "512GB",
+    "year": "2019"
+  },
+  "STORE1755882505049": {
+    "hash": "2a3002d730b6819e78923418e2d7529c816419b7f5e393be882da144fa36b029",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2019)",
+    "processor": "Intel Core i5",
+    "ram": "8GB",
+    "storage": "512GB",
+    "year": "2019"
+  },
+  "STORE1755882803296": {
+    "hash": "c2a8bef96d2097ed47740d7a36acdd729bcb3faf51a639b31a267aebbab4c5dc",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2019)",
+    "processor": "Intel Core i7",
+    "ram": "16GB",
+    "storage": "256GB",
+    "year": "2019"
+  },
+  "STORE1755882949339": {
+    "hash": "17d380a682f8cdfd2e9be4735501b83b40d987740a346d266174a60b91f64b15",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2019)",
+    "processor": "Intel Core i7",
+    "ram": "16GB",
+    "storage": "512GB",
+    "year": "2019"
+  },
+  "STORE1755884467053": {
+    "hash": "eebd673eea42f5ec486253c142dcd99fc9d1e8aa18941b0271fd6b8fbaecec55",
+    "category": "laptop",
+    "profile": "pro-m1",
+    "model": "MacBook Pro 13.3-inch M1 (2020)",
+    "processor": "Apple M1",
+    "ram": "16GB",
+    "storage": "256GB",
+    "year": "2020"
+  },
+  "STORE1755884558912": {
+    "hash": "058a5803dcba93b9c55e1a65e4b1fa63290950dc9f41fb16473e8a4b39719a0d",
+    "category": "laptop",
+    "profile": "pro-m1",
+    "model": "MacBook Pro 13.3-inch M1 (2020)",
+    "processor": "Apple M1",
+    "ram": "16GB",
+    "storage": "512GB",
+    "year": "2020"
+  },
+  "STORE1755884134800": {
+    "hash": "7d73bc94cb3053b035a81abbe2100c75caef2b3710641f2301d3f315e13a1add",
+    "category": "laptop",
+    "profile": "pro-m1",
+    "model": "MacBook Pro 13.3-inch M1 (2020)",
+    "processor": "Apple M1",
+    "ram": "8GB",
+    "storage": "256GB",
+    "year": "2020"
+  },
+  "STORE1755884219844": {
+    "hash": "99e78ebdcb32700f4702734c4c54c6d5ceec3d4d4f13dc46dedba4592783cb36",
+    "category": "laptop",
+    "profile": "pro-m1",
+    "model": "MacBook Pro 13.3-inch M1 (2020)",
+    "processor": "Apple M1",
+    "ram": "8GB",
+    "storage": "512GB",
+    "year": "2020"
+  },
+  "STORE1755884041469": {
+    "hash": "18af19b39a758d97acff9b047268e28c839e178b3e550b3d5535b3c496fbe598",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2020)",
+    "processor": "Intel Core i5",
+    "ram": "16GB",
+    "storage": "512GB",
+    "year": "2020"
+  },
+  "STORE1755883872472": {
+    "hash": "52e8baf08ca442178045e432723d70cc5b98e9a07c0d6cc88fd09000fb34cf18",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2020)",
+    "processor": "Intel Core i5",
+    "ram": "8GB",
+    "storage": "256GB",
+    "year": "2020"
+  },
+  "STORE1755883972124": {
+    "hash": "fb61b288174cbad2e7b6b3f24b4b50942a11702a72c919c318b15b9f41924ee5",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2020)",
+    "processor": "Intel Core i5",
+    "ram": "8GB",
+    "storage": "512GB",
+    "year": "2020"
+  },
+  "STORE1755884671958": {
+    "hash": "4b9c51d7356c97940bbd955db81b483a71a975ed0b7af6531ea8f44fc7cd55ff",
+    "category": "laptop",
+    "profile": "pro-m2",
+    "model": "MacBook Pro 13.3-inch M2 (2022)",
+    "processor": "Apple M2",
+    "ram": "8GB",
+    "storage": "256GB",
+    "year": "2022"
+  },
+  "STORE1755884776000": {
+    "hash": "3e6c18cd427d97b0986c34a16057df64a62fb47f519828e8054a9c98c68b2c18",
+    "category": "laptop",
+    "profile": "pro-m2",
+    "model": "MacBook Pro 13.3-inch M2 (2022)",
+    "processor": "Apple M2",
+    "ram": "8GB",
+    "storage": "512GB",
+    "year": "2022"
+  },
+  "STORE1755884877527": {
+    "hash": "6e38d4bd8671167c779db5646236f42ac9217677c5452406ad5ff1dcc443495b",
+    "category": "laptop",
+    "profile": "pro-14-2021",
+    "model": "MacBook Pro 14.2-inch (2021)",
+    "processor": "Apple silicon — exact chip confirmed with your order",
+    "ram": "16GB",
+    "storage": "512GB",
+    "year": "2021"
+  },
+  "STORE1755884944830": {
+    "hash": "7cee4c2e0bdf8e03482cdf5b1bf84e29c779e06af0a728cea45910da262451ad",
+    "category": "laptop",
+    "profile": "pro-m3",
+    "model": "MacBook Pro 14.2-inch M3 (2023)",
+    "processor": "Apple M3",
+    "ram": "8GB",
+    "storage": "512GB",
+    "year": "2023"
+  },
+  "STORE1755501760070": {
+    "hash": "a96b42b9cf7d097b3f91c6da5013510591908a9f91005b4f791d182d15b329fb",
+    "category": "laptop",
+    "profile": "asus-rog",
+    "model": "ASUS ROG 15",
+    "processor": "Intel Core i7 (10th generation)",
+    "ram": "16GB",
+    "storage": "1TB",
+    "gpu": "RTX 2070"
+  },
+  "STORE1756494907675": {
+    "hash": "0e331b4c7df8250f6b33dd9d9e672e9787bbf241801a9d48b9144130b880331c",
+    "category": "laptop",
+    "profile": "dell-g15",
+    "model": "Dell G15",
+    "processor": "Intel Core i7 (12th generation)",
+    "ram": "16GB",
+    "storage": "1TB",
+    "gpu": "RTX 3060"
+  },
+  "STORE1757332576639": {
+    "hash": "0670ce4763c48a156e251635c8a9e0f5b5b1e2e2d29800971b983dcbc6e468f9",
+    "category": "phone",
+    "model": "Google Pixel 10",
+    "storage": "128GB",
+    "ram": "12GB"
+  },
+  "STORE1757332844510": {
+    "hash": "842fe6358f01d4a74d5a6f6c1c9b20945b4d144fb644dfcd5721821180f5d27f",
+    "category": "phone",
+    "model": "Google Pixel 10",
+    "storage": "256GB",
+    "ram": "12GB"
+  },
+  "STORE1757332998615": {
+    "hash": "d38f2ab0919229c6a00ababd0025fa6d3e540d002d5967263193d30fcc7150a1",
+    "category": "phone",
+    "model": "Google Pixel 10 Pro",
+    "storage": "128GB",
+    "ram": "16GB"
+  },
+  "STORE1757333113277": {
+    "hash": "14fd9efe2b9a6f3982b51c4a1e23d92e0d2d5749069f942791adbf1f0bc51bd4",
+    "category": "phone",
+    "model": "Google Pixel 10 Pro",
+    "storage": "256GB",
+    "ram": "16GB"
+  },
+  "STORE1757333365556": {
+    "hash": "5fdd72cf38a1cc00a5871d3385a340edc6581959a30b5b90eb9c6bdf068f4ba4",
+    "category": "phone",
+    "model": "Google Pixel 10 Pro XL",
+    "storage": "256GB",
+    "ram": "16GB"
+  },
+  "STORE1757333542217": {
+    "hash": "d53d2252b9de55a01aa511e8e0885557ae0c09d45fce12151a44b9991f66121d",
+    "category": "phone",
+    "model": "Google Pixel 10 Pro XL",
+    "storage": "512GB",
+    "ram": "16GB"
+  },
+  "STORE1748252233897": {
+    "hash": "47de70c24c02864961fa29c91a2539a009d4701fdae69c12531ae7f213bfc705",
+    "category": "phone",
+    "model": "Google Pixel 7",
+    "storage": "128GB",
+    "ram": "8GB"
+  },
+  "STORE1748251742320": {
+    "hash": "787c999b28576706eaf79787d0c34f8edd5f5ce14cc17cafa71d401130cefb16",
+    "category": "phone",
+    "model": "Google Pixel 7",
+    "storage": "256GB",
+    "ram": "8GB"
+  },
+  "STORE1748252407942": {
+    "hash": "21fda1cc2153eac373df1f8e76bb3503d3e6150be48b63896524c7252a6f2b64",
+    "category": "phone",
+    "model": "Google Pixel 7 Pro",
+    "storage": "128GB",
+    "ram": "12GB"
+  },
+  "STORE1748252533491": {
+    "hash": "cafe45d0d8ba45483227c1b0694bb1ce4ac31e83798e8eeceff89044f89be0a1",
+    "category": "phone",
+    "model": "Google Pixel 7 Pro",
+    "storage": "256GB",
+    "ram": "12GB"
+  },
+  "PIXEL_20261201_8_128": {
+    "hash": "1a8202c9a6486e24aa54c757ae8c2f2c25cf6d81a2cf900150331c75e16460a6",
+    "category": "phone",
+    "model": "Google Pixel 8",
+    "storage": "128GB",
+    "ram": "8GB"
+  },
+  "PIXEL_20261201_8_256": {
+    "hash": "5445be57a187a7f46d6670c0d944e4aa3be0c5835c1bff8a841556b16fd64ef1",
+    "category": "phone",
+    "model": "Google Pixel 8",
+    "storage": "256GB",
+    "ram": "8GB"
+  },
+  "STORE1748249686046": {
+    "hash": "2425f4a8283d266677e1c013944ec685f4d22a7f78ec4e0210ad78650953e809",
+    "category": "phone",
+    "model": "Google Pixel 8 Pro",
+    "storage": "128GB",
+    "ram": "12GB"
+  },
+  "STORE1748249903644": {
+    "hash": "72397ea7b2c2b25dcfffeb79dc164a35e421cd437ea8839586c3cfb93d6b9bb8",
+    "category": "phone",
+    "model": "Google Pixel 8 Pro",
+    "storage": "256GB",
+    "ram": "12GB"
+  },
+  "STORE1764418720664": {
+    "hash": "bf523b6c17b07352759ea317bce54127b05be20a65ce2663b312ab84c25ee549",
+    "category": "phone",
+    "model": "Google Pixel 9",
+    "storage": "128GB",
+    "ram": "12GB"
+  },
+  "STORE1764420763860": {
+    "hash": "6695949ba403d418f08e8d4a90fe68468354f980eb3bfb42616e05100b31f067",
+    "category": "phone",
+    "model": "Google Pixel 9",
+    "storage": "256GB",
+    "ram": "12GB"
+  },
+  "STORE1752842715543": {
+    "hash": "3ccfd35ab3ee982742be8fbf8cb8d19b130460eec1f61c8af0c690d3b8fab5e7",
+    "category": "phone",
+    "model": "Google Pixel 9 Pro",
+    "storage": "128GB",
+    "ram": "16GB"
+  },
+  "STORE1753338854774": {
+    "hash": "24640fe38c5363af366dcbe1baa9008858c3683f1f4f05854634212f5f728250",
+    "category": "phone",
+    "model": "Google Pixel 9 Pro",
+    "storage": "256GB",
+    "ram": "16GB"
+  },
+  "STORE1764421109848": {
+    "hash": "24640fe38c5363af366dcbe1baa9008858c3683f1f4f05854634212f5f728250",
+    "category": "phone",
+    "model": "Google Pixel 9 Pro",
+    "storage": "256GB",
+    "ram": "16GB"
+  },
+  "STORE1752596831215": {
+    "hash": "d3f685e9341aa9913baa6144b1065b8fe90f1a99291d8f053517325c2f98d351",
+    "category": "phone",
+    "model": "Google Pixel 9 Pro XL",
+    "storage": "256GB",
+    "ram": "16GB"
+  },
+  "PIXEL_20261201_9_Pro_XL_512": {
+    "hash": "557221afc2d60bd1e749eed802e165585373c04f5a9cce4014be5f65141ecf10",
+    "category": "phone",
+    "model": "Google Pixel 9 Pro XL",
+    "storage": "512GB",
+    "ram": "16GB"
+  },
+  "STORE1756503084574": {
+    "hash": "e722034363f02bd1e1da6aea8cb0b2665f0cb3929f4a7e4abc2fd136e3700e9f",
+    "category": "laptop",
+    "profile": "hp-15",
+    "model": "HP 15 Slim",
+    "processor": "Intel Core i7 (10th generation)",
+    "ram": "16GB",
+    "storage": "512GB"
+  },
+  "STORE1752478825926": {
+    "hash": "abd9bbf730b532b3ac0eb72364c48c7faada81f2ce7969210dc5e33386bdf1f8",
+    "category": "laptop",
+    "profile": "elite-x2",
+    "model": "HP Elite x2",
+    "processor": "Intel Core i5 (8th generation)",
+    "ram": "16GB",
+    "storage": "512GB"
+  },
+  "STORE1756503244487": {
+    "hash": "2d43916467a25e553c8de789bb561ce3312f5048d7facf2d6f383c76ab940795",
+    "category": "laptop",
+    "profile": "elitebook-1030",
+    "model": "HP EliteBook x360 1030 G3",
+    "processor": "Intel Core i7 (8th generation)",
+    "ram": "16GB",
+    "storage": "512GB"
+  },
+  "STORE1756500592369": {
+    "hash": "1a6af17a55bc1b7f1428185e405aa75c1faab8168814b464c0c02087fabf7901",
+    "category": "laptop",
+    "profile": "elitebook-1030",
+    "model": "HP EliteBook x360 1030 G3",
+    "processor": "Intel Core i5 (8th generation)",
+    "ram": "8GB",
+    "storage": "256GB"
+  },
+  "STORE1756497258357": {
+    "hash": "142e0d5a6cde47564ff8bd590924eeee15d3c5df424596694f11c55dff7c7a1b",
+    "category": "laptop",
+    "profile": "elitebook-840-g3",
+    "model": "HP EliteBook 840 G3",
+    "processor": "Intel Core i5 (6th generation)",
+    "ram": "8GB",
+    "storage": "256GB"
+  },
+  "STORE1756500049966": {
+    "hash": "96bfa0f2dae036fbe1b68e773f5dc748102d9a2554297fafabcc4f58281d750b",
+    "category": "laptop",
+    "profile": "elitebook-840-g3",
+    "model": "HP EliteBook 840 G3",
+    "processor": "Intel Core i7 (6th generation)",
+    "ram": "8GB",
+    "storage": "256GB"
+  },
+  "STORE1756501700604": {
+    "hash": "f8d6494411c3e30311b6cb1ffbda5466f92777d1396cf93f0a25fd8f5333c391",
+    "category": "laptop",
+    "profile": "elitebook-840-g5",
+    "model": "HP EliteBook 840 G5",
+    "processor": "Intel Core i5 (8th generation)",
+    "ram": "8GB",
+    "storage": "256GB"
+  },
+  "STORE1756501574838": {
+    "hash": "5c93a3ba1cd4c5691b70584e87488e99cc0889e9ae68400a7e87b74ffcc006ed",
+    "category": "laptop",
+    "profile": "elitebook-840-g5",
+    "model": "HP EliteBook 840 G5",
+    "processor": "Intel Core i7 (8th generation)",
+    "ram": "16GB",
+    "storage": "512GB"
+  },
+  "STORE1756502320084": {
+    "hash": "4bd8c96711317f7d7526aeb5f09b48787d402f9b4ce28115ad672b1a05020e11",
+    "category": "laptop",
+    "profile": "elitebook-840-g8",
+    "model": "HP EliteBook 840 G8",
+    "processor": "Intel Core i5 (11th generation)",
+    "ram": "16GB",
+    "storage": "512GB"
+  },
+  "STORE1756502443666": {
+    "hash": "752836decada959f9d119f67038ec7d5c3afb92654f118e63bf8f6e5912f7068",
+    "category": "laptop",
+    "profile": "elitebook-840-g8",
+    "model": "HP EliteBook 840 G8",
+    "processor": "Intel Core i7 (11th generation)",
+    "ram": "16GB",
+    "storage": "512GB"
+  },
+  "STORE1756501376980": {
+    "hash": "b67842254e0191531c74215eec3acc71dfcfde0b9900c5e5bb882d8d1b1c612f",
+    "category": "laptop",
+    "profile": "envy-13",
+    "model": "HP Envy 13",
+    "processor": "Intel Core i5 (8th generation)",
+    "ram": "8GB",
+    "storage": "360GB",
+    "gpu": "NVIDIA MX150",
+    "storagePending": true
+  },
+  "STORE1756503800309": {
+    "hash": "c98883a79202b05d8e58dc57609903ba540f0c1b18fc425dc96dd56127242388",
+    "category": "laptop",
+    "profile": "envy-x360",
+    "model": "HP Envy 15 x360",
+    "processor": "Intel Core i5 (8th generation)",
+    "ram": "8GB",
+    "storage": "512GB"
+  },
+  "STORE1756503366629": {
+    "hash": "a2f20dea371502d70be37d8815967c6f652a140cf886ca13a4606eb7ce714981",
+    "category": "laptop",
+    "profile": "envy-x360",
+    "model": "HP Envy 15 x360",
+    "processor": "Intel Core i7 (8th generation)",
+    "ram": "16GB",
+    "storage": "512GB"
+  },
+  "STORE1756495319396": {
+    "hash": "ca5f983521ca8e623a61aeea7c5d2dff3cb2f09caae6e0a9d40d5f5bba6bc038",
+    "category": "laptop",
+    "profile": "omen-15",
+    "model": "HP Omen 15",
+    "processor": "Intel Core i7 (10th generation)",
+    "ram": "16GB",
+    "storage": "1TB",
+    "gpu": "RTX 2060"
+  },
+  "STORE1761126727954": {
+    "hash": "29970ac9706e582831f5b4d23cf3e063db500661998b9cfc4f2c878656457e2e",
+    "category": "laptop",
+    "profile": "omen-15",
+    "model": "HP Omen 15",
+    "processor": "Intel Core i7 (9th generation)",
+    "ram": "16GB",
+    "storage": "512GB",
+    "gpu": "GTX 1650"
+  },
+  "STORE1756495043841": {
+    "hash": "4656c5ebc3da0e8144d77005394d4a65480f6deabebdddc268fff0d6c725f6a9",
+    "category": "laptop",
+    "profile": "omen-16",
+    "model": "HP Omen 16",
+    "processor": "Intel Core i7 (11th generation)",
+    "ram": "16GB",
+    "storage": "1TB",
+    "gpu": "RTX 3050"
+  },
+  "STORE1756495659589": {
+    "hash": "5224901281404cfb3d9f03b9c6615dcabd2fc4d52f99f6e8b1700bd4afc43c53",
+    "category": "laptop",
+    "profile": "omen-16",
+    "model": "HP Omen 16",
+    "processor": "Intel Core i7 (11th generation)",
+    "ram": "16GB",
+    "storage": "1TB",
+    "gpu": "RTX 3060"
+  },
+  "STORE1756496336611": {
+    "hash": "0a6799d53d1516dc1cc827fc2a5a5d32e105f5fcf79f0062241b2660aed45bc8",
+    "category": "laptop",
+    "profile": "omen-16",
+    "model": "HP Omen 16",
+    "processor": "Intel Core i7 (11th generation)",
+    "ram": "16GB",
+    "storage": "1TB",
+    "gpu": "RTX 3070"
+  },
+  "STORE1756496613871": {
+    "hash": "819521a5973f0c8ad209411fa714fef45a63a0d56815e702edd2942afa77e876",
+    "category": "laptop",
+    "profile": "omen-16",
+    "model": "HP Omen 16",
+    "processor": "Intel Core i9 (13th generation)",
+    "ram": "16GB",
+    "storage": "1TB",
+    "gpu": "RTX 4060"
+  },
+  "STORE1756494463202": {
+    "hash": "426f7743f2ea44f815f0b97d8ea6390b7e0c21c7bd3059a043e75f9a04183697",
+    "category": "laptop",
+    "profile": "omen-16",
+    "model": "HP Omen 16 (2022)",
+    "processor": "Intel Core i7 (12th generation)",
+    "ram": "16GB",
+    "storage": "1TB",
+    "year": "2022",
+    "gpu": "RTX 3060"
+  },
+  "STORE1756502079689": {
+    "hash": "93f752392ab3a174ec46d3e022370d2b393171caa8a40be8740a7165e53deaf6",
+    "category": "laptop",
+    "profile": "pavilion-14",
+    "model": "HP Pavilion 14",
+    "processor": "Intel Core i5 (8th generation)",
+    "ram": "8GB",
+    "storage": "512GB",
+    "gpu": "NVIDIA MX150"
+  },
+  "STORE1756501899026": {
+    "hash": "03060d05b1475b668c4a6018e36c3e0c06c022686a3e056289be0fe43cb4d2b7",
+    "category": "laptop",
+    "profile": "pavilion-15",
+    "model": "HP Pavilion 15",
+    "processor": "Intel Core i7 (8th generation)",
+    "ram": "16GB",
+    "storage": "512GB"
+  },
+  "STORE1756497142532": {
+    "hash": "ac208448ed5bfb45917bad87290fdaaa89783cdd9b2b49fa88bb0e55e0cbb263",
+    "category": "laptop",
+    "profile": "probook-430",
+    "model": "HP ProBook 430 G3",
+    "processor": "Intel Core i5 (6th generation)",
+    "ram": "8GB",
+    "storage": "256GB"
+  },
+  "STORE1749683360576": {
+    "hash": "badccda8d93cb2ad8bb460a5a1f62d332dcdd4acad4cdb634f5bc27818b0cad4",
+    "category": "laptop",
+    "profile": "probook-450",
+    "model": "HP ProBook 450 G8",
+    "processor": "Intel Core i7 (11th generation)",
+    "ram": "16GB",
+    "storage": "1TB",
+    "gpu": "NVIDIA MX450"
+  },
+  "STORE1756495213682": {
+    "hash": "c2f475fc0a774a5848df36c4814058b0a5b3a51d4c939900dba566e9b8662dd5",
+    "category": "laptop",
+    "profile": "probook-450",
+    "model": "HP ProBook 450 G8",
+    "processor": "Intel Core i7 (11th generation)",
+    "ram": "16GB",
+    "storage": "1TB",
+    "gpu": "NVIDIA MX450"
+  },
+  "STORE1772955841627": {
+    "hash": "bf72f6af0c5b0c62e2c1f4c920fff2c4b1b5a4ad6c15a728129d55b2c5ade657",
+    "category": "phone",
+    "model": "iPhone 12",
+    "storage": "128GB"
+  },
+  "STORE1743678673597": {
+    "hash": "bc2f8a1c711fb32a16abfff1b890ac97563c0c1f1521e0950423961c74f5cc54",
+    "category": "phone",
+    "model": "iPhone 12",
+    "storage": "256GB"
+  },
+  "STORE1743678344422": {
+    "hash": "d738353c24d173eaf56ae695bc0f260289bbb7383169057c7fc8678d6848c90c",
+    "category": "phone",
+    "model": "iPhone 12",
+    "storage": "64GB"
+  },
+  "STORE1743679158702": {
+    "hash": "565a634b6d2acc8c949fee4333b4bd0dcf62845be1e85e280dfb15df471f2a1c",
+    "category": "phone",
+    "model": "iPhone 12 Pro",
+    "storage": "128GB"
+  },
+  "STORE1743679496446": {
+    "hash": "e2c6f4a0bd09d1c387728b5a293c54063bfcc1acb9ce2b9e57e3d38bce393d46",
+    "category": "phone",
+    "model": "iPhone 12 Pro",
+    "storage": "256GB"
+  },
+  "IPHONE_39143381f7b0280348": {
+    "hash": "8a09097dda2b256f7dc60866c6bb0ea76ec6e8806571aaa98a8e2fc1258840f5",
+    "category": "phone",
+    "model": "iPhone 12 Pro",
+    "storage": "512GB"
+  },
+  "STORE1744309770974": {
+    "hash": "fee70f7d6ac6fdfc39eab2e7abf495ece51f18f05df7483cb9874cf44b600a31",
+    "category": "phone",
+    "model": "iPhone 12 Pro Max",
+    "storage": "128GB"
+  },
+  "STORE1744309894459": {
+    "hash": "70276b53fc1cb72438b200d77c120e76d115e3935e160a8d2f2603dff9ca0858",
+    "category": "phone",
+    "model": "iPhone 12 Pro Max",
+    "storage": "256GB"
+  },
+  "IPHONE_c6bf5dd52cd7a3c892": {
+    "hash": "7a8e9d0c321bb874f05a23c1023ff862916a6e018296d2919ea02e718206c5d3",
+    "category": "phone",
+    "model": "iPhone 12 Pro Max",
+    "storage": "512GB"
+  },
+  "STORE1743679767308": {
+    "hash": "de27167e8928735c7b4011041798f8fd37a843a4aba76a46dd9e7966db987d4e",
+    "category": "phone",
+    "model": "iPhone 13",
+    "storage": "128GB"
+  },
+  "STORE1743679947230": {
+    "hash": "a39265b7cb3c804b736c79790b1f545b9c24aa9aa203753e259e7848dd970b8b",
+    "category": "phone",
+    "model": "iPhone 13",
+    "storage": "256GB"
+  },
+  "STORE1743681319053": {
+    "hash": "f297782c533e96aeaa26b73b4be7178ded23249324cb5b50c2f9d6cdef0fd3b0",
+    "category": "phone",
+    "model": "iPhone 13 Pro",
+    "storage": "128GB"
+  },
+  "STORE1743680606925": {
+    "hash": "8951dec5361af2a164252fc7a2af1e77408442ed17a0b5f27b84fd1705705fde",
+    "category": "phone",
+    "model": "iPhone 13 Pro",
+    "storage": "256GB"
+  },
+  "IPHONE_fd6d5db342e965388a": {
+    "hash": "5f064661a86a41563b47cebf614919bfb51795c3d898ced050000da35f5a7c2b",
+    "category": "phone",
+    "model": "iPhone 13 Pro",
+    "storage": "512GB"
+  },
+  "STORE1743686915787": {
+    "hash": "7cb964aa17841292c1540d84884576bc755d8b18f5069322e17035b1df4210de",
+    "category": "phone",
+    "model": "iPhone 13 Pro Max",
+    "storage": "128GB"
+  },
+  "STORE1743681442958": {
+    "hash": "1508711fec3490b87168d1c6ce14f0205e382c3b47146b551ba720e3f71dd5e8",
+    "category": "phone",
+    "model": "iPhone 13 Pro Max",
+    "storage": "256GB"
+  },
+  "STORE1744309960708": {
+    "hash": "6ad4f4c4925128fa4738e7c57cd9da1e69785b32a3bf31fc481444ad6fe6f0c5",
+    "category": "phone",
+    "model": "iPhone 13 Pro Max",
+    "storage": "512GB"
+  },
+  "STORE1743681608143": {
+    "hash": "a73ce3f99a64b63a2d29b7ed400771455b71522393cc20dfe2355fbac2a9da86",
+    "category": "phone",
+    "model": "iPhone 14",
+    "storage": "128GB"
+  },
+  "STORE1743681710750": {
+    "hash": "ff4650e2ccbd0c7bb88f9bb2c3b4cbe0c474fd7277601459c601e4285deda295",
+    "category": "phone",
+    "model": "iPhone 14",
+    "storage": "256GB"
+  },
+  "IPHONE_6b987e5194fe5f8cbb": {
+    "hash": "7bf1b868a2ddafd603a929a39e16debdccffc944ccc9411b4dcc34806a841458",
+    "category": "phone",
+    "model": "iPhone 14 Plus",
+    "storage": "128GB"
+  },
+  "STORE1757235692873": {
+    "hash": "8224156eb5a092a42e8194eed4a2fd913611ca10c2538ea02dd3bc29ba2c9ec2",
+    "category": "phone",
+    "model": "iPhone 14 Plus",
+    "storage": "256GB"
+  },
+  "STORE1743681782419": {
+    "hash": "18e68ea76ec241678622a8b5cf7d764c176682a39ce3040d01a9091bdb9a3734",
+    "category": "phone",
+    "model": "iPhone 14 Pro",
+    "storage": "128GB"
+  },
+  "STORE1743681883398": {
+    "hash": "01a07df6159b5407875feb2379037535dd3466a38288d0aeb731c8e4e8feedcc",
+    "category": "phone",
+    "model": "iPhone 14 Pro",
+    "storage": "256GB"
+  },
+  "STORE1743682268884": {
+    "hash": "bf253feeb71cd895a31bf8dc19e20263df8b6bc31f636b46cb8e59cbc484759d",
+    "category": "phone",
+    "model": "iPhone 14 Pro Max",
+    "storage": "128GB"
+  },
+  "STORE1743682367369": {
+    "hash": "b115714bd38b84f261a584f64a889059436d2731948b6bbba38b894b348fc01b",
+    "category": "phone",
+    "model": "iPhone 14 Pro Max",
+    "storage": "256GB"
+  },
+  "IPHONE_f838fefda186a79b8f": {
+    "hash": "e1497a2aeef2715615cbee6601d0f788b84a2558df2f9e9e164cb7f508b6d1f5",
+    "category": "phone",
+    "model": "iPhone 14 Pro Max",
+    "storage": "512GB"
+  },
+  "STORE1751965923793": {
+    "hash": "dddd52c0c1838aa0ff26571b8c3bc4d8c412d4d331ccfc8f2f8da4e56f9020b9",
+    "category": "phone",
+    "model": "iPhone 15",
+    "storage": "128GB"
+  },
+  "STORE1751965858088": {
+    "hash": "b9fdfabcd995708cc754b3c248e2a89a82fdab797845ddc15bd7a1aecf17fe70",
+    "category": "phone",
+    "model": "iPhone 15",
+    "storage": "256GB"
+  },
+  "IPHONE_9dea9535893e6083e1": {
+    "hash": "9d92d3d1be9208d922dca1b5746815dbdcd4a5840bcdcfc4219698238732a236",
+    "category": "phone",
+    "model": "iPhone 15 Plus",
+    "storage": "128GB"
+  },
+  "IPHONE_5440b00dc2c6917097": {
+    "hash": "46e3c8a4138af9c5445dce652e4ae151be884d5524183e827780df3440d166c2",
+    "category": "phone",
+    "model": "iPhone 15 Plus",
+    "storage": "256GB"
+  },
+  "STORE1751965754076": {
+    "hash": "491abdf48ee63836d057f3cf0d1e1a72d20ecf7837abd4b05119762f847724af",
+    "category": "phone",
+    "model": "iPhone 15 Pro",
+    "storage": "128GB"
+  },
+  "STORE1748163943369": {
+    "hash": "1bc0d38f54bfd3897d5b6e7c4a116df78f2a6aefe3f49f5b04c1187e567a0d9e",
+    "category": "phone",
+    "model": "iPhone 15 Pro",
+    "storage": "256GB"
+  },
+  "IPHONE_3dab499361695ff9b3": {
+    "hash": "8a56e441e8fc78c12c470e83c52405f025e2afa8afa354b7f21690aca1e8be4e",
+    "category": "phone",
+    "model": "iPhone 15 Pro",
+    "storage": "512GB"
+  },
+  "STORE1755760488760": {
+    "hash": "e0df4e5623dfdca9dc621a9a919bd94c03c850eaae7a09bbf093ad0b28d38652",
+    "category": "phone",
+    "model": "iPhone 15 Pro Max",
+    "storage": "256GB"
+  },
+  "STORE1755760645857": {
+    "hash": "804d1348ce6d1d841c6416b2d7a5f2147f02afc0d25c77addc1231eb53f95562",
+    "category": "phone",
+    "model": "iPhone 15 Pro Max",
+    "storage": "512GB"
+  },
+  "STORE1746658010671": {
+    "hash": "9a034ae8a38f726b598747fbf27701b102b3f650d6b8438bbf0d3bc68c6fa819",
+    "category": "phone",
+    "model": "iPhone 16",
+    "storage": "128GB"
+  },
+  "STORE1772958321267": {
+    "hash": "f7fed8a6bf30765ffbd9880625431a7b96e87280f1994c0092daa65b6a9f4713",
+    "category": "phone",
+    "model": "iPhone 16",
+    "storage": "256GB"
+  },
+  "STORE1746658298863": {
+    "hash": "95c70ef76467ef4ead7d290478a3efe961e45c7abf111b694306d492ed51515b",
+    "category": "phone",
+    "model": "iPhone 16 Pro",
+    "storage": "128GB"
+  },
+  "STORE1746658199513": {
+    "hash": "fa443bbbb50a21e3422d7b6bc93fa78b64ca21e141dd33b1847bfbbb9106ef82",
+    "category": "phone",
+    "model": "iPhone 16 Pro",
+    "storage": "256GB"
+  },
+  "STORE1746657168943": {
+    "hash": "66c9796f6abaa3e6c9e919caa91bb9de87dedc1b2f0a9f64c53d71a7d40ba6d2",
+    "category": "phone",
+    "model": "iPhone 16 Pro Max",
+    "storage": "256GB"
+  },
+  "STORE1746657311662": {
+    "hash": "878bd9f2aa8e9e3180a38177790119c5b4d2e4e64e046119107458b45d894979",
+    "category": "phone",
+    "model": "iPhone 16 Pro Max",
+    "storage": "512GB"
+  },
+  "IPHONE_94eb79404697cbd54d": {
+    "hash": "f937c487724fc62c0a70cfeadb9eb278d6a7ba726fac42b12e32b3c21879ae68",
+    "category": "phone",
+    "model": "iPhone 17",
+    "storage": "256GB"
+  },
+  "IPHONE_13745ca8c227671293": {
+    "hash": "e2489dbf401f911dd78b214e14495e368d57a8eb88d6a38e07cadb43a479f6f9",
+    "category": "phone",
+    "model": "iPhone 17 Pro",
+    "storage": "256GB"
+  },
+  "IPHONE_f8bda96163584a9a35": {
+    "hash": "ed04c9377c6792e3785737880aa83ec8ff9992daae47661f8ca89ce1b0a797c7",
+    "category": "phone",
+    "model": "iPhone 17 Pro",
+    "storage": "512GB"
+  },
+  "IPHONE_42eaf5ffdf0a7c351a": {
+    "hash": "42ac2b12c369f40d32abe03e11d460e1794b8856e1311ac920b537229aa50bed",
+    "category": "phone",
+    "model": "iPhone 17 Pro Max",
+    "storage": "256GB"
+  },
+  "IPHONE_bf9a807c86375ee4d6": {
+    "hash": "1aedd64365703bcb2039a6dd00b283f3988c7a9fb37c44fd6ce4be45c7edc9de",
+    "category": "phone",
+    "model": "iPhone 17 Pro Max",
+    "storage": "512GB"
+  },
+  "IPHONE_5a881c08372783f13b": {
+    "hash": "9e0c4f0c3fde837bfc8d18f0f4543be2197a1a5555d1c6f6a828187ad0a887af",
+    "category": "phone",
+    "model": "iPhone 18 Pro",
+    "storage": "256GB"
+  },
+  "IPHONE_0433a9b1bd9fb082ea": {
+    "hash": "1d78846dc60b7da9295d14e4e11c3e78763ae124f1db8a301a1a2a713861c184",
+    "category": "phone",
+    "model": "iPhone 18 Pro Max",
+    "storage": "256GB",
+    "colour": "Black"
+  },
+  "IPHONE_e47e71d070edc80c4e": {
+    "hash": "e255af255e94e8e5c7d1f7247b0656e794d570dd7979fbcd1a1c862a2502a8cd",
+    "category": "phone",
+    "model": "iPhone 18 Pro Max",
+    "storage": "256GB",
+    "colour": "Burgundy"
+  },
+  "IPHONE_71212680ed995ec055": {
+    "hash": "29e9af524f8b6ad42d0a8de0580fcee6d77c1660ecc4b753d5f07c5f246ae611",
+    "category": "phone",
+    "model": "iPhone 18 Pro Max",
+    "storage": "256GB",
+    "colour": "Glacier"
+  },
+  "IPHONE_2a2daa2a301e424a57": {
+    "hash": "463acb77f76d5cbbcdb616cdf423dd498d7422988a94a94729834ac3fbbd453c",
+    "category": "phone",
+    "model": "iPhone 18 Pro Max",
+    "storage": "256GB",
+    "colour": "Silver"
+  },
+  "IPHONE_b8ea05f1637f2d9c3c": {
+    "hash": "3324866d646d24102e42060453b50159551e264bf84f77c395dab0d063bd2419",
+    "category": "phone",
+    "model": "iPhone 18 Pro Max",
+    "storage": "512GB",
+    "colour": "Black"
+  },
+  "IPHONE_6fa46a8b3db6b2f2b0": {
+    "hash": "d2e535fa4f75390653f551c7584cf602edd01d4507f926c6f1676b8794002eef",
+    "category": "phone",
+    "model": "iPhone 18 Pro Max",
+    "storage": "512GB",
+    "colour": "Burgundy"
+  },
+  "IPHONE_3c45c1c97fb2b1dfb1": {
+    "hash": "4b331308f6e304c0e1bb4e7500878fbd67e92bc5688397153b18c07aa7051c9e",
+    "category": "phone",
+    "model": "iPhone 18 Pro Max",
+    "storage": "512GB",
+    "colour": "Glacier"
+  },
+  "IPHONE_f6b1edb5bb4a373d17": {
+    "hash": "cc0b16f703dfef62e3b2681872ae43961ffc12d8c8a1a699e885a7a9131761f3",
+    "category": "phone",
+    "model": "iPhone 18 Pro Max",
+    "storage": "512GB",
+    "colour": "Silver"
+  },
+  "STORE1756494345029": {
+    "hash": "8ae566cef3e0b4450fd2f57e5e9388341d792e89faf853d5321673c58317a00f",
+    "category": "laptop",
+    "profile": "thinkpad-t460s",
+    "model": "Lenovo ThinkPad T460s",
+    "processor": "Intel Core i5 (6th generation)",
+    "ram": "8GB",
+    "storage": "256GB"
+  },
+  "STORE1747383731835": {
+    "hash": "4bb647a1389427203a76350d74371fab0b5bdd782b2469717a8deecc7204b046",
+    "category": "laptop",
+    "profile": "lenovo-y7000",
+    "model": "Lenovo Y7000",
+    "processor": "Intel Core i7 (11th generation)",
+    "ram": "16GB",
+    "storage": "1TB",
+    "gpu": "RTX 3060"
+  },
+  "STORE1750667223018": {
+    "hash": "5d1b923cabe76210b5c50716db25e94a68712e346b0ff47d467757a6f5e1d0f8",
+    "category": "laptop",
+    "profile": "air-11-intel",
+    "model": "MacBook Air 11.6-inch (2015)",
+    "processor": "Intel Core i5",
+    "ram": "4GB",
+    "storage": "128GB",
+    "year": "2015"
+  },
+  "STORE1747378005355": {
+    "hash": "30e107861b1d9d5d504da89be6f4a533691e9d76b77d194db049fe03f945edc2",
+    "category": "laptop",
+    "profile": "air-11-intel",
+    "model": "MacBook Air 11.6-inch (2014)",
+    "processor": "Intel Core i5",
+    "ram": "4GB",
+    "storage": "128GB",
+    "year": "2014"
+  },
+  "STORE1747378207286": {
+    "hash": "620de0eb5e6240c892d99da9aff98c007c830e616d579ad125db9436949ee87b",
+    "category": "laptop",
+    "profile": "air-11-intel",
+    "model": "MacBook Air 11.6-inch (2015)",
+    "processor": "Intel Core i5",
+    "ram": "4GB",
+    "storage": "256GB",
+    "year": "2015"
+  },
+  "STORE1750667408783": {
+    "hash": "9f918069c276d99ad23a88e422741b75a8ab8cd851ebb5fd62efe2f0ac2cb833",
+    "category": "laptop",
+    "profile": "air-13-intel",
+    "model": "MacBook Air 13.3-inch (2014)",
+    "processor": "Intel Core i5",
+    "ram": "4GB",
+    "storage": "256GB",
+    "year": "2014"
+  },
+  "STORE1750666395907": {
+    "hash": "b952bcccfc51db8c108f6c3b1d0f667527e463141b2ef9731afa3f4c508e9f8f",
+    "category": "laptop",
+    "profile": "air-13-intel",
+    "model": "MacBook Air 13.3-inch (2015)",
+    "processor": "Intel Core i5",
+    "ram": "4GB",
+    "storage": "128GB",
+    "year": "2015"
+  },
+  "STORE1750666558003": {
+    "hash": "3fb505428c797894c95941d023ccafe150bee9d54e8a73a3a4867d88f7fad4ad",
+    "category": "laptop",
+    "profile": "air-13-intel",
+    "model": "MacBook Air 13.3-inch (2015)",
+    "processor": "Intel Core i5",
+    "ram": "4GB",
+    "storage": "256GB",
+    "year": "2015"
+  },
+  "STORE1750672181189": {
+    "hash": "f2315ddff3536b8d44a62c2564098f78f27f20d3876dd19601e4970d770cf92e",
+    "category": "laptop",
+    "profile": "air-m1",
+    "model": "MacBook Air 13.3-inch M1 (2020)",
+    "processor": "Apple M1",
+    "ram": "8GB",
+    "storage": "512GB",
+    "year": "2020"
+  },
+  "STORE1750672352073": {
+    "hash": "f68c8326d4d154effe0ea4fc74e600cc4a24f840f210f68d42b1a41dc8a5d355",
+    "category": "laptop",
+    "profile": "air-m2",
+    "model": "MacBook Air 13.6-inch M2 (2022)",
+    "processor": "Apple M2",
+    "ram": "8GB",
+    "storage": "256GB",
+    "year": "2022"
+  },
+  "STORE1750672604843": {
+    "hash": "833f19e9669c217efac42a9dafcb164854ba888a9d9cc8a0df1f113d380e1465",
+    "category": "laptop",
+    "profile": "air-m2",
+    "model": "MacBook Air 13.6-inch M2 (2022)",
+    "processor": "Apple M2",
+    "ram": "8GB",
+    "storage": "512GB",
+    "year": "2022"
+  },
+  "STORE1750672725657": {
+    "hash": "aaec96aa5725d086ca4defb3b19a4b70476b81d5f541047a738e63b7aab65139",
+    "category": "laptop",
+    "profile": "air-m3",
+    "model": "MacBook Air 13.6-inch M3 (2024)",
+    "processor": "Apple M3",
+    "ram": "8GB",
+    "storage": "256GB",
+    "year": "2024"
+  },
+  "STORE1750672832225": {
+    "hash": "bda31fc13308ac281d23b68df45b20948dee3d93ceb3c310607a63eef6ac7b60",
+    "category": "laptop",
+    "profile": "air-m3",
+    "model": "MacBook Air 13.6-inch M3 (2024)",
+    "processor": "Apple M3",
+    "ram": "8GB",
+    "storage": "512GB",
+    "year": "2024"
+  },
+  "STORE1747380445994": {
+    "hash": "5edfc88578c65084003a9b2f7ba3c94978d50d2ad31421c2ec1ffca72c0182e4",
+    "category": "laptop",
+    "profile": "air-13-intel",
+    "model": "MacBook Air 13.3-inch (2017)",
+    "processor": "Intel Core i5",
+    "ram": "8GB",
+    "storage": "128GB",
+    "year": "2017"
+  },
+  "STORE1747380348468": {
+    "hash": "7293077d616cf484978bfecf5b3f0138993092bbc012e6dc7fff64a567da54ba",
+    "category": "laptop",
+    "profile": "air-13-intel",
+    "model": "MacBook Air 13.3-inch (2017)",
+    "processor": "Intel Core i5",
+    "ram": "8GB",
+    "storage": "256GB",
+    "year": "2017"
+  },
+  "STORE1747380024085": {
+    "hash": "da20d2e52673a96050ef838acf1c4122aa2ca66cb228346d350f25370e000e80",
+    "category": "laptop",
+    "profile": "air-retina-intel",
+    "model": "MacBook Air 13.3-inch Retina (2018)",
+    "processor": "Intel Core i5",
+    "ram": "8GB",
+    "storage": "128GB",
+    "year": "2018"
+  },
+  "STORE1747380199201": {
+    "hash": "7e00eb1c63a1bc9cd50d52f070c68178ddf2b9fde8595112dc0abece512a9270",
+    "category": "laptop",
+    "profile": "air-retina-intel",
+    "model": "MacBook Air 13.3-inch Retina (2018)",
+    "processor": "Intel Core i5",
+    "ram": "8GB",
+    "storage": "256GB",
+    "year": "2018"
+  },
+  "STORE1747379810636": {
+    "hash": "9563391f3c955b82cb1d32d2b137e3c9b9fe613071f6c791830f8bd65f44ac9d",
+    "category": "laptop",
+    "profile": "air-retina-intel",
+    "model": "MacBook Air 13.3-inch Retina (2019)",
+    "processor": "Intel Core i5",
+    "ram": "8GB",
+    "storage": "128GB",
+    "year": "2019"
+  },
+  "STORE1755881441758": {
+    "hash": "5d454f2d1e8b8016d33fd4b754157859b480ef057d344cf7eba88b7aefda3ce5",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2018)",
+    "processor": "Intel Core i5",
+    "ram": "16GB",
+    "storage": "256GB",
+    "year": "2018"
+  },
+  "STORE1755881673315": {
+    "hash": "1a165d0b99bfe99ec8b36a3f0b77be04309bfc7a125b1c051463e8532f3ec744",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2018)",
+    "processor": "Intel Core i5",
+    "ram": "16GB",
+    "storage": "512GB",
+    "year": "2018"
+  },
+  "STORE1755882287175": {
+    "hash": "9aba5f5999948f2839542125c87ec3065d1232e9430d5ac5e9d2013f5e5fb975",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2019)",
+    "processor": "Intel Core i5",
+    "ram": "8GB",
+    "storage": "256GB",
+    "year": "2019"
+  },
+  "STORE1755881802059": {
+    "hash": "0ac8ea14b46499cdca7c4a1ed2baa49d3e4633f0377b16ee559a174e04b9e76f",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2018)",
+    "processor": "Intel Core i7",
+    "ram": "16GB",
+    "storage": "256GB",
+    "year": "2018"
+  },
+  "STORE1755882156682": {
+    "hash": "7b5b774aec99809e4e761f4fb61b45db2968e916417db43ed83c58e29a056d55",
+    "category": "laptop",
+    "profile": "pro-intel",
+    "model": "MacBook Pro 13.3-inch Intel (2018)",
+    "processor": "Intel Core i7",
+    "ram": "16GB",
+    "storage": "512GB",
+    "year": "2018"
+  },
+  "STORE1756494562232": {
+    "hash": "e48555096cd42d50d2e0e9ff2ec52683b6d8af413fd45fd03c07513bf6292845",
+    "category": "laptop",
+    "profile": "msi-gp65",
+    "model": "MSI GP65",
+    "processor": "Intel Core i7 (9th generation)",
+    "ram": "16GB",
+    "storage": "512GB"
+  },
+  "STORE1758663185671": {
+    "hash": "2b51961cf5770a378e12089e559e01e0f95c3d817ed1e175523b8b012a38c728",
+    "category": "phone",
+    "model": "Samsung Galaxy S21 Ultra",
+    "storage": "256GB"
+  },
+  "STORE1743977515337": {
+    "hash": "96f80b69341fbe63facad6012d984b941c812c6558bc0a7e04683b12ff59e507",
+    "category": "phone",
+    "model": "Samsung Galaxy S22 Ultra",
+    "storage": "256GB"
+  },
+  "STORE1797023999583": {
+    "hash": "6223eab2fa5903d1d9e3495135192c3d922a3c1e9fa15a69a7842e0f7b325efe",
+    "category": "phone",
+    "model": "Samsung Galaxy S22+",
+    "storage": "256GB"
+  },
+  "STORE1743976279135": {
+    "hash": "2baec5bb1e3374faedb8f6cc5efa45c2d784618011492754f83ff74878c26f94",
+    "category": "phone",
+    "model": "Samsung Galaxy S23 Ultra",
+    "storage": "256GB"
+  },
+  "STORE1797523044202": {
+    "hash": "62a0ece132a326ebfda05207cd931fc80980343e3bed027632642153885b64a0",
+    "category": "phone",
+    "model": "Samsung Galaxy S24 Ultra",
+    "storage": "1TB",
+    "sim": "2 SIMs",
+    "ram": "12GB"
+  },
+  "STORE1760027816130": {
+    "hash": "243ab06c5b903e299df4362e756dec4a17b70e7b50af507d5151c2dab8055cfb",
+    "category": "phone",
+    "model": "Samsung Galaxy S24 Ultra",
+    "storage": "256GB",
+    "sim": "2 SIMs"
+  },
+  "STORE1797433272876": {
+    "hash": "1f9fbe23d6a15f1959c9e1660c36318b1bf1eb022f9c47ce42cdf407d7fa8bf5",
+    "category": "phone",
+    "model": "Samsung Galaxy S24 Ultra",
+    "storage": "512GB",
+    "sim": "2 SIMs",
+    "ram": "12GB"
+  },
+  "SAMSUNG_20261024_11": {
+    "hash": "001bc21d0042416d5b492fe64595c47e4c99d75cbcb888f21142cfe2a51fffad",
+    "category": "phone",
+    "model": "Samsung Galaxy S25 Ultra",
+    "storage": "256GB",
+    "sim": "1 SIM"
+  },
+  "STORE1764423374205": {
+    "hash": "533327cced4a998cd8eeceedd865f35fb60657d46f757c60bc9525ef355bf40d",
+    "category": "phone",
+    "model": "Samsung Galaxy S25 Ultra",
+    "storage": "256GB",
+    "sim": "2 SIMs"
+  },
+  "STORE1750673669967": {
+    "hash": "2c186afff5177591b4c7e1011178c152737e3912545fde3e784576d79bb37aa6",
+    "category": "phone",
+    "model": "Samsung Galaxy Z Fold 3",
+    "storage": "256GB",
+    "sim": "2 SIMs"
+  },
+  "STORE1758660373257": {
+    "hash": "57cfa661abd753f6e680d6ec315a2f8b122ecee2e4af026adb276f9d71ff0750",
+    "category": "phone",
+    "model": "Samsung Galaxy Z Fold 4",
+    "storage": "256GB",
+    "sim": "2 SIMs"
+  },
+  "STORE1746656287019": {
+    "hash": "a34ad123682eccb9072f3840e0b62a9c39799cce0f3c2e8bde520e02520cfdaa",
+    "category": "phone",
+    "model": "Samsung Galaxy Z Fold 5",
+    "storage": "256GB",
+    "sim": "2 SIMs"
+  },
+  "SAMSUNG_20261024_3": {
+    "hash": "817ba2dbb68abd4b2a35ed3afcb4cf5a06b278d7f363b89b6b3c34d7d0ca9470",
+    "category": "phone",
+    "model": "Samsung Galaxy Z Fold 6",
+    "storage": "256GB",
+    "sim": "1 SIM"
+  },
+  "STORE1763882728724": {
+    "hash": "75eca34dc5deb1398d42633a1f5fd3b3032aaa8b53eef9b73ab85dec658e1bd6",
+    "category": "phone",
+    "model": "Samsung Galaxy Z Fold 6",
+    "storage": "256GB",
+    "sim": "2 SIMs"
+  },
+  "SAMSUNG_20261024_5": {
+    "hash": "c53c97d0da2ec1173c338f5e7a733f31d4a2e87bb9cb9eae1d641bcaa3d77842",
+    "category": "phone",
+    "model": "Samsung Galaxy Z Fold 7",
+    "storage": "256GB",
+    "sim": "1 SIM"
+  },
+  "SAMSUNG_20261024_6": {
+    "hash": "2a95bdd7b9ec56e9794af2ccf5c101751098c4b0da077a7335beb893f21bb6b8",
+    "category": "phone",
+    "model": "Samsung Galaxy Z Fold 7",
+    "storage": "512GB"
+  }
+}

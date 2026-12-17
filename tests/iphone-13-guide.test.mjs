@@ -26,10 +26,13 @@ test('128GB and 256GB iPhone 13 pages explain different buying decisions', () =>
   assert.equal(copies[0].description, iphone13VariantGuides[128].overview);
   assert.equal(copies[1].description, iphone13VariantGuides[256].overview);
   assert.notEqual(copies[0].description, copies[1].description);
-  assert.match(copies[0].description, /Check your used storage/);
-  assert.match(
-    copies[1].description,
-    /256GB iPhone 13 can cost less than a 128GB iPhone 14/,
+  assert.match(copies[0].description, /128GB iPhone 13|128GB.*iPhone 13/);
+  assert.match(copies[1].description, /256GB|extra capacity/i);
+  assert.doesNotMatch(copies[1].description, /can cost less than/);
+  assert.ok(
+    copies.every((copy) =>
+      /fully unlocked.*Nigerian mobile networks/s.test(copy.description),
+    ),
   );
   assert.ok(copies.every((copy) => copy.description.length > 800));
 });

@@ -138,8 +138,8 @@ export function PhoneGuideNextStep({
         </h2>
         <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
           {hasOffers
-            ? 'Review the current offers and confirm the exact unit’s storage, condition, colour and SIM configuration before payment.'
-            : 'Ask about availability or explore other listed phones. Confirm the exact unit and current price before payment.'}
+            ? 'Choose the storage that fits your day and order directly from us. We supply your phone fully unlocked for Nigerian networks, with doorstep delivery included.'
+            : 'Let us help you choose another phone from our available offers, supplied fully unlocked for use in Nigeria.'}
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-5">
@@ -147,7 +147,7 @@ export function PhoneGuideNextStep({
           href={hasOffers ? `#${variantsAnchor}` : '/shop/category/phones'}
           className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#48439B] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#38337c]"
         >
-          {hasOffers ? 'Compare current offers' : 'Browse listed phones'}
+          {hasOffers ? 'Choose your phone' : 'Shop available phones'}
         </Link>
         <Link
           href="/contact-us"

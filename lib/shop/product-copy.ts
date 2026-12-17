@@ -1,3 +1,5 @@
+import { phoneNetworkAssurance } from './phone-assurance.ts';
+
 /** Convert legacy catalogue HTML to safe, readable text. Never render database HTML. */
 export function cleanProductCopy(value: string | null | undefined): string {
   if (!value) return '';
@@ -23,7 +25,7 @@ export function cleanProductCopy(value: string | null | undefined): string {
 export function productCopyLines(value: string | null | undefined): string[] {
   return cleanProductCopy(value)
     .split(/\n+/)
-    .map((line) => line.replace(/^\s*(?:[-•]|\d+[.)])\s*/, '').trim())
+    .map((line) => line.replace(/^\s*(?:[-•]|\d+[.)](?!\d))\s*/, '').trim())
     .filter(Boolean);
 }
 
@@ -34,20 +36,21 @@ export function buyingGuidance(category: string | null | undefined): {
   switch (category?.toLowerCase()) {
     case 'phone':
       return {
-        heading: 'What to check before choosing this phone',
+        heading: 'Your phone, supplied by Sure Imports',
         points: [
-          'Compare storage with the space you already use for photos, apps and offline files. More storage is useful when you keep a phone for several years.',
-          'For a refurbished phone, confirm the available cosmetic grade, battery condition, SIM configuration and colour before paying. These can vary between units of the same model.',
-          'When a current price is shown, it includes delivery to your address in Nigeria. We confirm supplier availability for the exact variant before fulfilment.',
+          phoneNetworkAssurance,
+          'Buy directly from us. We source your phone from China and arrange delivery to your address in Nigeria, included in the displayed price.',
+          'Have a colour or SIM preference? Speak with our team and we will help confirm the right configuration for your order.',
+          'Your phone comes with a complimentary case and screen protector. Our team is also your point of contact for order and after-sales support.',
         ],
       };
     case 'laptop':
       return {
-        heading: 'What to check before choosing this laptop',
+        heading: 'Your laptop, supplied by Sure Imports',
         points: [
-          'Match the processor, memory and storage in the listing to your actual work. Memory matters for running several applications; SSD capacity matters for local files.',
-          'Confirm the exact unit’s battery condition, keyboard layout, ports, charger and cosmetic grade before ordering, especially for a refurbished laptop.',
-          'Check the software requirements of your most demanding application against the listed hardware before you decide.',
+          'Order directly from us and we will arrange sourcing from China and delivery to your address in Nigeria. Nationwide doorstep delivery is included in the displayed price.',
+          'Tell us the applications you use and any keyboard, port or charger requirements. We can help confirm the configuration and package for your order.',
+          'Our team remains your point of contact after delivery. Get in touch for help with your purchase and support under the applicable limited warranty.',
         ],
       };
     default:

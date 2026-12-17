@@ -18,7 +18,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Compare Phones in Nigeria | iPhone, Samsung and Pixel',
   description:
-    'Compare refurbished iPhone, Samsung Galaxy and Google Pixel models by display, camera, storage and current Nigeria shop prices. Check exact listings before ordering.',
+    'Choose your next iPhone, Samsung or Pixel from Sure Imports. Compare features and live prices, with fully unlocked phones and Nigerian delivery included.',
   alternates: { canonical: 'https://www.sureimports.com/shop/compare-phones' },
 };
 
@@ -26,7 +26,7 @@ const comparisons = [
   {
     title: 'iPhone 12 Pro vs iPhone 12 Pro Max',
     intro:
-      'The Max changes the main-camera hardware and telephoto reach as well as the screen size. Compare the current 128GB offers below to separate the model premium from a storage upgrade.',
+      'Choose the comfortable 6.1-inch Pro or the larger 6.7-inch Pro Max. Both offer three rear cameras; the Max adds its own main-camera stabilisation and 2.5x telephoto view. Our matching-storage prices help you choose the size and camera setup you want.',
     models: ['iPhone 12 Pro 128GB', 'iPhone 12 Pro Max 128GB'],
     rows: [
       ['Display', '6.1-inch OLED', '6.7-inch OLED'],
@@ -41,7 +41,7 @@ const comparisons = [
       ['Storage options', '128GB, 256GB, 512GB', '128GB, 256GB, 512GB'],
       [
         'Best reason to choose',
-        'Smaller body and lower model premium',
+        'Pro cameras in a smaller body',
         'Larger screen and Max camera differences',
       ],
     ],
@@ -49,14 +49,14 @@ const comparisons = [
       'https://www.apple.com/newsroom/2020/10/apple-introduces-iphone-12-pro-and-iphone-12-pro-max-with-5g/',
     sourceLabel: 'Apple’s 12 Pro and Pro Max camera explanation',
     decision: [
-      'Choose the smaller Pro if handling and pocket fit matter more than the larger display. Choose the Max when you will use its screen space or main-camera changes often enough to justify its price and weight. Its larger sensor and sensor-shift stabilisation are separate from storage. Neither model’s original battery test establishes the condition or runtime of the refurbished phone available today.',
-      'The Max’s 5x optical zoom range spans ultra-wide to telephoto; its telephoto lens reaches 2.5x from the main-camera view, compared with 2x on the Pro. Do not buy it expecting a dedicated 5x telephoto camera. Open the two model guides for current 256GB and 512GB prices and a matching-storage price table. Then compare the battery, display, repairs, camera function and regional SIM setup of the exact units.',
+      'Our 12 Pro is a good fit for customers who want the camera options in a smaller phone. The Pro Max gives reading, entertainment and photographs a larger view. Both use A14 Bionic, so you can choose handling and screen space separately from local capacity.',
+      'The Max also brings sensor-shift main-camera stabilisation and a 2.5x telephoto lens; the smaller Pro has a 2x lens. The Max’s 5x optical zoom range spans ultra-wide to telephoto, rather than describing a dedicated 5x lens. Open either guide for our 128GB, 256GB and 512GB offers.',
     ],
   },
   {
     title: 'iPhone 13 vs iPhone 14',
     intro:
-      'Both have a 6.1-inch OLED display and an A15 Bionic chip. The iPhone 14 adds the Photonic Engine for image processing and autofocus on the front camera. Choose by the actual price gap, storage and condition of the available units.',
+      'Our iPhone 13 and 14 share a comfortable 6.1-inch OLED format. Choose the 13 for everyday photography and communication, or the 14 for its front-camera autofocus, image processing and Action mode additions.',
     models: ['iPhone 13 128GB', 'iPhone 14 128GB'],
     rows: [
       ['Display', '6.1-inch OLED', '6.1-inch OLED'],
@@ -68,22 +68,22 @@ const comparisons = [
       ],
       [
         'Best reason to choose',
-        'Lower cost for the same screen size',
-        'Camera improvements if the price gap suits you',
+        'Everyday photography in a comfortable size',
+        'Front-camera autofocus and Action mode',
       ],
     ],
     source:
       'https://www.apple.com/uk/iphone/compare/?modelList=iphone-14%2Ciphone-12%2Ciphone-13',
     sourceLabel: 'Apple model comparison',
     decision: [
-      'The iPhone 13 and 14 share a 6.1-inch OLED size and an A15-series chip. The iPhone 14 adds the Photonic Engine, front-camera autofocus and Action mode for handheld video. Those are most useful if you take many selfies, photograph in difficult light or shoot moving scenes. If you mainly message, browse and take everyday photos, judge the 14’s current price premium against how often you would use these additions.',
-      'Compare like-for-like storage and a similar refurbished grade. A 256GB iPhone 13 is a different storage decision from a 128GB iPhone 14. Ask for battery-health, display, camera and Face ID checks on the exact offered units, and confirm SIM and eSIM arrangements for your Nigerian network. A lower price on a worn phone is not a useful saving.',
+      'The iPhone 13 gives you A15 Bionic, dual rear cameras and sensor-shift stabilisation on the main camera. It is an appealing everyday option. The iPhone 14 adds Photonic Engine processing, an autofocus front camera and Action mode, useful for selfies, calls and handheld video.',
+      'Use the equal-storage offers to see the current model step. A larger-capacity 13 is another useful choice if keeping more local photos and downloads matters more to you than those camera additions. We supply both fully unlocked for Nigerian networks.',
     ],
   },
   {
     title: 'iPhone 14 vs iPhone 15',
     intro:
-      'The iPhone 15 adds USB-C, Dynamic Island and a 48MP main camera to the standard 6.1-inch format. Compare the current 128GB prices, then decide whether those changes are worth the gap for the way you charge, photograph and use your phone.',
+      'Bring USB-C, Dynamic Island and a 48MP main camera into the choice with our iPhone 15. Our iPhone 14 keeps the familiar 6.1-inch OLED size and Lightning connection. Choose around the features you use every day.',
     models: ['iPhone 14 128GB', 'iPhone 15 128GB'],
     rows: [
       ['Display', '6.1-inch OLED', '6.1-inch OLED with Dynamic Island'],
@@ -91,7 +91,7 @@ const comparisons = [
       ['Main camera', '12MP', '48MP'],
       [
         'Best reason to choose',
-        'Lower price if these upgrades are not useful',
+        'Familiar Lightning setup and dual cameras',
         'USB-C and later camera hardware',
       ],
     ],
@@ -99,14 +99,14 @@ const comparisons = [
       'https://www.apple.com/uk/iphone/compare/?modelList=iphone-14,iphone-15',
     sourceLabel: 'Apple model comparison',
     decision: [
-      'USB-C is a real convenience if your laptop or other devices already use it. The 48MP main camera and Dynamic Island may also matter to you. If you mainly message, browse and take casual photos, compare the live price difference before assuming the newer phone is better value.',
-      'Check the same storage capacity and the actual battery, display and camera condition of both refurbished units. Also confirm regional SIM arrangements; a stock photo cannot establish the configuration of a China-sourced phone.',
+      'USB-C is useful when other devices already use that connector. The iPhone 15 also gives you a 48MP main camera with a 2x framing option and Dynamic Island for supported activities. It is a practical upgrade for customers who want those changes in a standard-sized phone.',
+      'Our iPhone 14 is another comfortable everyday choice if you prefer your existing Lightning setup and regular dual-camera photography. Compare the same capacity in each model, then choose the combination of connector, camera and current price that fits your next order.',
     ],
   },
   {
     title: 'iPhone 15 vs iPhone 16',
     intro:
-      'Both standard phones have a 6.1-inch OLED display, USB-C, Dynamic Island and a 48MP main camera. The iPhone 16 adds Camera Control, the Action button, an A18 chip and macro photography. Check whether those additions justify its current price step.',
+      'Our iPhone 16 adds Camera Control, the Action button, A18 and macro photography. The iPhone 15 already brings USB-C, Dynamic Island and a 48MP main camera to the standard 6.1-inch format.',
     models: ['iPhone 15 128GB', 'iPhone 16 128GB'],
     rows: [
       ['Display', '6.1-inch OLED', '6.1-inch OLED'],
@@ -114,7 +114,7 @@ const comparisons = [
       ['Camera controls', 'On-screen controls', 'Camera Control button'],
       [
         'Best reason to choose',
-        'Core features at a lower price',
+        'USB-C and everyday dual-camera photography',
         'Newer controls and macro photography',
       ],
     ],
@@ -122,14 +122,14 @@ const comparisons = [
       'https://www.apple.com/uk/iphone/compare/?modelList=iphone-15,iphone-16',
     sourceLabel: 'Apple model comparison',
     decision: [
-      'If you shoot close-up photos or want a dedicated camera control, the 16 has a practical advantage. If you want USB-C and the 48MP main camera without paying for those newer controls, the 15 already supplies them.',
-      'Compare 128GB to 128GB first. Then check whether a 256GB iPhone 15 at a similar price would serve your storage needs better than a 128GB iPhone 16. Confirm battery health and condition of the exact available unit before deciding.',
+      'Choose the iPhone 16 when you would enjoy direct camera access, a button assigned to your chosen shortcut or close-up macro photographs. Those additions give the newer standard model a clear everyday purpose, with A18 powering the experience.',
+      'Our iPhone 15 remains an appealing option for USB-C and everyday photography. The live matching-storage offers let you see the model step clearly. Both retain the comfortable standard-phone size and are supplied fully unlocked for Nigerian networks.',
     ],
   },
   {
     title: 'iPhone 14 Pro vs iPhone 15',
     intro:
-      'An older Pro phone and a newer standard phone can cost similar amounts. The 14 Pro offers ProMotion and a dedicated telephoto camera; the 15 offers USB-C in a lighter standard-phone format. Compare what you will use rather than buying by year alone.',
+      'Choose the ProMotion display and dedicated telephoto lens of our 14 Pro, or the USB-C connection of our standard iPhone 15. Both have a 6.1-inch OLED screen, Dynamic Island and a 48MP main camera.',
     models: ['iPhone 14 Pro 128GB', 'iPhone 15 128GB'],
     rows: [
       ['Display', '6.1-inch ProMotion, up to 120Hz', '6.1-inch OLED, 60Hz'],
@@ -145,14 +145,14 @@ const comparisons = [
       'https://www.apple.com/uk/iphone/compare/?modelList=iphone-14-pro,iphone-15',
     sourceLabel: 'Apple model comparison',
     decision: [
-      'Choose the 14 Pro if smoother scrolling and optical zoom matter more than a shared USB-C cable. Choose the 15 if those Pro features will be little used and you prefer USB-C. The 14 Pro 128GB also has a lower ProRes recording ceiling than its 256GB sibling, which matters only if you record ProRes.',
-      'Refurbished condition can outweigh model features. Compare battery health, display wear, camera function, repairs and regional SIM support on the exact supplier units, along with their current delivered prices.',
+      'The 14 Pro is a useful choice when fluid ProMotion viewing and a separate telephoto camera are features you want to use often. Its 3x lens adds flexibility for portraits and tighter compositions. It uses Lightning for charging.',
+      'The iPhone 15 brings USB-C and a 2x framing option from its main camera sensor. Choose it for a straightforward standard-model experience with the newer connector. Our live prices below show the current offers, and each model guide explains its storage choices.',
     ],
   },
   {
     title: 'Galaxy S22 Ultra vs Galaxy S23 Ultra vs Galaxy S24 Ultra',
     intro:
-      'All three are large Galaxy phones with a built-in S Pen. The S22 Ultra has a 108MP main camera; the S23 and S24 Ultra use 200MP main cameras. The biggest zoom change is between the S23 Ultra’s 10x optical telephoto and the S24 Ultra’s 5x optical telephoto with a higher-resolution sensor. Compare current 256GB prices and the condition of the exact phones.',
+      'Our Galaxy Ultra offers bring together a large display, a built-in S Pen and versatile cameras. Choose between the S22 Ultra’s zoom setup, the S23 Ultra’s 200MP main camera and the S24 Ultra’s flat display and 5x telephoto reach.',
     models: [
       'Samsung Galaxy S22 Ultra 256GB',
       'Samsung Galaxy S23 Ultra 256GB',
@@ -184,14 +184,14 @@ const comparisons = [
       'https://www.samsung.com/ie/support/mobile-devices/comparison-between-the-galaxy-s24-and-s23-series/',
     sourceLabel: 'Samsung S24 and S23 comparison',
     decision: [
-      'The S22 Ultra can be better value when its S Pen and camera range meet your needs at the lower current price. The S23 Ultra raises the main-camera resolution and keeps a dedicated 10x optical lens. The S24 Ultra changes that long telephoto to a 50MP 5x lens; Samsung describes optical-quality results at 10x, which is not the same hardware as a 10x optical lens. Choose by the distances you actually photograph, not just the largest zoom number.',
-      'Compare the three 256GB listings at similar refurbished grades. Ask for the screen, S Pen, battery, cameras, regional SIM configuration and repairs to be checked on each supplier unit. A more recent model with a worn display or weak battery may be worse value than an older phone in better condition.',
+      'The S22 Ultra gives you a 108MP main camera and separate 3x and 10x telephoto lenses. The S23 Ultra has a 200MP main camera while keeping the large-screen S Pen format. Both are useful when notes and photography are important parts of the same working day.',
+      'The S24 Ultra offers a flat 6.8-inch screen, built-in S Pen and a dedicated 5x telephoto lens alongside its 200MP main camera. Choose the features that match your photographs and daily use, then select the storage you need. Our phones are fully unlocked and work with Nigerian mobile networks.',
     ],
   },
   {
     title: 'Google Pixel 8 vs Pixel 8 Pro',
     intro:
-      'Both use Google Tensor G3. The Pixel 8 is smaller; the Pixel 8 Pro gives you a larger display and a dedicated 5x telephoto camera. Compare the price of the same storage size and confirm the condition of the particular refurbished unit before choosing.',
+      'Choose the compact 6.2-inch Pixel 8 or the larger 6.7-inch Pixel 8 Pro. Both use Tensor G3; the Pro brings 12GB RAM and a dedicated 5x telephoto camera for more photographic reach.',
     models: ['Google Pixel 8 128GB', 'Google Pixel 8 Pro 128GB'],
     rows: [
       ['Display', '6.2-inch OLED', '6.7-inch LTPO OLED'],
@@ -203,15 +203,15 @@ const comparisons = [
       ],
       [
         'Best reason to choose',
-        'Smaller phone and lower listed price',
+        'Compact 6.2-inch body',
         'Larger display and more reach for distant photos',
       ],
     ],
     source: 'https://support.google.com/pixelphone/answer/7158570?hl=en',
     sourceLabel: 'Google Pixel specifications',
     decision: [
-      'The Pixel 8 is easier to carry and costs less in the current catalogue. The Pro adds a 6.7-inch screen, 12GB rather than 8GB RAM, and a dedicated 5x telephoto camera. If you rarely zoom or need a large viewing area, the standard phone may be enough.',
-      'Compare the same storage size and ask for battery, display, fingerprint and camera checks on the particular refurbished unit. The Pro’s telephoto specification is useful only if the offered lens functions properly. Confirm SIM, eSIM and carrier compatibility for Nigeria before payment.',
+      'Our Pixel 8 is a comfortable everyday phone with 8GB RAM and main plus ultra-wide cameras. Choose it when easy handling and ordinary photography are what you want. The Pro offers a larger LTPO display, more RAM and the additional telephoto lens.',
+      'Choose the Pixel 8 Pro if you regularly photograph farther-away subjects or prefer more screen space for reading and reviewing images. Compare equal storage so capacity stays separate from the model decision. We supply both fully unlocked for Nigerian networks, with delivery included.',
     ],
   },
 ];
@@ -260,9 +260,11 @@ export default async function ComparePhonesPage() {
               Compare phones before you order
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-              Compare the differences that affect daily use, then check the
-              price and condition of the exact phone you want. Sure Imports
-              sources these devices from China on order for delivery in Nigeria.
+              Find the screen, camera and storage that fit your day. Our
+              comparisons bring the useful model differences and current shop
+              prices together. Order directly from us for a fully unlocked phone
+              that works with Nigerian networks, with doorstep delivery
+              included.
             </p>
           </header>
 
@@ -272,20 +274,20 @@ export default async function ComparePhonesPage() {
           >
             {[
               [
-                'Start with condition',
-                'A model name does not tell you the battery condition or cosmetic grade of a refurbished unit. Ask us to confirm the available unit before paying.',
+                'Choose the features you will use',
+                'A larger screen, dedicated zoom camera or built-in S Pen gives you a practical reason to choose one model. Our comparisons make those differences easy to see.',
               ],
               [
                 'Match storage to your use',
                 'If you keep large photo and video libraries, compare 256GB variants as well as 128GB. The lowest listed price can be a different storage option.',
               ],
               [
-                'Check SIM and network needs',
-                'SIM configuration can vary by market and supplier. Confirm the exact variant and Nigerian carrier compatibility if this matters to you.',
+                'Fully unlocked for Nigeria',
+                'Every phone we ship to Nigeria is fully unlocked and works with Nigerian mobile networks. Tell us your preferred physical SIM/eSIM setup and we can help choose the configuration.',
               ],
               [
                 'Compare total delivered prices',
-                'The displayed Naira shop price includes delivery to your address in Nigeria. Supplier availability is confirmed after you place an order.',
+                'Our displayed Naira price includes delivery to your address in Nigeria. Order directly from Sure Imports and we will handle sourcing and shipping.',
               ],
             ].map(([title, body]) => (
               <div
@@ -308,19 +310,19 @@ export default async function ComparePhonesPage() {
               Start with the software and devices you already use. An iPhone
               works naturally with services such as iMessage, FaceTime and other
               Apple devices. Galaxy and Pixel phones both use Android, but their
-              interfaces and model features differ. A Galaxy Ultra may appeal if
-              you want an S Pen; a Pixel may appeal if you prefer Google’s
-              Android interface and camera features. Compare the exact models
-              and prices before choosing.
+              interfaces and model features differ. Choose our Galaxy Ultra
+              offers for a built-in S Pen, or explore our Pixels for Google’s
+              Android experience and camera features. The model comparisons
+              below help you choose the features you want to use.
             </p>
             <div className="mt-6 grid gap-5 md:grid-cols-3">
               <div>
                 <h3 className="font-bold">Camera priorities</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  Compare the actual camera systems of the two models, then look
-                  at real samples for the type of photos you take. Camera
-                  megapixels alone do not tell you how a phone handles motion,
-                  portraits or low light.
+                  A dedicated telephoto lens helps with farther-away subjects;
+                  ultra-wide fits more of a scene into the frame. Choose the
+                  camera options you will enjoy, whether you photograph people,
+                  places or products for your business.
                 </p>
               </div>
               <div>
@@ -334,10 +336,10 @@ export default async function ComparePhonesPage() {
               <div>
                 <h3 className="font-bold">Refurbished value</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  Compare equal storage and condition grades. A cheaper unit can
-                  be poor value if its battery, display or connectivity differs
-                  from what you expected. Ask for the exact variant before
-                  paying.
+                  Our refurbished phones let you choose the features you want in
+                  the models we offer. Match storage to your local files, then
+                  use the current delivered price to choose your next phone. Our
+                  team is here to help with your order.
                 </p>
               </div>
             </div>
@@ -459,8 +461,9 @@ export default async function ComparePhonesPage() {
                         {first === second
                           ? '₦0'
                           : money(Math.abs(second - first))}
-                        . Check both exact units before treating that gap as the
-                        cost of an upgrade.
+                        . Both offers include delivery to your address in
+                        Nigeria, so you can compare the models at the same
+                        storage capacity.
                       </p>
                     ) : null;
                   })()}
@@ -513,10 +516,10 @@ export default async function ComparePhonesPage() {
             ))}
           </div>
           <p className="mt-8 max-w-3xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-            Manufacturer specifications describe the model, not the condition or
-            configuration of an individual refurbished device. Prices can
-            change. Confirm the unit, supplier availability and final order
-            details with Sure Imports before paying.
+            Choose your preferred model and storage, then order directly from
+            us. We source your phone from China, supply it fully unlocked for
+            Nigerian networks and deliver to your address in Nigeria. The
+            product page shows the current price for your selected offer.
           </p>
         </div>
       </main>

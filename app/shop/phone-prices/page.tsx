@@ -109,12 +109,10 @@ export default async function PhonePricesPage() {
           <aside className="rounded-3xl border border-[#48439B]/15 bg-[#48439B]/[0.04] p-6 dark:bg-[#48439B]/10">
             <h2 className="font-bold">How to read these prices</h2>
             <p className="mt-2 max-w-4xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Prices vary with storage, model and condition. A 128GB refurbished
-              phone and a 256GB phone are different listings, even when they
-              share a model name. We confirm supplier availability and the exact
-              colour, cosmetic grade, battery and SIM configuration before
-              fulfilment. Every ordered phone includes a complimentary screen
-              protector and phone case.
+              Choose a model, then select the storage that suits your photos,
+              applications and downloads. We sell these phones directly and
+              supply them fully unlocked for Nigerian mobile networks. Every
+              phone includes a complimentary screen protector and phone case.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               The displayed amount includes delivery to your Nigerian address.
@@ -245,8 +243,7 @@ export default async function PhonePricesPage() {
                             {product.productName}
                           </h3>
                           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                            {productConditionLabel(product)} · Exact unit
-                            details confirmed before fulfilment
+                            {productConditionLabel(product)} · Fully unlocked
                           </p>
                         </div>
                         <div className="flex items-center gap-4">
@@ -268,9 +265,9 @@ export default async function PhonePricesPage() {
             })}
           </div>
           <p className="mt-8 max-w-4xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-            This guide shows Sure Imports listings, not a market-wide average.
-            Prices can change as suppliers and exchange rates change. Models
-            that cannot currently be ordered are kept in the{' '}
+            These are our current shop prices, including delivery to your
+            address in Nigeria. Prices update with the catalogue. Models that
+            cannot currently be ordered are kept in the{' '}
             <Link
               href="/shop/unavailable-phones"
               className="underline underline-offset-4"
@@ -314,8 +311,9 @@ export default async function PhonePricesPage() {
             >
               Google
             </a>
-            . Manufacturer specifications describe models; they do not confirm
-            the condition of a particular refurbished unit.
+            . For help choosing storage, colour or a physical SIM/eSIM setup,
+            contact our team. Our phones are fully unlocked and work with
+            Nigerian networks.
           </p>
         </div>
       </main>

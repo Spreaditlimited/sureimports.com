@@ -106,7 +106,7 @@ test('six storage pages have distinct overviews and explain capacity without upg
   assert.equal(new Set(metas).size, 6);
   assert.match(
     iphone12ProGuides['iphone-12-pro-max'].sections[1].paragraphs.join(' '),
-    /not a 5x telephoto/,
+    /not a (?:dedicated )?5x telephoto/,
   );
 });
 

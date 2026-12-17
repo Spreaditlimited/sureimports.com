@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { phoneEditorialCopy } from '../lib/shop/phone-editorial.ts';
+import { phoneBuyingGuides } from '../lib/shop/phone-buying-guides.ts';
 
 const models = [
   'iPhone 12',
@@ -61,10 +62,17 @@ test('every active phone model family has substantive model-specific copy', () =
     assert.ok(copy, model);
     assert.equal(copy.model, model);
     assert.ok(copy.description.length > 500, model);
-    assert.match(
-      copy.description,
-      /sourc(?:es|ed) (?:this phone )?from China (?:on order|after ordering)/i,
-    );
+    if (Object.values(phoneBuyingGuides).some((g) => g.model === model)) {
+      assert.match(
+        copy.description,
+        /fully unlocked and works with Nigerian mobile networks/,
+      );
+    } else {
+      assert.match(
+        copy.description,
+        /sourc(?:es|ed) (?:this phone )?from China (?:on order|after ordering)/i,
+      );
+    }
     assert.match(
       copy.features,
       /Complimentary screen protector and phone case/,
@@ -79,8 +87,8 @@ test('iPhone 14 Pro Max storage variants explain distinct buying decisions', () 
   );
   assert.equal(new Set(copies.map((copy) => copy.description)).size, 3);
   assert.match(copies[0].description, /1080p at 30 frames per second/);
-  assert.match(copies[1].description, /ProRes recording up to 4K/);
-  assert.match(copies[2].description, /large local libraries|4K footage/i);
+  assert.match(copies[1].description, /ProRes up to 4K/);
+  assert.match(copies[2].description, /4K footage/);
 });
 
 test('Pixel 9 Pro storage variants have distinct, useful buyer guidance', () => {
@@ -91,8 +99,8 @@ test('Pixel 9 Pro storage variants have distinct, useful buyer guidance', () => 
     product('Google Pixel 9 Pro 256GB — Refurbished'),
   );
   assert.notEqual(small.description, large.description);
-  assert.match(small.description, /Check the storage already used/);
-  assert.match(large.description, /extra capacity is a convenience/);
+  assert.match(small.description, /128GB Pixel 9 Pro/);
+  assert.match(large.description, /256GB Pixel 9 Pro/);
 });
 
 test('Galaxy S22 Ultra guide addresses its distinct refurbished unit checks', () => {
@@ -100,8 +108,11 @@ test('Galaxy S22 Ultra guide addresses its distinct refurbished unit checks', ()
     product('Samsung Galaxy S22 Ultra 256GB - 2 SIMs - Refurbished'),
   );
   assert.match(copy.description, /built-in S Pen/);
-  assert.match(copy.description, /3x and 10x telephoto cameras/);
-  assert.match(copy.description, /battery health, screen wear/);
+  assert.match(copy.description, /3x and 10x telephoto (?:cameras|lenses)/);
+  assert.match(
+    copy.description,
+    /fully unlocked and works with Nigerian mobile networks/,
+  );
   assert.match(copy.specifications, /SIM: 2 SIMs/);
 });
 
