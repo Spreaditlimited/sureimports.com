@@ -393,7 +393,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/supplier-intelligence/catalogs/${catalog.slug}`,
       changeFrequency: 'monthly',
       priority: 0.7,
-      images: [catalog.coverImageUrl],
+      images: [new URL(catalog.coverImageUrl, baseUrl).href],
     }),
   );
   return [
