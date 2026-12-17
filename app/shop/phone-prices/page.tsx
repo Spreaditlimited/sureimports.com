@@ -10,6 +10,7 @@ import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
 import { pixel9ProDuplicate256Id, pixel9ProPath } from '@/lib/shop/pixel-9-pro';
 import { galaxyS22UltraPath } from '@/lib/shop/galaxy-s22-ultra';
 import { iphone13Path } from '@/lib/shop/iphone-13';
+import { iphone12ProGuides, iphone12ProPath } from '@/lib/shop/iphone-12-pro';
 import {
   priorityTwoGuides,
   priorityTwoPath,
@@ -158,6 +159,9 @@ export default async function PhonePricesPage() {
               const priorityGuide = Object.values(priorityTwoGuides).find(
                 (guide) => guide.model === section.model,
               );
+              const iphone12Guide = Object.values(iphone12ProGuides).find(
+                (guide) => guide.model === section.model,
+              );
               return (
                 <section
                   key={section.model}
@@ -187,6 +191,14 @@ export default async function PhonePricesPage() {
                         className="mt-4 inline-block text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
                       >
                         Read the iPhone 14 Pro Max buying guide
+                      </Link>
+                    )}
+                    {iphone12Guide && (
+                      <Link
+                        href={iphone12ProPath(iphone12Guide.slug)}
+                        className="mt-4 inline-block text-sm font-bold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                      >
+                        Read the {iphone12Guide.model} buying guide
                       </Link>
                     )}
                     {section.model === 'iPhone 13' && (

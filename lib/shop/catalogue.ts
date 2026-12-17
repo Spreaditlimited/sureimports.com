@@ -10,6 +10,8 @@ import { isIphone14ProMax } from './iphone-14-pro-max';
 import { isPixel9Pro, pixel9ProDuplicate256Id } from './pixel-9-pro';
 import { isGalaxyS22Ultra } from './galaxy-s22-ultra';
 import { isIphone13 } from './iphone-13';
+import { iphone12ProGuideForName } from './iphone-12-pro';
+import { canApplyIphone12ProEditorial } from './iphone-12-pro-copy';
 import { priorityTwoGuideForName } from './priority-two-guides';
 import phoneCopyBaseline from './phone-copy-baseline.json';
 import {
@@ -60,7 +62,7 @@ export const getShopProduct = cache(
       const currentHash = createHash('sha256')
         .update(product.productDescription || '')
         .digest('hex');
-      const editorial =
+      const legacyEditorialEligible =
         (baseline && baseline === currentHash) ||
         (isIphone14ProMax(product.productName) &&
           /One-year Sure Imports limited warranty from delivery|The iPhone 14 Pro Max gives you the 14 Pro camera system/i.test(
@@ -81,9 +83,14 @@ export const getShopProduct = cache(
         (priorityTwoGuideForName(product.productName) &&
           /The iPhone 16 adds Camera Control|The iPhone 15 brings USB-C|The iPhone 14 Pro introduces Dynamic Island|The Pixel 8 Pro brings a 6.7-inch|The Pixel 8 is a compact|Unleash|<p>Refurbished (?:iPhone|Google Pixel)/i.test(
             product.productDescription || '',
-          ))
-          ? phoneEditorialCopy(product)
-          : null;
+          ));
+      const editorial = (
+        iphone12ProGuideForName(product.productName)
+          ? canApplyIphone12ProEditorial(product)
+          : legacyEditorialEligible
+      )
+        ? phoneEditorialCopy(product)
+        : null;
       return editorial
         ? {
             ...product,

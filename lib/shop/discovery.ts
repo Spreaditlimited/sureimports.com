@@ -1,4 +1,5 @@
 import { cleanProductCopy } from './product-copy';
+import { iphone12ProGuideForName, iphone12ProStorage } from './iphone-12-pro';
 import {
   iphone14ProMaxStorage,
   iphone14ProMaxVariantGuides,
@@ -107,6 +108,9 @@ export type ShopCardProduct = Pick<
 export const shopProductUrl = (id: string) =>
   `${SHOP_ORIGIN}/shop/${encodeURIComponent(id)}`;
 export function productDescription(product: ShopProduct) {
+  const iphone12Guide = iphone12ProGuideForName(product.productName);
+  if (iphone12Guide)
+    return iphone12Guide.variants[iphone12ProStorage(product.productName)].meta;
   if (isIphone13(product.productName)) {
     const guide = iphone13VariantGuides[iphone13Storage(product.productName)];
     if (guide) return guide.meta;

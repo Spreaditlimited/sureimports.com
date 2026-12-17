@@ -49,6 +49,9 @@ yarn-error.log*
 next-env.d.ts
 
 # Private operational exports (keep local; implementation files are versioned)
+/docs/shop-guide-presentation-20261217.md
+/docs/shop-iphone-12-pro-seo-20261217.md
+/docs/shop-wholesale-seo-20261217.md
 /docs/marketing/google-search-uk-2026-10-23.json
 /docs/marketing/openai-ads-uk-2026-10-23.json
 /docs/security/spam-hardening-2026-10-23.json

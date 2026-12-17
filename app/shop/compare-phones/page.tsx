@@ -7,6 +7,7 @@ import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
 import { pixel9ProPath } from '@/lib/shop/pixel-9-pro';
 import { galaxyS22UltraPath } from '@/lib/shop/galaxy-s22-ultra';
 import { iphone13Path, isIphone13 } from '@/lib/shop/iphone-13';
+import { iphone12ProGuideForName } from '@/lib/shop/iphone-12-pro';
 import {
   priorityTwoGuideForName,
   priorityTwoPath,
@@ -22,6 +23,36 @@ export const metadata: Metadata = {
 };
 
 const comparisons = [
+  {
+    title: 'iPhone 12 Pro vs iPhone 12 Pro Max',
+    intro:
+      'The Max changes the main-camera hardware and telephoto reach as well as the screen size. Compare the current 128GB offers below to separate the model premium from a storage upgrade.',
+    models: ['iPhone 12 Pro 128GB', 'iPhone 12 Pro Max 128GB'],
+    rows: [
+      ['Display', '6.1-inch OLED', '6.7-inch OLED'],
+      ['Weight before a case', '189g', '228g'],
+      ['Processor', 'A14 Bionic', 'A14 Bionic'],
+      ['Telephoto zoom in from main camera', '2x', '2.5x'],
+      [
+        'Main-camera stabilisation',
+        'Optical image stabilisation',
+        'Sensor-shift optical image stabilisation',
+      ],
+      ['Storage options', '128GB, 256GB, 512GB', '128GB, 256GB, 512GB'],
+      [
+        'Best reason to choose',
+        'Smaller body and lower model premium',
+        'Larger screen and Max camera differences',
+      ],
+    ],
+    source:
+      'https://www.apple.com/newsroom/2020/10/apple-introduces-iphone-12-pro-and-iphone-12-pro-max-with-5g/',
+    sourceLabel: 'Apple’s 12 Pro and Pro Max camera explanation',
+    decision: [
+      'Choose the smaller Pro if handling and pocket fit matter more than the larger display. Choose the Max when you will use its screen space or main-camera changes often enough to justify its price and weight. Its larger sensor and sensor-shift stabilisation are separate from storage. Neither model’s original battery test establishes the condition or runtime of the refurbished phone available today.',
+      'The Max’s 5x optical zoom range spans ultra-wide to telephoto; its telephoto lens reaches 2.5x from the main-camera view, compared with 2x on the Pro. Do not buy it expecting a dedicated 5x telephoto camera. Open the two model guides for current 256GB and 512GB prices and a matching-storage price table. Then compare the battery, display, repairs, camera function and regional SIM setup of the exact units.',
+    ],
+  },
   {
     title: 'iPhone 13 vs iPhone 14',
     intro:
@@ -448,7 +479,9 @@ export default async function ComparePhonesPage() {
                     ) : null;
                   })}
                   {comparison.models.map((name) => {
-                    const guide = priorityTwoGuideForName(name);
+                    const guide =
+                      priorityTwoGuideForName(name) ||
+                      iphone12ProGuideForName(name);
                     return isIphone13(name) ? (
                       <Link
                         key={`${name}-guide`}

@@ -33,13 +33,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const model = getWholesaleModel(slug);
   if (!model) return {};
-  const title = `${model.name} Wholesale Cartons for Nigerian Resellers | Sure Imports`;
+  const title = `${model.name} Wholesale Cartons for Nigerian Resellers`;
   const description = `Explore ${model.name} wholesale offers. Order 20 of this variant or request a mixed 20-phone carton with other models and colours, subject to supplier availability.`;
   const url = `https://www.sureimports.com/shop/wholesale/${slug}`;
   return {
     title, description, alternates: { canonical: url },
     robots: slug === 'poco-c95' ? { index: false, follow: true } : undefined,
-    openGraph: { title, description, url, images: model.image ? [`https://www.sureimports.com${model.image}`] : undefined },
+    openGraph: { title: `${title} | Sure Imports`, description, url, images: model.image ? [`https://www.sureimports.com${model.image}`] : undefined },
+    twitter: { card: 'summary_large_image', title: `${title} | Sure Imports`, description, images: model.image ? [`https://www.sureimports.com${model.image}`] : ['https://www.sureimports.com/images/sure-imports-social-card.png'] },
   };
 }
 

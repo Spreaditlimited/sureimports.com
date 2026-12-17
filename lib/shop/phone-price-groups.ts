@@ -1,5 +1,15 @@
 export const phonePriceGroups = [
   {
+    model: 'iPhone 12 Pro',
+    pattern: /^iPhone 12 Pro (?:128|256|512)GB\b/i,
+    note: 'The smaller 12 Pro has a 6.1-inch display and a dedicated telephoto camera. Compare its current storage offers and confirmed refurbished condition with the larger Pro Max.',
+  },
+  {
+    model: 'iPhone 12 Pro Max',
+    pattern: /^iPhone 12 Pro Max (?:128|256|512)GB\b/i,
+    note: 'The 6.7-inch Max adds main-camera sensor and stabilisation differences as well as screen size. Compare matching storage, handling and the exact refurbished unit.',
+  },
+  {
     model: 'iPhone 13',
     pattern: /^iPhone 13 (?:\d+GB|1TB)\b/i,
     note: 'The standard iPhone 13 has a 6.1-inch display. Compare 128GB and 256GB listings against your photo and app storage needs; each listing represents a specific refurbished variant.',

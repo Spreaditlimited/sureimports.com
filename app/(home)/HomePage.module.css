@@ -270,8 +270,11 @@
   align-items: flex-start;
   padding: 32px;
 }
-.service + .service {
+.service:not(:nth-child(3n + 1)) {
   border-left: 1px solid var(--si-border);
+}
+.service:nth-child(n + 4) {
+  border-top: 1px solid var(--si-border);
 }
 .service > svg {
   color: var(--si-accent);
@@ -287,7 +290,10 @@
   color: var(--si-muted);
   margin-block: 14px 24px;
 }
-.service .textLink {
+.serviceActions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   margin-top: auto;
 }
 .specialists {
@@ -572,6 +578,9 @@
   .service + .service {
     border-left: 0;
     border-top: 1px solid var(--si-border);
+  }
+  .service:not(:nth-child(3n + 1)) {
+    border-left: 0;
   }
   .service > svg {
     margin-bottom: 18px;

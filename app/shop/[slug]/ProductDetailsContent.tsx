@@ -64,6 +64,11 @@ import {
   iphone13VariantGuides,
   isIphone13,
 } from '@/lib/shop/iphone-13';
+import {
+  iphone12ProGuideForName,
+  iphone12ProPath,
+  iphone12ProStorage,
+} from '@/lib/shop/iphone-12-pro';
 
 export default function ProductDetailsContent({
   product,
@@ -137,44 +142,53 @@ export default function ProductDetailsContent({
   const is9Pro = isPixel9Pro(product.productName);
   const isS22Ultra = isGalaxyS22Ultra(product.productName);
   const priorityGuide = priorityTwoGuideForName(product.productName);
-  const modelStorage = is13
-    ? iphone13Storage(product.productName)
-    : is14ProMax
-      ? iphone14ProMaxStorage(product.productName)
-      : is9Pro
-        ? pixel9ProStorage(product.productName)
-        : isS22Ultra
-          ? 256
-          : priorityTwoStorage(product.productName);
-  const variantGuide = is13
-    ? iphone13VariantGuides[modelStorage]
-    : is14ProMax
-      ? iphone14ProMaxVariantGuides[modelStorage]
-      : is9Pro
-        ? pixel9ProVariantGuides[modelStorage]
-        : isS22Ultra
-          ? galaxyS22UltraGuide
-          : priorityGuide?.variants[modelStorage];
-  const modelGuidePath = is13
-    ? iphone13Path
-    : is14ProMax
-      ? iphone14ProMaxPath
-      : is9Pro
-        ? pixel9ProPath
-        : isS22Ultra
-          ? galaxyS22UltraPath
-          : priorityGuide
-            ? priorityTwoPath(priorityGuide.slug)
-            : '/shop/phone-prices';
-  const modelName = is13
-    ? 'iPhone 13'
-    : is14ProMax
-      ? 'iPhone 14 Pro Max'
-      : is9Pro
-        ? 'Google Pixel 9 Pro'
-        : isS22Ultra
-          ? 'Samsung Galaxy S22 Ultra'
-          : priorityGuide?.model || '';
+  const iphone12Guide = iphone12ProGuideForName(product.productName);
+  const modelStorage = iphone12Guide
+    ? iphone12ProStorage(product.productName)
+    : is13
+      ? iphone13Storage(product.productName)
+      : is14ProMax
+        ? iphone14ProMaxStorage(product.productName)
+        : is9Pro
+          ? pixel9ProStorage(product.productName)
+          : isS22Ultra
+            ? 256
+            : priorityTwoStorage(product.productName);
+  const variantGuide = iphone12Guide
+    ? iphone12Guide.variants[modelStorage]
+    : is13
+      ? iphone13VariantGuides[modelStorage]
+      : is14ProMax
+        ? iphone14ProMaxVariantGuides[modelStorage]
+        : is9Pro
+          ? pixel9ProVariantGuides[modelStorage]
+          : isS22Ultra
+            ? galaxyS22UltraGuide
+            : priorityGuide?.variants[modelStorage];
+  const modelGuidePath = iphone12Guide
+    ? iphone12ProPath(iphone12Guide.slug)
+    : is13
+      ? iphone13Path
+      : is14ProMax
+        ? iphone14ProMaxPath
+        : is9Pro
+          ? pixel9ProPath
+          : isS22Ultra
+            ? galaxyS22UltraPath
+            : priorityGuide
+              ? priorityTwoPath(priorityGuide.slug)
+              : '/shop/phone-prices';
+  const modelName = iphone12Guide
+    ? iphone12Guide.model
+    : is13
+      ? 'iPhone 13'
+      : is14ProMax
+        ? 'iPhone 14 Pro Max'
+        : is9Pro
+          ? 'Google Pixel 9 Pro'
+          : isS22Ultra
+            ? 'Samsung Galaxy S22 Ultra'
+            : priorityGuide?.model || '';
 
   return (
     <>

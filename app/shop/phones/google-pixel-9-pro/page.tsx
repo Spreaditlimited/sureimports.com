@@ -1,3 +1,8 @@
+import {
+  PhoneGuideOverview,
+  PhoneGuideReading,
+  PhoneGuideNextStep,
+} from '@/components/shop/PhoneGuideLayout';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -141,13 +146,14 @@ export default async function Pixel9ProPage() {
                   : ''}
               </p>
             )}
+            <PhoneGuideOverview model="Google Pixel 9 Pro" />
           </header>
 
           <section
             aria-labelledby="pixel-variants"
             className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8"
           >
-            <h2 id="pixel-variants" className="text-2xl font-bold">
+            <h2 id="pixel-variants" className="scroll-mt-28 text-2xl font-bold">
               Compare the listed Pixel 9 Pro variants
             </h2>
             <p className="mt-3 max-w-3xl leading-relaxed text-slate-600 dark:text-slate-300">
@@ -214,133 +220,157 @@ export default async function Pixel9ProPage() {
             </p>
           </section>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
-              <h2 className="text-2xl font-bold">
-                Why choose the smaller Pro?
-              </h2>
-              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-                Google pairs a 6.3-inch LTPO OLED display with Tensor G4 and
-                16GB RAM in the Pixel 9 Pro. Its 1–120Hz refresh rate helps
-                scrolling feel smooth, while the smaller body is easier to
-                handle than the Pro XL. If you want a larger canvas for reading
-                or editing, compare the XL; if you prefer a compact phone, do
-                not assume the XL is the better Pro.
-              </p>
-              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-                The Pro has a triple rear camera system with a dedicated 5x
-                telephoto lens. That extra lens is the clearest hardware
-                distinction to check against the standard Pixel 9 when you often
-                photograph subjects from a distance. Camera specifications
-                describe the model; a refurbished unit still needs its lenses,
-                focus and stabilisation checked.
-              </p>
-              <a
-                href={googleSpecs}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-block text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+          <PhoneGuideReading
+            sections={[
+              ['pixel-variants', 'Current offers'],
+              ['model-features', 'Model highlights'],
+              ['unit-checks', 'Check the unit'],
+              ['model-comparison', 'Compare models'],
+              ['ordering', 'Sourcing and delivery'],
+            ]}
+          >
+            <div className="grid gap-8">
+              <section
+                id="model-features"
+                className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8"
               >
-                Check Google’s Pixel 9 Pro specifications
-              </a>
-            </section>
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
-              <h2 className="text-2xl font-bold">
-                Check the actual refurbished phone
-              </h2>
-              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-                A model name and stock photo cannot tell you the battery
-                condition or cosmetic grade of the device a supplier offers. Ask
-                for confirmation of the display, cameras, charging, speakers,
-                biometric unlock and any account or repair warnings. A sound
-                body and clear lenses matter more in daily use than a long
-                feature list.
-              </p>
-              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-                Pixel 9 Pro models can differ by region. Confirm the exact
-                model, physical SIM and eSIM arrangement, and compatibility with
-                your Nigerian carrier before paying, especially if you use two
-                lines. The 128GB and 256GB listings have the same stated 16GB
-                RAM, but the available supplier unit must still match the
-                listing you choose.
-              </p>
-            </section>
-          </div>
-
-          <section className="mt-12 max-w-4xl">
-            <h2 className="text-2xl font-bold">
-              Pixel 9, Pixel 9 Pro or Pro XL?
-            </h2>
-            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              Start with the difference you will notice. Choose the standard
-              Pixel 9 if its cameras meet your needs and its current price is
-              more useful to you than a telephoto lens. Choose the Pixel 9 Pro
-              if you want the Pro camera range without a larger phone. The Pro
-              XL offers more screen space, but that also changes how the phone
-              feels in your hand and pocket. Compare like-for-like storage and
-              the confirmed condition of each available unit; a different grade
-              can change the value of a price comparison.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold text-[#48439B] dark:text-indigo-300">
-              <Link
-                href="/shop/phone-prices#google-pixel-9"
-                className="underline underline-offset-4"
+                <h2 className="text-2xl font-bold">
+                  Why choose the smaller Pro?
+                </h2>
+                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                  Google pairs a 6.3-inch LTPO OLED display with Tensor G4 and
+                  16GB RAM in the Pixel 9 Pro. Its 1–120Hz refresh rate helps
+                  scrolling feel smooth, while the smaller body is easier to
+                  handle than the Pro XL. If you want a larger canvas for
+                  reading or editing, compare the XL; if you prefer a compact
+                  phone, do not assume the XL is the better Pro.
+                </p>
+                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                  The Pro has a triple rear camera system with a dedicated 5x
+                  telephoto lens. That extra lens is the clearest hardware
+                  distinction to check against the standard Pixel 9 when you
+                  often photograph subjects from a distance. Camera
+                  specifications describe the model; a refurbished unit still
+                  needs its lenses, focus and stabilisation checked.
+                </p>
+                <a
+                  href={googleSpecs}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-block text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                >
+                  Check Google’s Pixel 9 Pro specifications
+                </a>
+              </section>
+              <section
+                id="unit-checks"
+                className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8"
               >
-                See Pixel 9 prices
-              </Link>
-              <Link
-                href="/shop/phone-prices#google-pixel-9-pro-xl"
-                className="underline underline-offset-4"
-              >
-                See Pro XL prices
-              </Link>
-              <Link
-                href="/shop/compare-phones"
-                className="underline underline-offset-4"
-              >
-                Compare phone models
-              </Link>
+                <h2 className="text-2xl font-bold">
+                  Check the actual refurbished phone
+                </h2>
+                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                  A model name and stock photo cannot tell you the battery
+                  condition or cosmetic grade of the device a supplier offers.
+                  Ask for confirmation of the display, cameras, charging,
+                  speakers, biometric unlock and any account or repair warnings.
+                  A sound body and clear lenses matter more in daily use than a
+                  long feature list.
+                </p>
+                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                  Pixel 9 Pro models can differ by region. Confirm the exact
+                  model, physical SIM and eSIM arrangement, and compatibility
+                  with your Nigerian carrier before paying, especially if you
+                  use two lines. The 128GB and 256GB listings have the same
+                  stated 16GB RAM, but the available supplier unit must still
+                  match the listing you choose.
+                </p>
+              </section>
             </div>
-          </section>
 
-          <section className="mt-12 max-w-4xl rounded-3xl border border-[#48439B]/15 bg-[#48439B]/[0.04] p-6 dark:bg-[#48439B]/10 sm:p-8">
-            <h2 className="text-2xl font-bold">
-              Ordering through Sure Imports
-            </h2>
-            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              We source the selected Pixel from China after you order and
-              confirm supplier availability and the exact unit. The displayed
-              Naira price includes delivery to your address in Nigeria, plus a
-              complimentary screen protector and phone case. Procurement depends
-              on stock and when the supplier sends the phone to our China
-              office; shipping estimates describe shipping and should not be
-              read as the time for the entire order process.
-            </p>
-            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              Read the{' '}
-              <Link
-                href="/shipping-policy"
-                className="font-semibold underline underline-offset-4"
-              >
-                shipping policy
-              </Link>{' '}
-              and{' '}
-              <Link
-                href="/warranty-policy"
-                className="font-semibold underline underline-offset-4"
-              >
-                warranty policy
-              </Link>
-              . If the exact storage or regional variant cannot be confirmed,{' '}
-              <Link
-                href="/contact-us"
-                className="font-semibold underline underline-offset-4"
-              >
-                ask our team
-              </Link>{' '}
-              about an alternative before paying.
-            </p>
-          </section>
+            <section id="model-comparison" className="scroll-mt-28">
+              <h2 className="text-2xl font-bold">
+                Pixel 9, Pixel 9 Pro or Pro XL?
+              </h2>
+              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                Start with the difference you will notice. Choose the standard
+                Pixel 9 if its cameras meet your needs and its current price is
+                more useful to you than a telephoto lens. Choose the Pixel 9 Pro
+                if you want the Pro camera range without a larger phone. The Pro
+                XL offers more screen space, but that also changes how the phone
+                feels in your hand and pocket. Compare like-for-like storage and
+                the confirmed condition of each available unit; a different
+                grade can change the value of a price comparison.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold text-[#48439B] dark:text-indigo-300">
+                <Link
+                  href="/shop/phone-prices#google-pixel-9"
+                  className="underline underline-offset-4"
+                >
+                  See Pixel 9 prices
+                </Link>
+                <Link
+                  href="/shop/phone-prices#google-pixel-9-pro-xl"
+                  className="underline underline-offset-4"
+                >
+                  See Pro XL prices
+                </Link>
+                <Link
+                  href="/shop/compare-phones"
+                  className="underline underline-offset-4"
+                >
+                  Compare phone models
+                </Link>
+              </div>
+            </section>
+
+            <section
+              id="ordering"
+              className="rounded-3xl border border-[#48439B]/15 bg-[#48439B]/[0.04] p-6 dark:bg-[#48439B]/10 sm:p-8"
+            >
+              <h2 className="text-2xl font-bold">
+                Ordering through Sure Imports
+              </h2>
+              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                We source the selected Pixel from China after you order and
+                confirm supplier availability and the exact unit. The displayed
+                Naira price includes delivery to your address in Nigeria, plus a
+                complimentary screen protector and phone case. Procurement
+                depends on stock and when the supplier sends the phone to our
+                China office; shipping estimates describe shipping and should
+                not be read as the time for the entire order process.
+              </p>
+              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                Read the{' '}
+                <Link
+                  href="/shipping-policy"
+                  className="font-semibold underline underline-offset-4"
+                >
+                  shipping policy
+                </Link>{' '}
+                and{' '}
+                <Link
+                  href="/warranty-policy"
+                  className="font-semibold underline underline-offset-4"
+                >
+                  warranty policy
+                </Link>
+                . If the exact storage or regional variant cannot be confirmed,{' '}
+                <Link
+                  href="/contact-us"
+                  className="font-semibold underline underline-offset-4"
+                >
+                  ask our team
+                </Link>{' '}
+                about an alternative before paying.
+              </p>
+            </section>
+          </PhoneGuideReading>
+          <PhoneGuideNextStep
+            model="Google Pixel 9 Pro"
+            variantsAnchor="pixel-variants"
+            hasOffers={variants.length > 0}
+          />
         </div>
       </main>
       <Footer />

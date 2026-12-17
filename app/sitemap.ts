@@ -12,6 +12,7 @@ import { iphone14ProMaxPath } from '@/lib/shop/iphone-14-pro-max';
 import { pixel9ProDuplicate256Id, pixel9ProPath } from '@/lib/shop/pixel-9-pro';
 import { galaxyS22UltraPath } from '@/lib/shop/galaxy-s22-ultra';
 import { iphone13Path } from '@/lib/shop/iphone-13';
+import { iphone12ProGuides, iphone12ProPath } from '@/lib/shop/iphone-12-pro';
 import {
   priorityTwoPath,
   priorityTwoSlugs,
@@ -335,6 +336,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily',
       priority: 0.85,
     },
+    ...Object.keys(iphone12ProGuides).map((slug) => ({
+      url: `${baseUrl}${iphone12ProPath(slug)}`,
+      changeFrequency: 'daily' as const,
+      priority: 0.85,
+    })),
     ...priorityTwoSlugs.map((slug) => ({
       url: `${baseUrl}${priorityTwoPath(slug)}`,
       changeFrequency: 'daily' as const,

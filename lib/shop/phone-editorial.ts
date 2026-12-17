@@ -12,6 +12,10 @@ import { pixel9ProVariantGuides } from './pixel-9-pro.ts';
 import { galaxyS22UltraGuide } from './galaxy-s22-ultra.ts';
 import { iphone13VariantGuides } from './iphone-13.ts';
 import {
+  iphone12ProGuideForName,
+  iphone12ProStorage,
+} from './iphone-12-pro.ts';
+import {
   priorityTwoGuideForName,
   priorityTwoStorage,
 } from './priority-two-guides.ts';
@@ -42,11 +46,11 @@ const profiles: Record<string, Profile> = {
   },
   'iPhone 12 Pro Max': {
     overview:
-      'The iPhone 12 Pro Max pairs the 12 Pro camera range with a larger 6.7-inch display. It suits buyers who want more room for reading, video and photo editing and are comfortable carrying a bigger phone.',
+      'The iPhone 12 Pro Max adds a 6.7-inch display, a larger main-camera sensor with sensor-shift stabilisation and a 2.5x telephoto view compared with the smaller 12 Pro. Compare its size, storage and exact refurbished condition before ordering.',
     features: [
       '6.7-inch Super Retina XDR display',
-      'Telephoto camera',
-      'Larger Pro format',
+      '2.5x telephoto camera',
+      'Sensor-shift main-camera stabilisation',
     ],
   },
   'iPhone 13': {
@@ -431,7 +435,9 @@ export function phoneEditorialCopy(product: PhoneInput) {
       : `This listing specifies ${sim}; we will verify the supplier variant before fulfilment.`
     : 'We will confirm the SIM arrangement and Nigerian network compatibility of the supplier variant before fulfilment.';
   const modelOverview =
-    model === 'iPhone 13'
+    iphone12ProGuideForName(name)?.variants[iphone12ProStorage(name)]
+      ?.overview ||
+    (model === 'iPhone 13'
       ? iphone13VariantGuides[storage]?.overview
       : model === 'iPhone 14 Pro Max'
         ? iphone14ProMaxVariantGuides[storage]?.overview
@@ -440,7 +446,7 @@ export function phoneEditorialCopy(product: PhoneInput) {
           : model === 'Samsung Galaxy S22 Ultra'
             ? galaxyS22UltraGuide.overview
             : priorityTwoGuideForName(name)?.variants[priorityTwoStorage(name)]
-                ?.overview;
+                ?.overview);
   const description =
     modelOverview ||
     [

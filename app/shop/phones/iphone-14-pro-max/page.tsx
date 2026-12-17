@@ -1,3 +1,8 @@
+import {
+  PhoneGuideOverview,
+  PhoneGuideReading,
+  PhoneGuideNextStep,
+} from '@/components/shop/PhoneGuideLayout';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -142,13 +147,14 @@ export default async function Iphone14ProMaxPage() {
                   : ''}
               </p>
             )}
+            <PhoneGuideOverview model="iPhone 14 Pro Max" />
           </header>
 
           <section
             aria-labelledby="variants"
             className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8"
           >
-            <h2 id="variants" className="text-2xl font-bold">
+            <h2 id="variants" className="scroll-mt-28 text-2xl font-bold">
               Choose the storage that fits your use
             </h2>
             <p className="mt-3 max-w-3xl leading-relaxed text-slate-600 dark:text-slate-300">
@@ -214,150 +220,175 @@ export default async function Iphone14ProMaxPage() {
             </p>
           </section>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
-              <h2 className="text-2xl font-bold">
-                What the iPhone 14 Pro Max gives you
-              </h2>
-              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-                Apple introduced this model in 2022. It has a 6.7-inch OLED
-                display, ProMotion with an adaptive refresh rate up to 120Hz,
-                Dynamic Island and an A16 Bionic chip. The size makes reading,
-                video and editing more comfortable, but it is a large 240g
-                phone. Handle one if you are unsure about its weight.
-              </p>
-              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-                Its camera system includes a 48MP main camera, ultrawide camera
-                and a dedicated 3x telephoto camera. Those options give more
-                framing choices than the standard iPhone 14. They do not mean
-                every refurbished unit will take identical photos: inspect the
-                lenses, focus, stabilisation and display condition on the actual
-                device.
-              </p>
-              <a
-                href={appleSpecs}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-block text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+          <PhoneGuideReading
+            sections={[
+              ['variants', 'Current offers'],
+              ['model-features', 'Model highlights'],
+              ['unit-checks', 'Check the unit'],
+              ['model-comparison', 'Compare models'],
+              ['ordering', 'Sourcing and delivery'],
+            ]}
+          >
+            <div className="grid gap-8">
+              <section
+                id="model-features"
+                className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8"
               >
-                Check Apple’s technical specifications
-              </a>
-            </section>
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
-              <h2 className="text-2xl font-bold">
-                What to verify on a refurbished unit
-              </h2>
-              <ul className="mt-4 list-disc space-y-3 pl-5 leading-relaxed text-slate-600 dark:text-slate-300">
-                <li>
-                  <strong>Battery and display:</strong> ask for the available
-                  unit’s battery health, screen condition, touch response and
-                  whether parts or repair warnings appear in settings.
-                </li>
-                <li>
-                  <strong>SIM configuration:</strong> iPhone 14 Pro Max variants
-                  differ by sales region. US models use eSIM without a physical
-                  SIM tray; other regions may have a physical nano-SIM tray.
-                  Confirm the model number and the arrangement you need for your
-                  Nigerian network before paying.
-                </li>
-                <li>
-                  <strong>Locks and functions:</strong> confirm that Find My and
-                  Activation Lock are off, then check Face ID, cameras,
-                  speakers, charging, Wi-Fi and mobile connectivity.
-                </li>
-                <li>
-                  <strong>Cosmetic grade and colour:</strong> request
-                  confirmation of the actual supplier unit. A catalogue image
-                  describes the model; it does not document the condition of the
-                  unit you will receive.
-                </li>
-              </ul>
-              <a
-                href={appleModels}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-block text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                <h2 className="text-2xl font-bold">
+                  What the iPhone 14 Pro Max gives you
+                </h2>
+                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                  Apple introduced this model in 2022. It has a 6.7-inch OLED
+                  display, ProMotion with an adaptive refresh rate up to 120Hz,
+                  Dynamic Island and an A16 Bionic chip. The size makes reading,
+                  video and editing more comfortable, but it is a large 240g
+                  phone. Handle one if you are unsure about its weight.
+                </p>
+                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                  Its camera system includes a 48MP main camera, ultrawide
+                  camera and a dedicated 3x telephoto camera. Those options give
+                  more framing choices than the standard iPhone 14. They do not
+                  mean every refurbished unit will take identical photos:
+                  inspect the lenses, focus, stabilisation and display condition
+                  on the actual device.
+                </p>
+                <a
+                  href={appleSpecs}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-block text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                >
+                  Check Apple’s technical specifications
+                </a>
+              </section>
+              <section
+                id="unit-checks"
+                className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8"
               >
-                See Apple’s regional model identifiers
-              </a>
-            </section>
-          </div>
-
-          <section className="mt-12 max-w-4xl">
-            <h2 className="text-2xl font-bold">
-              14 Pro Max, 14 Pro or a later iPhone?
-            </h2>
-            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              The 14 Pro offers the same generation of Pro features in a smaller
-              6.1-inch format. Choose the Pro Max when its larger screen is
-              worth the extra size and price to you. If you are also considering
-              an iPhone 15, compare equal storage and the exact refurbished
-              condition, then decide whether the 15’s USB-C connector matters
-              more than the 14 Pro Max’s larger Pro display and telephoto
-              camera. A later model is not automatically the better value at a
-              different condition or price.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold text-[#48439B] dark:text-indigo-300">
-              <Link
-                href="/shop/compare-phones"
-                className="underline underline-offset-4"
-              >
-                Compare phone models
-              </Link>
-              <Link
-                href="/shop/phone-prices#iphone-14-pro"
-                className="underline underline-offset-4"
-              >
-                See iPhone 14 Pro prices
-              </Link>
-              <Link
-                href="/shop/phone-prices#iphone-15"
-                className="underline underline-offset-4"
-              >
-                See iPhone 15 prices
-              </Link>
+                <h2 className="text-2xl font-bold">
+                  What to verify on a refurbished unit
+                </h2>
+                <ul className="mt-4 list-disc space-y-3 pl-5 leading-relaxed text-slate-600 dark:text-slate-300">
+                  <li>
+                    <strong>Battery and display:</strong> ask for the available
+                    unit’s battery health, screen condition, touch response and
+                    whether parts or repair warnings appear in settings.
+                  </li>
+                  <li>
+                    <strong>SIM configuration:</strong> iPhone 14 Pro Max
+                    variants differ by sales region. US models use eSIM without
+                    a physical SIM tray; other regions may have a physical
+                    nano-SIM tray. Confirm the model number and the arrangement
+                    you need for your Nigerian network before paying.
+                  </li>
+                  <li>
+                    <strong>Locks and functions:</strong> confirm that Find My
+                    and Activation Lock are off, then check Face ID, cameras,
+                    speakers, charging, Wi-Fi and mobile connectivity.
+                  </li>
+                  <li>
+                    <strong>Cosmetic grade and colour:</strong> request
+                    confirmation of the actual supplier unit. A catalogue image
+                    describes the model; it does not document the condition of
+                    the unit you will receive.
+                  </li>
+                </ul>
+                <a
+                  href={appleModels}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-block text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                >
+                  See Apple’s regional model identifiers
+                </a>
+              </section>
             </div>
-          </section>
 
-          <section className="mt-12 max-w-4xl rounded-3xl border border-[#48439B]/15 bg-[#48439B]/[0.04] p-6 dark:bg-[#48439B]/10 sm:p-8">
-            <h2 className="text-2xl font-bold">
-              Ordering through Sure Imports
-            </h2>
-            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              Sure Imports sources the selected phone from China on order. The
-              displayed Naira price includes delivery to your address in
-              Nigeria; a complimentary screen protector and phone case are
-              included. We confirm supplier availability and the unit’s
-              condition, colour and SIM arrangement. Shipping estimates describe
-              shipping, not the time required to procure the phone. Procurement
-              depends on supplier availability and when the supplier sends the
-              confirmed unit to our China office.
-            </p>
-            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              Read the{' '}
-              <Link
-                href="/shipping-policy"
-                className="font-semibold underline underline-offset-4"
-              >
-                shipping policy
-              </Link>{' '}
-              and{' '}
-              <Link
-                href="/warranty-policy"
-                className="font-semibold underline underline-offset-4"
-              >
-                warranty policy
-              </Link>{' '}
-              for the full terms. If the exact variant is not available, contact{' '}
-              <Link
-                href="/contact-us"
-                className="font-semibold underline underline-offset-4"
-              >
-                Sure Imports support
-              </Link>{' '}
-              before choosing a substitute.
-            </p>
-          </section>
+            <section id="model-comparison" className="scroll-mt-28">
+              <h2 className="text-2xl font-bold">
+                14 Pro Max, 14 Pro or a later iPhone?
+              </h2>
+              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                The 14 Pro offers the same generation of Pro features in a
+                smaller 6.1-inch format. Choose the Pro Max when its larger
+                screen is worth the extra size and price to you. If you are also
+                considering an iPhone 15, compare equal storage and the exact
+                refurbished condition, then decide whether the 15’s USB-C
+                connector matters more than the 14 Pro Max’s larger Pro display
+                and telephoto camera. A later model is not automatically the
+                better value at a different condition or price.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold text-[#48439B] dark:text-indigo-300">
+                <Link
+                  href="/shop/compare-phones"
+                  className="underline underline-offset-4"
+                >
+                  Compare phone models
+                </Link>
+                <Link
+                  href="/shop/phone-prices#iphone-14-pro"
+                  className="underline underline-offset-4"
+                >
+                  See iPhone 14 Pro prices
+                </Link>
+                <Link
+                  href="/shop/phone-prices#iphone-15"
+                  className="underline underline-offset-4"
+                >
+                  See iPhone 15 prices
+                </Link>
+              </div>
+            </section>
+
+            <section
+              id="ordering"
+              className="rounded-3xl border border-[#48439B]/15 bg-[#48439B]/[0.04] p-6 dark:bg-[#48439B]/10 sm:p-8"
+            >
+              <h2 className="text-2xl font-bold">
+                Ordering through Sure Imports
+              </h2>
+              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                Sure Imports sources the selected phone from China on order. The
+                displayed Naira price includes delivery to your address in
+                Nigeria; a complimentary screen protector and phone case are
+                included. We confirm supplier availability and the unit’s
+                condition, colour and SIM arrangement. Shipping estimates
+                describe shipping, not the time required to procure the phone.
+                Procurement depends on supplier availability and when the
+                supplier sends the confirmed unit to our China office.
+              </p>
+              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                Read the{' '}
+                <Link
+                  href="/shipping-policy"
+                  className="font-semibold underline underline-offset-4"
+                >
+                  shipping policy
+                </Link>{' '}
+                and{' '}
+                <Link
+                  href="/warranty-policy"
+                  className="font-semibold underline underline-offset-4"
+                >
+                  warranty policy
+                </Link>{' '}
+                for the full terms. If the exact variant is not available,
+                contact{' '}
+                <Link
+                  href="/contact-us"
+                  className="font-semibold underline underline-offset-4"
+                >
+                  Sure Imports support
+                </Link>{' '}
+                before choosing a substitute.
+              </p>
+            </section>
+          </PhoneGuideReading>
+          <PhoneGuideNextStep
+            model="iPhone 14 Pro Max"
+            variantsAnchor="variants"
+            hasOffers={variants.length > 0}
+          />
         </div>
       </main>
       <Footer />

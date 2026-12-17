@@ -3,40 +3,81 @@ import { homeReviews } from './homeReviews';
 import TrustedOrganizations from './components/TrustedOrganizations';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, Package, Search, Ship, Star } from 'lucide-react';
+import {
+  ArrowRight,
+  Car,
+  Check,
+  Cog,
+  Package,
+  Ship,
+  Smartphone,
+  Star,
+  Tags,
+} from 'lucide-react';
 import Navbar from '@/components/Navbar';
-import { LINESCOUT_BULK_SOURCING_URL } from '@/lib/linescoutLinks';
+import { LINESCOUT_WHITE_LABEL_URL } from '@/lib/linescoutLinks';
 import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
 import styles from './HomePage.module.css';
 
 const startingPoints = [
   {
+    icon: Smartphone,
+    title: 'Source phones & laptops',
+    description:
+      'Buy a device for yourself, equip your team or source stock for resale. Explore our retail shop and wholesale phone offers from China.',
+    href: '/shop',
+    action: 'Browse phones & laptops',
+    detail: 'Retail & wholesale',
+    secondaryLink: {
+      href: '/shop/wholesale',
+      action: 'Explore wholesale phones',
+    },
+  },
+  {
+    icon: Car,
+    title: 'Source & ship cars',
+    description:
+      'Explore cars and commercial vehicles from China. Compare configurations and estimated landed prices, then request a confirmed quote.',
+    href: '/cars',
+    action: 'Explore cars & vehicles',
+    detail: 'Personal use & business fleets',
+  },
+  {
     icon: Package,
-    title: 'I have product links',
+    title: 'Buy from Chinese websites',
     description:
       'Buy from 1688, Taobao, Alibaba and other Chinese websites. Add your products to one order; we handle the purchase and shipping.',
     href: '/buy-from-chinese-websites',
     action: 'Build your order',
-    detail: 'Buy from Chinese websites',
+    detail: '1688, Taobao, Alibaba & more',
   },
   {
-    icon: Search,
-    title: 'I need to find a supplier',
+    icon: Cog,
+    title: 'Source machines from China',
     description:
-      'Source wholesale stock, white-label products or machinery with LineScout. Start with what you need and work with our sourcing team.',
-    href: LINESCOUT_BULK_SOURCING_URL,
-    action: 'Explore LineScout',
-    detail: 'Product & supplier sourcing',
+      'Find equipment for your business, from a standalone machine to a complete production line. Start with your process, capacity and budget.',
+    href: '/machines',
+    action: 'Explore machine sourcing',
+    detail: 'Equipment & production lines',
+  },
+  {
+    icon: Tags,
+    title: 'Build your own product brand',
+    description:
+      'Explore white-label product ideas from China, then discuss sourcing, your branding, packaging and shipping with our team.',
+    href: LINESCOUT_WHITE_LABEL_URL,
+    action: 'Explore white-label products',
+    detail: 'White labelling in China',
   },
   {
     icon: Ship,
-    title: 'My goods are ready to ship',
+    title: 'Ship goods you already bought',
     description:
       'Already bought your products? Arrange warehouse intake, consolidation and shipping from China to your destination.',
-    href: '/ship-with-us',
-    action: 'Arrange shipping',
-    detail: 'Shipping & consolidation',
+    href: '/contact-us',
+    action: 'Contact us for shipping',
+    detail: 'Shipping-only & consolidation',
   },
 ];
 const specialistServices = [
@@ -59,11 +100,6 @@ const specialistServices = [
     title: 'Laptops for business',
     description: 'Source laptops for your team or customers.',
     href: '/laptops-for-business',
-  },
-  {
-    title: 'Shop phones & gadgets',
-    description: 'Browse our curated technology range.',
-    href: '/shop',
   },
 ];
 const steps = [
@@ -239,12 +275,12 @@ export default function HomeClient() {
         >
           <div className={styles.sectionHeading}>
             <div>
-              <p className={styles.eyebrow}>Start where you are</p>
+              <p className={styles.eyebrow}>Our core services</p>
               <h2 id="services-title">What can we help you with?</h2>
             </div>
             <p>
-              Whether you have a product in mind or a shipment ready to go,
-              there’s a place to start.
+              Phones, laptops, cars, machines or your own product brand. Choose
+              what you need from China and let’s plan your next step.
             </p>
           </div>
           <div className={styles.serviceGrid}>
@@ -254,10 +290,21 @@ export default function HomeClient() {
                 <p className={styles.serviceLabel}>{service.detail}</p>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
-                <Link href={service.href} className={styles.textLink}>
-                  {service.action}
-                  <ArrowRight size={17} aria-hidden="true" />
-                </Link>
+                <div className={styles.serviceActions}>
+                  <Link href={service.href} className={styles.textLink}>
+                    {service.action}
+                    <ArrowRight size={17} aria-hidden="true" />
+                  </Link>
+                  {service.secondaryLink && (
+                    <Link
+                      href={service.secondaryLink.href}
+                      className={styles.textLink}
+                    >
+                      {service.secondaryLink.action}
+                      <ArrowRight size={17} aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
               </article>
             ))}
           </div>

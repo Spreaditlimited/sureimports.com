@@ -1,3 +1,8 @@
+import {
+  PhoneGuideOverview,
+  PhoneGuideReading,
+  PhoneGuideNextStep,
+} from '@/components/shop/PhoneGuideLayout';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -134,13 +139,14 @@ export default async function PriorityTwoModelPage({ params }: Props) {
                 {high !== null && high !== low ? ` – ${money(high)}` : ''}
               </p>
             )}
+            <PhoneGuideOverview model={guide.model} />
           </header>
 
           <section
             aria-labelledby="model-variants"
             className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8"
           >
-            <h2 id="model-variants" className="text-2xl font-bold">
+            <h2 id="model-variants" className="scroll-mt-28 text-2xl font-bold">
               Compare the listed {guide.model} variants
             </h2>
             <p className="mt-3 max-w-3xl leading-relaxed text-slate-600 dark:text-slate-300">
@@ -206,10 +212,65 @@ export default async function PriorityTwoModelPage({ params }: Props) {
             </p>
           </section>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
-              <h2 className="text-2xl font-bold">{guide.valueHeading}</h2>
-              {guide.value.map((paragraph) => (
+          <PhoneGuideReading
+            sections={[
+              ['model-variants', 'Current offers'],
+              ['model-features', 'Model highlights'],
+              ['unit-checks', 'Check the unit'],
+              ['model-comparison', 'Compare models'],
+              ['ordering', 'Sourcing and delivery'],
+            ]}
+          >
+            <div className="grid gap-8">
+              <section
+                id="model-features"
+                className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8"
+              >
+                <h2 className="text-2xl font-bold">{guide.valueHeading}</h2>
+                {guide.value.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+                <a
+                  href={guide.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-block text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                >
+                  Check {guide.brand}’s model specifications
+                </a>
+              </section>
+              <section
+                id="unit-checks"
+                className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8"
+              >
+                <h2 className="text-2xl font-bold">
+                  Check the actual refurbished unit
+                </h2>
+                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                  A model name and catalogue picture cannot establish battery
+                  condition, screen wear, repairs or cosmetic grade. Ask for
+                  checks of the display, cameras, charging and biometric unlock
+                  on the exact phone the supplier offers. Confirm the regional
+                  SIM and eSIM arrangement and compatibility with your Nigerian
+                  carrier, especially if you use two lines.
+                </p>
+                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                  The 128GB and 256GB listings have different storage but should
+                  not be treated as a promise that every supplier unit has
+                  identical condition or regional features. We confirm the
+                  available device before fulfilment.
+                </p>
+              </section>
+            </div>
+
+            <section id="model-comparison" className="scroll-mt-28">
+              <h2 className="text-2xl font-bold">{guide.comparisonHeading}</h2>
+              {guide.comparison.map((paragraph) => (
                 <p
                   key={paragraph}
                   className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300"
@@ -217,92 +278,61 @@ export default async function PriorityTwoModelPage({ params }: Props) {
                   {paragraph}
                 </p>
               ))}
-              <a
-                href={guide.source}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={`/shop/compare-phones#${guide.compareAnchor}`}
                 className="mt-5 inline-block text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
               >
-                Check {guide.brand}’s model specifications
-              </a>
+                Read the relevant phone comparison
+              </Link>
             </section>
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+
+            <section
+              id="ordering"
+              className="rounded-3xl border border-[#48439B]/15 bg-[#48439B]/[0.04] p-6 dark:bg-[#48439B]/10 sm:p-8"
+            >
               <h2 className="text-2xl font-bold">
-                Check the actual refurbished unit
+                Ordering through Sure Imports
               </h2>
               <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-                A model name and catalogue picture cannot establish battery
-                condition, screen wear, repairs or cosmetic grade. Ask for
-                checks of the display, cameras, charging and biometric unlock on
-                the exact phone the supplier offers. Confirm the regional SIM
-                and eSIM arrangement and compatibility with your Nigerian
-                carrier, especially if you use two lines.
+                We source the selected phone from China after you order and
+                confirm supplier availability and the exact unit. The displayed
+                Naira price includes delivery to your address in Nigeria, plus a
+                complimentary screen protector and phone case. Procurement
+                depends on stock and when the supplier sends the phone to our
+                China office. Shipping estimates describe shipping after
+                procurement, not the entire order process.
               </p>
               <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-                The 128GB and 256GB listings have different storage but should
-                not be treated as a promise that every supplier unit has
-                identical condition or regional features. We confirm the
-                available device before fulfilment.
+                Read the{' '}
+                <Link
+                  href="/shipping-policy"
+                  className="font-semibold underline underline-offset-4"
+                >
+                  shipping policy
+                </Link>{' '}
+                and{' '}
+                <Link
+                  href="/warranty-policy"
+                  className="font-semibold underline underline-offset-4"
+                >
+                  warranty policy
+                </Link>
+                . If the exact storage or regional version cannot be confirmed,{' '}
+                <Link
+                  href="/contact-us"
+                  className="font-semibold underline underline-offset-4"
+                >
+                  ask our team
+                </Link>{' '}
+                before paying.
               </p>
             </section>
-          </div>
-
-          <section className="mt-12 max-w-4xl">
-            <h2 className="text-2xl font-bold">{guide.comparisonHeading}</h2>
-            {guide.comparison.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300"
-              >
-                {paragraph}
-              </p>
-            ))}
-            <Link
-              href={`/shop/compare-phones#${guide.compareAnchor}`}
-              className="mt-5 inline-block text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
-            >
-              Read the relevant phone comparison
-            </Link>
-          </section>
-
-          <section className="mt-12 max-w-4xl rounded-3xl border border-[#48439B]/15 bg-[#48439B]/[0.04] p-6 dark:bg-[#48439B]/10 sm:p-8">
-            <h2 className="text-2xl font-bold">
-              Ordering through Sure Imports
-            </h2>
-            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              We source the selected phone from China after you order and
-              confirm supplier availability and the exact unit. The displayed
-              Naira price includes delivery to your address in Nigeria, plus a
-              complimentary screen protector and phone case. Procurement depends
-              on stock and when the supplier sends the phone to our China
-              office. Shipping estimates describe shipping after procurement,
-              not the entire order process.
-            </p>
-            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              Read the{' '}
-              <Link
-                href="/shipping-policy"
-                className="font-semibold underline underline-offset-4"
-              >
-                shipping policy
-              </Link>{' '}
-              and{' '}
-              <Link
-                href="/warranty-policy"
-                className="font-semibold underline underline-offset-4"
-              >
-                warranty policy
-              </Link>
-              . If the exact storage or regional version cannot be confirmed,{' '}
-              <Link
-                href="/contact-us"
-                className="font-semibold underline underline-offset-4"
-              >
-                ask our team
-              </Link>{' '}
-              before paying.
-            </p>
-          </section>
+          </PhoneGuideReading>
+          <PhoneGuideNextStep
+            model={guide.model}
+            variantsAnchor="model-variants"
+            hasOffers={variants.length > 0}
+          />
         </div>
       </main>
       <Footer />

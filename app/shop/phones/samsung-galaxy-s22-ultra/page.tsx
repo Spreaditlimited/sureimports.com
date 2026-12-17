@@ -1,3 +1,8 @@
+import {
+  PhoneGuideOverview,
+  PhoneGuideReading,
+  PhoneGuideNextStep,
+} from '@/components/shop/PhoneGuideLayout';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -121,6 +126,7 @@ export default async function GalaxyS22UltraPage() {
                 Current listed price: {price}
               </p>
             )}
+            <PhoneGuideOverview model="Samsung Galaxy S22 Ultra" />
           </header>
 
           <section
@@ -136,7 +142,7 @@ export default async function GalaxyS22UltraPage() {
               </div>
             )}
             <div className="flex flex-col justify-center">
-              <h2 id="s22-listing" className="text-2xl font-bold">
+              <h2 id="s22-listing" className="scroll-mt-28 text-2xl font-bold">
                 The phone currently listed
               </h2>
               <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
@@ -178,125 +184,150 @@ export default async function GalaxyS22UltraPage() {
             </div>
           </section>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
-              <h2 className="text-2xl font-bold">
-                What makes the S22 Ultra useful?
-              </h2>
-              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-                The 6.8-inch screen gives you room for documents, maps and
-                video, while the S Pen stores inside the phone. If you use
-                handwritten notes or mark up files, test the pen and screen
-                together rather than judging only by the body’s appearance. The
-                256GB storage matters if you keep video and photos locally; it
-                is less important if your current phone still has plenty of free
-                space.
-              </p>
-              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-                The 108MP main camera is joined by 3x and 10x optical telephoto
-                cameras. That range is useful for portraits and distant
-                subjects, but a camera specification cannot reveal damage or
-                poor focus on a refurbished unit. Ask for the actual lenses to
-                be checked.
-              </p>
-              <a
-                href="https://www.samsung.com/hk_en/news/product/galaxy-s22-ultra-hk-launch/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-block text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+          <PhoneGuideReading
+            sections={[
+              ['s22-listing', 'Current offers'],
+              ['model-features', 'Model highlights'],
+              ['unit-checks', 'Check the unit'],
+              ['model-comparison', 'Compare models'],
+              ['ordering', 'Sourcing and delivery'],
+            ]}
+          >
+            <div className="grid gap-8">
+              <section
+                id="model-features"
+                className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8"
               >
-                Read Samsung’s S22 Ultra specifications
-              </a>
-            </section>
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
-              <h2 className="text-2xl font-bold">
-                What to check on the exact refurbished unit
-              </h2>
-              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-                The listing says two SIMs, but Samsung’s regional versions
-                differ. Confirm the model code, SIM arrangement and Nigerian
-                network support of the unit offered before paying. Do not assume
-                that every S22 Ultra sold internationally has the same
-                processor, bands or SIM tray.
-              </p>
-              <ul className="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-slate-600 dark:text-slate-300">
-                {galaxyS22UltraGuide.checks.map((check) => (
-                  <li key={check}>{check}</li>
-                ))}
-              </ul>
-              <p className="mt-5 leading-relaxed text-slate-600 dark:text-slate-300">
-                Also ask about screen wear, cosmetic grade, previous repairs and
-                account locks. A product photo illustrates the model and does
-                not prove the offered device’s condition.
-              </p>
-            </section>
-          </div>
-
-          <section className="mt-12 max-w-4xl">
-            <h2 className="text-2xl font-bold">S22 Ultra or S23 Ultra?</h2>
-            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              Both offer a large display and built-in S Pen. The S23 Ultra moves
-              to a newer processor and 200MP main camera; the S22 Ultra keeps
-              the 108MP main camera and separate 3x and 10x zoom lenses. Compare
-              the current prices of the same storage size and similar
-              refurbished grade. A newer model is worth more only when its
-              improvements matter to you and the actual unit is in acceptable
-              condition.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold text-[#48439B] dark:text-indigo-300">
-              <Link
-                href="/shop/compare-phones#galaxy-s22-ultra-vs-galaxy-s23-ultra-vs-galaxy-s24-ultra"
-                className="underline underline-offset-4"
+                <h2 className="text-2xl font-bold">
+                  What makes the S22 Ultra useful?
+                </h2>
+                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                  The 6.8-inch screen gives you room for documents, maps and
+                  video, while the S Pen stores inside the phone. If you use
+                  handwritten notes or mark up files, test the pen and screen
+                  together rather than judging only by the body’s appearance.
+                  The 256GB storage matters if you keep video and photos
+                  locally; it is less important if your current phone still has
+                  plenty of free space.
+                </p>
+                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                  The 108MP main camera is joined by 3x and 10x optical
+                  telephoto cameras. That range is useful for portraits and
+                  distant subjects, but a camera specification cannot reveal
+                  damage or poor focus on a refurbished unit. Ask for the actual
+                  lenses to be checked.
+                </p>
+                <a
+                  href="https://www.samsung.com/hk_en/news/product/galaxy-s22-ultra-hk-launch/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-block text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+                >
+                  Read Samsung’s S22 Ultra specifications
+                </a>
+              </section>
+              <section
+                id="unit-checks"
+                className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8"
               >
-                Compare S22 and S23 Ultra
-              </Link>
-              <Link
-                href="/shop/phone-prices#samsung-galaxy-s23-ultra"
-                className="underline underline-offset-4"
-              >
-                See S23 Ultra prices
-              </Link>
+                <h2 className="text-2xl font-bold">
+                  What to check on the exact refurbished unit
+                </h2>
+                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                  The listing says two SIMs, but Samsung’s regional versions
+                  differ. Confirm the model code, SIM arrangement and Nigerian
+                  network support of the unit offered before paying. Do not
+                  assume that every S22 Ultra sold internationally has the same
+                  processor, bands or SIM tray.
+                </p>
+                <ul className="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-slate-600 dark:text-slate-300">
+                  {galaxyS22UltraGuide.checks.map((check) => (
+                    <li key={check}>{check}</li>
+                  ))}
+                </ul>
+                <p className="mt-5 leading-relaxed text-slate-600 dark:text-slate-300">
+                  Also ask about screen wear, cosmetic grade, previous repairs
+                  and account locks. A product photo illustrates the model and
+                  does not prove the offered device’s condition.
+                </p>
+              </section>
             </div>
-          </section>
 
-          <section className="mt-12 max-w-4xl rounded-3xl border border-[#48439B]/15 bg-[#48439B]/[0.04] p-6 dark:bg-[#48439B]/10 sm:p-8">
-            <h2 className="text-2xl font-bold">
-              Ordering from China through Sure Imports
-            </h2>
-            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              Sure Imports sources the phone from China after you order. We
-              confirm supplier availability and the exact unit, then arrange
-              delivery to your address in Nigeria. The Naira shop price includes
-              doorstep delivery, a complimentary screen protector and a phone
-              case. Procurement time depends on stock and how quickly the
-              supplier sends the phone to our China office. Shipping estimates
-              cover shipping after procurement, not the whole order process.
-            </p>
-            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              Review the{' '}
-              <Link
-                href="/shipping-policy"
-                className="font-semibold underline underline-offset-4"
-              >
-                shipping policy
-              </Link>{' '}
-              and{' '}
-              <Link
-                href="/warranty-policy"
-                className="font-semibold underline underline-offset-4"
-              >
-                warranty policy
-              </Link>
-              . If a supplier cannot confirm the listed variant,{' '}
-              <Link
-                href="/contact-us"
-                className="font-semibold underline underline-offset-4"
-              >
-                contact our team
-              </Link>{' '}
-              before payment.
-            </p>
-          </section>
+            <section id="model-comparison" className="scroll-mt-28">
+              <h2 className="text-2xl font-bold">S22 Ultra or S23 Ultra?</h2>
+              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                Both offer a large display and built-in S Pen. The S23 Ultra
+                moves to a newer processor and 200MP main camera; the S22 Ultra
+                keeps the 108MP main camera and separate 3x and 10x zoom lenses.
+                Compare the current prices of the same storage size and similar
+                refurbished grade. A newer model is worth more only when its
+                improvements matter to you and the actual unit is in acceptable
+                condition.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold text-[#48439B] dark:text-indigo-300">
+                <Link
+                  href="/shop/compare-phones#galaxy-s22-ultra-vs-galaxy-s23-ultra-vs-galaxy-s24-ultra"
+                  className="underline underline-offset-4"
+                >
+                  Compare S22 and S23 Ultra
+                </Link>
+                <Link
+                  href="/shop/phone-prices#samsung-galaxy-s23-ultra"
+                  className="underline underline-offset-4"
+                >
+                  See S23 Ultra prices
+                </Link>
+              </div>
+            </section>
+
+            <section
+              id="ordering"
+              className="rounded-3xl border border-[#48439B]/15 bg-[#48439B]/[0.04] p-6 dark:bg-[#48439B]/10 sm:p-8"
+            >
+              <h2 className="text-2xl font-bold">
+                Ordering from China through Sure Imports
+              </h2>
+              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                Sure Imports sources the phone from China after you order. We
+                confirm supplier availability and the exact unit, then arrange
+                delivery to your address in Nigeria. The Naira shop price
+                includes doorstep delivery, a complimentary screen protector and
+                a phone case. Procurement time depends on stock and how quickly
+                the supplier sends the phone to our China office. Shipping
+                estimates cover shipping after procurement, not the whole order
+                process.
+              </p>
+              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                Review the{' '}
+                <Link
+                  href="/shipping-policy"
+                  className="font-semibold underline underline-offset-4"
+                >
+                  shipping policy
+                </Link>{' '}
+                and{' '}
+                <Link
+                  href="/warranty-policy"
+                  className="font-semibold underline underline-offset-4"
+                >
+                  warranty policy
+                </Link>
+                . If a supplier cannot confirm the listed variant,{' '}
+                <Link
+                  href="/contact-us"
+                  className="font-semibold underline underline-offset-4"
+                >
+                  contact our team
+                </Link>{' '}
+                before payment.
+              </p>
+            </section>
+          </PhoneGuideReading>
+          <PhoneGuideNextStep
+            model="Samsung Galaxy S22 Ultra"
+            variantsAnchor="s22-listing"
+            hasOffers={price !== null}
+          />
         </div>
       </main>
       <Footer />
