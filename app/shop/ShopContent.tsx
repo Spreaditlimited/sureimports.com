@@ -13,7 +13,6 @@ import ProductCard from '@/components/shop/ProductCard';
 import CartSidebar from '@/app/dashboard/shop/components/CartSidebar';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import ShopSectionNav from './ShopSectionNav';
 import {
   shopListingHref,
   shopCategories,
@@ -21,13 +20,17 @@ import {
   type ShopQuery,
   type ShopCardProduct,
 } from '@/lib/shop/discovery';
-import { ShoppingCart } from 'lucide-react';
+import { ArrowUpRight, ShoppingCart } from 'lucide-react';
 import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
 import { useShopCart } from '@/app/context/ShopCartContext';
 import { resolveMediaUrl } from '@/lib/cloudinary/url';
 import heroStyles from './ShopHero.module.css';
-import ServiceHero from '@/components/home/ServiceHero';
+import ShopStorefront, {
+  ShopBuyingHelp,
+} from '@/components/shop/ShopStorefront';
+import type { ShopMerchandising } from '@/lib/shop/merchandising';
 import PhonePriceListButton from '@/components/shop/PhonePriceListButton';
+import ShopVideoStories from '@/components/shop/ShopVideoStories';
 
 export type StoreProduct = ShopCardProduct;
 type ShopInitialData = {
@@ -38,9 +41,11 @@ type ShopInitialData = {
 export default function ShopContent({
   initialData,
   query,
+  merchandising,
 }: {
   initialData: ShopInitialData;
   query: ShopQuery;
+  merchandising?: ShopMerchandising;
 }) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -53,6 +58,7 @@ export default function ShopContent({
   const page = query.page;
   const totalPages = Math.ceil(initialData.totalCount / SHOP_PAGE_SIZE);
   const totalCount = initialData.totalCount;
+  const showVideos = !query.q && !query.category && page === 1;
   const [showCartSidebar, setShowCartSidebar] = useState(false);
   const categoryRowRef = useRef<HTMLDivElement | null>(null);
   const selectedCategory = shopCategories.find(
@@ -101,85 +107,69 @@ export default function ShopContent({
         className={`${heroStyles.shop} min-h-screen`}
         data-si-page-theme="service"
       >
-        <ServiceHero
-          eyebrow="Guangzhou to Lagos"
-          title={
-            selectedCategory
-              ? `${selectedCategory.name} from China to Nigeria`
-              : 'Your next phone, laptop or everyday upgrade.'
-          }
-          description={
-            selectedCategory?.description ||
-            'Explore technology sourced from China after you order, with prices in Naira for Nigerian buyers, order tracking and delivery within Nigeria.'
-          }
-          primary={{ href: '#shop-products', label: 'Browse products' }}
-          secondary={{ href: '/contact-us', label: 'Get help choosing' }}
-          summaryTitle="Choose your tech. We’ll handle the order."
-          steps={[
-            {
-              title: 'Find your fit',
-              description:
-                'Search products and compare the available specifications.',
-            },
-            {
-              title: 'Keep track of your order',
-              description: 'Follow progress through your Sure Imports account.',
-            },
-            {
-              title: 'Get local support',
-              description:
-                'A team with operations in Lagos and China, serving buyers since 2018.',
-            },
-          ]}
-        />
+        <nav className={heroStyles.storeNav} aria-label="Shop navigation">
+          <Link
+            href="/shop"
+            className={heroStyles.storeName}
+            aria-current={showVideos ? 'page' : undefined}
+          >
+            Shop
+          </Link>
+          <div className={heroStyles.storeNavLinks}>
+            {shopCategories.map((category) => (
+              <Link
+                key={category.slug}
+                href={`/shop/category/${category.slug}#shop-products`}
+                aria-current={
+                  query.category === category.value ? 'page' : undefined
+                }
+              >
+                {category.name}
+              </Link>
+            ))}
+          </div>
+          <Link href="/shop/wholesale" className={heroStyles.wholesaleLink}>
+            Wholesale <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
+          <button
+            type="button"
+            onClick={() => setShowCartSidebar(true)}
+            className={heroStyles.cartButton}
+            aria-label={`Open cart, ${cartCount} items`}
+          >
+            <ShoppingCart size={18} aria-hidden="true" />
+            <span className={heroStyles.cartLabel}>Cart</span>
+            <span className={heroStyles.cartCount}>{cartCount}</span>
+          </button>
+        </nav>
+        {showVideos ? (
+          <ShopStorefront data={merchandising} />
+        ) : (
+          <header className={heroStyles.collectionHeader}>
+            <Link href="/shop">Shop /</Link>
+            <h1>
+              {query.q
+                ? `Search results for “${query.q}”`
+                : selectedCategory?.name || 'Explore the catalogue'}
+            </h1>
+            <p>
+              {selectedCategory?.description ||
+                'Explore phones, laptops and watches sourced from China for delivery in Nigeria.'}
+            </p>
+          </header>
+        )}
 
-        <ShopSectionNav current="retail" />
-
-        <section
-          id="shop-products"
-          className="mx-auto max-w-[1440px] scroll-mt-28 px-4 py-12 sm:px-6 lg:px-8"
-        >
+        <section id="shop-products" className={heroStyles.catalogue}>
           <div className={heroStyles.catalogueHeading}>
             <h2 className="text-2xl font-semibold text-[var(--si-ink)]">
               {query.q
                 ? 'Search results'
-                : selectedCategory?.name || 'All products'}
+                : selectedCategory?.name || 'Explore the catalogue'}
             </h2>
-            <PhonePriceListButton className={heroStyles.priceListAction} />
-            <button
-              type="button"
-              onClick={() => setShowCartSidebar(true)}
-              className={heroStyles.cartButton}
-              aria-label={`Open cart, ${cartCount} items`}
-            >
-              <ShoppingCart size={19} aria-hidden="true" />
-              <span className={heroStyles.cartLabel}>Cart</span>
-              <span className={heroStyles.cartCount}>{cartCount}</span>
-            </button>
+            {(!query.category || query.category === 'phone') && (
+              <PhonePriceListButton className={heroStyles.priceListAction} />
+            )}
           </div>
-          <p className="mb-5 text-sm text-slate-600">
-            Buying a phone?{' '}
-            <Link
-              href="/shop/phone-prices"
-              className="font-semibold text-[#48439B] underline underline-offset-4"
-            >
-              Compare current phone prices
-            </Link>
-            {' · '}
-            <Link
-              href="/shop/compare-phones"
-              className="font-semibold text-[#48439B] underline underline-offset-4"
-            >
-              Compare iPhone and Samsung models before you order
-            </Link>
-            {' · '}
-            <Link
-              href="/shop/unavailable-phones"
-              className="font-semibold text-[#48439B] underline underline-offset-4"
-            >
-              Research unavailable models
-            </Link>
-          </p>
           <div className={heroStyles.toolbar}>
             <div className={heroStyles.searchRow}>
               <CatalogueSearch
@@ -196,7 +186,6 @@ export default function ShopContent({
                     ),
                   );
                 }}
-                helper="Enter a brand or model, then select Search."
                 action={shopListingHref({ ...query, q: '', page: 1 })}
                 onSubmit={(event) => {
                   event.preventDefault();
@@ -251,7 +240,7 @@ export default function ShopContent({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className={heroStyles.productGrid}>
             {loading ? (
               <p className="col-span-full py-12 text-center text-slate-500">
                 Loading products...
@@ -262,7 +251,7 @@ export default function ShopContent({
               </p>
             ) : (
               mappedProducts.map((product) => (
-                <ProductCard key={product.id} {...product} />
+                <ProductCard key={product.id} {...product} compact />
               ))
             )}
           </div>
@@ -298,6 +287,8 @@ export default function ShopContent({
             </nav>
           )}
         </section>
+        {showVideos && <ShopVideoStories />}
+        <ShopBuyingHelp />
       </main>
       <CartSidebar
         isOpen={showCartSidebar}

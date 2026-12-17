@@ -108,3 +108,65 @@
   outline: 3px solid var(--si-accent);
   outline-offset: -3px;
 }
+.compact .body {
+  padding: 18px;
+}
+.compact .title h3 {
+  font-size: 14px;
+  line-height: 1.55;
+  min-height: 65px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.compact .price {
+  font-size: 21px;
+}
+.compact .purchase {
+  padding-top: 16px;
+}
+.compact .delivery {
+  font-size: 10px;
+  line-height: 1.6;
+}
+.compact .action {
+  margin-top: 14px;
+}
+@media (max-width: 639px) {
+  .compact {
+    border-radius: 14px;
+  }
+  .compact .body {
+    padding: 12px;
+  }
+  .compact .brand {
+    font-size: 9px;
+    margin-bottom: 6px;
+  }
+  .compact .title h3 {
+    font-size: 12px;
+    min-height: 56px;
+  }
+  .compact .price {
+    font-size: 17px;
+  }
+  .compact .badge {
+    top: 8px;
+    left: 8px;
+    padding: 3px 6px;
+    font-size: 9px;
+  }
+  .compact .action {
+    gap: 6px;
+    font-size: 10px;
+    margin-top: 12px;
+  }
+  .compact .action svg {
+    width: 14px;
+    height: 14px;
+  }
+  .compact .delivery {
+    font-size: 9px;
+  }
+}

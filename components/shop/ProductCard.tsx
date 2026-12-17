@@ -18,6 +18,7 @@ interface ProductCardProps {
   basePath?: string;
   openCartOnAdd?: boolean;
   minimumQuantity?: number | null;
+  compact?: boolean;
 }
 
 export default function ProductCard({
@@ -31,6 +32,7 @@ export default function ProductCard({
   basePath = '/shop',
   openCartOnAdd = true,
   minimumQuantity,
+  compact = false,
 }: ProductCardProps) {
   const { addToCart, isInCart } = useShopCart();
   const inCart = isInCart(id);
@@ -39,7 +41,7 @@ export default function ProductCard({
     : '';
   const title = name.replace(/ — (Refurbished|Brand new)$/i, '');
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} ${compact ? styles.compact : ''}`}>
       <Link
         href={`${basePath}/${id}`}
         className={styles.visual}

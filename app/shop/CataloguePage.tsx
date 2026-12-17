@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getShopListing } from '@/lib/shop/catalogue';
+import { getShopListing, getShopMerchandising } from '@/lib/shop/catalogue';
 import {
   shopCategories,
   shopListingHref,
@@ -40,7 +40,11 @@ export function catalogueMetadata(query: ShopQuery): Metadata {
 export default async function CataloguePage({ query }: { query: ShopQuery }) {
   // Reject unreasonable offsets before they reach the database's integer limit.
   if (query.page > 100_000) notFound();
-  const data = await getShopListing(query);
+  const isStorefront = !query.q && !query.category && query.page === 1;
+  const [data, merchandising] = await Promise.all([
+    getShopListing(query),
+    isStorefront ? getShopMerchandising() : Promise.resolve(undefined),
+  ]);
   if (query.page > Math.max(1, Math.ceil(data.totalCount / SHOP_PAGE_SIZE)))
     notFound();
   const category = shopCategories.find((c) => c.value === query.category);
@@ -84,6 +88,7 @@ export default async function CataloguePage({ query }: { query: ShopQuery }) {
         key={shopListingHref(query)}
         initialData={data}
         query={query}
+        merchandising={merchandising}
       />
     </>
   );

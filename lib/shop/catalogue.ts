@@ -12,6 +12,7 @@ import { isGalaxyS22Ultra } from './galaxy-s22-ultra';
 import { isIphone13 } from './iphone-13';
 import { iphone12ProGuideForName } from './iphone-12-pro';
 import { canApplyIphone12ProEditorial } from './iphone-12-pro-copy';
+import { selectShopMerchandising, storefrontProductIds } from './merchandising';
 import { priorityTwoGuideForName } from './priority-two-guides';
 import phoneCopyBaseline from './phone-copy-baseline.json';
 import {
@@ -46,6 +47,17 @@ const publicCardSelect = {
   productMOQ: true,
   productStatus: true,
 } satisfies Prisma.storeSelect;
+
+export async function getShopMerchandising() {
+  const products = await prisma.store.findMany({
+    where: {
+      productVisibility: true,
+      pidProduct: { in: storefrontProductIds },
+    },
+    select: publicCardSelect,
+  });
+  return selectShopMerchandising(products);
+}
 
 export const getShopProduct = cache(
   async (id: string): Promise<ShopProduct | null> => {
