@@ -1,5 +1,20 @@
 export const phonePriceGroups = [
   {
+    model: 'iPhone 11',
+    pattern: /^iPhone 11 (?:64|128|256)GB\b/i,
+    note: 'Our iPhone 11 brings A13 Bionic and dual rear cameras to a 6.1-inch LCD display. Choose it for everyday apps, photographs and messages, with local space for your files.',
+  },
+  {
+    model: 'iPhone 11 Pro',
+    pattern: /^iPhone 11 Pro (?:64|256|512)GB\b/i,
+    note: 'Carry wide, ultra-wide and 2x telephoto cameras in the smaller 5.8-inch Pro body. The OLED display and available storage make this a useful choice for a compact camera-focused iPhone.',
+  },
+  {
+    model: 'iPhone 11 Pro Max',
+    pattern: /^iPhone 11 Pro Max (?:64|256|512)GB\b/i,
+    note: 'Enjoy the three-camera Pro system on a larger 6.5-inch OLED screen. Choose the Max for more viewing room while keeping your photographs, downloads and everyday apps close.',
+  },
+  {
     model: 'iPhone 12 Pro',
     pattern: /^iPhone 12 Pro (?:128|256|512)GB\b/i,
     note: 'Our smaller 12 Pro combines a 6.1-inch OLED display with three rear cameras and LiDAR. Choose your capacity for the files you want to keep in a comfortable Pro handset.',

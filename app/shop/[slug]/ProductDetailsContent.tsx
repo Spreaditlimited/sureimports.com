@@ -90,7 +90,12 @@ export default function ProductDetailsContent({
   }, []);
 
   const handleAddToCart = (openCart = true) => {
-    if (!product) return;
+    if (
+      product.productStatus === 'unavailable' ||
+      !product.productPrice ||
+      product.productPrice <= 0
+    )
+      return;
     const imageUrl =
       resolveMediaUrl(product.productImage) ||
       '/placeholder.svg?height=400&width=400';
@@ -111,6 +116,12 @@ export default function ProductDetailsContent({
   };
 
   const handleBuyNow = () => {
+    if (
+      product.productStatus === 'unavailable' ||
+      !product.productPrice ||
+      product.productPrice <= 0
+    )
+      return;
     handleAddToCart(false);
     router.push('/shop/checkout');
   };

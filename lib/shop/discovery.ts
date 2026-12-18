@@ -86,6 +86,12 @@ export type ShopCardProduct = Pick<
 export const shopProductUrl = (id: string) =>
   `${SHOP_ORIGIN}/shop/${encodeURIComponent(id)}`;
 export function productDescription(product: ShopProduct) {
+  if (product.productStatus === 'unavailable') {
+    return `${product.productName || 'This product'} is not available at the moment. Browse available alternatives or contact Sure Imports for help.`.slice(
+      0,
+      170,
+    );
+  }
   if (
     ['phone', 'laptop'].includes(product.productCategory || '') &&
     product.productStatus !== 'unavailable'
@@ -136,6 +142,7 @@ export function shopProductSchema(product: ShopProduct, image?: string) {
     ...(image ? { image: [image] } : {}),
   };
   if (
+    product.productStatus === 'unavailable' ||
     typeof price !== 'number' ||
     !Number.isFinite(price) ||
     price <= 0 ||

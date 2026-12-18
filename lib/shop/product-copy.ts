@@ -55,11 +55,12 @@ export function buyingGuidance(category: string | null | undefined): {
       };
     default:
       return {
-        heading: 'What to check before choosing this watch',
+        heading: 'Your watch, supplied by Sure Imports',
         points: [
-          'Check that the watch works with your phone and that its case size fits your wrist.',
-          'Confirm the exact unit’s battery condition, strap, charger, connectivity and cosmetic grade before ordering.',
-          'If you need cellular features, confirm the supported variant and carrier compatibility first.',
+          'Buy directly from us. We source your watch from China and arrange delivery to your address in Nigeria, included in the displayed price.',
+          'Tell us your preferred case size, colour and strap style. Our team can help you choose the configuration and confirm the package for your order.',
+          'Apple Watch pairs with a compatible iPhone. If you want a cellular version, speak with us about the watch model and network support for that service.',
+          'Contact us for order and after-sales support. Eligible returns can go to China for repair or replacement; return shipping and applicable fees may be payable by you.',
         ],
       };
   }

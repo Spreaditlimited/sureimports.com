@@ -12,6 +12,8 @@ import { resolveMediaUrl } from '@/lib/cloudinary/url';
 import { JsonLdScript } from '@/components/seo/JsonLd';
 import { generateBreadcrumbSchema } from '@/lib/seo/schema';
 import ProductDetailsContent from './ProductDetailsContent';
+import UnavailableProduct from '@/components/shop/UnavailableProduct';
+import { unavailableProductMessage } from '@/lib/shop/product-availability';
 import {
   pixel9ProDuplicate256Id,
   pixel9ProPrimary256Id,
@@ -25,7 +27,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     permanentRedirect(`/shop/${pixel9ProPrimary256Id}`);
   const product = await getShopProduct(slug);
   if (!product) notFound();
-  const title = `${product.productName} in Nigeria`;
+  const unavailable = product.productStatus === 'unavailable';
+  const title = unavailable
+    ? `${product.productName} — ${unavailableProductMessage}`
+    : `${product.productName} in Nigeria`;
   const description = productDescription(product);
   const url = shopProductUrl(product.pidProduct);
   const rawImage = resolveMediaUrl(product.productImage);
@@ -34,6 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: url },
+    ...(unavailable ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title,
       description,
@@ -89,11 +95,15 @@ export default async function ProductPage({ params }: Props) {
           ]),
         ]}
       />
-      <ProductDetailsContent
-        key={product.pidProduct}
-        product={product}
-        relatedProducts={relatedProducts}
-      />
+      {product.productStatus === 'unavailable' ? (
+        <UnavailableProduct product={product} alternatives={relatedProducts} />
+      ) : (
+        <ProductDetailsContent
+          key={product.pidProduct}
+          product={product}
+          relatedProducts={relatedProducts}
+        />
+      )}
     </>
   );
 }

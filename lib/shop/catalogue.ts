@@ -8,9 +8,11 @@ import { productSalesCopy } from './sales-copy';
 import { pixel9ProDuplicate256Id } from './pixel-9-pro';
 import { selectShopMerchandising, storefrontProductIds } from './merchandising';
 import {
-  unavailablePhoneIds,
-  unavailablePhones,
-} from './unavailable-phone-archive';
+  availableShopProductWhere,
+  rankShopAlternatives,
+  shopStatusAllowsOrder,
+  unavailableShopProduct,
+} from './product-availability';
 
 // Only public merchandising fields cross the server/client boundary.
 export const publicProductSelect = {
@@ -53,12 +55,16 @@ export async function getShopMerchandising() {
 
 export const getShopProduct = cache(
   async (id: string): Promise<ShopProduct | null> => {
-    const archive = unavailablePhones[id];
-    const product = await prisma.store.findFirst({
-      where: { pidProduct: id, productVisibility: true },
-      select: publicProductSelect,
+    const row = await prisma.store.findUnique({
+      where: { pidProduct: id },
+      select: { ...publicProductSelect, productVisibility: true },
     });
-    if (product) {
+    if (!row) return null;
+    const { productVisibility, ...product } = row;
+    if (
+      productVisibility === true &&
+      shopStatusAllowsOrder(product.productStatus)
+    ) {
       const salesCopy = productSalesCopy(product);
       return salesCopy
         ? {
@@ -73,40 +79,31 @@ export const getShopProduct = cache(
           }
         : product;
     }
-    if (!archive) return null;
-    const hiddenProduct = await prisma.store.findFirst({
-      where: {
-        pidProduct: id,
-        productVisibility: false,
-        productCategory: 'phone',
-      },
-      select: publicProductSelect,
-    });
-    if (!hiddenProduct) return null;
-    return {
-      ...hiddenProduct,
-      productName: archive.name,
-      productDescription: archive.description,
-      productFeature: archive.features,
-      productSpecification: archive.details,
-      productPrice: null,
-      productStatus: 'unavailable',
-    };
+    return unavailableShopProduct(product);
   },
 );
 
 export async function getRelatedProducts(product: ShopProduct) {
-  return prisma.store.findMany({
+  const where = {
+    ...availableShopProductWhere,
+    pidProduct: { notIn: [product.pidProduct, pixel9ProDuplicate256Id] },
+  };
+  let candidates = await prisma.store.findMany({
     where: {
-      productVisibility: true,
-      productCategory: product.productCategory,
-      pidProduct: { not: product.pidProduct },
-      NOT: { pidProduct: pixel9ProDuplicate256Id },
+      ...where,
+      ...(product.productCategory
+        ? { productCategory: product.productCategory }
+        : {}),
     },
     select: publicCardSelect,
-    take: 4,
-    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
   });
+  if (!candidates.length && product.productCategory) {
+    candidates = await prisma.store.findMany({
+      where,
+      select: publicCardSelect,
+    });
+  }
+  return rankShopAlternatives(product, candidates);
 }
 
 export async function getShopListing(query: ShopQuery) {

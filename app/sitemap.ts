@@ -17,7 +17,6 @@ import {
   priorityTwoPath,
   priorityTwoSlugs,
 } from '@/lib/shop/priority-two-guides';
-import { unavailablePhoneIds } from '@/lib/shop/unavailable-phone-archive';
 import { wholesaleModels } from '@/lib/shop/wholesale/models';
 import {
   BODY_CAMERA_LAUNCH_READY,
@@ -278,9 +277,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await prisma.store.findMany({
     where: {
       pidProduct: { not: pixel9ProDuplicate256Id },
+      productVisibility: true,
       OR: [
-        { productVisibility: true },
-        { pidProduct: { in: unavailablePhoneIds }, productCategory: 'phone' },
+        { productStatus: null },
+        { productStatus: '' },
+        { productStatus: 'available' },
       ],
     },
     select: {

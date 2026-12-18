@@ -41,7 +41,12 @@ export async function GET(
           relatedProducts,
         },
       },
-      { status: 200 },
+      {
+        status: 200,
+        ...(product.productStatus === 'unavailable'
+          ? { headers: { 'X-Robots-Tag': 'noindex, follow' } }
+          : {}),
+      },
     );
   } catch (error) {
     console.error('Fetch product error:', error);

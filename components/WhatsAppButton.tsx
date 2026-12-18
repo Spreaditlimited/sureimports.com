@@ -30,7 +30,7 @@ interface WhatsAppButtonProps {
 
 const LegacyWhatsAppButton: React.FC<WhatsAppButtonProps> = ({
   waID,
-  message = 'Hello! I have a question from your website.',
+  message,
   position = 'bottom-right',
   contacts,
   variant = 'floating',
@@ -225,7 +225,10 @@ const LegacyWhatsAppButton: React.FC<WhatsAppButtonProps> = ({
   };
 
   const buildWhatsAppUrl = (contact: WhatsAppContact) => {
-    const text = contact.defaultMessage || message;
+    const text =
+      message?.trim() ||
+      contact.defaultMessage ||
+      'Hello! I have a question from your website.';
 
     if (contact.phone) {
       const phone = contact.phone.replace(/\D/g, '');
