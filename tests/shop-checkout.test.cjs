@@ -25,7 +25,7 @@ function load(file, mocks = {}) {
   ).outputText;
   vm.runInNewContext(code, {
     exports,
-    require: (id) => (id in mocks ? mocks[id] : require(id)),
+    require: (id) => (id in mocks ? mocks[id] : require(id.startsWith('.') ? path.resolve(path.dirname(path.join(root, file)), id) : id)),
     console: { log() {}, error() {} },
     process: { env: { NEXT_SECRET_PAYSTACK_SECRET_KEY: 'MOCK_ONLY' } },
     fetch:

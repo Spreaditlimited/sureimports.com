@@ -75,7 +75,7 @@ function getMessage(pathname: string) {
   if (pathname.startsWith('/blog')) {
     return 'Get practical China import insights sent directly to your inbox.';
   }
-  return 'Join over 40,000 readers who trust us for raw, practical import execution insights every week.';
+  return 'Get retail offers, wholesale phone deals, cars sourced from China and practical import advice.';
 }
 
 function getPageType(pathname: string) {
@@ -294,12 +294,12 @@ export default function LeadCapturePopup() {
           <>
             {/* Context Badge */}
             <div className="mb-2 text-[11px] font-bold uppercase tracking-widest text-brand-orange-600 dark:text-brand-orange-400">
-              Weekly Dispatch
+              Sure Imports email updates
             </div>
 
             {/* Typography Overhaul */}
             <h2 className="text-xl font-bold leading-tight tracking-tight text-slate-900 dark:text-white">
-              Practical China import strategy, minus the noise.
+              Product offers. Practical import advice.
             </h2>
             <p className="mt-2.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
               {message}
@@ -334,14 +334,17 @@ export default function LeadCapturePopup() {
                 className="h-11 w-full rounded-lg bg-brand-orange-500 text-xs font-semibold text-white shadow-md shadow-brand-orange-500/10 transition-all hover:bg-brand-orange-600 hover:shadow-none"
               >
                 <Mail className="mr-2 h-3.5 w-3.5" />
-                {isSubmitting ? 'Subscribing...' : 'Subscribe to Insights'}
+                {isSubmitting ? 'Subscribing...' : 'Get email updates'}
               </Button>
+              <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                Usually three emails a week. Unsubscribe anytime.
+              </p>
             </form>
 
             {/* Integrated, Elegant Sign-off */}
             <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
               <span className="text-[10px] tracking-wide text-slate-400 dark:text-slate-500">
-                Zero spam. Value only.
+                Offers and import advice.
               </span>
               <span className="text-[10px] font-medium italic text-slate-500 dark:text-slate-400">
                 — Tochukwu Nkwocha,{' '}

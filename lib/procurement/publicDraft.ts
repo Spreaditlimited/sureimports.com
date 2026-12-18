@@ -1,3 +1,4 @@
+import { productTextProblem } from './productFieldLimits';
 import { usesDeviceFlatFee, normalizeDeviceType } from './deviceShipping';
 import { z } from 'zod';
 import { normalizeProductUrl } from '../productUrl';
@@ -87,6 +88,8 @@ export function productProblem(
   currency: string,
   countryName?: string,
 ) {
+  const textProblem = productTextProblem(product);
+  if (textProblem) return textProblem.message;
   if (!['OTHER', 'PHONE', 'LAPTOP'].includes(normalizeDeviceType(product.productCategory) as string))
     return 'Choose a valid product shipping override.';
   const link = inspectProductLink(product.productLink);

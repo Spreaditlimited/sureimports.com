@@ -28,6 +28,7 @@ export async function GET(request: Request) {
       select: {
         pidProduct: true,
         productName: true,
+        productSpecification: true,
         productBrand: true,
         productPrice: true,
         productCondition: true,

@@ -10,8 +10,9 @@ export const featuredWholesaleIds = [
 
 export function selectFeaturedWholesaleOffers(
   offers: readonly WholesaleOffer[],
+  selected: readonly string[] = featuredWholesaleIds,
 ) {
-  return featuredWholesaleIds.flatMap((id) => {
+  return selected.flatMap((id) => {
     const offer = offers.find((item) => item.offerId === id);
     return offer &&
       offer.image &&

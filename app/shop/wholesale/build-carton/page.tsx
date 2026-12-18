@@ -1,3 +1,9 @@
+import {
+  CommerceCopy,
+  CommerceLiteral,
+  CommerceLink,
+  CommerceImage,
+} from '@/components/commerce/CommerceContent';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -8,7 +14,6 @@ import { getWholesaleCatalogue } from '@/lib/shop/wholesale/catalogue';
 import CartonBuilder from './CartonBuilder';
 import WholesaleNavigation from '../WholesaleNavigation';
 import styles from '../WholesaleStorefront.module.css';
-
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Build a Mixed Wholesale Phone Carton',
@@ -32,11 +37,12 @@ export const metadata: Metadata = {
     images: ['/images/sure-imports-social-card.png'],
   },
 };
-
 export default async function BuildCartonPage({
   searchParams,
 }: {
-  searchParams: Promise<{ offer?: string | string[] }>;
+  searchParams: Promise<{
+    offer?: string | string[];
+  }>;
 }) {
   const { offers } = await getWholesaleCatalogue();
   const query = await searchParams;
@@ -45,7 +51,6 @@ export default async function BuildCartonPage({
   const initialOfferId = offers.some((offer) => offer.offerId === requested)
     ? requested
     : undefined;
-
   return (
     <>
       <Navbar />
@@ -64,49 +69,105 @@ export default async function BuildCartonPage({
             aria-label="Breadcrumb"
             className="flex min-h-11 flex-wrap items-center gap-2 text-xs text-[var(--si-muted)]"
           >
-            <Link href="/shop/wholesale">Wholesale phones</Link>
-            <span>/</span>
-            <span className="text-[var(--si-ink)]">Build your carton</span>
+            <CommerceLink
+              href="/shop/wholesale"
+              document="ui.app.shop.wholesale.buildcarton.page"
+            >
+              <CommerceCopy
+                document="ui.app.shop.wholesale.buildcarton.page"
+                field="text_11ceceac"
+                fallback="Wholesale phones"
+              />
+            </CommerceLink>
+            <span>
+              <CommerceCopy
+                document="ui.app.shop.wholesale.buildcarton.page"
+                field="text_2a0c975e"
+                fallback="/"
+              />
+            </span>
+            <span className="text-[var(--si-ink)]">
+              <CommerceCopy
+                document="ui.app.shop.wholesale.buildcarton.page"
+                field="text_5bba9b29"
+                fallback="Build your carton"
+              />
+            </span>
           </nav>
           <header className={styles.builderHeader}>
             <p className="text-xs font-bold uppercase tracking-[.2em] text-[var(--si-accent)]">
-              Wholesale phone shop
+              <CommerceCopy
+                document="ui.app.shop.wholesale.buildcarton.page"
+                field="text_8533b9b9"
+                fallback="Wholesale phone shop"
+              />
             </p>
             <h1 className="mt-3 text-4xl font-semibold tracking-tight text-[var(--si-ink)] sm:text-5xl">
-              Build your carton
+              <CommerceCopy
+                document="ui.app.shop.wholesale.buildcarton.page"
+                field="text_5bba9b29"
+                fallback="Build your carton"
+              />
             </h1>
             <p className="mt-4 text-base leading-7 text-[var(--si-muted)]">
-              Choose 20 phones across models, memory options and colours. Review
-              the indicative phone total, then request a confirmed quote for
-              supplier stock and delivery.
+              <CommerceCopy
+                document="ui.app.shop.wholesale.buildcarton.page"
+                field="text_2c0bc966"
+                fallback="Choose 20 phones across models, memory options and colours. Review the indicative phone total, then request a confirmed quote for supplier stock and delivery."
+              />
             </p>
             <details className={styles.builderHelp}>
-              <summary>How to build your carton</summary>
+              <summary>
+                <CommerceCopy
+                  document="ui.app.shop.wholesale.buildcarton.page"
+                  field="text_db614ff4"
+                  fallback="How to build your carton"
+                />
+              </summary>
               <ol className="mt-5 list-decimal space-y-2 pl-5 text-sm leading-6 text-[var(--si-muted)]">
                 <li>
-                  Add an offer, then choose its colour and quantity. Add a
-                  separate row for each memory option or colour allocation.
+                  <CommerceCopy
+                    document="ui.app.shop.wholesale.buildcarton.page"
+                    field="text_1fe14b57"
+                    fallback="Add an offer, then choose its colour and quantity. Add a separate row for each memory option or colour allocation."
+                  />
                 </li>
                 <li>
-                  Reach exactly 20 phones. Check whether the shown amount is a
-                  complete phone total or a partial subtotal; delivery is
-                  confirmed separately.
+                  <CommerceCopy
+                    document="ui.app.shop.wholesale.buildcarton.page"
+                    field="text_68ba08df"
+                    fallback="Reach exactly 20 phones. Check whether the shown amount is a complete phone total or a partial subtotal; delivery is confirmed separately."
+                  />
                 </li>
                 <li>
-                  Send your contact details for review. Check the itemised quote
-                  before approving it and requesting an invoice.
+                  <CommerceCopy
+                    document="ui.app.shop.wholesale.buildcarton.page"
+                    field="text_506829d8"
+                    fallback="Send your contact details for review. Check the itemised quote before approving it and requesting an invoice."
+                  />
                 </li>
               </ol>
               <p className="mt-4 text-sm leading-6 text-[var(--si-muted)]">
-                Sending a request does not reserve stock or create a payment
-                obligation. Read the{' '}
-                <Link
-                  href="/shop/wholesale#wholesale-buying-guide"
-                  className="font-semibold text-[var(--si-accent)] underline underline-offset-4"
-                >
-                  carton, quote and delivery guide
-                </Link>{' '}
-                if you need help choosing your mix.
+                <CommerceCopy
+                  document="ui.app.shop.wholesale.buildcarton.page"
+                  field="text_ee609709"
+                  fallback="Sending a request does not reserve stock or create a payment obligation. Read the {s0} if you need help choosing your mix."
+                  slots={{
+                    s0: (
+                      <CommerceLink
+                        href="/shop/wholesale#wholesale-buying-guide"
+                        className="font-semibold text-[var(--si-accent)] underline underline-offset-4"
+                        document="ui.app.shop.wholesale.buildcarton.page"
+                      >
+                        <CommerceCopy
+                          document="ui.app.shop.wholesale.buildcarton.page"
+                          field="text_8a74c01d"
+                          fallback="carton, quote and delivery guide"
+                        />
+                      </CommerceLink>
+                    ),
+                  }}
+                />
               </p>
             </details>
           </header>

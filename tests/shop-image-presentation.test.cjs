@@ -9,16 +9,20 @@ const { ImageConfigContext } = require('next/dist/shared/lib/image-config-contex
 const { imageConfigDefault } = require('next/dist/shared/lib/image-config');
 const layouts = require('../lib/shop/phone-image-layouts.json');
 
-function loadImage() {
+function loadImage(file = 'components/shop/ProductImage.tsx', named = false) {
   const exports = {};
-  const code = ts.transpileModule(fs.readFileSync('components/shop/ProductImage.tsx','utf8'), {compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;
+  const code = ts.transpileModule(fs.readFileSync(file,'utf8'), {compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;
   vm.runInNewContext(code,{exports,require(id){
     if(id.endsWith('.module.css')) return {__esModule:true,default:new Proxy({},{get:(_,key)=>String(key)})};
     if(id==='lucide-react') return {Package:()=>React.createElement('svg',{'aria-hidden':true})};
     if(id.includes('phone-image-layouts')) return layouts;
+    if(id.startsWith('@/')) {
+      const target=id.slice(2);
+      return loadImage(target + (fs.existsSync(target+'.tsx') ? '.tsx' : '.ts'), true);
+    }
     return require(id);
   }});
-  return exports.default;
+  return named ? exports : exports.default;
 }
 test('all measured phone layouts stay within their original source image',()=>{
   assert.ok(Object.keys(layouts).length > 100);

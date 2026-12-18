@@ -1,4 +1,10 @@
 'use client';
+import {
+  CommerceCopy,
+  CommerceLiteral,
+  CommerceLink,
+  CommerceImage,
+} from '@/components/commerce/CommerceContent';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -21,7 +27,6 @@ import {
   type PlanSettings,
 } from '@/lib/vehicles/installments';
 import VehiclePicker from '@/components/vehicles/VehiclePicker';
-
 export default function VehicleDetail({
   model,
   planSettings = DEFAULT_PLAN_SETTINGS,
@@ -154,10 +159,20 @@ export default function VehicleDetail({
   }
   return (
     <main className="vehicle-detail">
-      <Link className="vehicle-back" href="/cars">
-        <ArrowLeft size={16} />
-        Back to the range
-      </Link>
+      <CommerceLink
+        className="vehicle-back"
+        href="/cars"
+        document="ui.app.cars.VehicleDetail"
+      >
+        <CommerceCopy
+          document="ui.app.cars.VehicleDetail"
+          field="text_6fa75712"
+          fallback="{s0}Back to the range"
+          slots={{
+            s0: <ArrowLeft size={16} />,
+          }}
+        />
+      </CommerceLink>
       <div className="vehicle-detail-grid">
         <div>
           <div className="vehicle-detail-image">
@@ -170,7 +185,14 @@ export default function VehicleDetail({
                 sizes="(max-width: 800px) 100vw, 60vw"
               />
             ) : (
-              <div className="vehicle-image-placeholder">{model.name}</div>
+              <div className="vehicle-image-placeholder">
+                {
+                  <CommerceLiteral
+                    document="ui.app.cars.VehicleDetail"
+                    value={model.name}
+                  />
+                }
+              </div>
             )}
           </div>
           <div className="vehicle-thumbnails">
@@ -186,16 +208,41 @@ export default function VehicleDetail({
             ))}
           </div>
           <p className="vehicle-footnote">
-            Photos show examples from the model range. Final configuration is
-            confirmed in your quotation.
+            <CommerceCopy
+              document="ui.app.cars.VehicleDetail"
+              field="text_8b02b7c4"
+              fallback="Photos show examples from the model range. Final configuration is confirmed in your quotation."
+            />
           </p>
         </div>
         <div className="vehicle-detail-intro">
           <p className="vehicle-eyebrow">
-            {model.powertrain} / {model.category}
+            <CommerceCopy
+              document="ui.app.cars.VehicleDetail"
+              field="text_accabc9f"
+              fallback="{s0} / {s1}"
+              slots={{
+                s0: model.powertrain,
+                s1: model.category,
+              }}
+            />
           </p>
-          <h1>{model.name}</h1>
-          <p>{model.description}</p>
+          <h1>
+            {
+              <CommerceLiteral
+                document="ui.app.cars.VehicleDetail"
+                value={model.name}
+              />
+            }
+          </h1>
+          <p>
+            {
+              <CommerceLiteral
+                document="ui.app.cars.VehicleDetail"
+                value={model.description}
+              />
+            }
+          </p>
           <VehiclePicker
             label="Choose your configuration"
             value={selected}
@@ -206,17 +253,25 @@ export default function VehicleDetail({
             }))}
           />
           <label className="vehicle-field">
-            Number of vehicles
-            <input
-              type="number"
-              min="1"
-              max="100"
-              value={quantity}
-              onChange={(e) =>
-                setQuantity(
-                  Math.max(1, Math.min(100, Number(e.target.value) || 1)),
-                )
-              }
+            <CommerceCopy
+              document="ui.app.cars.VehicleDetail"
+              field="text_c606454b"
+              fallback="Number of vehicles{s0}"
+              slots={{
+                s0: (
+                  <input
+                    type="number"
+                    min="1"
+                    max="100"
+                    value={quantity}
+                    onChange={(e) =>
+                      setQuantity(
+                        Math.max(1, Math.min(100, Number(e.target.value) || 1)),
+                      )
+                    }
+                  />
+                ),
+              }}
             />
           </label>
           <VehiclePlanPreview
@@ -233,17 +288,36 @@ export default function VehicleDetail({
             {v.price ? (
               <>
                 <small>
-                  Estimated landed price · {quantity} vehicle
-                  {quantity > 1 ? 's' : ''}
+                  <CommerceCopy
+                    document="ui.app.cars.VehicleDetail"
+                    field="text_433b5cb0"
+                    fallback="Estimated landed price · {s0} vehicle{s1}"
+                    slots={{
+                      s0: quantity,
+                      s1: quantity > 1 ? 's' : '',
+                    }}
+                  />
                 </small>
                 <h2>{naira(v.price.totalNgn * quantity)}</h2>
                 <dl>
                   <div>
-                    <dt>Vehicle price</dt>
+                    <dt>
+                      <CommerceCopy
+                        document="ui.app.cars.VehicleDetail"
+                        field="text_9be25022"
+                        fallback="Vehicle price"
+                      />
+                    </dt>
                     <dd>{naira(v.price.vehicleNgn * quantity)}</dd>
                   </div>
                   <div>
-                    <dt>Estimated shipping</dt>
+                    <dt>
+                      <CommerceCopy
+                        document="ui.app.cars.VehicleDetail"
+                        field="text_cfc89855"
+                        fallback="Estimated shipping"
+                      />
+                    </dt>
                     <dd>{naira(v.price.shippingNgn * quantity)}</dd>
                   </div>
                 </dl>
@@ -251,33 +325,66 @@ export default function VehicleDetail({
             ) : v.indicativePrice ? (
               <>
                 <small>
-                  Indicative{' '}
-                  {v.indicativePrice.landedMinNgn !== null
-                    ? 'landed'
-                    : 'vehicle'}{' '}
-                  price range · {quantity} vehicle{quantity > 1 ? 's' : ''}
+                  <CommerceCopy
+                    document="ui.app.cars.VehicleDetail"
+                    field="text_82f5a318"
+                    fallback="Indicative {s0} price range · {s1} vehicle{s2}"
+                    slots={{
+                      s0:
+                        v.indicativePrice.landedMinNgn !== null
+                          ? 'landed'
+                          : 'vehicle',
+                      s1: quantity,
+                      s2: quantity > 1 ? 's' : '',
+                    }}
+                  />
                 </small>
                 <h2>
-                  {naira(
-                    (v.indicativePrice.landedMinNgn ??
-                      v.indicativePrice.minNgn) * quantity,
-                  )}{' '}
-                  –{' '}
-                  {naira(
-                    (v.indicativePrice.landedMaxNgn ??
-                      v.indicativePrice.maxNgn) * quantity,
-                  )}
+                  <CommerceCopy
+                    document="ui.app.cars.VehicleDetail"
+                    field="text_473949b3"
+                    fallback="{s0} – {s1}"
+                    slots={{
+                      s0: naira(
+                        (v.indicativePrice.landedMinNgn ??
+                          v.indicativePrice.minNgn) * quantity,
+                      ),
+                      s1: naira(
+                        (v.indicativePrice.landedMaxNgn ??
+                          v.indicativePrice.maxNgn) * quantity,
+                      ),
+                    }}
+                  />
                 </h2>
                 <dl>
                   <div>
-                    <dt>Vehicle price range</dt>
+                    <dt>
+                      <CommerceCopy
+                        document="ui.app.cars.VehicleDetail"
+                        field="text_755ae5d3"
+                        fallback="Vehicle price range"
+                      />
+                    </dt>
                     <dd>
-                      {naira(v.indicativePrice.minNgn * quantity)} –{' '}
-                      {naira(v.indicativePrice.maxNgn * quantity)}
+                      <CommerceCopy
+                        document="ui.app.cars.VehicleDetail"
+                        field="text_473949b3"
+                        fallback="{s0} – {s1}"
+                        slots={{
+                          s0: naira(v.indicativePrice.minNgn * quantity),
+                          s1: naira(v.indicativePrice.maxNgn * quantity),
+                        }}
+                      />
                     </dd>
                   </div>
                   <div>
-                    <dt>Estimated shipping</dt>
+                    <dt>
+                      <CommerceCopy
+                        document="ui.app.cars.VehicleDetail"
+                        field="text_cfc89855"
+                        fallback="Estimated shipping"
+                      />
+                    </dt>
                     <dd>
                       {v.indicativePrice.shippingNgn !== null
                         ? naira(v.indicativePrice.shippingNgn * quantity)
@@ -286,42 +393,83 @@ export default function VehicleDetail({
                   </div>
                 </dl>
                 <p>
-                  Budget estimate across the supplier’s model range. We confirm
-                  the model year, exact trim, battery, availability and final
-                  price before issuing your quotation.
+                  <CommerceCopy
+                    document="ui.app.cars.VehicleDetail"
+                    field="text_3b9c77d4"
+                    fallback="Budget estimate across the supplier’s model range. We confirm the model year, exact trim, battery, availability and final price before issuing your quotation."
+                  />
                 </p>
                 <p>{v.dimensionsNote}</p>
               </>
             ) : (
               <>
-                <small>PRICING UPDATE IN PROGRESS</small>
-                <h2>Let’s get your quotation.</h2>
+                <small>
+                  <CommerceCopy
+                    document="ui.app.cars.VehicleDetail"
+                    field="text_ab10e058"
+                    fallback="PRICING UPDATE IN PROGRESS"
+                  />
+                </small>
+                <h2>
+                  <CommerceCopy
+                    document="ui.app.cars.VehicleDetail"
+                    field="text_e0115733"
+                    fallback="Let’s get your quotation."
+                  />
+                </h2>
                 <p>
-                  We’re confirming manufacturer pricing for this configuration.
-                  Register your interest and we’ll follow up with a Naira
-                  quotation.
+                  <CommerceCopy
+                    document="ui.app.cars.VehicleDetail"
+                    field="text_874721ab"
+                    fallback="We’re confirming manufacturer pricing for this configuration. Register your interest and we’ll follow up with a Naira quotation."
+                  />
                 </p>
               </>
             )}
             <p className="vehicle-included">
-              <ShieldCheck size={18} /> Shipping includes clearing, all duties
-              and taxes.
+              <CommerceCopy
+                document="ui.app.cars.VehicleDetail"
+                field="text_c049783"
+                fallback="{s0} Shipping includes clearing, all duties and taxes."
+                slots={{
+                  s0: <ShieldCheck size={18} />,
+                }}
+              />
             </p>
             <p>
-              Vehicles are sourced from China on order. These Naira estimates
-              and delivery arrangements apply to Nigeria only; we confirm the
-              final specification and availability before your quotation.
+              <CommerceCopy
+                document="ui.app.cars.VehicleDetail"
+                field="text_47b7729f"
+                fallback="Vehicles are sourced from China on order. These Naira estimates and delivery arrangements apply to Nigeria only; we confirm the final specification and availability before your quotation."
+              />
             </p>
           </div>
-          <Link className="vehicle-button" href="#enquire">
+          <CommerceLink
+            className="vehicle-button"
+            href="#enquire"
+            document="ui.app.cars.VehicleDetail"
+          >
             {v.price ? 'Request this vehicle' : 'Request a quotation'}
             <ArrowUpRight size={18} />
-          </Link>
+          </CommerceLink>
         </div>
       </div>
       <section className="vehicle-spec-section">
-        <p className="vehicle-eyebrow">THE DETAILS THAT MATTER</p>
-        <h2>{v.name}</h2>
+        <p className="vehicle-eyebrow">
+          <CommerceCopy
+            document="ui.app.cars.VehicleDetail"
+            field="text_ee49d030"
+            fallback="THE DETAILS THAT MATTER"
+          />
+        </p>
+        <h2>
+          {
+            <CommerceLiteral
+              document="ui.app.cars.VehicleDetail"
+              value={v.name}
+            />
+          }
+        </h2>
         <dl className="vehicle-spec-grid">
           {[
             [
@@ -351,21 +499,48 @@ export default function VehicleDetail({
             ],
           ].map(([label, value]) => (
             <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
+              <dt>
+                {
+                  <CommerceLiteral
+                    document="ui.app.cars.VehicleDetail"
+                    value={label}
+                  />
+                }
+              </dt>
+              <dd>
+                {
+                  <CommerceLiteral
+                    document="ui.app.cars.VehicleDetail"
+                    value={value}
+                  />
+                }
+              </dd>
             </div>
           ))}
         </dl>
         <p className="vehicle-footnote">
-          Range is a supplier-stated figure, not a guaranteed real-world
-          distance. Charging compatibility, equipment, warranty and support
-          arrangements will be confirmed with your quotation.
+          <CommerceCopy
+            document="ui.app.cars.VehicleDetail"
+            field="text_d26346a6"
+            fallback="Range is a supplier-stated figure, not a guaranteed real-world distance. Charging compatibility, equipment, warranty and support arrangements will be confirmed with your quotation."
+          />
         </p>
       </section>
-      {children}
+      {
+        <CommerceLiteral
+          document="ui.app.cars.VehicleDetail"
+          value={children}
+        />
+      }
       {model.youtubeUrls.length > 0 && (
         <section className="vehicle-spec-section">
-          <h2>See it in action</h2>
+          <h2>
+            <CommerceCopy
+              document="ui.app.cars.VehicleDetail"
+              field="text_de789176"
+              fallback="See it in action"
+            />
+          </h2>
           {model.youtubeUrls.map((url) => {
             const id = youtubeId(url);
             return id ? (
@@ -381,8 +556,14 @@ export default function VehicleDetail({
                     className="vehicle-button"
                     onClick={() => setVideo(id)}
                   >
-                    <Play size={18} />
-                    Watch walkthrough
+                    <CommerceCopy
+                      document="ui.app.cars.VehicleDetail"
+                      field="text_9d63d279"
+                      fallback="{s0}Watch walkthrough"
+                      slots={{
+                        s0: <Play size={18} />,
+                      }}
+                    />
                   </button>
                 )}
               </div>
@@ -392,57 +573,109 @@ export default function VehicleDetail({
       )}
       <section id="enquire" className="vehicle-enquiry">
         <div>
-          <p className="vehicle-eyebrow">YOUR NEXT MOVE</p>
+          <p className="vehicle-eyebrow">
+            <CommerceCopy
+              document="ui.app.cars.VehicleDetail"
+              field="text_8b16be88"
+              fallback="YOUR NEXT MOVE"
+            />
+          </p>
           <h2>
-            Tell us where
-            <br />
-            you want to go.
+            <CommerceCopy
+              document="ui.app.cars.VehicleDetail"
+              field="text_d99524b0"
+              fallback="Tell us where{s0}you want to go."
+              slots={{
+                s0: <br />,
+              }}
+            />
           </h2>
           <p>
-            One vehicle or a fleet. Your request goes directly to our team, and
-            you can follow the response in your dashboard.
+            <CommerceCopy
+              document="ui.app.cars.VehicleDetail"
+              field="text_b32de4ac"
+              fallback="One vehicle or a fleet. Your request goes directly to our team, and you can follow the response in your dashboard."
+            />
           </p>
         </div>
         <form ref={formRef} onSubmit={submit}>
           <label className="vehicle-field">
-            Full name
-            <input
-              name="customerName"
-              autoComplete="name"
-              required
-              maxLength={160}
+            <CommerceCopy
+              document="ui.app.cars.VehicleDetail"
+              field="text_9612ec5e"
+              fallback="Full name{s0}"
+              slots={{
+                s0: (
+                  <input
+                    name="customerName"
+                    autoComplete="name"
+                    required
+                    maxLength={160}
+                  />
+                ),
+              }}
             />
           </label>
           <label className="vehicle-field">
-            Phone / WhatsApp number
-            <input
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              placeholder="+234"
-              required
-              maxLength={40}
+            <CommerceCopy
+              document="ui.app.cars.VehicleDetail"
+              field="text_4f607f08"
+              fallback="Phone / WhatsApp number{s0}"
+              slots={{
+                s0: (
+                  <input
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder="+234"
+                    required
+                    maxLength={40}
+                  />
+                ),
+              }}
             />
           </label>
           <p className="vehicle-footnote">
-            All vehicles arrive in Lagos. You arrange collection and any onward
-            delivery from Lagos; last-mile delivery is not included.
+            <CommerceCopy
+              document="ui.app.cars.VehicleDetail"
+              field="text_720fa116"
+              fallback="All vehicles arrive in Lagos. You arrange collection and any onward delivery from Lagos; last-mile delivery is not included."
+            />
           </p>
           <label className="vehicle-field">
-            Anything else we should know?
-            <textarea
-              name="notes"
-              maxLength={2000}
-              placeholder="Business use, colour preference, delivery timing…"
+            <CommerceCopy
+              document="ui.app.cars.VehicleDetail"
+              field="text_38de06da"
+              fallback="Anything else we should know?{s0}"
+              slots={{
+                s0: (
+                  <textarea
+                    name="notes"
+                    maxLength={2000}
+                    placeholder="Business use, colour preference, delivery timing…"
+                  />
+                ),
+              }}
             />
           </label>
           <label className="vehicle-check">
-            <input name="whatsappConsent" type="checkbox" />
-            Send me order updates on WhatsApp. Email updates are included.
+            <CommerceCopy
+              document="ui.app.cars.VehicleDetail"
+              field="text_1ba79b01"
+              fallback="{s0}Send me order updates on WhatsApp. Email updates are included."
+              slots={{
+                s0: <input name="whatsappConsent" type="checkbox" />,
+              }}
+            />
           </label>
           {error && (
             <p role="alert" className="vehicle-error">
-              {error}
+              {
+                <CommerceLiteral
+                  document="ui.app.cars.VehicleDetail"
+                  value={error}
+                />
+              }
             </p>
           )}
           <button className="vehicle-button" disabled={busy}>
@@ -452,8 +685,11 @@ export default function VehicleDetail({
             <ArrowUpRight size={18} />
           </button>
           <small>
-            Complete your request, then sign in or create an account if needed.
-            No payment is taken at this stage.
+            <CommerceCopy
+              document="ui.app.cars.VehicleDetail"
+              field="text_a44d9db3"
+              fallback="Complete your request, then sign in or create an account if needed. No payment is taken at this stage."
+            />
           </small>
         </form>
       </section>

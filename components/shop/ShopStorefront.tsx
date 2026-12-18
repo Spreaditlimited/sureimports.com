@@ -1,5 +1,10 @@
 'use client';
-
+import {
+  CommerceCopy,
+  CommerceLiteral,
+  CommerceLink,
+  CommerceImage,
+} from '@/components/commerce/CommerceContent';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -21,7 +26,6 @@ import {
 import type { ShopMerchandising } from '@/lib/shop/merchandising';
 import { resolveMediaUrl } from '@/lib/cloudinary/url';
 import styles from './ShopStorefront.module.css';
-
 const collections = [
   {
     value: 'phone',
@@ -45,7 +49,6 @@ const collections = [
     icon: Watch,
   },
 ];
-
 function FeaturedProduct({ product }: { product: ShopCardProduct }) {
   return (
     <ProductCard
@@ -61,20 +64,43 @@ function FeaturedProduct({ product }: { product: ShopCardProduct }) {
     />
   );
 }
-
 export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
   const hero = data?.hero;
   return (
     <div className={styles.storefront}>
       <section className={styles.hero} aria-labelledby="storefront-title">
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>The Sure Imports shop</p>
+          <p className={styles.eyebrow}>
+            <CommerceCopy
+              document="ui.components.shop.ShopStorefront"
+              field="text_2eea1865"
+              fallback="The Sure Imports shop"
+            />
+          </p>
           <h1 id="storefront-title">
-            Import Quality <span>Gadgets from China</span>
+            <CommerceCopy
+              document="ui.components.shop.ShopStorefront"
+              field="text_a03c4276"
+              fallback="Import Quality {s0}"
+              slots={{
+                s0: (
+                  <span>
+                    <CommerceCopy
+                      document="ui.components.shop.ShopStorefront"
+                      field="text_8a0d59c5"
+                      fallback="Gadgets from China"
+                    />
+                  </span>
+                ),
+              }}
+            />
           </h1>
           <p className={styles.heroDescription}>
-            Discover phones, laptops and watches for your next chapter. Sourced
-            from China, delivered to your door in Nigeria with a warranty.
+            <CommerceCopy
+              document="ui.components.shop.ShopStorefront"
+              field="text_9e95a5b1"
+              fallback="Discover phones, laptops and watches for your next chapter. Sourced from China, delivered to your door in Nigeria with a warranty."
+            />
           </p>
           <div className={styles.heroActions}>
             <a
@@ -88,16 +114,38 @@ export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
                 : 'Explore the catalogue'}{' '}
               <ArrowRight size={18} aria-hidden="true" />
             </a>
-            <a href="#shop-products" className={styles.secondary}>
-              Shop all products
-            </a>
+            <CommerceLink
+              href="#shop-products"
+              className={styles.secondary}
+              document="ui.components.shop.ShopStorefront"
+              native
+            >
+              <CommerceCopy
+                document="ui.components.shop.ShopStorefront"
+                field="text_58f9da6e"
+                fallback="Shop all products"
+              />
+            </CommerceLink>
           </div>
-          <a href="#shop-videos" className={styles.videoLink}>
-            <span>
-              <Play size={12} fill="currentColor" aria-hidden="true" />
-            </span>
-            Product demos &amp; customer stories
-          </a>
+          <CommerceLink
+            href="#shop-videos"
+            className={styles.videoLink}
+            document="ui.components.shop.ShopStorefront"
+            native
+          >
+            <CommerceCopy
+              document="ui.components.shop.ShopStorefront"
+              field="text_29f54836"
+              fallback="{s0}Product demos & customer stories"
+              slots={{
+                s0: (
+                  <span>
+                    <Play size={12} fill="currentColor" aria-hidden="true" />
+                  </span>
+                ),
+              }}
+            />
+          </CommerceLink>
         </div>
         {hero ? (
           <Link
@@ -106,7 +154,14 @@ export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
             aria-label={`Explore ${hero.productName}`}
           >
             <span className={styles.spotlight}>
-              In the spotlight <ArrowUpRight size={18} aria-hidden="true" />
+              <CommerceCopy
+                document="ui.components.shop.ShopStorefront"
+                field="text_ff1603b6"
+                fallback="In the spotlight {s0}"
+                slots={{
+                  s0: <ArrowUpRight size={18} aria-hidden="true" />,
+                }}
+              />
             </span>
             <div className={styles.heroImage}>
               <ProductImage
@@ -125,31 +180,77 @@ export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
                   )}
                 </strong>
               </div>
-              <p>₦{Number(hero.productPrice).toLocaleString('en-NG')}</p>
+              <p>
+                <CommerceCopy
+                  document="ui.components.shop.ShopStorefront"
+                  field="text_7e5e1410"
+                  fallback="₦{s0}"
+                  slots={{
+                    s0: Number(hero.productPrice).toLocaleString('en-NG'),
+                  }}
+                />
+              </p>
             </div>
           </Link>
         ) : (
           <div className={styles.heroFallback}>
             <Smartphone size={80} strokeWidth={1} aria-hidden="true" />
-            <p>Find your next upgrade.</p>
-            <Link href="/shop/category/phones">
-              Explore phones <ArrowRight size={18} aria-hidden="true" />
-            </Link>
+            <p>
+              <CommerceCopy
+                document="ui.components.shop.ShopStorefront"
+                field="text_c2381768"
+                fallback="Find your next upgrade."
+              />
+            </p>
+            <CommerceLink
+              href="/shop/category/phones"
+              document="ui.components.shop.ShopStorefront"
+            >
+              <CommerceCopy
+                document="ui.components.shop.ShopStorefront"
+                field="text_d24e9bd2"
+                fallback="Explore phones {s0}"
+                slots={{
+                  s0: <ArrowRight size={18} aria-hidden="true" />,
+                }}
+              />
+            </CommerceLink>
           </div>
         )}
       </section>
       <ul className={styles.assurances} aria-label="Shopping with Sure Imports">
         <li>
           <Truck size={19} aria-hidden="true" />
-          <span>Nigeria doorstep delivery included</span>
+          <span>
+            <CommerceCopy
+              document="ui.components.shop.ShopStorefront"
+              field="text_48132d76"
+              fallback="Nigeria doorstep delivery included"
+            />
+          </span>
         </li>
         <li>
           <PackageCheck size={19} aria-hidden="true" />
-          <span>Sourced after you order · 10–15 business days</span>
+          <span>
+            <CommerceCopy
+              document="ui.components.shop.ShopStorefront"
+              field="text_b6199d81"
+              fallback="Sourced after you order · 10–15 business days"
+            />
+          </span>
         </li>
         <li>
           <Headphones size={19} aria-hidden="true" />
-          <Link href="/contact-us">Support in Lagos and China</Link>
+          <CommerceLink
+            href="/contact-us"
+            document="ui.components.shop.ShopStorefront"
+          >
+            <CommerceCopy
+              document="ui.components.shop.ShopStorefront"
+              field="text_ae1a2f63"
+              fallback="Support in Lagos and China"
+            />
+          </CommerceLink>
         </li>
       </ul>
       <section
@@ -157,8 +258,20 @@ export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
         aria-labelledby="shop-collections-title"
       >
         <div className={styles.sectionHeading}>
-          <h2 id="shop-collections-title">Shop by category</h2>
-          <span>Find your kind of tech.</span>
+          <h2 id="shop-collections-title">
+            <CommerceCopy
+              document="ui.components.shop.ShopStorefront"
+              field="text_9f89d25a"
+              fallback="Shop by category"
+            />
+          </h2>
+          <span>
+            <CommerceCopy
+              document="ui.components.shop.ShopStorefront"
+              field="text_c468e00"
+              fallback="Find your kind of tech."
+            />
+          </span>
         </div>
         <div className={styles.collectionGrid}>
           {collections.map((category) => {
@@ -171,10 +284,31 @@ export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
                 className={styles.collection}
               >
                 <div className={styles.collectionCopy}>
-                  <h3>{category.title}</h3>
-                  <p>{category.description}</p>
+                  <h3>
+                    {
+                      <CommerceLiteral
+                        document="ui.components.shop.ShopStorefront"
+                        value={category.title}
+                      />
+                    }
+                  </h3>
+                  <p>
+                    {
+                      <CommerceLiteral
+                        document="ui.components.shop.ShopStorefront"
+                        value={category.description}
+                      />
+                    }
+                  </p>
                   <span>
-                    Explore <ArrowRight size={16} aria-hidden="true" />
+                    <CommerceCopy
+                      document="ui.components.shop.ShopStorefront"
+                      field="text_7b1289a9"
+                      fallback="Explore {s0}"
+                      slots={{
+                        s0: <ArrowRight size={16} aria-hidden="true" />,
+                      }}
+                    />
                   </span>
                 </div>
                 <div className={styles.collectionImage} aria-hidden="true">
@@ -200,15 +334,42 @@ export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
         >
           <div className={styles.sectionHeading}>
             <div>
-              <p className={styles.eyebrow}>A place to start</p>
-              <h2 id="featured-title">Featured products</h2>
+              <p className={styles.eyebrow}>
+                <CommerceCopy
+                  document="ui.components.shop.ShopStorefront"
+                  field="text_28f0dd78"
+                  fallback="A place to start"
+                />
+              </p>
+              <h2 id="featured-title">
+                <CommerceCopy
+                  document="ui.components.shop.ShopStorefront"
+                  field="text_6efd2199"
+                  fallback="Featured products"
+                />
+              </h2>
               <p className={styles.sectionDescription}>
-                A selection across our phone, laptop and watch collections.
+                <CommerceCopy
+                  document="ui.components.shop.ShopStorefront"
+                  field="text_d86444e8"
+                  fallback="A selection across our phone, laptop and watch collections."
+                />
               </p>
             </div>
-            <a href="#shop-products">
-              View all products <ArrowRight size={17} aria-hidden="true" />
-            </a>
+            <CommerceLink
+              href="#shop-products"
+              document="ui.components.shop.ShopStorefront"
+              native
+            >
+              <CommerceCopy
+                document="ui.components.shop.ShopStorefront"
+                field="text_ac3ede2"
+                fallback="View all products {s0}"
+                slots={{
+                  s0: <ArrowRight size={17} aria-hidden="true" />,
+                }}
+              />
+            </CommerceLink>
           </div>
           <div className={styles.featuredGrid}>
             {data?.featured.map((product) => (
@@ -220,41 +381,147 @@ export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
     </div>
   );
 }
-
 export function ShopBuyingHelp() {
   return (
     <section className={styles.help} aria-labelledby="shop-help-title">
       <div className={styles.helpIntro}>
-        <p className={styles.eyebrow}>A little guidance</p>
-        <h2 id="shop-help-title">Find the right fit.</h2>
-        <p>Compare your options or talk through your next order.</p>
+        <p className={styles.eyebrow}>
+          <CommerceCopy
+            document="ui.components.shop.ShopStorefront"
+            field="text_b575784e"
+            fallback="A little guidance"
+          />
+        </p>
+        <h2 id="shop-help-title">
+          <CommerceCopy
+            document="ui.components.shop.ShopStorefront"
+            field="text_b497543a"
+            fallback="Find the right fit."
+          />
+        </h2>
+        <p>
+          <CommerceCopy
+            document="ui.components.shop.ShopStorefront"
+            field="text_e7ffa515"
+            fallback="Compare your options or talk through your next order."
+          />
+        </p>
       </div>
       <div className={styles.helpLinks}>
-        <Link href="/shop/phone-prices">
+        <CommerceLink
+          href="/shop/phone-prices"
+          document="ui.components.shop.ShopStorefront"
+        >
           <span>
-            Know your budget<strong>Compare current phone prices</strong>
+            <CommerceCopy
+              document="ui.components.shop.ShopStorefront"
+              field="text_6d06441b"
+              fallback="Know your budget{s0}"
+              slots={{
+                s0: (
+                  <strong>
+                    <CommerceCopy
+                      document="ui.components.shop.ShopStorefront"
+                      field="text_29033185"
+                      fallback="Compare current phone prices"
+                    />
+                  </strong>
+                ),
+              }}
+            />
           </span>
           <ArrowUpRight size={19} aria-hidden="true" />
-        </Link>
-        <Link href="/shop/compare-phones">
+        </CommerceLink>
+        <CommerceLink
+          href="/shop/compare-phones"
+          document="ui.components.shop.ShopStorefront"
+        >
           <span>
-            Make a considered choice<strong>Explore phone buying guides</strong>
+            <CommerceCopy
+              document="ui.components.shop.ShopStorefront"
+              field="text_84e25354"
+              fallback="Make a considered choice{s0}"
+              slots={{
+                s0: (
+                  <strong>
+                    <CommerceCopy
+                      document="ui.components.shop.ShopStorefront"
+                      field="text_a42247f9"
+                      fallback="Explore phone buying guides"
+                    />
+                  </strong>
+                ),
+              }}
+            />
           </span>
           <ArrowUpRight size={19} aria-hidden="true" />
-        </Link>
-        <Link href="/shop/wholesale">
+        </CommerceLink>
+        <CommerceLink
+          href="/shop/wholesale"
+          document="ui.components.shop.ShopStorefront"
+        >
           <span>
-            Buying for your business?
-            <strong>Explore wholesale phone cartons</strong>
+            <CommerceCopy
+              document="ui.components.shop.ShopStorefront"
+              field="text_edd06b23"
+              fallback="Buying for your business?{s0}"
+              slots={{
+                s0: (
+                  <strong>
+                    <CommerceCopy
+                      document="ui.components.shop.ShopStorefront"
+                      field="text_56724f8c"
+                      fallback="Explore wholesale phone cartons"
+                    />
+                  </strong>
+                ),
+              }}
+            />
           </span>
           <ArrowUpRight size={19} aria-hidden="true" />
-        </Link>
+        </CommerceLink>
       </div>
       <div className={styles.policyLinks}>
-        <Link href="/shipping-policy">Delivery information</Link>
-        <Link href="/warranty-policy">Warranty &amp; returns</Link>
-        <Link href="/contact-us">Get help choosing</Link>
-        <Link href="/shop/unavailable-phones">Unavailable phone models</Link>
+        <CommerceLink
+          href="/shipping-policy"
+          document="ui.components.shop.ShopStorefront"
+        >
+          <CommerceCopy
+            document="ui.components.shop.ShopStorefront"
+            field="text_70602703"
+            fallback="Delivery information"
+          />
+        </CommerceLink>
+        <CommerceLink
+          href="/warranty-policy"
+          document="ui.components.shop.ShopStorefront"
+        >
+          <CommerceCopy
+            document="ui.components.shop.ShopStorefront"
+            field="text_61b75050"
+            fallback="Warranty & returns"
+          />
+        </CommerceLink>
+        <CommerceLink
+          href="/contact-us"
+          document="ui.components.shop.ShopStorefront"
+        >
+          <CommerceCopy
+            document="ui.components.shop.ShopStorefront"
+            field="text_1880ed30"
+            fallback="Get help choosing"
+          />
+        </CommerceLink>
+        <CommerceLink
+          href="/shop/unavailable-phones"
+          document="ui.components.shop.ShopStorefront"
+        >
+          <CommerceCopy
+            document="ui.components.shop.ShopStorefront"
+            field="text_ff033cd1"
+            fallback="Unavailable phone models"
+          />
+        </CommerceLink>
       </div>
     </section>
   );

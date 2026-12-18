@@ -1,5 +1,8 @@
 'use client';
-
+import {
+  CommerceCopy,
+  CommerceLiteral,
+} from '@/components/commerce/CommerceContent';
 import { useRef, useState } from 'react';
 import { Download, Loader2, ChevronDown } from 'lucide-react';
 import {
@@ -10,7 +13,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { phoneBrands } from '@/lib/shop/phone-brands.mjs';
 import styles from './PhonePriceListButton.module.css';
-
 export default function PhonePriceListButton({
   className = '',
 }: {
@@ -82,7 +84,13 @@ export default function PhonePriceListButton({
             <span>
               {busy ? 'Preparing price list…' : 'Download phone price list'}
             </span>
-            <span className={styles.format}>PDF</span>
+            <span className={styles.format}>
+              <CommerceCopy
+                document="ui.components.shop.PhonePriceListButton"
+                field="text_ae047875"
+                fallback="PDF"
+              />
+            </span>
             <ChevronDown size={16} aria-hidden="true" />
           </button>
         </DropdownMenuTrigger>
@@ -95,15 +103,35 @@ export default function PhonePriceListButton({
               onSelect={() => void download(brand as keyof typeof phoneBrands)}
             >
               <Download size={16} aria-hidden="true" />
-              <span>{label} price list</span>
-              <span className={styles.format}>PDF</span>
+              <span>
+                <CommerceCopy
+                  document="ui.components.shop.PhonePriceListButton"
+                  field="text_b9bbbd93"
+                  fallback="{s0} price list"
+                  slots={{
+                    s0: label,
+                  }}
+                />
+              </span>
+              <span className={styles.format}>
+                <CommerceCopy
+                  document="ui.components.shop.PhonePriceListButton"
+                  field="text_ae047875"
+                  fallback="PDF"
+                />
+              </span>
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
       {error && (
         <p className={styles.error} role="alert">
-          {error}
+          {
+            <CommerceLiteral
+              document="ui.components.shop.PhonePriceListButton"
+              value={error}
+            />
+          }
         </p>
       )}
     </div>

@@ -1,3 +1,10 @@
+import { commerceMetadata } from '@/lib/commerce-content/metadata';
+import {
+  CommerceCopy,
+  CommerceLiteral,
+  CommerceLink,
+  CommerceImage,
+} from '@/components/commerce/CommerceContent';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -12,16 +19,17 @@ import {
   priorityTwoGuideForName,
   priorityTwoPath,
 } from '@/lib/shop/priority-two-guides';
-
 export const dynamic = 'force-dynamic';
-
-export const metadata: Metadata = {
-  title: 'Compare Phones in Nigeria | iPhone, Samsung and Pixel',
-  description:
-    'Choose your next iPhone, Samsung or Pixel from Sure Imports. Compare features and live prices, with fully unlocked phones and Nigerian delivery included.',
-  alternates: { canonical: 'https://www.sureimports.com/shop/compare-phones' },
-};
-
+export async function generateMetadata() {
+  return commerceMetadata('seo.compare-phones', {
+    title: 'Compare Phones in Nigeria | iPhone, Samsung and Pixel',
+    description:
+      'Choose your next iPhone, Samsung or Pixel from Sure Imports. Compare features and live prices, with fully unlocked phones and Nigerian delivery included.',
+    alternates: {
+      canonical: 'https://www.sureimports.com/shop/compare-phones',
+    },
+  });
+}
 const comparisons = [
   {
     title: 'iPhone 12 Pro vs iPhone 12 Pro Max',
@@ -215,19 +223,16 @@ const comparisons = [
     ],
   },
 ];
-
 function money(value: number | null) {
   return value && value > 0
     ? `₦${value.toLocaleString('en-NG')}`
     : 'Check current price';
 }
-
 const anchor = (title: string) =>
   title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/-$/, '');
-
 export default async function ComparePhonesPage() {
   const products = await prisma.store.findMany({
     where: { productVisibility: true, productCategory: 'phone' },
@@ -240,31 +245,46 @@ export default async function ComparePhonesPage() {
   });
   const findProduct = (name: string) =>
     products.find((item) => item.productName?.startsWith(name));
-
   return (
     <>
       <Navbar />
       <main className="min-h-screen bg-[#fcfcfd] px-4 pb-20 pt-28 text-slate-900 dark:bg-slate-950 dark:text-white sm:px-6 lg:px-8">
         <div className="si-public-inner">
           <nav className="text-sm text-slate-500 dark:text-slate-400">
-            <Link href="/shop" className="underline underline-offset-4">
-              Shop
-            </Link>{' '}
+            <CommerceLink
+              href="/shop"
+              className="underline underline-offset-4"
+              document="ui.app.shop.comparephones.page"
+            >
+              <CommerceCopy
+                document="ui.app.shop.comparephones.page"
+                field="text_28742cc9"
+                fallback="Shop"
+              />
+            </CommerceLink>{' '}
             / Compare phones
           </nav>
           <header className="max-w-3xl py-12">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#48439B] dark:text-indigo-300">
-              Phone buying guide
+              <CommerceCopy
+                document="ui.app.shop.comparephones.page"
+                field="text_814181ed"
+                fallback="Phone buying guide"
+              />
             </p>
             <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
-              Compare phones before you order
+              <CommerceCopy
+                document="ui.app.shop.comparephones.page"
+                field="text_173bb277"
+                fallback="Compare phones before you order"
+              />
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-              Find the screen, camera and storage that fit your day. Our
-              comparisons bring the useful model differences and current shop
-              prices together. Order directly from us for a fully unlocked phone
-              that works with Nigerian networks, with doorstep delivery
-              included.
+              <CommerceCopy
+                document="ui.app.shop.comparephones.page"
+                field="text_96b5caf1"
+                fallback="Find the screen, camera and storage that fit your day. Our comparisons bring the useful model differences and current shop prices together. Order directly from us for a fully unlocked phone that works with Nigerian networks, with doorstep delivery included."
+              />
             </p>
           </header>
 
@@ -294,9 +314,21 @@ export default async function ComparePhonesPage() {
                 key={title}
                 className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
               >
-                <h2 className="font-bold">{title}</h2>
+                <h2 className="font-bold">
+                  {
+                    <CommerceLiteral
+                      document="ui.app.shop.comparephones.page"
+                      value={title}
+                    />
+                  }
+                </h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {body}
+                  {
+                    <CommerceLiteral
+                      document="ui.app.shop.comparephones.page"
+                      value={body}
+                    />
+                  }
                 </p>
               </div>
             ))}
@@ -304,87 +336,142 @@ export default async function ComparePhonesPage() {
 
           <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
             <h2 className="text-2xl font-bold">
-              iPhone, Samsung or Pixel: which fits your needs?
+              <CommerceCopy
+                document="ui.app.shop.comparephones.page"
+                field="text_210b27f3"
+                fallback="iPhone, Samsung or Pixel: which fits your needs?"
+              />
             </h2>
             <p className="mt-3 max-w-3xl leading-relaxed text-slate-600 dark:text-slate-300">
-              Start with the software and devices you already use. An iPhone
-              works naturally with services such as iMessage, FaceTime and other
-              Apple devices. Galaxy and Pixel phones both use Android, but their
-              interfaces and model features differ. Choose our Galaxy Ultra
-              offers for a built-in S Pen, or explore our Pixels for Google’s
-              Android experience and camera features. The model comparisons
-              below help you choose the features you want to use.
+              <CommerceCopy
+                document="ui.app.shop.comparephones.page"
+                field="text_c6630641"
+                fallback="Start with the software and devices you already use. An iPhone works naturally with services such as iMessage, FaceTime and other Apple devices. Galaxy and Pixel phones both use Android, but their interfaces and model features differ. Choose our Galaxy Ultra offers for a built-in S Pen, or explore our Pixels for Google’s Android experience and camera features. The model comparisons below help you choose the features you want to use."
+              />
             </p>
             <div className="mt-6 grid gap-5 md:grid-cols-3">
               <div>
-                <h3 className="font-bold">Camera priorities</h3>
+                <h3 className="font-bold">
+                  <CommerceCopy
+                    document="ui.app.shop.comparephones.page"
+                    field="text_aca99886"
+                    fallback="Camera priorities"
+                  />
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  A dedicated telephoto lens helps with farther-away subjects;
-                  ultra-wide fits more of a scene into the frame. Choose the
-                  camera options you will enjoy, whether you photograph people,
-                  places or products for your business.
+                  <CommerceCopy
+                    document="ui.app.shop.comparephones.page"
+                    field="text_5840065a"
+                    fallback="A dedicated telephoto lens helps with farther-away subjects; ultra-wide fits more of a scene into the frame. Choose the camera options you will enjoy, whether you photograph people, places or products for your business."
+                  />
                 </p>
               </div>
               <div>
-                <h3 className="font-bold">Size and handling</h3>
+                <h3 className="font-bold">
+                  <CommerceCopy
+                    document="ui.app.shop.comparephones.page"
+                    field="text_1a4bf352"
+                    fallback="Size and handling"
+                  />
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  A standard iPhone and a Galaxy Ultra are very different sizes.
-                  Consider one-handed use, screen space for reading and the
-                  weight you are comfortable carrying each day.
+                  <CommerceCopy
+                    document="ui.app.shop.comparephones.page"
+                    field="text_1d860468"
+                    fallback="A standard iPhone and a Galaxy Ultra are very different sizes. Consider one-handed use, screen space for reading and the weight you are comfortable carrying each day."
+                  />
                 </p>
               </div>
               <div>
-                <h3 className="font-bold">Refurbished value</h3>
+                <h3 className="font-bold">
+                  <CommerceCopy
+                    document="ui.app.shop.comparephones.page"
+                    field="text_8012bf5b"
+                    fallback="Refurbished value"
+                  />
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  Our refurbished phones let you choose the features you want in
-                  the models we offer. Match storage to your local files, then
-                  use the current delivered price to choose your next phone. Our
-                  team is here to help with your order.
+                  <CommerceCopy
+                    document="ui.app.shop.comparephones.page"
+                    field="text_46be4114"
+                    fallback="Our refurbished phones let you choose the features you want in the models we offer. Match storage to your local files, then use the current delivered price to choose your next phone. Our team is here to help with your order."
+                  />
                 </p>
               </div>
             </div>
             <div className="mt-6 flex flex-wrap gap-3 text-sm font-semibold text-[#48439B] dark:text-indigo-300">
-              <Link
+              <CommerceLink
                 href="/shop/category/phones"
                 className="underline underline-offset-4"
+                document="ui.app.shop.comparephones.page"
               >
-                Browse phones currently listed
-              </Link>
-              <Link
+                <CommerceCopy
+                  document="ui.app.shop.comparephones.page"
+                  field="text_235c3023"
+                  fallback="Browse phones currently listed"
+                />
+              </CommerceLink>
+              <CommerceLink
                 href="/shop/phone-prices"
                 className="underline underline-offset-4"
+                document="ui.app.shop.comparephones.page"
               >
-                Compare current phone prices
-              </Link>
-              <Link
+                <CommerceCopy
+                  document="ui.app.shop.comparephones.page"
+                  field="text_29033185"
+                  fallback="Compare current phone prices"
+                />
+              </CommerceLink>
+              <CommerceLink
                 href="/shop/unavailable-phones"
                 className="underline underline-offset-4"
+                document="ui.app.shop.comparephones.page"
               >
-                Research unavailable models
-              </Link>
+                <CommerceCopy
+                  document="ui.app.shop.comparephones.page"
+                  field="text_487dccb4"
+                  fallback="Research unavailable models"
+                />
+              </CommerceLink>
               <Link
                 href={iphone14ProMaxPath}
                 className="underline underline-offset-4"
               >
-                iPhone 14 Pro Max buying guide
+                <CommerceCopy
+                  document="ui.app.shop.comparephones.page"
+                  field="text_8bf8b3e4"
+                  fallback="iPhone 14 Pro Max buying guide"
+                />
               </Link>
               <Link
                 href={pixel9ProPath}
                 className="underline underline-offset-4"
               >
-                Google Pixel 9 Pro buying guide
+                <CommerceCopy
+                  document="ui.app.shop.comparephones.page"
+                  field="text_f3ad369e"
+                  fallback="Google Pixel 9 Pro buying guide"
+                />
               </Link>
               <Link
                 href={galaxyS22UltraPath}
                 className="underline underline-offset-4"
               >
-                Galaxy S22 Ultra buying guide
+                <CommerceCopy
+                  document="ui.app.shop.comparephones.page"
+                  field="text_6041d962"
+                  fallback="Galaxy S22 Ultra buying guide"
+                />
               </Link>
               <Link
                 href={iphone13Path}
                 className="underline underline-offset-4"
               >
-                iPhone 13 buying guide
+                <CommerceCopy
+                  document="ui.app.shop.comparephones.page"
+                  field="text_39a2c030"
+                  fallback="iPhone 13 buying guide"
+                />
               </Link>
             </div>
           </section>
@@ -397,9 +484,21 @@ export default async function ComparePhonesPage() {
                 className="scroll-mt-28 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
               >
                 <div className="p-6 sm:p-8">
-                  <h2 className="text-2xl font-bold">{comparison.title}</h2>
+                  <h2 className="text-2xl font-bold">
+                    {
+                      <CommerceLiteral
+                        document="ui.app.shop.comparephones.page"
+                        value={comparison.title}
+                      />
+                    }
+                  </h2>
                   <p className="mt-3 max-w-3xl leading-relaxed text-slate-600 dark:text-slate-300">
-                    {comparison.intro}
+                    {
+                      <CommerceLiteral
+                        document="ui.app.shop.comparephones.page"
+                        value={comparison.intro}
+                      />
+                    }
                   </p>
                 </div>
                 <div className="overflow-x-auto">
@@ -408,10 +507,21 @@ export default async function ComparePhonesPage() {
                   >
                     <thead className="bg-[#48439B]/[0.06] dark:bg-[#48439B]/20">
                       <tr>
-                        <th className="p-4">Compare</th>
+                        <th className="p-4">
+                          <CommerceCopy
+                            document="ui.app.shop.comparephones.page"
+                            field="text_d57a0a54"
+                            fallback="Compare"
+                          />
+                        </th>
                         {comparison.models.map((model) => (
                           <th key={model} className="p-4">
-                            {model}
+                            {
+                              <CommerceLiteral
+                                document="ui.app.shop.comparephones.page"
+                                value={model}
+                              />
+                            }
                           </th>
                         ))}
                       </tr>
@@ -422,17 +532,33 @@ export default async function ComparePhonesPage() {
                           key={label}
                           className="border-t border-slate-100 dark:border-slate-800"
                         >
-                          <th className="p-4 font-semibold">{label}</th>
+                          <th className="p-4 font-semibold">
+                            {
+                              <CommerceLiteral
+                                document="ui.app.shop.comparephones.page"
+                                value={label}
+                              />
+                            }
+                          </th>
                           {values.map((value, index) => (
                             <td key={`${label}-${index}`} className="p-4">
-                              {value}
+                              {
+                                <CommerceLiteral
+                                  document="ui.app.shop.comparephones.page"
+                                  value={value}
+                                />
+                              }
                             </td>
                           ))}
                         </tr>
                       ))}
                       <tr className="border-t border-slate-100 dark:border-slate-800">
                         <th className="p-4 font-semibold">
-                          Current listed price
+                          <CommerceCopy
+                            document="ui.app.shop.comparephones.page"
+                            field="text_31bdf4d6"
+                            fallback="Current listed price"
+                          />
                         </th>
                         {comparison.models.map((model) => (
                           <td key={model} className="p-4 font-bold">
@@ -445,7 +571,14 @@ export default async function ComparePhonesPage() {
                 </div>
                 <div className="space-y-3 border-t border-slate-100 px-6 py-5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-300">
                   {comparison.decision.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+                    <p key={paragraph}>
+                      {
+                        <CommerceLiteral
+                          document="ui.app.shop.comparephones.page"
+                          value={paragraph}
+                        />
+                      }
+                    </p>
                   ))}
                   {(() => {
                     const first =
@@ -456,14 +589,17 @@ export default async function ComparePhonesPage() {
                       first > 0 &&
                       second > 0 ? (
                       <p className="font-semibold text-slate-900 dark:text-white">
-                        At the current listed comparison prices, the difference
-                        is{' '}
-                        {first === second
-                          ? '₦0'
-                          : money(Math.abs(second - first))}
-                        . Both offers include delivery to your address in
-                        Nigeria, so you can compare the models at the same
-                        storage capacity.
+                        <CommerceCopy
+                          document="ui.app.shop.comparephones.page"
+                          field="text_14e97f1d"
+                          fallback="At the current listed comparison prices, the difference is {s0}. Both offers include delivery to your address in Nigeria, so you can compare the models at the same storage capacity."
+                          slots={{
+                            s0:
+                              first === second
+                                ? '₦0'
+                                : money(Math.abs(second - first)),
+                          }}
+                        />
                       </p>
                     ) : null;
                   })()}
@@ -477,7 +613,14 @@ export default async function ComparePhonesPage() {
                         href={`/shop/${item.pidProduct}`}
                         className="rounded-full bg-[#48439B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#38337c]"
                       >
-                        View {model}
+                        <CommerceCopy
+                          document="ui.app.shop.comparephones.page"
+                          field="text_58cf87c5"
+                          fallback="View {s0}"
+                          slots={{
+                            s0: model,
+                          }}
+                        />
                       </Link>
                     ) : null;
                   })}
@@ -491,7 +634,11 @@ export default async function ComparePhonesPage() {
                         href={iphone13Path}
                         className="self-center text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
                       >
-                        iPhone 13 buying guide
+                        <CommerceCopy
+                          document="ui.app.shop.comparephones.page"
+                          field="text_39a2c030"
+                          fallback="iPhone 13 buying guide"
+                        />
                       </Link>
                     ) : guide ? (
                       <Link
@@ -499,7 +646,14 @@ export default async function ComparePhonesPage() {
                         href={priorityTwoPath(guide.slug)}
                         className="self-center text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
                       >
-                        {guide.model} buying guide
+                        <CommerceCopy
+                          document="ui.app.shop.comparephones.page"
+                          field="text_66372be4"
+                          fallback="{s0} buying guide"
+                          slots={{
+                            s0: guide.model,
+                          }}
+                        />
                       </Link>
                     ) : null;
                   })}
@@ -509,17 +663,23 @@ export default async function ComparePhonesPage() {
                     rel="noopener noreferrer"
                     className="self-center text-sm text-slate-500 underline underline-offset-4 dark:text-slate-300"
                   >
-                    {comparison.sourceLabel}
+                    {
+                      <CommerceLiteral
+                        document="ui.app.shop.comparephones.page"
+                        value={comparison.sourceLabel}
+                      />
+                    }
                   </a>
                 </div>
               </section>
             ))}
           </div>
           <p className="mt-8 max-w-3xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-            Choose your preferred model and storage, then order directly from
-            us. We source your phone from China, supply it fully unlocked for
-            Nigerian networks and deliver to your address in Nigeria. The
-            product page shows the current price for your selected offer.
+            <CommerceCopy
+              document="ui.app.shop.comparephones.page"
+              field="text_3f1c8016"
+              fallback="Choose your preferred model and storage, then order directly from us. We source your phone from China, supply it fully unlocked for Nigerian networks and deliver to your address in Nigeria. The product page shows the current price for your selected offer."
+            />
           </p>
         </div>
       </main>

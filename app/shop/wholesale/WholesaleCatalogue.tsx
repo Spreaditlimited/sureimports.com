@@ -1,5 +1,10 @@
 'use client';
-
+import {
+  CommerceCopy,
+  CommerceLiteral,
+  CommerceLink,
+  CommerceImage,
+} from '@/components/commerce/CommerceContent';
 import { useMemo, useState } from 'react';
 import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
 import type { WholesaleOffer } from '@/lib/shop/wholesale/catalogue';
@@ -10,7 +15,6 @@ import {
   wholesaleMemoryLabel,
   wholesaleStorageGb,
 } from '@/lib/shop/wholesale/storefront';
-
 const storage = (value: string) =>
   value.split('+')[1]?.trim().toUpperCase() || '';
 export default function WholesaleCatalogue({
@@ -105,7 +109,6 @@ export default function WholesaleCatalogue({
         }),
     [offers, submitted, brand, ram, capacity, maxPrice, sort, recommendedOrder],
   );
-
   const hasFilters = Boolean(
     submitted ||
       brand !== 'all' ||
@@ -121,14 +124,39 @@ export default function WholesaleCatalogue({
     >
       <div className={styles.sectionHeading}>
         <div>
-          <p className={styles.eyebrow}>The complete range</p>
-          <h2 id="wholesale-catalogue-title">Find your next carton</h2>
+          <p className={styles.eyebrow}>
+            <CommerceCopy
+              document="ui.app.shop.wholesale.WholesaleCatalogue"
+              field="text_4590578e"
+              fallback="The complete range"
+            />
+          </p>
+          <h2 id="wholesale-catalogue-title">
+            <CommerceCopy
+              document="ui.app.shop.wholesale.WholesaleCatalogue"
+              field="text_a6b5176d"
+              fallback="Find your next carton"
+            />
+          </h2>
           <p className={styles.sectionDescription}>
-            Compare the exact model and memory option. Prices shown are
-            indicative for 20 phones of one offer.
+            <CommerceCopy
+              document="ui.app.shop.wholesale.WholesaleCatalogue"
+              field="text_4cc43a50"
+              fallback="Compare the exact model and memory option. Prices shown are indicative for 20 phones of one offer."
+            />
           </p>
         </div>
-        <a href="#wholesale-buying-guide">How wholesale works</a>
+        <CommerceLink
+          href="#wholesale-buying-guide"
+          document="ui.app.shop.wholesale.WholesaleCatalogue"
+          native
+        >
+          <CommerceCopy
+            document="ui.app.shop.wholesale.WholesaleCatalogue"
+            field="text_c00ad30f"
+            fallback="How wholesale works"
+          />
+        </CommerceLink>
       </div>
       <div className={styles.searchToolbar}>
         <CatalogueSearch
@@ -147,16 +175,48 @@ export default function WholesaleCatalogue({
           }}
         />
         <label className={styles.sortLabel}>
-          Order by
-          <select
-            value={sort}
-            onChange={(event) => setSort(event.target.value)}
-          >
-            <option value="recommended">Recommended</option>
-            <option value="price-low">Lowest carton price</option>
-            <option value="price-high">Highest carton price</option>
-            <option value="model">Model name</option>
-          </select>
+          <CommerceCopy
+            document="ui.app.shop.wholesale.WholesaleCatalogue"
+            field="text_5de4e2d9"
+            fallback="Order by{s0}"
+            slots={{
+              s0: (
+                <select
+                  value={sort}
+                  onChange={(event) => setSort(event.target.value)}
+                >
+                  <option value="recommended">
+                    <CommerceCopy
+                      document="ui.app.shop.wholesale.WholesaleCatalogue"
+                      field="text_7865024c"
+                      fallback="Recommended"
+                    />
+                  </option>
+                  <option value="price-low">
+                    <CommerceCopy
+                      document="ui.app.shop.wholesale.WholesaleCatalogue"
+                      field="text_c427af6b"
+                      fallback="Lowest carton price"
+                    />
+                  </option>
+                  <option value="price-high">
+                    <CommerceCopy
+                      document="ui.app.shop.wholesale.WholesaleCatalogue"
+                      field="text_ec735bd7"
+                      fallback="Highest carton price"
+                    />
+                  </option>
+                  <option value="model">
+                    <CommerceCopy
+                      document="ui.app.shop.wholesale.WholesaleCatalogue"
+                      field="text_9d25228d"
+                      fallback="Model name"
+                    />
+                  </option>
+                </select>
+              ),
+            }}
+          />
         </label>
       </div>
       <div className={styles.catalogueControls}>
@@ -178,48 +238,104 @@ export default function WholesaleCatalogue({
         </div>
         <details className={styles.moreFilters}>
           <summary>
-            <SlidersHorizontal size={16} aria-hidden="true" /> Memory &amp;
-            budget
-            {(ram !== 'all' || capacity !== 'all' || maxPrice) && (
-              <span className={styles.filterDot} />
-            )}
+            <CommerceCopy
+              document="ui.app.shop.wholesale.WholesaleCatalogue"
+              field="text_34ced1c6"
+              fallback="{s0} Memory & budget{s1}"
+              slots={{
+                s0: <SlidersHorizontal size={16} aria-hidden="true" />,
+                s1: (ram !== 'all' || capacity !== 'all' || maxPrice) && (
+                  <span className={styles.filterDot} />
+                ),
+              }}
+            />
           </summary>
           <div className={styles.filterFields}>
             <label>
-              RAM
-              <select
-                value={ram}
-                onChange={(event) => setRam(event.target.value)}
-              >
-                <option value="all">Any RAM</option>
-                {ramOptions.map((v) => (
-                  <option key={v} value={v}>
-                    {v}GB RAM
-                  </option>
-                ))}
-              </select>
+              <CommerceCopy
+                document="ui.app.shop.wholesale.WholesaleCatalogue"
+                field="text_ace9de7a"
+                fallback="RAM{s0}"
+                slots={{
+                  s0: (
+                    <select
+                      value={ram}
+                      onChange={(event) => setRam(event.target.value)}
+                    >
+                      <option value="all">
+                        <CommerceCopy
+                          document="ui.app.shop.wholesale.WholesaleCatalogue"
+                          field="text_d9bfbd75"
+                          fallback="Any RAM"
+                        />
+                      </option>
+                      {ramOptions.map((v) => (
+                        <option key={v} value={v}>
+                          <CommerceCopy
+                            document="ui.app.shop.wholesale.WholesaleCatalogue"
+                            field="text_cd685771"
+                            fallback="{s0}GB RAM"
+                            slots={{
+                              s0: v,
+                            }}
+                          />
+                        </option>
+                      ))}
+                    </select>
+                  ),
+                }}
+              />
             </label>
             <label>
-              Storage
-              <select
-                value={capacity}
-                onChange={(event) => setCapacity(event.target.value)}
-              >
-                <option value="all">Any storage</option>
-                {storageOptions.map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
-              </select>
+              <CommerceCopy
+                document="ui.app.shop.wholesale.WholesaleCatalogue"
+                field="text_b150aa7b"
+                fallback="Storage{s0}"
+                slots={{
+                  s0: (
+                    <select
+                      value={capacity}
+                      onChange={(event) => setCapacity(event.target.value)}
+                    >
+                      <option value="all">
+                        <CommerceCopy
+                          document="ui.app.shop.wholesale.WholesaleCatalogue"
+                          field="text_45f54b4c"
+                          fallback="Any storage"
+                        />
+                      </option>
+                      {storageOptions.map((v) => (
+                        <option key={v}>
+                          {
+                            <CommerceLiteral
+                              document="ui.app.shop.wholesale.WholesaleCatalogue"
+                              value={v}
+                            />
+                          }
+                        </option>
+                      ))}
+                    </select>
+                  ),
+                }}
+              />
             </label>
             <label>
-              Maximum carton price (₦)
-              <input
-                value={maxPrice}
-                onChange={(event) => setMaxPrice(event.target.value)}
-                type="number"
-                min="0"
-                step="1000"
-                placeholder="Any price"
+              <CommerceCopy
+                document="ui.app.shop.wholesale.WholesaleCatalogue"
+                field="text_cb203f45"
+                fallback="Maximum carton price (₦){s0}"
+                slots={{
+                  s0: (
+                    <input
+                      value={maxPrice}
+                      onChange={(event) => setMaxPrice(event.target.value)}
+                      type="number"
+                      min="0"
+                      step="1000"
+                      placeholder="Any price"
+                    />
+                  ),
+                }}
               />
             </label>
           </div>
@@ -233,7 +349,14 @@ export default function WholesaleCatalogue({
         </p>
         {hasFilters && (
           <button type="button" onClick={clearFilters}>
-            <X size={14} aria-hidden="true" /> Clear filters
+            <CommerceCopy
+              document="ui.app.shop.wholesale.WholesaleCatalogue"
+              field="text_5dc4793a"
+              fallback="{s0} Clear filters"
+              slots={{
+                s0: <X size={14} aria-hidden="true" />,
+              }}
+            />
           </button>
         )}
       </div>
@@ -245,16 +368,35 @@ export default function WholesaleCatalogue({
         </div>
       ) : (
         <div className={styles.empty}>
-          <h3>No offers match your filters.</h3>
-          <p>Try another model, memory option or budget.</p>
+          <h3>
+            <CommerceCopy
+              document="ui.app.shop.wholesale.WholesaleCatalogue"
+              field="text_55f2d366"
+              fallback="No offers match your filters."
+            />
+          </h3>
+          <p>
+            <CommerceCopy
+              document="ui.app.shop.wholesale.WholesaleCatalogue"
+              field="text_da2759ac"
+              fallback="Try another model, memory option or budget."
+            />
+          </p>
           <button type="button" onClick={clearFilters}>
-            Clear filters
+            <CommerceCopy
+              document="ui.app.shop.wholesale.WholesaleCatalogue"
+              field="text_240d53c9"
+              fallback="Clear filters"
+            />
           </button>
         </div>
       )}
       <p className={styles.catalogueNote}>
-        Mix different offers to reach 20 phones. We confirm supplier stock, your
-        chosen mix, delivery and the final itemised quote before payment.
+        <CommerceCopy
+          document="ui.app.shop.wholesale.WholesaleCatalogue"
+          field="text_3fcce6f6"
+          fallback="Mix different offers to reach 20 phones. We confirm supplier stock, your chosen mix, delivery and the final itemised quote before payment."
+        />
       </p>
     </section>
   );

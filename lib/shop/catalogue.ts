@@ -1,3 +1,5 @@
+import { commerceData } from '@/lib/commerce-content/server';
+import { storefrontSelection } from './merchandising';
 import 'server-only';
 import { cache } from 'react';
 import { Prisma } from '@prisma/client';
@@ -43,14 +45,22 @@ const publicCardSelect = {
 } satisfies Prisma.storeSelect;
 
 export async function getShopMerchandising() {
+  const selection = await commerceData('retail.featured', storefrontSelection);
+  const ids = [
+    ...new Set([
+      selection.hero,
+      ...selection.featured,
+      ...Object.values(selection.categories),
+    ]),
+  ];
   const products = await prisma.store.findMany({
     where: {
       productVisibility: true,
-      pidProduct: { in: storefrontProductIds },
+      pidProduct: { in: ids },
     },
     select: publicCardSelect,
   });
-  return selectShopMerchandising(products);
+  return selectShopMerchandising(products, selection);
 }
 
 export const getShopProduct = cache(

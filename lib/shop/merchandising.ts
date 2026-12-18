@@ -33,6 +33,11 @@ export const storefrontProductIds = [
 
 export function selectShopMerchandising(
   publicProducts: readonly ShopCardProduct[],
+  selection: {
+    hero: string;
+    featured: readonly string[];
+    categories: Record<string, string>;
+  } = storefrontSelection,
 ): ShopMerchandising {
   const eligible = publicProducts.filter(
     (product) =>
@@ -47,20 +52,18 @@ export function selectShopMerchandising(
     eligible.map((product) => [product.pidProduct, product]),
   );
   return {
-    hero: byId.get(storefrontSelection.hero) || null,
-    featured: storefrontSelection.featured.flatMap((id) => {
+    hero: byId.get(selection.hero) || null,
+    featured: selection.featured.flatMap((id) => {
       const product = byId.get(id);
       return product ? [product] : [];
     }),
     categories: Object.fromEntries(
-      Object.entries(storefrontSelection.categories).flatMap(
-        ([category, id]) => {
-          const product = byId.get(id);
-          return product?.productCategory === category
-            ? [[category, product]]
-            : [];
-        },
-      ),
+      Object.entries(selection.categories).flatMap(([category, id]) => {
+        const product = byId.get(id);
+        return product?.productCategory === category
+          ? [[category, product]]
+          : [];
+      }),
     ),
   };
 }

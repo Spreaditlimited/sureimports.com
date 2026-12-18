@@ -1,3 +1,4 @@
+import { sameRequestOrigin } from './local-origin.mjs';
 import { createHash } from 'node:crypto';
 import { prisma } from '@/lib/prisma';
 import { verifyRecaptchaToken } from './recaptcha';
@@ -61,7 +62,14 @@ export async function guardPublicForm(
 ): Promise<Response | null> {
   try {
     const origin = request.headers.get('origin');
-    if (origin && new URL(origin).origin !== new URL(request.url).origin)
+    if (
+      origin &&
+      !sameRequestOrigin(
+        request.url,
+        origin,
+        process.env.NODE_ENV === 'development',
+      )
+    )
       return reject('Invalid request origin.', 403);
     if (!request.headers.get('content-type')?.includes('application/json'))
       return reject('Expected a JSON request.', 415);

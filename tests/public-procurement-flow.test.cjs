@@ -132,17 +132,17 @@ test('delivery update enforces ownership, saved status and optimistic concurrenc
   changed = 0; assert.equal((await route.PATCH({ json: async () => body })).status, 409);
   assert.equal((await route.PATCH({ json: async () => ({ ...body, shippingAddress: '' }) })).status, 400);
 });
-test('saved order cannot be paid before its delivery address is supplied', async () => {
-  const order = { pidOrder: 'order', status: 'saved', currencyType: 'CNY', destinationCountry: 'NG', shippingPlan: 'AIR', shippingPricingVersion: 2, shippingMeasurementUnit: 'KG', shippingRateSnapshot: 10, shippingRateCurrency: 'USD', shippingAddress: '' };
+test('saved non-Nigeria order cannot be paid before its delivery address is supplied', async () => {
+  const order = { pidOrder: 'order', status: 'saved', currencyType: 'CNY', destinationCountry: 'GB', shippingPlan: 'AIR', shippingPricingVersion: 2, shippingMeasurementUnit: 'KG', shippingRateSnapshot: 10, shippingRateCurrency: 'USD', shippingAddress: '' };
   const lifecycle = load('lib/procurement/orderLifecycle.ts', {
     '@/lib/prisma': { prisma: {
       orders: { findFirst: async () => order }, products: { findMany: async () => [{ productCategory: 'OTHER', productPrice: 100, productQuantity: 10, shippingMeasurePerUnit: 1 }] },
-      country: { findUnique: async () => ({ countryName: 'Nigeria' }) }, shippingplan: { findUnique: async () => ({ shippingPlanName: 'AIR_SHIPPING', shippingPlanRate: 10, shippingPlanUnit: 'KG' }) },
+      country: { findUnique: async () => ({ countryName: 'United Kingdom' }) }, shippingplan: { findUnique: async () => ({ shippingPlanName: 'AIR_SHIPPING', shippingPlanRate: 10, shippingPlanUnit: 'KG' }) },
       exchange_rate: { findUnique: async () => ({ exNairaToDollar: '1500', exYuanToDollar: '7', exNairaToYuan: '220', serviceCharge: '10', vat: '7.5' }) }, $queryRaw: async () => [],
     } },
   });
   assert.equal((await lifecycle.getProcurementOrderLifecycle('order')).payment.isPayable, false);
-  order.shippingAddress = '12 Test Street, Lagos';
+  order.shippingAddress = '12 Test Street, London';
   assert.equal((await lifecycle.getProcurementOrderLifecycle('order')).payment.isPayable, true);
 });
 
@@ -177,7 +177,7 @@ test('Nigeria phones and laptops need no measurement; other destinations and acc
 test('add and edit APIs reject invalid nonblank overrides before database access', async () => {
   for (const action of ['add', 'edit']) {
     const route = load('app/api/crud/procurement-' + action + '-product/route.ts', {
-      '@prisma/client': { PrismaClient: function () { return {}; } },
+      '@/lib/prisma': { createPrismaClient: () => ({}) },
       '@/lib/procurement/assistance': { requireProcurementUser: async () => ({ pidUser: 'owner' }) },
     });
     for (const productCategory of ['ACCESSORY', 'other', 12]) {
@@ -195,7 +195,7 @@ test('add-product API waives measurement only for Nigeria devices and stores zer
     products: { create: async ({ data }) => { saved = data; return data; } },
   };
   const route = load('app/api/crud/procurement-add-product/route.ts', {
-    '@prisma/client': { PrismaClient: function () { return db; } },
+    '@/lib/prisma': { createPrismaClient: () => db },
     '@/lib/procurement/assistance': { requireProcurementUser: async () => ({ pidUser: 'owner' }) },
   });
   const body = { ...product(), pidProduct: 'product', pidOrder: 'order', productCategory: 'PHONE', productWeight: '' };
@@ -216,5 +216,42 @@ test('add-product API waives measurement only for Nigeria devices and stores zer
     assert.equal((await result.json()).responsex.status, 'SUCCESS');
     assert.equal(saved.productCategory, 'OTHER');
     assert.equal(saved.shippingMeasurePerUnit, 0.5);
+  }
+});
+
+test('product text limits accept exact boundaries and reject oversize add/edit before database access', async () => {
+  const { productFieldLimits, productTextProblem } = load('lib/procurement/productFieldLimits.ts');
+  assert.equal(productTextProblem({ productName: 'x'.repeat(191), productLink: 'x'.repeat(2000), productInfo: 'x'.repeat(10000) }), null);
+  for (const [field, maximum] of Object.entries(productFieldLimits)) {
+    assert.equal(productTextProblem({ [field]: 'x'.repeat(maximum + 1) }).field, field);
+    for (const file of ['procurement-add-product', 'procurement-edit-product']) {
+      let queries = 0;
+      const unavailable = async () => { queries++; throw Error('Database must not be reached for overlong text'); };
+      const route = load(`app/api/crud/${file}/route.ts`, {
+        '@/lib/prisma': { createPrismaClient: () => ({ orders: { findFirst: unavailable }, products: { findFirst: unavailable, create: unavailable, update: unavailable } }) },
+        '@/lib/procurement/assistance': { requireProcurementUser: async () => ({ pidUser: 'owner' }) },
+      });
+      const response = await route.POST({ json: async () => ({ ...product(), pidProduct: 'product', pidOrder: 'order', [field]: 'x'.repeat(maximum + 1) }) });
+      assert.equal(response.status, 400);
+      const data = await response.json();
+      assert.equal(data.responsex.field, field);
+      assert.match(data.responsex.message, /characters or fewer/);
+      assert.equal(queries, 0);
+    }
+  }
+});
+
+test('restored drafts retain overlong text but cannot be submitted until corrected', async () => {
+  const long = { ...product(), productName: 'x'.repeat(192) };
+  assert.equal(draft.productDraftSchema.parse(long).productName.length, 192);
+  assert.match(draft.productProblem(long, '1688', 'CNY'), /191 characters or fewer/);
+  for (const [field, limit] of Object.entries({ productName: 191, productLink: 2000, productInfo: 10000 })) {
+    const api = apiSetup(), payload = api.payload();
+    payload.products[0][field] = 'x'.repeat(limit + 1);
+    const response = await api.send(payload);
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).field, field);
+    assert.equal(api.count(), 0);
+    assert.equal(api.orders.size, 0);
   }
 });

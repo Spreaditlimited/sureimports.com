@@ -1,3 +1,7 @@
+import {
+  CommerceCopy,
+  CommerceLiteral,
+} from '@/components/commerce/CommerceContent';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
@@ -8,7 +12,6 @@ import {
   wholesaleNaira,
 } from '@/lib/shop/wholesale/storefront';
 import styles from './WholesaleStorefront.module.css';
-
 export default function WholesaleOfferCard({
   offer,
 }: {
@@ -33,7 +36,16 @@ export default function WholesaleOfferCard({
         ) : (
           <span className={styles.imageFallback}>{offer.brand}</span>
         )}
-        <span className={styles.cartonBadge}>{CARTON_SIZE} phones</span>
+        <span className={styles.cartonBadge}>
+          <CommerceCopy
+            document="ui.app.shop.wholesale.WholesaleOfferCard"
+            field="text_b43ffbd1"
+            fallback="{s0} phones"
+            slots={{
+              s0: CARTON_SIZE,
+            }}
+          />
+        </span>
       </Link>
       <div className={styles.offerBody}>
         <p className={styles.offerBrand}>
@@ -48,7 +60,14 @@ export default function WholesaleOfferCard({
         </p>
         <div className={styles.offerPricing}>
           <p className={styles.priceLabel}>
-            Indicative · {CARTON_SIZE} of this offer
+            <CommerceCopy
+              document="ui.app.shop.wholesale.WholesaleOfferCard"
+              field="text_4489b446"
+              fallback="Indicative · {s0} of this offer"
+              slots={{
+                s0: CARTON_SIZE,
+              }}
+            />
           </p>
           {offer.cartonNgn !== null && offer.perPhoneNgn !== null ? (
             <>
@@ -56,14 +75,31 @@ export default function WholesaleOfferCard({
                 {wholesaleNaira(offer.cartonNgn)}
               </p>
               <p className={styles.unitPrice}>
-                {wholesaleNaira(offer.perPhoneNgn)} / phone equivalent
+                <CommerceCopy
+                  document="ui.app.shop.wholesale.WholesaleOfferCard"
+                  field="text_ff6eac63"
+                  fallback="{s0} / phone equivalent"
+                  slots={{
+                    s0: wholesaleNaira(offer.perPhoneNgn),
+                  }}
+                />
               </p>
             </>
           ) : (
             <>
-              <p className={styles.quotePrice}>Request a quote</p>
+              <p className={styles.quotePrice}>
+                <CommerceCopy
+                  document="ui.app.shop.wholesale.WholesaleOfferCard"
+                  field="text_432887d9"
+                  fallback="Request a quote"
+                />
+              </p>
               <p className={styles.unitPrice}>
-                Current price confirmed on enquiry
+                <CommerceCopy
+                  document="ui.app.shop.wholesale.WholesaleOfferCard"
+                  field="text_df459536"
+                  fallback="Current price confirmed on enquiry"
+                />
               </p>
             </>
           )}
@@ -80,7 +116,14 @@ export default function WholesaleOfferCard({
                 : 'Stock & colour mix confirmed on enquiry'}
         </p>
         <Link href={href} className={styles.viewOffer}>
-          View offer <ArrowUpRight size={16} aria-hidden="true" />
+          <CommerceCopy
+            document="ui.app.shop.wholesale.WholesaleOfferCard"
+            field="text_749b6c97"
+            fallback="View offer {s0}"
+            slots={{
+              s0: <ArrowUpRight size={16} aria-hidden="true" />,
+            }}
+          />
         </Link>
       </div>
     </article>

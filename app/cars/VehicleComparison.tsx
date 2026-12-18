@@ -1,5 +1,8 @@
 'use client';
-
+import {
+  CommerceCopy,
+  CommerceLiteral,
+} from '@/components/commerce/CommerceContent';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -7,7 +10,6 @@ import { ArrowUpRight, Check, SlidersHorizontal, X } from 'lucide-react';
 import VehiclePicker from '@/components/vehicles/VehiclePicker';
 import type { PublicVehicle } from '@/lib/vehicles/data';
 import { cbm, naira } from '@/lib/vehicles/policy';
-
 export default function VehicleComparison({
   models,
   open,
@@ -106,12 +108,28 @@ export default function VehicleComparison({
       <header className="vc-header">
         <div>
           <p className="vc-eyebrow">
-            YOUR SHORTLIST · {models.length} OF 3 VEHICLES
+            <CommerceCopy
+              document="ui.app.cars.VehicleComparison"
+              field="text_c18cbdc7"
+              fallback="YOUR SHORTLIST · {s0} OF 3 VEHICLES"
+              slots={{
+                s0: models.length,
+              }}
+            />
           </p>
-          <h2 id="vehicle-comparison-title">Find your right fit.</h2>
+          <h2 id="vehicle-comparison-title">
+            <CommerceCopy
+              document="ui.app.cars.VehicleComparison"
+              field="text_70b9ceae"
+              fallback="Find your right fit."
+            />
+          </h2>
           <p id="vehicle-comparison-description">
-            Compare configurations, capabilities and the cost of bringing them
-            home.
+            <CommerceCopy
+              document="ui.app.cars.VehicleComparison"
+              field="text_6523f538"
+              fallback="Compare configurations, capabilities and the cost of bringing them home."
+            />
           </p>
         </div>
         <button
@@ -126,20 +144,39 @@ export default function VehicleComparison({
       </header>
       <div className="vc-toolbar">
         <span>
-          <SlidersHorizontal size={16} /> Choose a configuration for each model
+          <CommerceCopy
+            document="ui.app.cars.VehicleComparison"
+            field="text_ff6a421"
+            fallback="{s0} Choose a configuration for each model"
+            slots={{
+              s0: <SlidersHorizontal size={16} />,
+            }}
+          />
         </span>
         <label>
-          <input
-            type="checkbox"
-            checked={differences}
-            onChange={(event) => setDifferences(event.target.checked)}
-            disabled={models.length < 2}
-          />{' '}
-          Show differences only
+          <CommerceCopy
+            document="ui.app.cars.VehicleComparison"
+            field="text_d8882f45"
+            fallback="{s0} Show differences only"
+            slots={{
+              s0: (
+                <input
+                  type="checkbox"
+                  checked={differences}
+                  onChange={(event) => setDifferences(event.target.checked)}
+                  disabled={models.length < 2}
+                />
+              ),
+            }}
+          />
         </label>
       </div>
       <p className="vc-mobile-hint">
-        Swipe across to compare vehicles side by side →
+        <CommerceCopy
+          document="ui.app.cars.VehicleComparison"
+          field="text_e4f915ce"
+          fallback="Swipe across to compare vehicles side by side →"
+        />
       </p>
       <div
         className="vc-scroll"
@@ -149,7 +186,11 @@ export default function VehicleComparison({
       >
         <table className="vc-table">
           <caption className="sr-only">
-            Prices and specifications for your chosen vehicle configurations
+            <CommerceCopy
+              document="ui.app.cars.VehicleComparison"
+              field="text_18aed7f7"
+              fallback="Prices and specifications for your chosen vehicle configurations"
+            />
           </caption>
           <colgroup>
             <col className="vc-label-column" />
@@ -161,13 +202,31 @@ export default function VehicleComparison({
             <tr>
               <th scope="col" className="vc-intro">
                 <span>
-                  The details
-                  <br />
-                  that matter.
+                  <CommerceCopy
+                    document="ui.app.cars.VehicleComparison"
+                    field="text_fed12337"
+                    fallback="The details{s0}that matter."
+                    slots={{
+                      s0: <br />,
+                    }}
+                  />
                 </span>
-                <p>One configuration per model. All prices are per vehicle.</p>
+                <p>
+                  <CommerceCopy
+                    document="ui.app.cars.VehicleComparison"
+                    field="text_6c51bff"
+                    fallback="One configuration per model. All prices are per vehicle."
+                  />
+                </p>
                 <button type="button" onClick={onClose}>
-                  Edit your shortlist <ArrowUpRight size={15} />
+                  <CommerceCopy
+                    document="ui.app.cars.VehicleComparison"
+                    field="text_c3153207"
+                    fallback="Edit your shortlist {s0}"
+                    slots={{
+                      s0: <ArrowUpRight size={15} />,
+                    }}
+                  />
                 </button>
               </th>
               {selected.map(({ model, variant }) => (
@@ -190,7 +249,14 @@ export default function VehicleComparison({
                     </button>
                   </div>
                   <p className="vc-model-category">{model.category}</p>
-                  <h3>{model.name}</h3>
+                  <h3>
+                    {
+                      <CommerceLiteral
+                        document="ui.app.cars.VehicleComparison"
+                        value={model.name}
+                      />
+                    }
+                  </h3>
                   <VehiclePicker
                     label={`Configuration for ${model.name}`}
                     value={variant.id}
@@ -210,7 +276,14 @@ export default function VehicleComparison({
                     className="vc-explore"
                     href={`/cars/models/${model.slug}?configuration=${encodeURIComponent(variant.id)}`}
                   >
-                    Explore vehicle <ArrowUpRight size={16} />
+                    <CommerceCopy
+                      document="ui.app.cars.VehicleComparison"
+                      field="text_2d181fc9"
+                      fallback="Explore vehicle {s0}"
+                      slots={{
+                        s0: <ArrowUpRight size={16} />,
+                      }}
+                    />
                   </Link>
                 </th>
               ))}
@@ -218,15 +291,35 @@ export default function VehicleComparison({
           </thead>
           <tbody>
             <tr className="vc-section">
-              <th scope="row">Your investment</th>
+              <th scope="row">
+                <CommerceCopy
+                  document="ui.app.cars.VehicleComparison"
+                  field="text_37312d1b"
+                  fallback="Your investment"
+                />
+              </th>
               {selected.map(({ model }) => (
                 <td key={model.slug} />
               ))}
             </tr>
             <tr className="vc-total">
               <th scope="row">
-                Estimated landed price
-                <small>Vehicle + inclusive shipping</small>
+                <CommerceCopy
+                  document="ui.app.cars.VehicleComparison"
+                  field="text_ace1a347"
+                  fallback="Estimated landed price{s0}"
+                  slots={{
+                    s0: (
+                      <small>
+                        <CommerceCopy
+                          document="ui.app.cars.VehicleComparison"
+                          field="text_b719701e"
+                          fallback="Vehicle + inclusive shipping"
+                        />
+                      </small>
+                    ),
+                  }}
+                />
               </th>
               {selected.map(({ model, variant }) => (
                 <td key={model.slug}>
@@ -248,7 +341,13 @@ export default function VehicleComparison({
               ))}
             </tr>
             <tr>
-              <th scope="row">Vehicle price</th>
+              <th scope="row">
+                <CommerceCopy
+                  document="ui.app.cars.VehicleComparison"
+                  field="text_9be25022"
+                  fallback="Vehicle price"
+                />
+              </th>
               {selected.map(({ model, variant }) => (
                 <td key={model.slug}>
                   {variant.price
@@ -261,8 +360,22 @@ export default function VehicleComparison({
             </tr>
             <tr>
               <th scope="row">
-                Estimated shipping
-                <small>Clearing, duties & taxes included</small>
+                <CommerceCopy
+                  document="ui.app.cars.VehicleComparison"
+                  field="text_c5d5b9e4"
+                  fallback="Estimated shipping{s0}"
+                  slots={{
+                    s0: (
+                      <small>
+                        <CommerceCopy
+                          document="ui.app.cars.VehicleComparison"
+                          field="text_a35ae613"
+                          fallback="Clearing, duties & taxes included"
+                        />
+                      </small>
+                    ),
+                  }}
+                />
               </th>
               {selected.map(({ model, variant }) => (
                 <td key={model.slug}>
@@ -275,24 +388,47 @@ export default function VehicleComparison({
               ))}
             </tr>
             <tr className="vc-section">
-              <th scope="row">Specifications</th>
+              <th scope="row">
+                <CommerceCopy
+                  document="ui.app.cars.VehicleComparison"
+                  field="text_1b9e6e3"
+                  fallback="Specifications"
+                />
+              </th>
               {selected.map(({ model }) => (
                 <td key={model.slug} />
               ))}
             </tr>
             {visibleRows.map((row) => (
               <tr key={row.label}>
-                <th scope="row">{row.label}</th>
+                <th scope="row">
+                  {
+                    <CommerceLiteral
+                      document="ui.app.cars.VehicleComparison"
+                      value={row.label}
+                    />
+                  }
+                </th>
                 {row.values.map((value, i) => (
-                  <td key={selected[i].model.slug}>{value}</td>
+                  <td key={selected[i].model.slug}>
+                    {
+                      <CommerceLiteral
+                        document="ui.app.cars.VehicleComparison"
+                        value={value}
+                      />
+                    }
+                  </td>
                 ))}
               </tr>
             ))}
             {visibleRows.length === 0 && (
               <tr>
                 <td colSpan={selected.length + 1} className="vc-identical">
-                  These configurations share the same listed specifications.
-                  Turn off “Show differences only” to see them all.
+                  <CommerceCopy
+                    document="ui.app.cars.VehicleComparison"
+                    field="text_8c074a69"
+                    fallback="These configurations share the same listed specifications. Turn off “Show differences only” to see them all."
+                  />
                 </td>
               </tr>
             )}
@@ -301,13 +437,21 @@ export default function VehicleComparison({
       </div>
       <footer className="vc-footer">
         <p>
-          <Check size={16} /> Shipping estimates include clearing, duties and
-          taxes.
+          <CommerceCopy
+            document="ui.app.cars.VehicleComparison"
+            field="text_8b46880e"
+            fallback="{s0} Shipping estimates include clearing, duties and taxes."
+            slots={{
+              s0: <Check size={16} />,
+            }}
+          />
         </p>
         <span>
-          ¹ Range figures are manufacturer stated. Actual range varies with
-          load, driving and conditions. Availability, specifications and final
-          pricing are confirmed in your quotation.
+          <CommerceCopy
+            document="ui.app.cars.VehicleComparison"
+            field="text_e1a26d58"
+            fallback="¹ Range figures are manufacturer stated. Actual range varies with load, driving and conditions. Availability, specifications and final pricing are confirmed in your quotation."
+          />
         </span>
       </footer>
     </dialog>

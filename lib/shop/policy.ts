@@ -1,3 +1,4 @@
+import { soldWarranty } from '../warranty/snapshot.mjs';
 import { z } from 'zod';
 
 export class ShopError extends Error {
@@ -57,8 +58,11 @@ export type ShopItem = {
   productCategory: string;
   quantity: number;
   unitMinor: number;
+  warrantySnapshot?: ReturnType<typeof soldWarranty>;
 };
 type Product = {
+  productCondition?: string | null;
+  warrantyPeriod?: string | null;
   pidProduct: string;
   productName: string | null;
   productPrice: number | null;
@@ -103,6 +107,7 @@ export function priceCart(
       productName: product.productName || 'Product',
       productImage: product.productImage || '',
       productCategory: product.productCategory || '',
+      warrantySnapshot: soldWarranty(product.productCategory, product.productCondition, product.warrantyPeriod),
     };
   });
   const amountMinor = cart.reduce(

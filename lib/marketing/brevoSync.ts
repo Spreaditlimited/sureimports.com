@@ -1,6 +1,10 @@
 // Consent is always re-read by the admin service from the shared database.
 // A failed notification is retried by its five-minute reconciliation job.
+import { queueShopAudienceSync } from './shopAudience';
+
 export async function notifyMarketingConsentChange(email: string) {
+  try { await queueShopAudienceSync(email); }
+  catch { console.error('Shop audience sync pending reconciliation'); }
   const secret = process.env.MARKETING_CONTACT_SYNC_SECRET;
   if (!secret) return;
   try {

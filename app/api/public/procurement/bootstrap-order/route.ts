@@ -1,3 +1,4 @@
+import { productTextProblem } from '@/lib/procurement/productFieldLimits';
 import { validDeviceType, usesDeviceFlatFee, normalizeDeviceType } from '@/lib/procurement/deviceShipping';
 import { NextRequest, NextResponse } from 'next/server';
 import { createHash } from 'node:crypto';
@@ -109,6 +110,11 @@ export async function POST(request: NextRequest) {
         },
         { status: 400 },
       );
+    }
+
+    for (const item of products) {
+      const textProblem = productTextProblem(item);
+      if (textProblem) return NextResponse.json({ statusx: 'FAILED_VALIDATION', message: textProblem.message, field: textProblem.field }, { status: 400 });
     }
 
     const normalizedProducts = products.map((item) => ({

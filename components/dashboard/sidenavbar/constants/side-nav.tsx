@@ -20,7 +20,12 @@ import { type NavItem } from '../types';
 import { BsTiktok, BsYoutube } from 'react-icons/bs';
 
 export const NavItems: NavItem[] = [
-  { title: 'Overview', icon: LayoutDashboard, href: '/dashboard', color: 'text-white' },
+  {
+    title: 'Overview',
+    icon: LayoutDashboard,
+    href: '/dashboard',
+    color: 'text-white',
+  },
   {
     title: 'Videos',
     icon: Video,
@@ -51,13 +56,28 @@ export const NavItems: NavItem[] = [
     href: '/dashboard/shop',
     color: 'text-white',
   },
+  ...(process.env.NEXT_PUBLIC_WARRANTY_ENABLED === '1'
+    ? [
+        {
+          title: 'Warranty claims',
+          icon: ShieldCheck,
+          href: '/dashboard/warranty',
+          color: 'text-white',
+        },
+      ]
+    : []),
   {
     title: 'Buy From Chinese Websites',
     icon: Globe,
     href: '/dashboard/procurement',
     color: 'text-white',
   },
-  { title: 'My Vehicle Orders', icon: Package, href: '/dashboard/vehicles', color: 'text-white' },
+  {
+    title: 'My Vehicle Orders',
+    icon: Package,
+    href: '/dashboard/vehicles',
+    color: 'text-white',
+  },
   {
     title: 'Corporate Sourcing',
     icon: Package2,
@@ -131,13 +151,23 @@ export const NavItems: NavItem[] = [
     href: '/dashboard/pay-small-small?status=SAVED',
     color: 'text-white',
   },
-  { title: 'Install Sure Imports', icon: Download, href: '/install', color: 'text-white' },
+  {
+    title: 'Install Sure Imports',
+    icon: Download,
+    href: '/install',
+    color: 'text-white',
+  },
 ];
 
 //MOBILE MENU
 
 export const MobileNavItems: NavItem[] = [
-  { title: 'Overview', icon: LayoutDashboard, href: '/dashboard', color: 'text-white' },
+  {
+    title: 'Overview',
+    icon: LayoutDashboard,
+    href: '/dashboard',
+    color: 'text-white',
+  },
   {
     title: 'Videos',
     icon: Video,
@@ -173,7 +203,12 @@ export const MobileNavItems: NavItem[] = [
     href: '/dashboard/procurement',
     color: 'text-white',
   },
-  { title: 'My Vehicle Orders', icon: Package, href: '/dashboard/vehicles', color: 'text-white' },
+  {
+    title: 'My Vehicle Orders',
+    icon: Package,
+    href: '/dashboard/vehicles',
+    color: 'text-white',
+  },
   {
     title: 'Corporate Sourcing',
     icon: Package2,
@@ -246,5 +281,10 @@ export const MobileNavItems: NavItem[] = [
     href: '/dashboard/pay-small-small?status=SAVED',
     color: 'text-white',
   },
-  { title: 'Install Sure Imports', icon: Download, href: '/install', color: 'text-white' },
+  {
+    title: 'Install Sure Imports',
+    icon: Download,
+    href: '/install',
+    color: 'text-white',
+  },
 ];

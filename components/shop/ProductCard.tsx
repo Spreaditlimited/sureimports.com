@@ -1,12 +1,14 @@
 'use client';
-
+import {
+  CommerceCopy,
+  CommerceLiteral,
+} from '@/components/commerce/CommerceContent';
 import Link from 'next/link';
 import { Check, ShoppingCart } from 'lucide-react';
 import ProductImage from './ProductImage';
 import { useShopCart } from '@/app/context/ShopCartContext';
 import styles from './ProductCard.module.css';
 import { productConditionLabel } from '@/lib/shop/discovery';
-
 interface ProductCardProps {
   id: string;
   name: string;
@@ -20,7 +22,6 @@ interface ProductCardProps {
   minimumQuantity?: number | null;
   compact?: boolean;
 }
-
 export default function ProductCard({
   id,
   name,
@@ -49,22 +50,63 @@ export default function ProductCard({
       >
         <ProductImage src={image} alt={name} />
         {conditionLabel && (
-          <span className={styles.badge}>{conditionLabel}</span>
+          <span className={styles.badge}>
+            {
+              <CommerceLiteral
+                document="ui.components.shop.ProductCard"
+                value={conditionLabel}
+              />
+            }
+          </span>
         )}
       </Link>
       <div className={styles.body}>
-        <p className={styles.brand}>{brand}</p>
+        <p className={styles.brand}>
+          {
+            <CommerceLiteral
+              document="ui.components.shop.ProductCard"
+              value={brand}
+            />
+          }
+        </p>
         <Link href={`${basePath}/${id}`} className={styles.title}>
-          <h3>{title}</h3>
+          <h3>
+            {
+              <CommerceLiteral
+                document="ui.components.shop.ProductCard"
+                value={title}
+              />
+            }
+          </h3>
         </Link>
         <div className={styles.purchase}>
-          <p className={styles.price}>₦{priceNGN.toLocaleString('en-NG')}</p>
+          <p className={styles.price}>
+            <CommerceCopy
+              document="ui.components.shop.ProductCard"
+              field="text_7e5e1410"
+              fallback="₦{s0}"
+              slots={{
+                s0: priceNGN.toLocaleString('en-NG'),
+              }}
+            />
+          </p>
           <p className={styles.delivery}>
-            Nigeria doorstep delivery included · 10–15 business days
+            <CommerceCopy
+              document="ui.components.shop.ProductCard"
+              field="text_86043cca"
+              fallback="Nigeria doorstep delivery included · 10–15 business days"
+            />
           </p>
           {minimumQuantity && minimumQuantity > 1 ? (
             <p className={styles.delivery}>
-              Minimum quantity: {minimumQuantity}
+              <CommerceCopy
+                document="ui.components.shop.ProductCard"
+                field="text_fc3db9ff"
+                fallback="Minimum quantity: {s0}"
+                slots={{
+                  s0: minimumQuantity,
+                }}
+              />
             </p>
           ) : null}
           <button

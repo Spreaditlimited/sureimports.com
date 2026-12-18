@@ -7,6 +7,10 @@
   },
   "crons": [
     {
+      "path": "/api/cron/shop-audience",
+      "schedule": "*/5 * * * *"
+    },
+    {
       "path": "/api/cron/shop-checkouts",
       "schedule": "*/15 * * * *"
     },
@@ -49,6 +53,10 @@
     {
       "path": "/api/cron/payout-request-notifications",
       "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/cron/warranty",
+      "schedule": "*/5 * * * *"
     }
   ]
 }

@@ -23,6 +23,7 @@ import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { useRouter } from 'next/navigation';
 import WholesaleRequests from './WholesaleRequests';
+import Link from 'next/link';
 
 // Types remain the same as your logic
 interface Order {
@@ -292,7 +293,8 @@ export default function MyOrdersPage() {
                         ))}
                       </div>
 
-                      <div className="mt-6 flex justify-end">
+                      <div className="mt-6 flex flex-wrap justify-end gap-3">
+                        {process.env.NEXT_PUBLIC_WARRANTY_ENABLED === '1' && <Link className="si-button si-button-default si-button-outline inline-flex items-center justify-center border px-4 py-2" href="/dashboard/warranty">Claim warranty</Link>}
                         <Button variant="ghost" className="text-xs font-bold text-blue-600 hover:bg-blue-50">
                           View Full Details <ChevronRight className="h-4 w-4 ml-1" />
                         </Button>

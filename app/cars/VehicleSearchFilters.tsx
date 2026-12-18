@@ -1,4 +1,8 @@
 'use client';
+import {
+  CommerceCopy,
+  CommerceLiteral,
+} from '@/components/commerce/CommerceContent';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   Sheet,
@@ -21,7 +25,6 @@ import {
   type VehicleFilters,
 } from '@/lib/vehicles/search';
 import { naira } from '@/lib/vehicles/policy';
-
 export default function VehicleSearchFilters({
   models,
   filters,
@@ -125,23 +128,46 @@ export default function VehicleSearchFilters({
             'All brands',
           )}
           <label className="vehicle-field">
-            Maximum landed budget (₦)
-            <input
-              type="number"
-              min="1"
-              step="any"
-              inputMode="numeric"
-              value={filters.maxPrice}
-              placeholder="e.g. 30000000"
-              onChange={(e) => onChange({ maxPrice: e.target.value })}
+            <CommerceCopy
+              document="ui.app.cars.VehicleSearchFilters"
+              field="text_9aab4580"
+              fallback="Maximum landed budget (₦){s0}"
+              slots={{
+                s0: (
+                  <input
+                    type="number"
+                    min="1"
+                    step="any"
+                    inputMode="numeric"
+                    value={filters.maxPrice}
+                    placeholder="e.g. 30000000"
+                    onChange={(e) => onChange({ maxPrice: e.target.value })}
+                  />
+                ),
+              }}
             />
           </label>
           {panelPicker('use', 'What will you use it for?', uses, 'Any use')}
         </div>
         <details className="vehicle-discovery-more">
           <summary>
-            <SlidersHorizontal size={17} aria-hidden="true" /> More filters{' '}
-            <span>Seats, range, size & cargo</span>
+            <CommerceCopy
+              document="ui.app.cars.VehicleSearchFilters"
+              field="text_69fab1da"
+              fallback="{s0} More filters {s1}"
+              slots={{
+                s0: <SlidersHorizontal size={17} aria-hidden="true" />,
+                s1: (
+                  <span>
+                    <CommerceCopy
+                      document="ui.app.cars.VehicleSearchFilters"
+                      field="text_795e4c69"
+                      fallback="Seats, range, size & cargo"
+                    />
+                  </span>
+                ),
+              }}
+            />
           </summary>
           <div className="vehicle-discovery-secondary">
             {panelPicker('seats', 'Minimum seats', [
@@ -205,15 +231,19 @@ export default function VehicleSearchFilters({
             )}
           </div>
           <p className="vehicle-discovery-help">
-            Cargo filters appear for commercial vehicle searches. Filters use
-            published specifications; vehicles with missing values will not
-            match. Charging hardware, payload, equipment and arrival dates are
-            confirmed with your quotation.
+            <CommerceCopy
+              document="ui.app.cars.VehicleSearchFilters"
+              field="text_b7024af6"
+              fallback="Cargo filters appear for commercial vehicle searches. Filters use published specifications; vehicles with missing values will not match. Charging hardware, payload, equipment and arrival dates are confirmed with your quotation."
+            />
           </p>
         </details>
         <p className="vehicle-discovery-help">
-          Landed estimates include shipping, clearing, duties and taxes to
-          Lagos. Indicative ranges depend on the final configuration.
+          <CommerceCopy
+            document="ui.app.cars.VehicleSearchFilters"
+            field="text_acc4f080"
+            fallback="Landed estimates include shipping, clearing, duties and taxes to Lagos. Indicative ranges depend on the final configuration."
+          />
         </p>
       </div>
     );
@@ -239,8 +269,15 @@ export default function VehicleSearchFilters({
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <button className="vehicle-mobile-filters">
-                <SlidersHorizontal size={17} aria-hidden="true" /> Filters
-                {active.length > 0 && <span>{active.length}</span>}
+                <CommerceCopy
+                  document="ui.app.cars.VehicleSearchFilters"
+                  field="text_7c728f83"
+                  fallback="{s0} Filters{s1}"
+                  slots={{
+                    s0: <SlidersHorizontal size={17} aria-hidden="true" />,
+                    s1: active.length > 0 && <span>{active.length}</span>,
+                  }}
+                />
               </button>
             </SheetTrigger>
             <SheetContent
@@ -257,11 +294,23 @@ export default function VehicleSearchFilters({
               <div className="vehicle-tray-body">{panel(tray)}</div>
               <div className="vehicle-tray-footer">
                 <button onClick={() => onChange(emptyFilters)}>
-                  Clear all
+                  <CommerceCopy
+                    document="ui.app.cars.VehicleSearchFilters"
+                    field="text_797a9445"
+                    fallback="Clear all"
+                  />
                 </button>
                 <SheetClose asChild>
                   <button className="vehicle-button">
-                    Show {count} {count === 1 ? 'vehicle' : 'vehicles'}
+                    <CommerceCopy
+                      document="ui.app.cars.VehicleSearchFilters"
+                      field="text_1dbcab7f"
+                      fallback="Show {s0} {s1}"
+                      slots={{
+                        s0: count,
+                        s1: count === 1 ? 'vehicle' : 'vehicles',
+                      }}
+                    />
                   </button>
                 </SheetClose>
               </div>
@@ -272,7 +321,13 @@ export default function VehicleSearchFilters({
             aria-live="polite"
             aria-atomic="true"
           >
-            {count} {count === 1 ? 'vehicle' : 'vehicles'}
+            {
+              <CommerceLiteral
+                document="ui.app.cars.VehicleSearchFilters"
+                value={count}
+              />
+            }{' '}
+            {count === 1 ? 'vehicle' : 'vehicles'}
           </p>
           <VehiclePicker
             label="Sort vehicles"
@@ -285,19 +340,24 @@ export default function VehicleSearchFilters({
           query.seats !== null ||
           query.range !== null) && (
           <p className="vehicle-search-interpretation">
-            From your search:{' '}
-            {[
-              query.maxPrice !== null
-                ? `maximum landed budget ${naira(query.maxPrice)}`
-                : null,
-              query.seats ? `${query.seats}+ seats` : null,
-              query.range
-                ? `${query.strictRange ? 'over' : 'at least'} ${query.range} km published range`
-                : null,
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-            .
+            <CommerceCopy
+              document="ui.app.cars.VehicleSearchFilters"
+              field="text_4097dde3"
+              fallback="From your search: {s0}."
+              slots={{
+                s0: [
+                  query.maxPrice !== null
+                    ? `maximum landed budget ${naira(query.maxPrice)}`
+                    : null,
+                  query.seats ? `${query.seats}+ seats` : null,
+                  query.range
+                    ? `${query.strictRange ? 'over' : 'at least'} ${query.range} km published range`
+                    : null,
+                ]
+                  .filter(Boolean)
+                  .join(' · '),
+              }}
+            />
           </p>
         )}
         {active.length > 0 && (
@@ -309,7 +369,15 @@ export default function VehicleSearchFilters({
                 aria-label={`Remove ${labels[key]} filter`}
               >
                 <span>
-                  {labels[key]}: {display(key)}
+                  <CommerceCopy
+                    document="ui.app.cars.VehicleSearchFilters"
+                    field="text_7ddbf756"
+                    fallback="{s0}: {s1}"
+                    slots={{
+                      s0: labels[key],
+                      s1: display(key),
+                    }}
+                  />
                 </span>
                 <X size={14} aria-hidden="true" />
               </button>
@@ -318,11 +386,20 @@ export default function VehicleSearchFilters({
               className="vehicle-clear-filters"
               onClick={() => onChange(emptyFilters)}
             >
-              Clear all
+              <CommerceCopy
+                document="ui.app.cars.VehicleSearchFilters"
+                field="text_797a9445"
+                fallback="Clear all"
+              />
             </button>
           </div>
         )}
-        {children}
+        {
+          <CommerceLiteral
+            document="ui.app.cars.VehicleSearchFilters"
+            value={children}
+          />
+        }
       </div>
     </div>
   );

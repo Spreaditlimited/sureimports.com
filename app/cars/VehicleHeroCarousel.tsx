@@ -1,11 +1,13 @@
 'use client';
-
+import {
+  CommerceCopy,
+  CommerceLiteral,
+} from '@/components/commerce/CommerceContent';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 import type { PublicVehicle } from '@/lib/vehicles/data';
-
 export default function VehicleHeroCarousel({
   models,
 }: {
@@ -98,10 +100,26 @@ export default function VehicleHeroCarousel({
             <div className="vehicle-image-caption">
               <span>{model.category}</span>
               <Link href={`/cars/models/${model.slug}`}>
-                <strong>{model.name}</strong>
+                <strong>
+                  {
+                    <CommerceLiteral
+                      document="ui.app.cars.VehicleHeroCarousel"
+                      value={model.name}
+                    />
+                  }
+                </strong>
                 <ArrowRight size={20} />
               </Link>
-              <span>{model.powertrain} · Explore configurations</span>
+              <span>
+                <CommerceCopy
+                  document="ui.app.cars.VehicleHeroCarousel"
+                  field="text_f6c8e441"
+                  fallback="{s0} · Explore configurations"
+                  slots={{
+                    s0: model.powertrain,
+                  }}
+                />
+              </span>
             </div>
           </div>
         ))}
@@ -118,7 +136,15 @@ export default function VehicleHeroCarousel({
             {paused ? <Play size={17} /> : <Pause size={17} />}
           </button>
           <span aria-live={paused ? 'polite' : 'off'} aria-atomic="true">
-            {active + 1} / {slides.length}
+            <CommerceCopy
+              document="ui.app.cars.VehicleHeroCarousel"
+              field="text_accabc9f"
+              fallback="{s0} / {s1}"
+              slots={{
+                s0: active + 1,
+                s1: slides.length,
+              }}
+            />
           </span>
           <button
             type="button"

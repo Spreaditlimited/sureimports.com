@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import test from 'node:test';
 import crypto from 'node:crypto';
 import ts from 'typescript';
+import { sameRequestOrigin } from '../lib/security/local-origin.mjs';
 
 function load(path, imports = {}, extra = {}) {
   const exports = {};
@@ -67,6 +68,7 @@ function guardFixture({ captcha = true, databaseFails = false } = {}) {
   };
   const { guardPublicForm } = load('../lib/security/publicFormGuard.ts', {
     'node:crypto': crypto,
+    './local-origin.mjs': { sameRequestOrigin },
     '@/lib/prisma': { prisma },
     './publicFormPolicy': policy,
     './recaptcha': {

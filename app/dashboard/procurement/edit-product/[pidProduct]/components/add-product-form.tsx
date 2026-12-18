@@ -1,5 +1,7 @@
 'use client';
 
+import { productFieldLimits } from '@/lib/procurement/productFieldLimits';
+
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -31,6 +33,7 @@ import {
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -49,10 +52,17 @@ const formSchema = z.object({
   productName: z
     .string()
     .min(2, { message: 'Product Name is required' })
-    .max(500),
+    .max(
+      productFieldLimits.productName,
+      'Product name must be 191 characters or fewer.',
+    ),
   productLink: z
     .string()
-    .min(10, { message: 'Please enter a valid product link' }),
+    .min(10, { message: 'Please enter a valid product link' })
+    .max(
+      productFieldLimits.productLink,
+      'Product link must be 2,000 characters or fewer.',
+    ),
   productPrice: z.string().min(1, { message: 'Please enter product price' }),
   productWeight: z.string().min(1, { message: 'Please enter product weight' }),
   productQuantity: z
@@ -60,7 +70,11 @@ const formSchema = z.object({
     .min(1, { message: 'Please enter product quantity' }),
   productInfo: z
     .string()
-    .min(1, { message: 'Please enter product information' }),
+    .min(1, { message: 'Please enter product information' })
+    .max(
+      productFieldLimits.productInfo,
+      'Variants and specifications must be 10,000 characters or fewer.',
+    ),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -334,12 +348,16 @@ export default function AddProductForm() {
                       <div className="relative">
                         <LinkIcon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
                         <Input
+                          maxLength={productFieldLimits.productLink}
                           placeholder="Paste the URL from 1688, Taobao, Alibaba..."
                           className="h-12 rounded-xl border-slate-200 bg-slate-50 pl-12 text-sm focus-visible:ring-blue-600 dark:border-slate-800 dark:bg-slate-900/50"
                           {...field}
                         />
                       </div>
                     </FormControl>
+                    <FormDescription>
+                      {field.value?.length || 0} / {productFieldLimits.productLink.toLocaleString('en-GB')} characters.
+                    </FormDescription>
                     <FormMessage className="text-xs text-rose-500" />
                   </FormItem>
                 )}
@@ -360,12 +378,16 @@ export default function AddProductForm() {
                       <div className="relative">
                         <Tag className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
                         <Input
+                          maxLength={productFieldLimits.productName}
                           placeholder="Short description of the item"
                           className="h-12 rounded-xl border-slate-200 bg-slate-50 pl-12 text-sm focus-visible:ring-blue-600 dark:border-slate-800 dark:bg-slate-900/50"
                           {...field}
                         />
                       </div>
                     </FormControl>
+                    <FormDescription>
+                      {field.value?.length || 0} / {productFieldLimits.productName.toLocaleString('en-GB')} characters. Put longer details in Variants &amp; Specifications.
+                    </FormDescription>
                     <FormMessage className="text-xs text-rose-500" />
                   </FormItem>
                 )}
@@ -489,11 +511,15 @@ export default function AddProductForm() {
                   </FormLabel>
                   <FormControl>
                     <Textarea
+                      maxLength={productFieldLimits.productInfo}
                       placeholder="Specify colors, sizes, or variants you want the supplier to send..."
                       className="min-h-[140px] resize-none rounded-xl border-slate-200 bg-slate-50 p-4 text-sm focus-visible:ring-blue-600 dark:border-slate-800 dark:bg-slate-900/50"
                       {...field}
                     />
                   </FormControl>
+                    <FormDescription>
+                      {field.value?.length || 0} / {productFieldLimits.productInfo.toLocaleString('en-GB')} characters.
+                    </FormDescription>
                   <FormMessage className="text-xs text-rose-500" />
                 </FormItem>
               )}

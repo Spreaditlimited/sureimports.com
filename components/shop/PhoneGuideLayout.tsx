@@ -1,6 +1,11 @@
+import {
+  CommerceCopy,
+  CommerceLiteral,
+  CommerceLink,
+  CommerceImage,
+} from '@/components/commerce/CommerceContent';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-
 // Short summaries of facts already covered in each model's existing guide.
 // Catalogue prices and unit-specific condition remain in the original pages.
 const quickFacts: Record<string, readonly (readonly [string, string])[]> = {
@@ -60,7 +65,6 @@ const quickFacts: Record<string, readonly (readonly [string, string])[]> = {
     ['Telephoto', '3x and 10x optical lenses'],
   ],
 };
-
 export function PhoneGuideOverview({ model }: { model: string }) {
   const facts = quickFacts[model];
   if (!facts) return null;
@@ -72,17 +76,26 @@ export function PhoneGuideOverview({ model }: { model: string }) {
       {facts.map(([label, value]) => (
         <div key={label}>
           <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            {label}
+            {
+              <CommerceLiteral
+                document="ui.components.shop.PhoneGuideLayout"
+                value={label}
+              />
+            }
           </dt>
           <dd className="mt-2 text-sm font-semibold leading-6 text-slate-900 dark:text-white">
-            {value}
+            {
+              <CommerceLiteral
+                document="ui.components.shop.PhoneGuideLayout"
+                value={value}
+              />
+            }
           </dd>
         </div>
       ))}
     </dl>
   );
 }
-
 export function PhoneGuideReading({
   sections,
   children,
@@ -95,7 +108,11 @@ export function PhoneGuideReading({
       <aside className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-28 lg:p-6">
         <nav aria-label="In this phone guide">
           <p className="text-xs font-bold uppercase tracking-[.16em] text-slate-500 dark:text-slate-400">
-            In this guide
+            <CommerceCopy
+              document="ui.components.shop.PhoneGuideLayout"
+              field="text_457f4206"
+              fallback="In this guide"
+            />
           </p>
           <ul className="mt-3 grid grid-cols-2 gap-x-4 lg:grid-cols-1">
             {sections.map(([id, label]) => (
@@ -104,7 +121,12 @@ export function PhoneGuideReading({
                   href={`#${id}`}
                   className="inline-flex min-h-11 items-center py-2 text-sm font-semibold leading-5 text-[#48439B] underline-offset-4 hover:underline dark:text-indigo-300"
                 >
-                  {label}
+                  {
+                    <CommerceLiteral
+                      document="ui.components.shop.PhoneGuideLayout"
+                      value={label}
+                    />
+                  }
                 </a>
               </li>
             ))}
@@ -112,12 +134,16 @@ export function PhoneGuideReading({
         </nav>
       </aside>
       <div className="min-w-0 max-w-4xl space-y-8 [&_h2[id]]:scroll-mt-28 [&_section]:scroll-mt-28">
-        {children}
+        {
+          <CommerceLiteral
+            document="ui.components.shop.PhoneGuideLayout"
+            value={children}
+          />
+        }
       </div>
     </div>
   );
 }
-
 export function PhoneGuideNextStep({
   model,
   variantsAnchor,
@@ -134,7 +160,14 @@ export function PhoneGuideNextStep({
     >
       <div className="max-w-2xl">
         <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-          Ready to choose your {model}?
+          <CommerceCopy
+            document="ui.components.shop.PhoneGuideLayout"
+            field="text_b0b56237"
+            fallback="Ready to choose your {s0}?"
+            slots={{
+              s0: model,
+            }}
+          />
         </h2>
         <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
           {hasOffers
@@ -149,12 +182,17 @@ export function PhoneGuideNextStep({
         >
           {hasOffers ? 'Choose your phone' : 'Shop available phones'}
         </Link>
-        <Link
+        <CommerceLink
           href="/contact-us"
           className="inline-flex min-h-11 items-center text-sm font-semibold text-[#48439B] underline underline-offset-4 dark:text-indigo-300"
+          document="ui.components.shop.PhoneGuideLayout"
         >
-          Ask about this model
-        </Link>
+          <CommerceCopy
+            document="ui.components.shop.PhoneGuideLayout"
+            field="text_a89482f8"
+            fallback="Ask about this model"
+          />
+        </CommerceLink>
       </div>
     </section>
   );

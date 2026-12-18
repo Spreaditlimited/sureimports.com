@@ -4,6 +4,8 @@ import { getEmailVerificationLinkStatus } from '@/lib/auth/emailVerificationPoli
 import { prisma } from '@/lib/prisma';
 import { requestMarketingOptIn } from '@/lib/marketing/contactLedger';
 import { belongsToSesMarketing } from '@/lib/marketing/cutover';
+import { queueShopAudienceSync } from '@/lib/marketing/shopAudience';
+import { shopAudienceSyncEnabled } from '@/lib/marketing/shopAudiencePolicy';
 
 function authRedirect(
   request: NextRequest,
@@ -39,6 +41,7 @@ export async function verifyEmailAccount(
   // already verified must remain a success, even though its original CID has
   // been replaced with the VERIFIED marker.
   if (linkStatus === 'already_verified') {
+    after(() => queueShopAudienceSync(user.userEmail));
     return authRedirect(request, '/auth/account-verification-success');
   }
 
@@ -67,6 +70,12 @@ export async function verifyEmailAccount(
   }
 
   after(async () => {
+    if (shopAudienceSyncEnabled()) {
+      // The verified account itself is the campaign eligibility basis. Do not
+      // manufacture an OPTED_IN consent record or send a second confirmation.
+      await queueShopAudienceSync(user.userEmail);
+      return;
+    }
     if (belongsToSesMarketing(user.createdAt)) {
       try {
         await requestMarketingOptIn({

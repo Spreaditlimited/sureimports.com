@@ -1,3 +1,9 @@
+import { commerceData } from '@/lib/commerce-content/server';
+import { emptyListingContent } from '@/lib/commerce-content/listing';
+import {
+  applyCommerceSeo,
+  commerceMetadata,
+} from '@/lib/commerce-content/metadata';
 import { vehicleEntitySchema } from '@/lib/vehicles/schema';
 import { getPlanSettings } from '@/lib/vehicles/plans';
 import type { Metadata } from 'next';
@@ -12,8 +18,13 @@ import VehicleBuyingGuide from '../../VehicleBuyingGuide';
 import { carsSocialImage, vehicleSocialImage } from '@/lib/vehicles/social';
 export const dynamic = 'force-dynamic';
 type Props = {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<{ configuration?: string; quantity?: string }>;
+  params: Promise<{
+    slug: string;
+  }>;
+  searchParams: Promise<{
+    configuration?: string;
+    quantity?: string;
+  }>;
 };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -36,25 +47,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         alt: `${model.name} — Sure Imports vehicles from China to Nigeria`,
       }
     : carsSocialImage;
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
+  const listing = await commerceData(
+    'listing.vehicle.' + slug,
+    emptyListingContent,
+  );
+  return applyCommerceSeo(
+    await commerceMetadata('seo.vehicle.' + slug, {
       title,
       description,
-      url,
-      type: 'website',
-      siteName: 'Sure Imports',
-      images: [socialImage],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [{ url: socialImage.url, alt: socialImage.alt }],
-    },
-  };
+      alternates: { canonical: url },
+      openGraph: {
+        title,
+        description,
+        url,
+        type: 'website',
+        siteName: 'Sure Imports',
+        images: [socialImage],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title,
+        description,
+        images: [{ url: socialImage.url, alt: socialImage.alt }],
+      },
+    }),
+    listing.seo,
+  );
 }
 export default async function VehiclePage({ params, searchParams }: Props) {
   const [{ slug }, query, models, rates] = await Promise.all([

@@ -2,6 +2,7 @@
 
 import HeroPill from '@/components/home/HeroPill';
 import styles from '@/components/home/EditorialPage.module.css';
+import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import {
   Smartphone,
@@ -262,6 +263,7 @@ export default function WarrantyPolicy() {
                 <Clock className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
                 Warranty Claims Process
               </h2>
+              {process.env.NEXT_PUBLIC_WARRANTY_ENABLED === '1' && <Link href="/claim-warranty" className="si-button si-button-default si-button-primary mb-6 inline-flex items-center justify-center border px-5 py-3">Start a warranty claim</Link>}
               <div className="space-y-4 border-l-2 border-indigo-100 pl-6 dark:border-indigo-900/30">
                 <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
                   <strong className="text-slate-900 dark:text-white">1. Contact Us:</strong> Reach out via WhatsApp or email (hello@sureimports.com) with your order number and a clear explanation of the issue.

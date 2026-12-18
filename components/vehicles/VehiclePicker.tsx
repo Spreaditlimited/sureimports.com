@@ -1,5 +1,8 @@
 'use client';
-
+import {
+  CommerceCopy,
+  CommerceLiteral,
+} from '@/components/commerce/CommerceContent';
 import { useId } from 'react';
 import {
   Select,
@@ -8,7 +11,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-
 export default function VehiclePicker({
   label,
   value,
@@ -19,13 +21,23 @@ export default function VehiclePicker({
   label: string;
   value: string;
   onValueChange: (value: string) => void;
-  options: { value: string; label: string }[];
+  options: {
+    value: string;
+    label: string;
+  }[];
   portalContainer?: HTMLElement | null;
 }) {
   const id = useId();
   return (
     <div className="vehicle-field">
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id}>
+        {
+          <CommerceLiteral
+            document="ui.components.vehicles.VehiclePicker"
+            value={label}
+          />
+        }
+      </label>
       <Select value={value} onValueChange={onValueChange}>
         <SelectTrigger
           id={id}
@@ -43,7 +55,12 @@ export default function VehiclePicker({
               value={option.value}
               className="min-h-11 whitespace-normal py-2.5 focus:bg-[var(--si-soft)] focus:text-[var(--si-ink)] data-[state=checked]:bg-[var(--si-soft)] data-[state=checked]:text-[var(--si-ink)]"
             >
-              {option.label}
+              {
+                <CommerceLiteral
+                  document="ui.components.vehicles.VehiclePicker"
+                  value={option.label}
+                />
+              }
             </SelectItem>
           ))}
         </SelectContent>

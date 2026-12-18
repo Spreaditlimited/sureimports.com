@@ -1,5 +1,11 @@
 'use client';
-
+import { useCommerceData } from '@/components/commerce/CommerceContent';
+import {
+  CommerceCopy,
+  CommerceLiteral,
+  CommerceLink,
+  CommerceImage,
+} from '@/components/commerce/CommerceContent';
 import React, {
   useEffect,
   useMemo,
@@ -15,7 +21,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
   shopListingHref,
-  shopCategories,
+  shopCategories as defaultShopCategories,
   SHOP_PAGE_SIZE,
   type ShopQuery,
   type ShopCardProduct,
@@ -31,7 +37,6 @@ import ShopStorefront, {
 import type { ShopMerchandising } from '@/lib/shop/merchandising';
 import PhonePriceListButton from '@/components/shop/PhonePriceListButton';
 import ShopVideoStories from '@/components/shop/ShopVideoStories';
-
 export type StoreProduct = ShopCardProduct;
 type ShopInitialData = {
   products: StoreProduct[];
@@ -47,6 +52,10 @@ export default function ShopContent({
   query: ShopQuery;
   merchandising?: ShopMerchandising;
 }) {
+  const shopCategories = useCommerceData(
+    'retail.categories',
+    defaultShopCategories,
+  );
   const searchParams = useSearchParams();
   const router = useRouter();
   const { cartCount } = useShopCart();
@@ -68,7 +77,6 @@ export default function ShopContent({
     // Prevent restoring a stale horizontal scroll offset that can hide the first chip.
     categoryRowRef.current?.scrollTo({ left: 0, behavior: 'auto' });
   }, [categories.length]);
-
   useEffect(() => {
     if (searchParams.get('openCart') === '1') {
       setShowCartSidebar(true);
@@ -77,14 +85,12 @@ export default function ShopContent({
       window.history.replaceState(null, '', `${url.pathname}${url.search}`);
     }
   }, [searchParams]);
-
   useEffect(() => {
     const handleOpenShopCart = () => setShowCartSidebar(true);
     window.addEventListener('open-shop-cart', handleOpenShopCart);
     return () =>
       window.removeEventListener('open-shop-cart', handleOpenShopCart);
   }, []);
-
   const mappedProducts = useMemo(
     () =>
       products.map((product) => ({
@@ -99,7 +105,6 @@ export default function ShopContent({
       })),
     [products],
   );
-
   return (
     <>
       <Navbar />
@@ -108,13 +113,18 @@ export default function ShopContent({
         data-si-page-theme="service"
       >
         <nav className={heroStyles.storeNav} aria-label="Shop navigation">
-          <Link
+          <CommerceLink
             href="/shop"
             className={heroStyles.storeName}
             aria-current={showVideos ? 'page' : undefined}
+            document="ui.app.shop.ShopContent"
           >
-            Shop
-          </Link>
+            <CommerceCopy
+              document="ui.app.shop.ShopContent"
+              field="text_28742cc9"
+              fallback="Shop"
+            />
+          </CommerceLink>
           <div className={heroStyles.storeNavLinks}>
             {shopCategories.map((category) => (
               <Link
@@ -124,13 +134,29 @@ export default function ShopContent({
                   query.category === category.value ? 'page' : undefined
                 }
               >
-                {category.name}
+                {
+                  <CommerceLiteral
+                    document="ui.app.shop.ShopContent"
+                    value={category.name}
+                  />
+                }
               </Link>
             ))}
           </div>
-          <Link href="/shop/wholesale" className={heroStyles.wholesaleLink}>
-            Wholesale <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
+          <CommerceLink
+            href="/shop/wholesale"
+            className={heroStyles.wholesaleLink}
+            document="ui.app.shop.ShopContent"
+          >
+            <CommerceCopy
+              document="ui.app.shop.ShopContent"
+              field="text_a052f9c"
+              fallback="Wholesale {s0}"
+              slots={{
+                s0: <ArrowUpRight size={15} aria-hidden="true" />,
+              }}
+            />
+          </CommerceLink>
           <button
             type="button"
             onClick={() => setShowCartSidebar(true)}
@@ -138,15 +164,34 @@ export default function ShopContent({
             aria-label={`Open cart, ${cartCount} items`}
           >
             <ShoppingCart size={18} aria-hidden="true" />
-            <span className={heroStyles.cartLabel}>Cart</span>
-            <span className={heroStyles.cartCount}>{cartCount}</span>
+            <span className={heroStyles.cartLabel}>
+              <CommerceCopy
+                document="ui.app.shop.ShopContent"
+                field="text_185551af"
+                fallback="Cart"
+              />
+            </span>
+            <span className={heroStyles.cartCount}>
+              {
+                <CommerceLiteral
+                  document="ui.app.shop.ShopContent"
+                  value={cartCount}
+                />
+              }
+            </span>
           </button>
         </nav>
         {showVideos ? (
           <ShopStorefront data={merchandising} />
         ) : (
           <header className={heroStyles.collectionHeader}>
-            <Link href="/shop">Shop /</Link>
+            <CommerceLink href="/shop" document="ui.app.shop.ShopContent">
+              <CommerceCopy
+                document="ui.app.shop.ShopContent"
+                field="text_fddf9cec"
+                fallback="Shop /"
+              />
+            </CommerceLink>
             <h1>
               {query.q
                 ? `Search results for “${query.q}”`
@@ -235,7 +280,16 @@ export default function ShopContent({
                   : `${totalCount} ${totalCount === 1 ? 'product' : 'products'}${query.q ? ` matching “${query.q}”` : ''}`}
               </p>
               {(query.q || activeCategory !== 'All Products') && (
-                <Link href="/shop#shop-products">Clear filters</Link>
+                <CommerceLink
+                  href="/shop#shop-products"
+                  document="ui.app.shop.ShopContent"
+                >
+                  <CommerceCopy
+                    document="ui.app.shop.ShopContent"
+                    field="text_240d53c9"
+                    fallback="Clear filters"
+                  />
+                </CommerceLink>
               )}
             </div>
           </div>
@@ -243,11 +297,19 @@ export default function ShopContent({
           <div className={heroStyles.productGrid}>
             {loading ? (
               <p className="col-span-full py-12 text-center text-slate-500">
-                Loading products...
+                <CommerceCopy
+                  document="ui.app.shop.ShopContent"
+                  field="text_9fea9571"
+                  fallback="Loading products..."
+                />
               </p>
             ) : mappedProducts.length === 0 ? (
               <p className="col-span-full py-12 text-center text-slate-500">
-                No products found.
+                <CommerceCopy
+                  document="ui.app.shop.ShopContent"
+                  field="text_139dd694"
+                  fallback="No products found."
+                />
               </p>
             ) : (
               mappedProducts.map((product) => (
@@ -264,13 +326,31 @@ export default function ShopContent({
                     '#shop-products'
                   }
                 >
-                  Previous
+                  <CommerceCopy
+                    document="ui.app.shop.ShopContent"
+                    field="text_ead1fb48"
+                    fallback="Previous"
+                  />
                 </Link>
               ) : (
-                <span aria-disabled="true">Previous</span>
+                <span aria-disabled="true">
+                  <CommerceCopy
+                    document="ui.app.shop.ShopContent"
+                    field="text_ead1fb48"
+                    fallback="Previous"
+                  />
+                </span>
               )}
               <span>
-                Page {page} of {totalPages}
+                <CommerceCopy
+                  document="ui.app.shop.ShopContent"
+                  field="text_cdf4ce68"
+                  fallback="Page {s0} of {s1}"
+                  slots={{
+                    s0: page,
+                    s1: totalPages,
+                  }}
+                />
               </span>
               {page < totalPages ? (
                 <Link
@@ -279,10 +359,20 @@ export default function ShopContent({
                     '#shop-products'
                   }
                 >
-                  Next
+                  <CommerceCopy
+                    document="ui.app.shop.ShopContent"
+                    field="text_dce2da08"
+                    fallback="Next"
+                  />
                 </Link>
               ) : (
-                <span aria-disabled="true">Next</span>
+                <span aria-disabled="true">
+                  <CommerceCopy
+                    document="ui.app.shop.ShopContent"
+                    field="text_dce2da08"
+                    fallback="Next"
+                  />
+                </span>
               )}
             </nav>
           )}

@@ -1,5 +1,7 @@
 'use client';
 
+import { productFieldLimits } from '@/lib/procurement/productFieldLimits';
+
 import { shippingOptionLabel, shippingTimeline } from '@/lib/shippingPresentation';
 import DeviceProductShippingNote from '@/components/DeviceProductShippingNote';
 import { usesDeviceFlatFee } from '@/lib/procurement/deviceShipping';
@@ -582,6 +584,7 @@ export default function PublicOrderFlow() {
               </span>
               <Input
                 className="mt-2"
+                maxLength={productFieldLimits.productLink}
                 value={current.productLink}
                 placeholder="https://detail.1688.com/offer/…"
                 onChange={(e) =>
@@ -591,7 +594,8 @@ export default function PublicOrderFlow() {
                   })
                 }
               />
-            </label>
+            <span className="mt-1 block text-xs text-muted-foreground">{current.productLink.length} / {productFieldLimits.productLink.toLocaleString('en-GB')} characters.</span>
+</label>
             {current.productLink && (
               <p className={styles.linkStatus} role="status">
                 {link.shop
@@ -623,10 +627,12 @@ export default function PublicOrderFlow() {
               Product name
               <Input
                 className="mt-2"
+                maxLength={productFieldLimits.productName}
                 value={current.productName}
                 onChange={(e) => updateCurrent({ productName: e.target.value })}
               />
-            </label>
+            <span className="mt-1 block text-xs text-muted-foreground">{current.productName.length} / {productFieldLimits.productName.toLocaleString('en-GB')} characters.</span>
+</label>
             {country?.deviceRates && (
               <p className="text-sm">
                 Nigeria shipping: ₦
@@ -717,11 +723,13 @@ export default function PublicOrderFlow() {
               Variants and notes (optional)
               <Textarea
                 className="mt-2"
+                maxLength={productFieldLimits.productInfo}
                 value={current.productInfo}
                 placeholder="Colour, size, model or other instructions"
                 onChange={(e) => updateCurrent({ productInfo: e.target.value })}
               />
-            </label>
+            <span className="mt-1 block text-xs text-muted-foreground">{current.productInfo.length} / {productFieldLimits.productInfo.toLocaleString('en-GB')} characters.</span>
+</label>
             {(current.review || current.measurementReview) && (
               <p className="text-amber-700">
                 The entered price was {current.currency || draft.currency}{' '}

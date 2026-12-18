@@ -1,5 +1,20 @@
 'use client';
-
+import {
+  emptyListingContent,
+  type ListingContent,
+  completeListingFaqs,
+} from '@/lib/commerce-content/listing';
+import { useCommerceData } from '@/components/commerce/CommerceContent';
+import {
+  phoneBuyingGuides,
+  type PhoneBuyingGuide,
+} from '@/lib/shop/phone-buying-guides';
+import {
+  CommerceCopy,
+  CommerceLiteral,
+  CommerceLink,
+  CommerceImage,
+} from '@/components/commerce/CommerceContent';
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import ProductImage from '@/components/shop/ProductImage';
@@ -69,7 +84,6 @@ import {
   iphone12ProPath,
   iphone12ProStorage,
 } from '@/lib/shop/iphone-12-pro';
-
 export default function ProductDetailsContent({
   product,
   relatedProducts,
@@ -80,6 +94,11 @@ export default function ProductDetailsContent({
   const router = useRouter();
   const { addToCart, isInCart, getCartItem } = useShopCart();
   const minimumQuantity = Math.max(1, Math.ceil(product.productMOQ || 1));
+  const listingContent = useCommerceData<ListingContent>(
+    'listing.retail.' + product.pidProduct,
+    emptyListingContent,
+  );
+  const listingFaqs = completeListingFaqs(listingContent);
   const [quantity, setQuantity] = useState(minimumQuantity);
   const [showCartSidebar, setShowCartSidebar] = useState(false);
   useEffect(() => {
@@ -88,7 +107,6 @@ export default function ProductDetailsContent({
     return () =>
       window.removeEventListener('open-shop-cart', handleOpenShopCart);
   }, []);
-
   const handleAddToCart = (openCart = true) => {
     if (
       product.productStatus === 'unavailable' ||
@@ -114,7 +132,6 @@ export default function ProductDetailsContent({
       setShowCartSidebar(true);
     }
   };
-
   const handleBuyNow = () => {
     if (
       product.productStatus === 'unavailable' ||
@@ -125,7 +142,6 @@ export default function ProductDetailsContent({
     handleAddToCart(false);
     router.push('/shop/checkout');
   };
-
   const imageUrl =
     resolveMediaUrl(product.productImage) ||
     '/placeholder.svg?height=800&width=800';
@@ -135,6 +151,10 @@ export default function ProductDetailsContent({
   const unavailable = product.productStatus === 'unavailable';
   const features = productCopyLines(product.productFeature);
   const details = productCopyLines(product.productSpecification);
+  const managedGuidance = useCommerceData(
+    'guidance.' + product.productCategory,
+    buyingGuidance(product.productCategory),
+  );
   const guidance = unavailable
     ? {
         heading: 'Let us help you find your next phone',
@@ -142,7 +162,7 @@ export default function ProductDetailsContent({
           'This product is currently unavailable. Explore our available phones or contact our team for help finding another model.',
         ],
       }
-    : buyingGuidance(product.productCategory);
+    : managedGuidance;
   const is14ProMax = isIphone14ProMax(product.productName);
   const is13 = isIphone13(product.productName);
   const is9Pro = isPixel9Pro(product.productName);
@@ -160,7 +180,7 @@ export default function ProductDetailsContent({
           : isS22Ultra
             ? 256
             : priorityTwoStorage(product.productName);
-  const variantGuide = iphone12Guide
+  const legacyVariantGuide = iphone12Guide
     ? iphone12Guide.variants[modelStorage]
     : is13
       ? iphone13VariantGuides[modelStorage]
@@ -195,19 +215,46 @@ export default function ProductDetailsContent({
           : isS22Ultra
             ? 'Samsung Galaxy S22 Ultra'
             : priorityGuide?.model || '';
-
+  const guideSlug = modelGuidePath.split('/').pop() || '';
+  const managedGuide = useCommerceData<PhoneBuyingGuide | undefined>(
+    'guide.' + guideSlug,
+    phoneBuyingGuides[guideSlug],
+  );
+  const managedVariant = managedGuide?.variants[modelStorage];
+  const variantGuide =
+    managedGuide && managedVariant
+      ? {
+          ...legacyVariantGuide,
+          summary: managedVariant.summary,
+          overview: [...managedVariant.paragraphs, ...managedGuide.why].join(
+            '\n\n',
+          ),
+          decision:
+            managedVariant.summary + ' ' + (managedVariant.paragraphs[0] || ''),
+          checks: managedGuidance.points,
+        }
+      : legacyVariantGuide;
   return (
     <>
       <Navbar />
       <div className="min-h-screen bg-[#fcfcfd] pt-20 dark:bg-slate-950 sm:pt-24">
         <main className="mx-auto max-w-[var(--si-content-max)] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <Link
+          <CommerceLink
             href="/shop"
             className="group mb-8 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500 transition hover:text-slate-900 dark:hover:text-white"
+            document="ui.app.shop.slug.ProductDetailsContent"
           >
-            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-            Back to Collection
-          </Link>
+            <CommerceCopy
+              document="ui.app.shop.slug.ProductDetailsContent"
+              field="text_433ef6d8"
+              fallback="{s0}Back to Collection"
+              slots={{
+                s0: (
+                  <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+                ),
+              }}
+            />
+          </CommerceLink>
           <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-16">
             <div className="w-full lg:sticky lg:top-24 lg:w-1/2">
               <div className="relative aspect-square w-full overflow-hidden rounded-[40px] border border-slate-100 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50">
@@ -247,10 +294,18 @@ export default function ProductDetailsContent({
                 </h1>
                 {product.productBrand && (
                   <p className="mt-3 flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-slate-400">
-                    By{' '}
-                    <span className="text-slate-900 dark:text-white">
-                      {product.productBrand}
-                    </span>
+                    <CommerceCopy
+                      document="ui.app.shop.slug.ProductDetailsContent"
+                      field="text_e59de051"
+                      fallback="By {s0}"
+                      slots={{
+                        s0: (
+                          <span className="text-slate-900 dark:text-white">
+                            {product.productBrand}
+                          </span>
+                        ),
+                      }}
+                    />
                   </p>
                 )}
               </div>
@@ -281,7 +336,11 @@ export default function ProductDetailsContent({
                   {!unavailable && (
                     <div>
                       <p className="mb-2 text-right text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                        Quantity
+                        <CommerceCopy
+                          document="ui.app.shop.slug.ProductDetailsContent"
+                          field="text_2bf732f8"
+                          fallback="Quantity"
+                        />
                       </p>
                       <div className="flex items-center rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-800">
                         <button
@@ -295,7 +354,12 @@ export default function ProductDetailsContent({
                           <Minus className="h-4 w-4" />
                         </button>
                         <span className="w-12 text-center text-sm font-bold text-slate-900 dark:text-white">
-                          {quantity}
+                          {
+                            <CommerceLiteral
+                              document="ui.app.shop.slug.ProductDetailsContent"
+                              value={quantity}
+                            />
+                          }
                         </span>
                         <button
                           className="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-slate-500 shadow-sm transition hover:text-slate-900 dark:bg-slate-700 dark:text-slate-300 dark:hover:text-white"
@@ -320,28 +384,58 @@ export default function ProductDetailsContent({
               </div>
 
               <p className="mb-4 text-sm text-slate-600 dark:text-slate-300">
-                {unavailable ? (
-                  'This model is unavailable now. There is no current price or delivery estimate. Ask our team about sourcing it or a suitable alternative.'
-                ) : (
-                  <>
-                    Sourced from China after you order. Prices and delivery are
-                    for Nigeria only.{' '}
-                    {is13 || is14ProMax || is9Pro || isS22Ultra || priorityGuide
-                      ? 'Available to order, subject to supplier confirmation. Procurement time depends on supplier availability and dispatch to our China office; shipping timelines begin after procurement.'
-                      : product.productStatus === 'available'
-                        ? 'Available to order, subject to supplier confirmation. Estimated delivery to your address in Nigeria: 10–15 business days after payment.'
-                        : 'Confirm availability before ordering.'}{' '}
-                    Nigeria doorstep delivery is included in the displayed
-                    price.
-                  </>
-                )}{' '}
-                <Link href="/shipping-policy" className="underline">
-                  Shipping policy
-                </Link>
-                {' · '}
-                <Link href="/warranty-policy" className="underline">
-                  Warranty and returns
-                </Link>
+                <CommerceCopy
+                  document="ui.app.shop.slug.ProductDetailsContent"
+                  field="text_7724ead4"
+                  fallback="{s0} {s1} · {s2}"
+                  slots={{
+                    s0: unavailable ? (
+                      'This model is unavailable now. There is no current price or delivery estimate. Ask our team about sourcing it or a suitable alternative.'
+                    ) : (
+                      <>
+                        Sourced from China after you order. Prices and delivery
+                        are for Nigeria only.{' '}
+                        {is13 ||
+                        is14ProMax ||
+                        is9Pro ||
+                        isS22Ultra ||
+                        priorityGuide
+                          ? 'Available to order, subject to supplier confirmation. Procurement time depends on supplier availability and dispatch to our China office; shipping timelines begin after procurement.'
+                          : product.productStatus === 'available'
+                            ? 'Available to order, subject to supplier confirmation. Estimated delivery to your address in Nigeria: 10–15 business days after payment.'
+                            : 'Confirm availability before ordering.'}{' '}
+                        Nigeria doorstep delivery is included in the displayed
+                        price.
+                      </>
+                    ),
+                    s1: (
+                      <CommerceLink
+                        href="/shipping-policy"
+                        className="underline"
+                        document="ui.app.shop.slug.ProductDetailsContent"
+                      >
+                        <CommerceCopy
+                          document="ui.app.shop.slug.ProductDetailsContent"
+                          field="text_86e84c33"
+                          fallback="Shipping policy"
+                        />
+                      </CommerceLink>
+                    ),
+                    s2: (
+                      <CommerceLink
+                        href="/warranty-policy"
+                        className="underline"
+                        document="ui.app.shop.slug.ProductDetailsContent"
+                      >
+                        <CommerceCopy
+                          document="ui.app.shop.slug.ProductDetailsContent"
+                          field="text_733e9eaf"
+                          fallback="Warranty and returns"
+                        />
+                      </CommerceLink>
+                    ),
+                  }}
+                />
               </p>
               {product.productCategory?.toLowerCase() === 'phone' && (
                 <p className="mb-5 rounded-xl bg-[#48439B]/[0.06] px-4 py-3 text-sm font-semibold text-[#38337c] dark:bg-[#48439B]/20 dark:text-indigo-200">
@@ -354,7 +448,11 @@ export default function ProductDetailsContent({
                 {unavailable ? (
                   <div className="rounded-2xl border border-[#48439B]/20 bg-white p-5 dark:bg-slate-900">
                     <p className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">
-                      Want this model or a close alternative?
+                      <CommerceCopy
+                        document="ui.app.shop.slug.ProductDetailsContent"
+                        field="text_964fe9aa"
+                        fallback="Want this model or a close alternative?"
+                      />
                     </p>
                     <WhatsAppButton
                       waID="CUR7YKW3K3RBA1"
@@ -421,10 +519,18 @@ export default function ProductDetailsContent({
                           </div>
                           <div>
                             <h2 className="font-bold text-slate-900 dark:text-white">
-                              Pay Small Small
+                              <CommerceCopy
+                                document="ui.app.shop.slug.ProductDetailsContent"
+                                field="text_1a6d047d"
+                                fallback="Pay Small Small"
+                              />
                             </h2>
                             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                              Lock this item and pay in installments.
+                              <CommerceCopy
+                                document="ui.app.shop.slug.ProductDetailsContent"
+                                field="text_2eae6adf"
+                                fallback="Lock this item and pay in installments."
+                              />
                             </p>
                           </div>
                         </div>
@@ -442,17 +548,40 @@ export default function ProductDetailsContent({
                       <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-500" />
                       <div>
                         <p className="text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">
-                          Warranty
+                          <CommerceCopy
+                            document="ui.app.shop.slug.ProductDetailsContent"
+                            field="text_9f906bed"
+                            fallback="Warranty"
+                          />
                         </p>
                         <p className="mt-0.5 text-xs text-slate-500">
-                          {product.warrantyPeriod === 'MONTHS12'
-                            ? '12-month limited warranty'
-                            : product.warrantyPeriod.replace(/^MONTHS/, '') +
-                              ' months'}
-                          {' · '}
-                          <Link href="/warranty-policy" className="underline">
-                            View policy
-                          </Link>
+                          <CommerceCopy
+                            document="ui.app.shop.slug.ProductDetailsContent"
+                            field="text_ab8998d7"
+                            fallback="{s0} · {s1}"
+                            slots={{
+                              s0:
+                                product.warrantyPeriod === 'MONTHS12'
+                                  ? '12-month limited warranty'
+                                  : product.warrantyPeriod.replace(
+                                      /^MONTHS/,
+                                      '',
+                                    ) + ' months',
+                              s1: (
+                                <CommerceLink
+                                  href="/warranty-policy"
+                                  className="underline"
+                                  document="ui.app.shop.slug.ProductDetailsContent"
+                                >
+                                  <CommerceCopy
+                                    document="ui.app.shop.slug.ProductDetailsContent"
+                                    field="text_6d0cbc12"
+                                    fallback="View policy"
+                                  />
+                                </CommerceLink>
+                              ),
+                            }}
+                          />
                         </p>
                       </div>
                     </div>
@@ -461,7 +590,11 @@ export default function ProductDetailsContent({
                     <Truck className="h-5 w-5 shrink-0 text-blue-500" />
                     <div>
                       <p className="text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">
-                        Delivery
+                        <CommerceCopy
+                          document="ui.app.shop.slug.ProductDetailsContent"
+                          field="text_48f38d75"
+                          fallback="Delivery"
+                        />
                       </p>
                       <p className="mt-0.5 text-xs text-slate-500">
                         {['phone', 'laptop'].includes(
@@ -479,11 +612,22 @@ export default function ProductDetailsContent({
                 {overview && (
                   <div>
                     <h2 className="mb-3 text-sm font-black uppercase tracking-widest text-slate-900 dark:text-white">
-                      Overview
+                      <CommerceCopy
+                        document="ui.app.shop.slug.ProductDetailsContent"
+                        field="text_6a494fba"
+                        fallback="Overview"
+                      />
                     </h2>
                     <div className="space-y-3 text-sm leading-relaxed text-slate-600 [overflow-wrap:anywhere] dark:text-slate-400">
                       {overview.split(/\n\n+/).map((paragraph, index) => (
-                        <p key={index}>{paragraph}</p>
+                        <p key={index}>
+                          {
+                            <CommerceLiteral
+                              document="ui.app.shop.slug.ProductDetailsContent"
+                              value={paragraph}
+                            />
+                          }
+                        </p>
                       ))}
                     </div>
                   </div>
@@ -492,7 +636,11 @@ export default function ProductDetailsContent({
                 {features.length > 0 && (
                   <div>
                     <h2 className="mb-3 text-sm font-black uppercase tracking-widest text-slate-900 dark:text-white">
-                      Key Features
+                      <CommerceCopy
+                        document="ui.app.shop.slug.ProductDetailsContent"
+                        field="text_fd952d43"
+                        fallback="Key Features"
+                      />
                     </h2>
                     <ul className="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                       {features.map((feature, index) => (
@@ -502,7 +650,12 @@ export default function ProductDetailsContent({
                             aria-hidden="true"
                           />
                           <span className="break-words [overflow-wrap:anywhere]">
-                            {feature}
+                            {
+                              <CommerceLiteral
+                                document="ui.app.shop.slug.ProductDetailsContent"
+                                value={feature}
+                              />
+                            }
                           </span>
                         </li>
                       ))}
@@ -513,7 +666,11 @@ export default function ProductDetailsContent({
                 {details.length > 0 && (
                   <div>
                     <h2 className="mb-3 text-sm font-black uppercase tracking-widest text-slate-900 dark:text-white">
-                      Product details
+                      <CommerceCopy
+                        document="ui.app.shop.slug.ProductDetailsContent"
+                        field="text_906226d2"
+                        fallback="Product details"
+                      />
                     </h2>
                     <div className="space-y-2 rounded-2xl bg-slate-50 p-5 text-sm text-slate-600 dark:bg-slate-900/50 dark:text-slate-300">
                       {details.map((detail, index) => (
@@ -521,21 +678,83 @@ export default function ProductDetailsContent({
                           key={index}
                           className="break-words [overflow-wrap:anywhere]"
                         >
-                          {detail}
+                          {
+                            <CommerceLiteral
+                              document="ui.app.shop.slug.ProductDetailsContent"
+                              value={detail}
+                            />
+                          }
                         </p>
                       ))}
                     </div>
                   </div>
                 )}
+                {(listingContent.body.trim() ||
+                  listingContent.highlights.trim() ||
+                  listingFaqs.length > 0) && (
+                  <section className="space-y-4 rounded-2xl border border-slate-200 p-5 dark:border-slate-800 sm:p-6">
+                    {listingContent.heading.trim() && (
+                      <h2 className="text-lg font-bold">
+                        {listingContent.heading}
+                      </h2>
+                    )}
+                    {listingContent.body
+                      .split(/\n\s*\n/)
+                      .filter((text) => text.trim())
+                      .map((text, index) => (
+                        <p
+                          className="text-sm leading-relaxed text-slate-600 dark:text-slate-300"
+                          key={index}
+                        >
+                          {text}
+                        </p>
+                      ))}
+                    {listingContent.highlights.trim() && (
+                      <ul className="list-disc space-y-2 pl-5 text-sm">
+                        {listingContent.highlights
+                          .split('\n')
+                          .filter((text) => text.trim())
+                          .map((text, index) => (
+                            <li key={index}>{text}</li>
+                          ))}
+                      </ul>
+                    )}
+                    {listingFaqs.map((faq, index) => (
+                      <details
+                        key={index}
+                        className="border-t border-slate-200 py-3 dark:border-slate-800"
+                      >
+                        <summary className="cursor-pointer font-semibold">
+                          {faq.question}
+                        </summary>
+                        <p className="mt-3 text-sm leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </details>
+                    ))}
+                  </section>
+                )}
                 {variantGuide && !unavailable && (
                   <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
                     <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                      Find your {modelName}
+                      <CommerceCopy
+                        document="ui.app.shop.slug.ProductDetailsContent"
+                        field="text_b3e0d7c2"
+                        fallback="Find your {s0}"
+                        slots={{
+                          s0: modelName,
+                        }}
+                      />
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                      Want more storage or another configuration? Explore our
-                      {` ${modelName} `}range, then order your preferred phone
-                      directly from Sure Imports.
+                      <CommerceCopy
+                        document="ui.app.shop.slug.ProductDetailsContent"
+                        field="text_12adcb69"
+                        fallback="Want more storage or another configuration? Explore our{s0}range, then order your preferred phone directly from Sure Imports."
+                        slots={{
+                          s0: ` ${modelName} `,
+                        }}
+                      />
                     </p>
                     <Link
                       href={modelGuidePath}
@@ -549,11 +768,23 @@ export default function ProductDetailsContent({
                 )}
                 <aside className="rounded-2xl border border-[#48439B]/15 bg-[#48439B]/[0.04] p-5 dark:bg-[#48439B]/10">
                   <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-                    {guidance.heading}
+                    {
+                      <CommerceLiteral
+                        document="ui.app.shop.slug.ProductDetailsContent"
+                        value={guidance.heading}
+                      />
+                    }
                   </h2>
                   <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {guidance.points.map((point) => (
-                      <li key={point}>{point}</li>
+                      <li key={point}>
+                        {
+                          <CommerceLiteral
+                            document="ui.app.shop.slug.ProductDetailsContent"
+                            value={point}
+                          />
+                        }
+                      </li>
                     ))}
                   </ul>
                   {['phone', 'laptop'].includes(
@@ -561,33 +792,52 @@ export default function ProductDetailsContent({
                   ) &&
                     !unavailable && (
                       <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                        We accept eligible returns for assessment, repair or
-                        replacement in China. Return shipping and applicable
-                        fees may be payable by you. Contact us first so we can
-                        guide you through the process.{' '}
-                        <Link
-                          href="/warranty-policy"
-                          className="font-semibold underline underline-offset-4"
-                        >
-                          View warranty and returns terms
-                        </Link>
-                        .
+                        <CommerceCopy
+                          document="ui.app.shop.slug.ProductDetailsContent"
+                          field="text_b97f1976"
+                          fallback="We accept eligible returns for assessment, repair or replacement in China. Return shipping and applicable fees may be payable by you. Contact us first so we can guide you through the process. {s0}."
+                          slots={{
+                            s0: (
+                              <CommerceLink
+                                href="/warranty-policy"
+                                className="font-semibold underline underline-offset-4"
+                                document="ui.app.shop.slug.ProductDetailsContent"
+                              >
+                                <CommerceCopy
+                                  document="ui.app.shop.slug.ProductDetailsContent"
+                                  field="text_2b3ce9c9"
+                                  fallback="View warranty and returns terms"
+                                />
+                              </CommerceLink>
+                            ),
+                          }}
+                        />
                       </p>
                     )}
                   {product.productCategory?.toLowerCase() === 'phone' && (
                     <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-[#48439B] dark:text-indigo-300">
-                      <Link
+                      <CommerceLink
                         href="/shop/compare-phones"
                         className="underline underline-offset-4"
+                        document="ui.app.shop.slug.ProductDetailsContent"
                       >
-                        Compare phone models
-                      </Link>
-                      <Link
+                        <CommerceCopy
+                          document="ui.app.shop.slug.ProductDetailsContent"
+                          field="text_6d712452"
+                          fallback="Compare phone models"
+                        />
+                      </CommerceLink>
+                      <CommerceLink
                         href="/shop/phone-prices"
                         className="underline underline-offset-4"
+                        document="ui.app.shop.slug.ProductDetailsContent"
                       >
-                        See phone prices in Nigeria
-                      </Link>
+                        <CommerceCopy
+                          document="ui.app.shop.slug.ProductDetailsContent"
+                          field="text_9eb7cfde"
+                          fallback="See phone prices in Nigeria"
+                        />
+                      </CommerceLink>
                     </div>
                   )}
                 </aside>
@@ -599,7 +849,11 @@ export default function ProductDetailsContent({
             <div className="mt-24 border-t border-slate-200 pt-16 dark:border-slate-800">
               <div className="mb-8 flex items-center justify-between">
                 <h2 className="text-2xl font-black text-slate-900 dark:text-white">
-                  You might also like
+                  <CommerceCopy
+                    document="ui.app.shop.slug.ProductDetailsContent"
+                    field="text_a9bef445"
+                    fallback="You might also like"
+                  />
                 </h2>
               </div>
 

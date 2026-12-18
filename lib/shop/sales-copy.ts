@@ -79,7 +79,9 @@ export function productSalesCopy(product: SalesCopyInput) {
     product.productCondition || '',
   )
     ? 'Brand new'
-    : 'Refurbished';
+    : phone
+      ? 'Refurbished'
+      : 'Pre-owned';
   const coverage = warranty(product);
   const narrative = (phone ? phoneSalesNarratives : laptopSalesNarratives)[
     product.pidProduct

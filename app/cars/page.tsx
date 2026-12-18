@@ -1,3 +1,10 @@
+import { commerceMetadata } from '@/lib/commerce-content/metadata';
+import {
+  CommerceCopy,
+  CommerceLiteral,
+  CommerceLink,
+  CommerceImage,
+} from '@/components/commerce/CommerceContent';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -43,7 +50,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const query = await searchParams;
   const filtered = Object.keys(emptyFilters).some((key) => Boolean(query[key]));
-  return { ...catalogueMetadata, robots: { index: !filtered, follow: true } };
+  return commerceMetadata('seo.cars', {
+    ...catalogueMetadata,
+    robots: { index: !filtered, follow: true },
+  });
 }
 export const dynamic = 'force-dynamic';
 async function loadPublicCatalogue() {
@@ -55,7 +65,6 @@ async function loadPublicCatalogue() {
     .filter((model) => model.published)
     .map((model) => publicVehicle(model, rates));
 }
-
 // Share the public browsing snapshot briefly across visitors. The model-detail,
 // quotation and order paths continue to read fresh data through their existing
 // loaders; this cache contains only public catalogue data and estimated prices.
@@ -65,8 +74,9 @@ const publicCatalogueSnapshot = unstable_cache(
   ['public-vehicle-catalogue-v1'],
   { revalidate: 60, tags: ['public-vehicle-catalogue'] },
 );
-
-type CatalogueData = { modelsPromise: Promise<PublicVehicle[]> };
+type CatalogueData = {
+  modelsPromise: Promise<PublicVehicle[]>;
+};
 async function HeroModels({ modelsPromise }: CatalogueData) {
   return <VehicleStorefront models={await modelsPromise} />;
 }
@@ -102,7 +112,6 @@ async function CatalogueResults({ modelsPromise }: CatalogueData) {
     </>
   );
 }
-
 export default function CarsPage() {
   const modelsPromise = publicCatalogueSnapshot();
   return (
@@ -119,7 +128,22 @@ export default function CarsPage() {
       <details className={styles.buyingInformation}>
         <summary>
           <span>
-            Before you choose<strong>What the landed estimate includes</strong>
+            <CommerceCopy
+              document="ui.app.cars.page"
+              field="text_9c37ac27"
+              fallback="Before you choose{s0}"
+              slots={{
+                s0: (
+                  <strong>
+                    <CommerceCopy
+                      document="ui.app.cars.page"
+                      field="text_38ddd343"
+                      fallback="What the landed estimate includes"
+                    />
+                  </strong>
+                ),
+              }}
+            />
           </span>
           <ChevronDown size={19} aria-hidden="true" />
         </summary>
@@ -128,36 +152,65 @@ export default function CarsPage() {
           aria-labelledby="vehicle-intro-title"
         >
           <div>
-            <p className="vehicle-eyebrow">CHOOSE WITH THE FULL COST IN VIEW</p>
+            <p className="vehicle-eyebrow">
+              <CommerceCopy
+                document="ui.app.cars.page"
+                field="text_4b720f85"
+                fallback="CHOOSE WITH THE FULL COST IN VIEW"
+              />
+            </p>
             <h2 id="vehicle-intro-title">
-              Buying an electric car from China for Nigeria
+              <CommerceCopy
+                document="ui.app.cars.page"
+                field="text_f20afaf8"
+                fallback="Buying an electric car from China for Nigeria"
+              />
             </h2>
           </div>
           <div className="vehicle-intro-copy">
             <p>
-              If you are comparing electric cars in Nigeria, start with the
-              exact model and configuration, then check the estimated landed
-              price. The Naira figures here combine the vehicle estimate with
-              shipping and clearing to Lagos, including estimated duties and
-              taxes. They are for Nigerian buyers only and can change with the
-              supplier quote, exchange rate and configuration.
+              <CommerceCopy
+                document="ui.app.cars.page"
+                field="text_f90ae8db"
+                fallback="If you are comparing electric cars in Nigeria, start with the exact model and configuration, then check the estimated landed price. The Naira figures here combine the vehicle estimate with shipping and clearing to Lagos, including estimated duties and taxes. They are for Nigerian buyers only and can change with the supplier quote, exchange rate and configuration."
+              />
             </p>
             <p>
-              These Chinese electric cars and commercial vehicles are sourced
-              after an order; they are not local showroom stock. Select a model
-              below to compare its battery, stated range and available variants.
-              Tell us the specification you need and we will confirm supplier
-              availability, final price and delivery terms in a quotation before
-              payment. Collection and onward delivery from Lagos, registration
-              and insurance need separate arrangements.
+              <CommerceCopy
+                document="ui.app.cars.page"
+                field="text_6146c4e6"
+                fallback="These Chinese electric cars and commercial vehicles are sourced after an order; they are not local showroom stock. Select a model below to compare its battery, stated range and available variants. Tell us the specification you need and we will confirm supplier availability, final price and delivery terms in a quotation before payment. Collection and onward delivery from Lagos, registration and insurance need separate arrangements."
+              />
             </p>
             <p>
-              Planning how to import an electric car from China? Read the{' '}
-              <Link href="/cars#faqs">vehicle importing FAQs</Link> and our{' '}
-              <Link href="/blog/ev-home-charging-nigeria">
-                guide to charging an EV in Nigeria
-              </Link>{' '}
-              before choosing a model.
+              <CommerceCopy
+                document="ui.app.cars.page"
+                field="text_4b600112"
+                fallback="Planning how to import an electric car from China? Read the {s0} and our {s1} before choosing a model."
+                slots={{
+                  s0: (
+                    <CommerceLink href="/cars#faqs" document="ui.app.cars.page">
+                      <CommerceCopy
+                        document="ui.app.cars.page"
+                        field="text_e5ce666d"
+                        fallback="vehicle importing FAQs"
+                      />
+                    </CommerceLink>
+                  ),
+                  s1: (
+                    <CommerceLink
+                      href="/blog/ev-home-charging-nigeria"
+                      document="ui.app.cars.page"
+                    >
+                      <CommerceCopy
+                        document="ui.app.cars.page"
+                        field="text_238f5807"
+                        fallback="guide to charging an EV in Nigeria"
+                      />
+                    </CommerceLink>
+                  ),
+                }}
+              />
             </p>
           </div>
         </section>
@@ -165,7 +218,13 @@ export default function CarsPage() {
       <Suspense
         fallback={
           <section id="range" className="vehicle-range">
-            <p role="status">Loading vehicles and current prices…</p>
+            <p role="status">
+              <CommerceCopy
+                document="ui.app.cars.page"
+                field="text_51387e8c"
+                fallback="Loading vehicles and current prices…"
+              />
+            </p>
           </section>
         }
       >

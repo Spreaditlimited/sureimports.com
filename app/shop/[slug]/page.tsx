@@ -1,3 +1,6 @@
+import { commerceData } from '@/lib/commerce-content/server';
+import { applyCommerceSeo } from '@/lib/commerce-content/metadata';
+import { emptyListingContent } from '@/lib/commerce-content/listing';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getShopProduct, getRelatedProducts } from '@/lib/shop/catalogue';
@@ -35,27 +38,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = shopProductUrl(product.pidProduct);
   const rawImage = resolveMediaUrl(product.productImage);
   const image = rawImage ? new URL(rawImage, SHOP_ORIGIN).href : undefined;
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    ...(unavailable ? { robots: { index: false, follow: true } } : {}),
-    openGraph: {
+  const listing = await commerceData(
+    'listing.retail.' + product.pidProduct,
+    emptyListingContent,
+  );
+  return applyCommerceSeo(
+    {
       title,
       description,
-      url,
-      type: 'website',
-      images: image
-        ? [{ url: image, alt: product.productName || 'Product' }]
-        : [],
+      alternates: { canonical: url },
+      ...(unavailable ? { robots: { index: false, follow: true } } : {}),
+      openGraph: {
+        title,
+        description,
+        url,
+        type: 'website',
+        images: image
+          ? [{ url: image, alt: product.productName || 'Product' }]
+          : [],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title,
+        description,
+        images: image ? [image] : [],
+      },
     },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: image ? [image] : [],
-    },
-  };
+    unavailable ? emptyListingContent.seo : listing.seo,
+  );
 }
 export default async function ProductPage({ params }: Props) {
   const slug = (await params).slug;

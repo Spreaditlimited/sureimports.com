@@ -1,3 +1,4 @@
+import { productTextProblem } from '@/lib/procurement/productFieldLimits';
 import { validDeviceType, usesDeviceFlatFee, normalizeDeviceType } from '@/lib/procurement/deviceShipping';
 // app/api/upload/route.ts
 import { createPrismaClient } from '@/lib/prisma';
@@ -37,6 +38,8 @@ export async function POST(request: Request) {
     productQuantity,
     productInfo,
   } = await request.json();
+  const textProblem = productTextProblem({ productName, productLink, productInfo });
+  if (textProblem) return NextResponse.json({ responsex: { status: 'INVALID_PRODUCT_TEXT', message: textProblem.message, field: textProblem.field }, successx: false }, { status: 400 });
   const productCategory = normalizeDeviceType(rawProductCategory);
   if (!validDeviceType(productCategory)) return NextResponse.json({ responsex: { status: 'INVALID_PRODUCT', message: 'Choose Phone, Laptop or Other goods.' }, successx: false }, { status: 400 });
   const normalizedProductLink = normalizeProductUrl(productLink);

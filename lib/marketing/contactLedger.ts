@@ -50,6 +50,11 @@ export async function requestMarketingOptIn(input: {
   const existing = await prisma.marketing_contacts.findUnique({
     where: { email },
   });
+  if (existing && (existing.bouncedAt || existing.complainedAt ||
+    ['TEST_ONLY', 'SUPPRESSED'].includes(existing.consentStatus) ||
+    ['BOUNCED', 'COMPLAINED', 'ARCHIVED', 'SUPPRESSED'].includes(existing.status))) {
+    return { contact: existing, status: 'NOT_ELIGIBLE' as const, confirmationSent: false };
+  }
   if (existing?.consentStatus === 'OPTED_IN') {
     return {
       contact: existing,
@@ -88,7 +93,9 @@ export async function requestMarketingOptIn(input: {
       optInTokenHash: tokenHash(token),
       optInRequestedAt: now,
       optInExpiresAt: expiresAt,
-      unsubscribedAt: null,
+      // Keep an existing withdrawal until the new confirmation is clicked.
+      unsubscribedAt: existing?.unsubscribedAt ||
+        (existing?.consentStatus === 'OPTED_OUT' || existing?.status === 'UNSUBSCRIBED' ? now : undefined),
     },
   });
 
@@ -99,11 +106,11 @@ export async function requestMarketingOptIn(input: {
   await xMail2({
     xEmail: email,
     xTitle: 'Confirm your Sure Imports email updates',
-    xBodyTitle: 'Would you like to receive our practical import emails?',
+    xBodyTitle: 'Confirm your Sure Imports updates',
     xBody1:
       `${greeting}<br /><br />` +
       'You recently registered with Sure Imports or requested one of our resources. ' +
-      'We would like to send you practical guidance about buying from China, supplier checks, shipping and import decisions.<br /><br />' +
+      'Get retail gadget offers, wholesale phone deals, cars sourced from China and practical import guidance. We usually send three emails a week, and you can unsubscribe anytime.<br /><br />' +
       '<b>We will only send these emails if you confirm below.</b> If you do not want them, simply ignore this message and nothing further will be sent.',
     xBody2: 'This confirmation link expires in 7 days.',
     xButtonTitle: 'Confirm email updates',
@@ -178,7 +185,7 @@ export async function resendMarketingOptInConfirmation(emailInput: string) {
     return 'TOO_SOON' as const;
   }
 
-  await requestMarketingOptIn({
+  const result = await requestMarketingOptIn({
     email,
     firstName: existing?.firstName,
     lastName: existing?.lastName,
@@ -189,5 +196,5 @@ export async function resendMarketingOptInConfirmation(emailInput: string) {
     },
   });
 
-  return 'SENT' as const;
+  return result.status === 'NOT_ELIGIBLE' ? 'NOT_ELIGIBLE' as const : 'SENT' as const;
 }

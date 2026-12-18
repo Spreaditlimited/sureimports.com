@@ -1,5 +1,11 @@
 'use client';
-
+import { useCommerceData } from '@/components/commerce/CommerceContent';
+import {
+  CommerceCopy,
+  CommerceLiteral,
+  CommerceLink,
+  CommerceImage,
+} from '@/components/commerce/CommerceContent';
 import { useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -17,22 +23,26 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import {
-  shopVideos,
+  shopVideos as defaultShopVideos,
   shopVideoPoster,
   type ShopVideoKind,
 } from '@/lib/shop/videos';
 import styles from './ShopVideoStories.module.css';
-
 const filters = [
   { value: 'all', label: 'All videos' },
   { value: 'demo', label: 'Product demos' },
   { value: 'story', label: 'Customer stories' },
 ] as const;
-
 export function ShopVideoTeaser() {
+  const shopVideos = useCommerceData('retail.videos', defaultShopVideos);
   return (
     <div className={styles.teaserWrap}>
-      <a href="#shop-videos" className={styles.teaser}>
+      <CommerceLink
+        href="#shop-videos"
+        className={styles.teaser}
+        document="ui.components.shop.ShopVideoStories"
+        native
+      >
         <span className={styles.teaserPosters} aria-hidden="true">
           {shopVideos.slice(0, 3).map((video) => (
             <Image
@@ -49,18 +59,37 @@ export function ShopVideoTeaser() {
           </span>
         </span>
         <span className={styles.teaserCopy}>
-          <strong>Watch before you choose</strong>
-          <span>Product demos &amp; customer stories</span>
+          <strong>
+            <CommerceCopy
+              document="ui.components.shop.ShopVideoStories"
+              field="text_f0c38a71"
+              fallback="Watch before you choose"
+            />
+          </strong>
+          <span>
+            <CommerceCopy
+              document="ui.components.shop.ShopVideoStories"
+              field="text_d1eb95df"
+              fallback="Product demos & customer stories"
+            />
+          </span>
         </span>
         <span className={styles.teaserAction}>
-          Watch the videos <ArrowDownRight size={17} aria-hidden="true" />
+          <CommerceCopy
+            document="ui.components.shop.ShopVideoStories"
+            field="text_f2485d3a"
+            fallback="Watch the videos {s0}"
+            slots={{
+              s0: <ArrowDownRight size={17} aria-hidden="true" />,
+            }}
+          />
         </span>
-      </a>
+      </CommerceLink>
     </div>
   );
 }
-
 export default function ShopVideoStories() {
+  const shopVideos = useCommerceData('retail.videos', defaultShopVideos);
   const [filter, setFilter] = useState<'all' | ShopVideoKind>('all');
   const [activeId, setActiveId] = useState<string | null>(null);
   const lastTrigger = useRef<HTMLButtonElement | null>(null);
@@ -70,7 +99,6 @@ export default function ShopVideoStories() {
   );
   const activeIndex = visible.findIndex((video) => video.id === activeId);
   const active = visible[activeIndex];
-
   function moveRail(direction: number) {
     const list = rail.current;
     if (!list) return;
@@ -83,7 +111,6 @@ export default function ShopVideoStories() {
         : 'smooth',
     });
   }
-
   return (
     <Dialog
       open={Boolean(active)}
@@ -98,11 +125,26 @@ export default function ShopVideoStories() {
       >
         <div className={styles.headingRow}>
           <header className={styles.heading}>
-            <p className={styles.eyebrow}>From the Sure Imports channel</p>
-            <h2 id="shop-videos-title">Watch before you choose</h2>
+            <p className={styles.eyebrow}>
+              <CommerceCopy
+                document="ui.components.shop.ShopVideoStories"
+                field="text_b6b55eaa"
+                fallback="From the Sure Imports channel"
+              />
+            </p>
+            <h2 id="shop-videos-title">
+              <CommerceCopy
+                document="ui.components.shop.ShopVideoStories"
+                field="text_f0c38a71"
+                fallback="Watch before you choose"
+              />
+            </h2>
             <p>
-              Take a closer look at the devices, then hear from customers who
-              ordered with Sure Imports.
+              <CommerceCopy
+                document="ui.components.shop.ShopVideoStories"
+                field="text_1fe668c5"
+                fallback="Take a closer look at the devices, then hear from customers who ordered with Sure Imports."
+              />
             </p>
           </header>
           <div className={styles.railControls}>
@@ -138,7 +180,12 @@ export default function ShopVideoStories() {
                   rail.current?.scrollTo({ left: 0, behavior: 'auto' });
                 }}
               >
-                {item.label}
+                {
+                  <CommerceLiteral
+                    document="ui.components.shop.ShopVideoStories"
+                    value={item.label}
+                  />
+                }
                 <span>
                   {item.value === 'all'
                     ? shopVideos.length
@@ -148,16 +195,29 @@ export default function ShopVideoStories() {
               </button>
             ))}
           </div>
-          <p className={styles.smallNote}>Tap a video to watch</p>
+          <p className={styles.smallNote}>
+            <CommerceCopy
+              document="ui.components.shop.ShopVideoStories"
+              field="text_f8b61f7c"
+              fallback="Tap a video to watch"
+            />
+          </p>
         </div>
         <p className={styles.srOnly} role="status">
-          Showing {visible.length}{' '}
-          {filter === 'all'
-            ? 'videos'
-            : filter === 'demo'
-              ? 'product demos'
-              : 'customer stories'}
-          .
+          <CommerceCopy
+            document="ui.components.shop.ShopVideoStories"
+            field="text_2d0d3dc3"
+            fallback="Showing {s0} {s1}."
+            slots={{
+              s0: visible.length,
+              s1:
+                filter === 'all'
+                  ? 'videos'
+                  : filter === 'demo'
+                    ? 'product demos'
+                    : 'customer stories',
+            }}
+          />
         </p>
         <ul
           ref={rail}
@@ -191,11 +251,23 @@ export default function ShopVideoStories() {
                     <Play size={22} fill="currentColor" aria-hidden="true" />
                   </span>
                   <span className={styles.posterLabel}>
-                    {video.label}
+                    {
+                      <CommerceLiteral
+                        document="ui.components.shop.ShopVideoStories"
+                        value={video.label}
+                      />
+                    }
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </span>
                 </span>
-                <span className={styles.cardTitle}>{video.title}</span>
+                <span className={styles.cardTitle}>
+                  {
+                    <CommerceLiteral
+                      document="ui.components.shop.ShopVideoStories"
+                      value={video.title}
+                    />
+                  }
+                </span>
                 <span className={styles.cardCaption}>
                   {video.kind === 'story'
                     ? 'Hear the experience'
@@ -207,8 +279,11 @@ export default function ShopVideoStories() {
           ))}
         </ul>
         <p className={styles.footnote}>
-          Explore the current listings for today’s prices, specifications and
-          availability.
+          <CommerceCopy
+            document="ui.components.shop.ShopVideoStories"
+            field="text_b20cc561"
+            fallback="Explore the current listings for today’s prices, specifications and availability."
+          />
         </p>
       </section>
 
@@ -223,15 +298,41 @@ export default function ShopVideoStories() {
           <>
             <header className={styles.playerHeader}>
               <p className={styles.eyebrow}>
-                {active.label}{' '}
+                {
+                  <CommerceLiteral
+                    document="ui.components.shop.ShopVideoStories"
+                    value={active.label}
+                  />
+                }{' '}
                 <span>
-                  · {activeIndex + 1} of {visible.length}
+                  <CommerceCopy
+                    document="ui.components.shop.ShopVideoStories"
+                    field="text_d56143c8"
+                    fallback="· {s0} of {s1}"
+                    slots={{
+                      s0: activeIndex + 1,
+                      s1: visible.length,
+                    }}
+                  />
                 </span>
               </p>
-              <DialogTitle>{active.title}</DialogTitle>
+              <DialogTitle>
+                {
+                  <CommerceLiteral
+                    document="ui.components.shop.ShopVideoStories"
+                    value={active.title}
+                  />
+                }
+              </DialogTitle>
               <DialogDescription className={styles.srOnly}>
-                {active.description} Use the previous and next buttons to watch
-                another video, or close the player to return to the shop.
+                {
+                  <CommerceLiteral
+                    document="ui.components.shop.ShopVideoStories"
+                    value={active.description}
+                  />
+                }{' '}
+                Use the previous and next buttons to watch another video, or
+                close the player to return to the shop.
               </DialogDescription>
             </header>
             <div className={styles.playerBody}>
@@ -248,13 +349,37 @@ export default function ShopVideoStories() {
                 </div>
               </div>
               <aside className={styles.playerDetails}>
-                <p className={styles.detailsLabel}>In this video</p>
-                <p className={styles.description}>{active.description}</p>
+                <p className={styles.detailsLabel}>
+                  <CommerceCopy
+                    document="ui.components.shop.ShopVideoStories"
+                    field="text_cf45f0bd"
+                    fallback="In this video"
+                  />
+                </p>
+                <p className={styles.description}>
+                  {
+                    <CommerceLiteral
+                      document="ui.components.shop.ShopVideoStories"
+                      value={active.description}
+                    />
+                  }
+                </p>
                 <Link href={active.shopHref} className={styles.shopLink}>
-                  {active.shopLabel}
+                  {
+                    <CommerceLiteral
+                      document="ui.components.shop.ShopVideoStories"
+                      value={active.shopLabel}
+                    />
+                  }
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
-                <p className={styles.queueLabel}>Keep watching</p>
+                <p className={styles.queueLabel}>
+                  <CommerceCopy
+                    document="ui.components.shop.ShopVideoStories"
+                    field="text_88bc8195"
+                    fallback="Keep watching"
+                  />
+                </p>
                 <ul className={styles.queue}>
                   {visible.map((video, index) => (
                     <li key={video.id}>
@@ -264,7 +389,12 @@ export default function ShopVideoStories() {
                         onClick={() => setActiveId(video.id)}
                       >
                         <span>{String(index + 1).padStart(2, '0')}</span>
-                        {video.title}
+                        {
+                          <CommerceLiteral
+                            document="ui.components.shop.ShopVideoStories"
+                            value={video.title}
+                          />
+                        }
                         {active.id === video.id && (
                           <Play
                             size={12}
@@ -284,8 +414,14 @@ export default function ShopVideoStories() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Watch on YouTube
-                <ArrowUpRight size={14} aria-hidden="true" />
+                <CommerceCopy
+                  document="ui.components.shop.ShopVideoStories"
+                  field="text_eabf820d"
+                  fallback="Watch on YouTube{s0}"
+                  slots={{
+                    s0: <ArrowUpRight size={14} aria-hidden="true" />,
+                  }}
+                />
               </a>
               <div className={styles.playerControls}>
                 <button
@@ -297,7 +433,15 @@ export default function ShopVideoStories() {
                   <ArrowLeft size={18} aria-hidden="true" />
                 </button>
                 <span aria-live="polite">
-                  {activeIndex + 1} / {visible.length}
+                  <CommerceCopy
+                    document="ui.components.shop.ShopVideoStories"
+                    field="text_accabc9f"
+                    fallback="{s0} / {s1}"
+                    slots={{
+                      s0: activeIndex + 1,
+                      s1: visible.length,
+                    }}
+                  />
                 </span>
                 <button
                   type="button"

@@ -34,8 +34,11 @@ export const vehicleCollections = [
   },
 ] as const;
 
-export function selectFeaturedVehicles(models: readonly PublicVehicle[]) {
-  return featuredVehicleSlugs.flatMap((slug) => {
+export function selectFeaturedVehicles(
+  models: readonly PublicVehicle[],
+  selected: readonly string[] = featuredVehicleSlugs,
+) {
+  return selected.flatMap((slug) => {
     const model = models.find((item) => item.slug === slug);
     return model?.images.length && model.variants.length ? [model] : [];
   });

@@ -1,4 +1,8 @@
 'use client';
+import {
+  CommerceCopy,
+  CommerceLiteral,
+} from '@/components/commerce/CommerceContent';
 import { useState, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
@@ -15,13 +19,11 @@ import {
   searchVehicles,
   type VehicleFilters,
 } from '@/lib/vehicles/search';
-
 // Comparison is an optional interaction. Load its dialog and controls only
 // after a vehicle is selected, keeping ordinary catalogue visits lighter.
 const VehicleComparison = dynamic(() => import('./VehicleComparison'), {
   ssr: false,
 });
-
 export default function Catalogue({ models }: { models: PublicVehicle[] }) {
   const params = useSearchParams();
   const filters = useMemo(() => readVehicleFilters(params), [params]);
@@ -51,13 +53,30 @@ export default function Catalogue({ models }: { models: PublicVehicle[] }) {
       <section id="range" className="vehicle-range">
         <div className="vehicle-section-heading">
           <div>
-            <p className="vehicle-eyebrow">FIND YOUR FIT</p>
-            <h2>Explore the vehicle range.</h2>
+            <p className="vehicle-eyebrow">
+              <CommerceCopy
+                document="ui.app.cars.Catalogue"
+                field="text_16b09cea"
+                fallback="FIND YOUR FIT"
+              />
+            </p>
+            <h2>
+              <CommerceCopy
+                document="ui.app.cars.Catalogue"
+                field="text_a998398c"
+                fallback="Explore the vehicle range."
+              />
+            </h2>
           </div>
           <p>
-            From your everyday commute
-            <br />
-            to your next fleet expansion.
+            <CommerceCopy
+              document="ui.app.cars.Catalogue"
+              field="text_7a3ce170"
+              fallback="From your everyday commute{s0}to your next fleet expansion."
+              slots={{
+                s0: <br />,
+              }}
+            />
           </p>
         </div>
         <VehicleSearchFilters
@@ -100,53 +119,109 @@ export default function Catalogue({ models }: { models: PublicVehicle[] }) {
           </div>
           {!filtered.length && (
             <div className="vehicle-empty">
-              <h3>No vehicles match these filters</h3>
+              <h3>
+                <CommerceCopy
+                  document="ui.app.cars.Catalogue"
+                  field="text_57df0d96"
+                  fallback="No vehicles match these filters"
+                />
+              </h3>
               <p>
-                Try a higher budget, fewer filters or another model name.
-                Unconfirmed specifications and prices may limit the results.
+                <CommerceCopy
+                  document="ui.app.cars.Catalogue"
+                  field="text_d8cf2ff3"
+                  fallback="Try a higher budget, fewer filters or another model name. Unconfirmed specifications and prices may limit the results."
+                />
               </p>
               <button
                 className="vehicle-button"
                 onClick={() => changeFilters(emptyFilters)}
               >
-                Clear filters
+                <CommerceCopy
+                  document="ui.app.cars.Catalogue"
+                  field="text_240d53c9"
+                  fallback="Clear filters"
+                />
               </button>
             </div>
           )}
         </VehicleSearchFilters>
         <p className="vehicle-footnote">
-          *Supplier-stated range varies by configuration and test cycle. Actual
-          range depends on load, route and driving conditions. Photographs may
-          show different configurations; your quotation confirms the supplied
-          vehicle.
+          <CommerceCopy
+            document="ui.app.cars.Catalogue"
+            field="text_2b8b3d37"
+            fallback="*Supplier-stated range varies by configuration and test cycle. Actual range depends on load, route and driving conditions. Photographs may show different configurations; your quotation confirms the supplied vehicle."
+          />
         </p>
       </section>
       <section id="vehicle-how" className="vehicle-how">
         <div>
-          <p className="vehicle-eyebrow">CHINA TO NIGERIA, MADE CLEAR</p>
+          <p className="vehicle-eyebrow">
+            <CommerceCopy
+              document="ui.app.cars.Catalogue"
+              field="text_b564d0e"
+              fallback="CHINA TO NIGERIA, MADE CLEAR"
+            />
+          </p>
           <h2>
-            Your next vehicle.
-            <br />A straightforward journey.
+            <CommerceCopy
+              document="ui.app.cars.Catalogue"
+              field="text_cc112668"
+              fallback="Your next vehicle.{s0}A straightforward journey."
+              slots={{
+                s0: <br />,
+              }}
+            />
           </h2>
         </div>
         <ol>
           <li>
-            <strong>Choose your configuration</strong>
+            <strong>
+              <CommerceCopy
+                document="ui.app.cars.Catalogue"
+                field="text_5833f0bd"
+                fallback="Choose your configuration"
+              />
+            </strong>
             <p>
-              Tell us what you need. We confirm the vehicle, availability and
-              quotation.
+              <CommerceCopy
+                document="ui.app.cars.Catalogue"
+                field="text_5994bbb2"
+                fallback="Tell us what you need. We confirm the vehicle, availability and quotation."
+              />
             </p>
           </li>
           <li>
-            <strong>Pay securely by bank transfer</strong>
+            <strong>
+              <CommerceCopy
+                document="ui.app.cars.Catalogue"
+                field="text_b243bf7"
+                fallback="Pay securely by bank transfer"
+              />
+            </strong>
             <p>
-              Use the account on your order, upload proof and receive
-              confirmation.
+              <CommerceCopy
+                document="ui.app.cars.Catalogue"
+                field="text_b8c64222"
+                fallback="Use the account on your order, upload proof and receive confirmation."
+              />
             </p>
           </li>
           <li>
-            <strong>Follow it all the way home</strong>
-            <p>See shipment milestones and receive updates through delivery.</p>
+            <strong>
+              <CommerceCopy
+                document="ui.app.cars.Catalogue"
+                field="text_e9bf79e5"
+                fallback="Follow it all the way home"
+              />
+            </strong>
+            <p>
+              <CommerceCopy
+                document="ui.app.cars.Catalogue"
+                field="text_47adfa4"
+                fallback="See shipment milestones and receive updates through delivery."
+              />
+            </p>
           </li>
         </ol>
       </section>
@@ -155,20 +230,53 @@ export default function Catalogue({ models }: { models: PublicVehicle[] }) {
         id="ownership-guides"
         aria-labelledby="ownership-guides-title"
       >
-        <p className="vehicle-eyebrow">OWNING AN EV IN NIGERIA</p>
+        <p className="vehicle-eyebrow">
+          <CommerceCopy
+            document="ui.app.cars.Catalogue"
+            field="text_e4f1d265"
+            fallback="OWNING AN EV IN NIGERIA"
+          />
+        </p>
         <h2 id="ownership-guides-title">
-          Make the numbers work for your everyday life.
+          <CommerceCopy
+            document="ui.app.cars.Catalogue"
+            field="text_35256472"
+            fallback="Make the numbers work for your everyday life."
+          />
         </h2>
         <p>
-          Understand charging, real electricity costs, generator and solar
-          options, range and maintenance before choosing your vehicle.
+          <CommerceCopy
+            document="ui.app.cars.Catalogue"
+            field="text_e05323a3"
+            fallback="Understand charging, real electricity costs, generator and solar options, range and maintenance before choosing your vehicle."
+          />
         </p>
         <div className="vehicle-guide-grid">
           {guides.map((guide) => (
             <Link key={guide.slug} href={`/blog/${guide.slug}`}>
-              <h3>{guide.title}</h3>
-              <p>{guide.description}</p>
-              <span>Read the guide →</span>
+              <h3>
+                {
+                  <CommerceLiteral
+                    document="ui.app.cars.Catalogue"
+                    value={guide.title}
+                  />
+                }
+              </h3>
+              <p>
+                {
+                  <CommerceLiteral
+                    document="ui.app.cars.Catalogue"
+                    value={guide.description}
+                  />
+                }
+              </p>
+              <span>
+                <CommerceCopy
+                  document="ui.app.cars.Catalogue"
+                  field="text_c5d09f90"
+                  fallback="Read the guide →"
+                />
+              </span>
             </Link>
           ))}
         </div>
@@ -176,12 +284,25 @@ export default function Catalogue({ models }: { models: PublicVehicle[] }) {
       <VehicleFaqs />
       {compare.length > 0 && (
         <div className="vehicle-compare-bar">
-          <span>{compare.length} of 3 selected</span>
+          <span>
+            <CommerceCopy
+              document="ui.app.cars.Catalogue"
+              field="text_fba8cf3d"
+              fallback="{s0} of 3 selected"
+              slots={{
+                s0: compare.length,
+              }}
+            />
+          </span>
           <button
             className="vehicle-button"
             onClick={() => setShowCompare(true)}
           >
-            Compare models
+            <CommerceCopy
+              document="ui.app.cars.Catalogue"
+              field="text_204fdb6e"
+              fallback="Compare models"
+            />
           </button>
           <button aria-label="Clear comparison" onClick={() => setCompare([])}>
             <X />

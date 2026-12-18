@@ -1,11 +1,13 @@
 'use client';
-
+import {
+  CommerceCopy,
+  CommerceLiteral,
+} from '@/components/commerce/CommerceContent';
 import { useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import { Package } from 'lucide-react';
 import styles from './ProductImage.module.css';
 import phoneLayouts from '@/lib/shop/phone-image-layouts.json';
-
 /** One non-destructive presentation for the entire shop catalogue. */
 export default function ProductImage({
   src,
@@ -70,7 +72,13 @@ export default function ProductImage({
       ) : (
         <div className={styles.placeholder}>
           <Package size={40} strokeWidth={1} />
-          <span>Image unavailable</span>
+          <span>
+            <CommerceCopy
+              document="ui.components.shop.ProductImage"
+              field="text_fbeeed70"
+              fallback="Image unavailable"
+            />
+          </span>
         </div>
       )}
     </div>
