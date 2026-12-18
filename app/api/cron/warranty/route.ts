@@ -1,3 +1,4 @@
+import { processFezJobs } from '@/lib/fez/worker';
 import { prisma } from '@/lib/prisma';
 import transporter from '@/lib/email/config/nodemailerConfig';
 import mailTemplate from '@/lib/email/temp/mailTemplate2';
@@ -16,8 +17,9 @@ export async function GET(request: Request) {
     return Response.json({ error: 'Unauthorised' }, { status: 401 });
   if (!warrantyEnabled()) return Response.json({ disabled: true });
   const uploads = await cleanupWarrantyUploads(prisma);
+  const fez = await processFezJobs(prisma);
   if (process.env.WARRANTY_NOTIFICATIONS_ENABLED !== '1')
-    return Response.json({ notificationsDisabled: true, uploads });
+    return Response.json({ notificationsDisabled: true, uploads, fez });
   const reminders = await queueWarrantyReminders(prisma);
   const notifications = await deliverWarrantyNotifications(
     prisma,
@@ -43,5 +45,5 @@ export async function GET(request: Request) {
       }),
     process.env.WARRANTY_TEAM_EMAIL || 'hello@sureimports.com',
   );
-  return Response.json({ notifications, uploads, reminders });
+  return Response.json({ notifications, uploads, reminders, fez });
 }

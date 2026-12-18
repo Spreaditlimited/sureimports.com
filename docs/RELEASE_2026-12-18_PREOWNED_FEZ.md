@@ -1,0 +1,13 @@
+# Pre-owned language and warranty courier readiness — 18 December 2026
+
+Owner approved deployment after completing all language changes and a thorough second pass. The owner also removed the blanket original-phone-screen marketing promise. Retail condition is Pre-owned; brand-new wholesale offers retain Brand new. Existing URLs, prices, availability, images and warranty periods are preserved.
+
+The release updates storefront and product copy, model/storage buying guides, FAQs, structured condition data, admin choices and defaults, current CMS documents and older condition explanations. Legacy REFURBISHED input remains recognized for compatibility and is normalized to PRE_OWNED. Historical purchase snapshots and audit revisions remain unchanged. Shared literal identifiers are migrated with their editable values. Current content migration plans cover 90 product records, 13 CMS documents, 16 existing articles and one future email-sequence step; private backups and concurrency checks protect existing edits.
+
+Future Brevo campaign copy is updated without changing recipients, schedules or triggering sends. Sent campaign 178 is preserved as historical evidence. Current retail Story exports are revised to Pre-owned with the 1-year warranty, retaining price, product and China-to-Nigeria delivery messages. Prior asset versions are archived.
+
+Fez quote/booking/reconciliation code and three additive tables are included. Real authentication and rates passed; shipment creation and provider callbacks remain disabled until a real claim receives a controlled booking test. No real shipment or charge has been created. The main website is the carrier service; admin uses the private internal key. Production carrier configuration is not activated by this release. The already-enabled customer claim intake and staff manual workflow remain available independently of Fez. Warranty email notifications remain at their existing setting; updates are visible in the signed-in claim workspace. Optional video upload is hidden when its server switch is off.
+
+Both live deployments were Git builds at repository HEAD before the change: main e737d25abeb91a5221736ba537e73124a87a74fd and admin e751d759c23f21685ffa7194405b2e2d9e327cb8. Git-only deployment and exact pushed-SHA verification apply. The sitemap fix 97f19de remains in ancestry. No credentials or private operational exports are committed.
+
+Verification receipts and backups are private under /private/tmp/sureimports-preowned-release-20261218. Release checks include copy and CMS validation, relevant commerce/warranty tests, TypeScript, targeted lint, both design checks, production builds and public post-deployment checks. Live Fez booking/callback round-trip remains explicitly untested.

@@ -6,7 +6,7 @@ export const morePhoneBuyingGuides: Record<string, PhoneBuyingGuide> = {
     source: 'https://support.apple.com/en-us/111849',
     variantsAnchor: 'model-variants',
     intro:
-      'Carry the Pro camera system in a comfortable 6.1-inch phone. Our refurbished iPhone 14 Pro combines a 48MP main camera, ProMotion display and Dynamic Island with a choice of everyday storage capacities. Order directly from Sure Imports for a fully unlocked phone that works with Nigerian networks.',
+      'Carry the Pro camera system in a comfortable 6.1-inch phone. Our pre-owned iPhone 14 Pro combines a 48MP main camera, ProMotion display and Dynamic Island with a choice of everyday storage capacities. Order directly from Sure Imports for a fully unlocked phone that works with Nigerian networks.',
     whyHeading: 'Pro features without the Max-size body',
     why: [
       'The 14 Pro is an appealing fit when you want a smaller handset but spend plenty of time using the screen. ProMotion adapts refresh rates up to 120Hz for fluid supported interaction, and the OLED display gives your photographs and messages a detailed view.',
@@ -67,7 +67,7 @@ export const morePhoneBuyingGuides: Record<string, PhoneBuyingGuide> = {
     source: 'https://support.apple.com/en-us/111831',
     variantsAnchor: 'model-variants',
     intro:
-      'Bring USB-C convenience and a detailed main camera into your everyday iPhone. Our refurbished iPhone 15 has a 6.1-inch OLED display, Dynamic Island and a 48MP main camera. Choose 128GB or 256GB below, supplied fully unlocked with Nigerian doorstep delivery included in the displayed price.',
+      'Bring USB-C convenience and a detailed main camera into your everyday iPhone. Our pre-owned iPhone 15 has a 6.1-inch OLED display, Dynamic Island and a 48MP main camera. Choose 128GB or 256GB below, supplied fully unlocked with Nigerian doorstep delivery included in the displayed price.',
     whyHeading: 'USB-C, Dynamic Island and a camera with useful detail',
     why: [
       'USB-C is a useful everyday change if other devices in your bag already use that connector. It gives charging and compatible accessories a familiar connection, making it easier to organise your setup. The iPhone 15 keeps that convenience in a comfortable 6.1-inch handset.',
@@ -128,7 +128,7 @@ export const morePhoneBuyingGuides: Record<string, PhoneBuyingGuide> = {
     source: 'https://support.apple.com/en-us/121029',
     variantsAnchor: 'model-variants',
     intro:
-      'Keep your camera and favourite shortcut closer with our iPhone 16. Camera Control, the Action button and A18 bring useful everyday changes to a comfortable 6.1-inch phone. Our refurbished offers are fully unlocked for Nigerian networks, with 128GB and 256GB choices and delivery included.',
+      'Keep your camera and favourite shortcut closer with our iPhone 16. Camera Control, the Action button and A18 bring useful everyday changes to a comfortable 6.1-inch phone. Our pre-owned offers are fully unlocked for Nigerian networks, with 128GB and 256GB choices and delivery included.',
     whyHeading: 'Camera access and shortcuts you can make your own',
     why: [
       'Camera Control gives you a physical way to reach camera functions. It is useful when you want to capture a scene quickly or prefer a control at the edge of the handset. The Action button adds another direct route to a task you choose, such as a shortcut you use often.',
@@ -189,7 +189,7 @@ export const morePhoneBuyingGuides: Record<string, PhoneBuyingGuide> = {
     source: 'https://support.google.com/pixelphone/answer/7158570?hl=en',
     variantsAnchor: 'model-variants',
     intro:
-      'Enjoy Google’s camera experience in a compact phone with our Pixel 8. Its 6.2-inch OLED screen, Tensor G3 and dual rear cameras make it a comfortable everyday choice. We supply our refurbished Pixel 8 phones fully unlocked for Nigerian networks, with 128GB and 256GB options below.',
+      'Enjoy Google’s camera experience in a compact phone with our Pixel 8. Its 6.2-inch OLED screen, Tensor G3 and dual rear cameras make it a comfortable everyday choice. We supply our pre-owned Pixel 8 phones fully unlocked for Nigerian networks, with 128GB and 256GB options below.',
     whyHeading: 'A Pixel that is easy to carry and enjoyable to use',
     why: [
       'The 6.2-inch display keeps the Pixel 8 compact without making your photos and messages feel cramped. It is a useful size if you prefer a handset that slips into a pocket easily and stays comfortable for the quick tasks that fill an ordinary day.',
@@ -250,7 +250,7 @@ export const morePhoneBuyingGuides: Record<string, PhoneBuyingGuide> = {
     source: 'https://support.google.com/pixelphone/answer/7158570?hl=en',
     variantsAnchor: 'model-variants',
     intro:
-      'Bring more reach to your photography with our Pixel 8 Pro. A dedicated 5x telephoto camera, 6.7-inch LTPO display and 12GB RAM give you a capable large Pixel for work and entertainment. Our refurbished offers come fully unlocked for Nigerian networks, with live storage prices below.',
+      'Bring more reach to your photography with our Pixel 8 Pro. A dedicated 5x telephoto camera, 6.7-inch LTPO display and 12GB RAM give you a capable large Pixel for work and entertainment. Our pre-owned offers come fully unlocked for Nigerian networks, with live storage prices below.',
     whyHeading: 'Three cameras and a screen worth reviewing them on',
     why: [
       'The dedicated 5x telephoto camera is a useful reason to choose the Pro. Some subjects are across a room, beyond a barrier or simply better framed from a distance. The additional lens gives you more reach alongside main and ultra-wide cameras for the scene around you.',
@@ -311,7 +311,7 @@ export const morePhoneBuyingGuides: Record<string, PhoneBuyingGuide> = {
     source: 'https://support.google.com/pixelphone/answer/7158570?hl=en',
     variantsAnchor: 'pixel-variants',
     intro:
-      'Get Pro photography in a phone that is comfortable to carry. Our Pixel 9 Pro combines a 6.3-inch LTPO display, 16GB RAM and a dedicated 5x telephoto camera. Choose your refurbished storage option below; we supply the phone fully unlocked and working with Nigerian networks.',
+      'Get Pro photography in a phone that is comfortable to carry. Our Pixel 9 Pro combines a 6.3-inch LTPO display, 16GB RAM and a dedicated 5x telephoto camera. Choose your pre-owned storage option below; we supply the phone fully unlocked and working with Nigerian networks.',
     whyHeading: 'A Pro camera system in the smaller Pixel format',
     why: [
       'The 6.3-inch body is an appealing part of the Pixel 9 Pro. You can enjoy Google’s Pro camera system without moving to the larger XL. It is a comfortable format for carrying, messaging and the everyday tasks that happen between taking photographs.',
@@ -375,7 +375,7 @@ export const morePhoneBuyingGuides: Record<string, PhoneBuyingGuide> = {
       'https://www.samsung.com/hk_en/news/product/galaxy-s22-ultra-hk-launch/',
     variantsAnchor: 's22-listing',
     intro:
-      'Keep a notebook and a versatile camera in the same pocket with our Galaxy S22 Ultra. Its built-in S Pen, 6.8-inch display and separate 3x and 10x telephoto cameras make it useful for work and photography. Our refurbished 256GB offer is fully unlocked for Nigerian networks, with doorstep delivery included.',
+      'Keep a notebook and a versatile camera in the same pocket with our Galaxy S22 Ultra. Its built-in S Pen, 6.8-inch display and separate 3x and 10x telephoto cameras make it useful for work and photography. Our pre-owned 256GB offer is fully unlocked for Nigerian networks, with doorstep delivery included.',
     whyHeading: 'The built-in S Pen is ready when an idea arrives',
     why: [
       'The built-in S Pen has a place inside the phone, so handwriting does not depend on remembering a separate accessory. Jot down an idea, sketch a layout or make a precise selection on the screen. It is useful for customers who enjoy turning a quick thought into a note before moving to the next task.',

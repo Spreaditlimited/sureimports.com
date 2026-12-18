@@ -37,7 +37,7 @@ test('public product schema matches Nigerian price and avoids claiming on-order 
   assert.equal(schema.offers.priceCurrency, 'NGN');
   assert.equal(schema.offers.availability, undefined);
   assert.equal(schema.offers.eligibleRegion.name, 'Nigeria');
-  assert.equal(schema.itemCondition, 'https://schema.org/RefurbishedCondition');
+  assert.equal(schema.itemCondition, 'https://schema.org/UsedCondition');
   assert.equal(schema.sku, 'PHONE_1');
   assert.equal(schema.gtin, undefined);
   assert.equal(schema.aggregateRating, undefined);

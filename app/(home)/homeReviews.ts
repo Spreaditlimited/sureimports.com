@@ -31,7 +31,7 @@ export const homeReviews = [
     initials: 'EA',
     image: null,
     quote:
-      'Lightning-fast delivery, transparent refurbishment, and generous extras. Reliable service from start to finish. The customer support stayed responsive throughout.',
+      'Lightning-fast delivery, clear condition information, and generous extras. Reliable service from start to finish. The customer support stayed responsive throughout.',
   },
   {
     name: 'Agu Mba',

@@ -175,7 +175,7 @@ export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
                 <span>{productConditionLabel(hero)}</span>
                 <strong>
                   {hero.productName?.replace(
-                    / — (Refurbished|Brand new)$/i,
+                    / — (Refurbished|Pre-owned|Brand new)$/i,
                     '',
                   )}
                 </strong>

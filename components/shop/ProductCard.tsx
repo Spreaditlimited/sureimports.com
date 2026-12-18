@@ -40,7 +40,7 @@ export default function ProductCard({
   const conditionLabel = condition
     ? productConditionLabel({ productName: name, productCondition: condition })
     : '';
-  const title = name.replace(/ — (Refurbished|Brand new)$/i, '');
+  const title = name.replace(/ — (Refurbished|Pre-owned|Brand new)$/i, '');
   return (
     <article className={`${styles.card} ${compact ? styles.compact : ''}`}>
       <Link

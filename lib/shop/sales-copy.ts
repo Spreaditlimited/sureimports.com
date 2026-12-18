@@ -80,7 +80,7 @@ export function productSalesCopy(product: SalesCopyInput) {
   )
     ? 'Brand new'
     : phone
-      ? 'Refurbished'
+      ? 'Pre-owned'
       : 'Pre-owned';
   const coverage = warranty(product);
   const narrative = (phone ? phoneSalesNarratives : laptopSalesNarratives)[

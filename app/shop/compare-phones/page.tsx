@@ -290,7 +290,7 @@ export default async function ComparePhonesPage() {
 
           <section
             className="grid gap-5 md:grid-cols-2"
-            aria-label="How to compare refurbished phones"
+            aria-label="How to compare pre-owned phones"
           >
             {[
               [
@@ -387,14 +387,14 @@ export default async function ComparePhonesPage() {
                   <CommerceCopy
                     document="ui.app.shop.comparephones.page"
                     field="text_8012bf5b"
-                    fallback="Refurbished value"
+                    fallback="Pre-owned value"
                   />
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   <CommerceCopy
                     document="ui.app.shop.comparephones.page"
                     field="text_46be4114"
-                    fallback="Our refurbished phones let you choose the features you want in the models we offer. Match storage to your local files, then use the current delivered price to choose your next phone. Our team is here to help with your order."
+                    fallback="Our pre-owned phones let you choose the features you want in the models we offer. Match storage to your local files, then use the current delivered price to choose your next phone. Our team is here to help with your order."
                   />
                 </p>
               </div>

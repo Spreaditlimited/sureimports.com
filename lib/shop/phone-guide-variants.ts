@@ -9,7 +9,7 @@ export function buyingGuideVariants(slug: string) {
     Object.entries(guide.variants).map(([storage, variant]) => [
       Number(storage),
       {
-        meta: `Buy our refurbished ${guide.model} ${storage}GB in Nigeria. Fully unlocked, with doorstep delivery included.`,
+        meta: `Buy our pre-owned ${guide.model} ${storage}GB in Nigeria. Fully unlocked, with doorstep delivery included.`,
         summary: variant.summary,
         overview: [
           ...variant.paragraphs,

@@ -15,7 +15,13 @@ if (
     'Warranty migration is restricted to the isolated local preview database.',
   );
 const statements = fs
-  .readFileSync(path.join(__dirname, 'schema.sql'), 'utf8')
+  .readFileSync(
+    path.join(
+      __dirname,
+      process.argv.includes('--fez') ? 'fez-schema.sql' : 'schema.sql',
+    ),
+    'utf8',
+  )
   .split(';')
   .map((s) => s.trim())
   .filter(Boolean);
@@ -35,6 +41,12 @@ const db = new PrismaClient({ datasources: { db: { url: value } } });
   for (const sql of statements) await db.$executeRawUnsafe(sql);
   for (const [table, column, definition] of [
     ['warranty_claims', 'lastReminderAt', 'DATETIME(3) NULL'],
+    ...(process.argv.includes('--fez')
+      ? [
+          ['warranty_fez_jobs', 'accountKey', 'CHAR(64) NULL'],
+          ['warranty_fez_inbox', 'accountKey', 'CHAR(64) NULL'],
+        ]
+      : []),
     [
       'warranty_quotes',
       'resumeStage',

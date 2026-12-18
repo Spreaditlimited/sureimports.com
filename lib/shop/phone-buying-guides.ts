@@ -25,7 +25,7 @@ export const phoneBuyingGuides: Record<string, PhoneBuyingGuide> = {
     source: 'https://support.apple.com/en-us/111875',
     variantsAnchor: 'model-variants',
     intro:
-      'Enjoy the Pro camera experience in a phone that is comfortable to carry. Our refurbished iPhone 12 Pro brings a 6.1-inch OLED display, three rear cameras and a stainless-steel design together. Choose your storage below and order directly from Sure Imports, with delivery to your Nigerian address included.',
+      'Enjoy the Pro camera experience in a phone that is comfortable to carry. Our pre-owned iPhone 12 Pro brings a 6.1-inch OLED display, three rear cameras and a stainless-steel design together. Choose your storage below and order directly from Sure Imports, with delivery to your Nigerian address included.',
     whyHeading: 'A smaller Pro with three useful camera views',
     why: [
       'The appeal of the 12 Pro starts with its size. A 6.1-inch screen gives messages, photographs and video a clear view without asking you to carry the larger Pro Max. It is an easy size to make part of your day, from a quick reply while out to reading and browsing at home.',
@@ -84,9 +84,9 @@ export const phoneBuyingGuides: Record<string, PhoneBuyingGuide> = {
           'All three capacities share the same 12 Pro camera system. The larger capacity gives photographs and recordings more room on the device. Choose your capacity around the files you want to keep, and choose Pro versus Pro Max around the body and camera differences.',
       },
       {
-        question: 'Are these new phones or refurbished phones?',
+        question: 'Are these new phones or pre-owned phones?',
         answer:
-          'These are our refurbished iPhone 12 Pro offers. We sell them directly, source your order from China and deliver to your address in Nigeria. The displayed price includes that delivery, with a complimentary case and screen protector for your phone.',
+          'These are our pre-owned iPhone 12 Pro offers. We sell them directly, source your order from China and deliver to your address in Nigeria. The displayed price includes that delivery, with a complimentary case and screen protector for your phone.',
       },
     ],
   },
@@ -95,7 +95,7 @@ export const phoneBuyingGuides: Record<string, PhoneBuyingGuide> = {
     source: 'https://support.apple.com/en-us/111874',
     variantsAnchor: 'model-variants',
     intro:
-      'Give your photographs, films and everyday reading a larger screen. Our refurbished iPhone 12 Pro Max combines a 6.7-inch OLED display with the Max camera hardware and a choice of storage capacities. We supply it fully unlocked for Nigerian networks and deliver your order to your door.',
+      'Give your photographs, films and everyday reading a larger screen. Our pre-owned iPhone 12 Pro Max combines a 6.7-inch OLED display with the Max camera hardware and a choice of storage capacities. We supply it fully unlocked for Nigerian networks and deliver your order to your door.',
     whyHeading: 'More screen space and the Max camera hardware',
     why: [
       'The 6.7-inch Super Retina XDR display is the first reason to choose this phone. There is more room to read a long message, review a photograph or follow a video. If your phone is the screen you use most throughout the day, that extra viewing area can be a worthwhile part of the purchase.',
@@ -165,7 +165,7 @@ export const phoneBuyingGuides: Record<string, PhoneBuyingGuide> = {
     source: 'https://support.apple.com/en-us/111872',
     variantsAnchor: 'iphone-13-variants',
     intro:
-      'Our iPhone 13 is an easy everyday choice: a comfortable 6.1-inch OLED screen, A15 Bionic and a capable dual-camera system. Choose 128GB or 256GB from our refurbished offers, supplied fully unlocked for Nigerian networks. We handle sourcing and delivery so you can order your next iPhone directly from us.',
+      'Our iPhone 13 is an easy everyday choice: a comfortable 6.1-inch OLED screen, A15 Bionic and a capable dual-camera system. Choose 128GB or 256GB from our pre-owned offers, supplied fully unlocked for Nigerian networks. We handle sourcing and delivery so you can order your next iPhone directly from us.',
     whyHeading: 'An everyday iPhone with a camera you will use',
     why: [
       'The iPhone 13 is a useful size for the things a phone does most often. Messages, browsing and photographs are clear on the Super Retina XDR display, while the 6.1-inch body is comfortable to carry. It gives you an OLED iPhone experience without the size of a Max model.',
@@ -226,7 +226,7 @@ export const phoneBuyingGuides: Record<string, PhoneBuyingGuide> = {
     source: 'https://support.apple.com/en-us/111846',
     variantsAnchor: 'variants',
     intro:
-      'Give your photography and everyday viewing a bigger screen with our iPhone 14 Pro Max. The 6.7-inch ProMotion display, 48MP main camera and Dynamic Island make this a rewarding large iPhone to own. Choose your refurbished storage option below; we supply every phone fully unlocked for use in Nigeria.',
+      'Give your photography and everyday viewing a bigger screen with our iPhone 14 Pro Max. The 6.7-inch ProMotion display, 48MP main camera and Dynamic Island make this a rewarding large iPhone to own. Choose your pre-owned storage option below; we supply every phone fully unlocked for use in Nigeria.',
     whyHeading: 'A large Pro screen and a detailed main camera',
     why: [
       'The 6.7-inch display is useful well beyond watching films. You have room to read documents, review photographs and work through messages without a cramped view. ProMotion adapts refresh rates up to 120Hz, making supported scrolling and animation feel fluid.',

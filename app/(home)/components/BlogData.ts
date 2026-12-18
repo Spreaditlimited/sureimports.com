@@ -596,11 +596,11 @@ In this article, I'll walk you through why sourcing from China is attractive, th
 If you've ever walked into a phone store in Nigeria or the UK lately, you've probably noticed that the prices for high-end devices have gone through the roof.
 
 Here's why China is such a big opportunity:
-- Lower Prices – China is the hub for both brand new and refurbished devices. Prices for second-hand iPhones and laptops are often 20–40% cheaper than buying locally.
+- Lower Prices – China is the hub for both brand new and pre-owned devices. Prices for second-hand iPhones and laptops are often 20–40% cheaper than buying locally.
 - Wide Variety – You can find everything from last year's iPhone Pro Max models to rare Samsung Galaxy variants and high-spec MacBooks you'll struggle to get locally.
-- Access to Global Refurbishers – Many of the world's best refurbishment facilities are in China, meaning you can get devices that have been restored to near-new condition.
+- Access to Global Device Specialists – Many of the world's best inspection and servicing facilities are in China, meaning you can get devices that have been restored to near-new condition.
 
-For example, a properly refurbished iPhone 13 Pro Max from China, when sourced right, can look, feel, and perform just like a new one — but at a fraction of the price.
+For example, a Carefully inspected pre-owned iPhone 13 Pro Max from China, when sourced right, can look, feel, and perform just like a new one — but at a fraction of the price.
 
 ⸻
 
@@ -612,7 +612,7 @@ Buying directly from China isn't as simple as clicking "Add to Cart." There are 
 Some suppliers sell devices that look like iPhones or Samsung phones on the outside but run cheap Android clones inside.
 
 2. Bait-and-Switch
-You order a Grade A refurbished device, but you receive a lower-grade unit with scratches, battery issues, or missing accessories.
+You order a Grade A pre-owned device, but you receive a lower-grade unit with scratches, battery issues, or missing accessories.
 
 3. Unverified Sellers
 Many online listings have no track record. Once they get your money, you may never hear from them again.
@@ -708,7 +708,7 @@ Ready to get started?
       'Samsung',
       'MacBook',
       'China Sourcing',
-      'Refurbished Electronics',
+      'Pre-owned Electronics',
     ],
     publishDate: '2025-08-10',
     readTime: 7,
@@ -736,10 +736,10 @@ The difference between a good deal and a disaster often comes down to who you bu
 
 ## Why China Leads the Pre-Owned Market
 
-China isn't just the world's manufacturing hub; it's also a global center for the refurbishment and resale of high-end electronics.
+China isn't just the world's manufacturing hub; it's also a global center for the inspection, servicing and resale of high-end electronics.
 Here's why:
 	1.	Access to Original Parts
-Many major repair and refurbishment facilities are based in China, meaning devices can be restored with original-grade parts, not cheap imitations.
+Many major inspection and repair facilities are based in China, meaning devices can be restored with original-grade parts, not cheap imitations.
 	2.	Volume and Variety
 China's market size means you can find everything from last year's iPhone Pro Max to limited-edition Samsung Galaxy models you'd struggle to get locally.
 	3.	Competitive Pricing
@@ -747,13 +747,13 @@ Even after adding shipping and customs, a properly sourced second-hand device fr
 
 ⸻
 
-## Refurbished vs. Used — Know the Difference
+## Pre-owned grades and condition — Know the Difference
 
-One major reason buyers get burned is that they don't understand the difference between used and refurbished.
-	•	Used: A phone or laptop sold exactly as the previous owner left it — no repairs, no part replacements, just a wipe and resell.
-	•	Refurbished: A device that has been professionally restored — replacing faulty parts, improving battery life, polishing the body, updating the software, and testing every function.
+Pre-owned means previously owned. Compare the actual cosmetic grade, battery information, inspection and service history of the device you are buying.
+	•	Previous use: Ask about cosmetic wear, battery condition and service history.
+	•	Inspection: Confirm which working functions and accessories are covered by the exact listing.
 
-A Grade A refurbished iPhone can look and feel brand new. A used one might work fine but carry hidden issues that show up later.
+A cosmetic grade describes appearance; it does not replace checks of working functions or the warranty terms.
 
 ⸻
 
@@ -809,7 +809,7 @@ Pick it up or have it delivered straight to your door — fast, safe, and exactl
 ## A Customer Story
 
 A recent customer in Abuja wanted a Samsung Galaxy S23 Ultra but was hesitant about buying pre-owned from China.
-We sourced a pristine, Grade A refurbished unit with 100% battery health, shipped it in 8 business days, and provided a one-year warranty. The customer later sent us a message saying:
+We sourced a pristine, Grade A pre-owned unit with 100% battery health, shipped it in 8 business days, and provided a one-year warranty. The customer later sent us a message saying:
 
 "It's like buying brand new — but for far less money. I wish I'd known about Sure Imports sooner."
 
@@ -842,7 +842,7 @@ Ready to experience the smarter way to buy?
       'iPhone',
       'Samsung',
       'China Market',
-      'Refurbished vs Used',
+      'Pre-owned grades and condition',
       'Device Authentication',
     ],
     publishDate: '2025-08-09',
@@ -861,7 +861,7 @@ Ready to experience the smarter way to buy?
     content: `
 # Why Smart Nigerians Are Sourcing Laptops and Phones from China — Through Sure Imports
 
-Walk into almost any phone or laptop store in Nigeria today, and you'll find an impressive display of shiny devices. But here's the uncomfortable truth: a large portion of the market is flooded with counterfeits, clones, and poorly refurbished products.
+Walk into almost any phone or laptop store in Nigeria today, and you'll find an impressive display of shiny devices. But here's the uncomfortable truth: a large portion of the market is flooded with counterfeits, clones, and poorly serviced products.
 
 Some look brand new. They come in sealed boxes. They might even have the "Apple" or "Samsung" logo. But open them up, and you discover problems — batteries that barely last a day, cameras that take blurry photos, or internal parts that aren't genuine.
 
@@ -874,8 +874,8 @@ Smart Nigerians are finding a way around this — by sourcing directly from Chin
 Nigeria's gadget market is tricky to navigate because:
 	1.	Fakes Look Real
 Clones are built to mimic the look of genuine iPhones and Samsungs, right down to the packaging.
-	2.	Unreliable Refurbishment
-Some "refurbished" devices are just old phones with a quick screen change — no proper testing or part replacement.
+	2.	Inadequate Inspection and Servicing
+Some "pre-owned" devices are just old phones with a quick screen change — no proper testing or part replacement.
 	3.	Battery Swaps
 High-quality batteries are replaced with cheap ones to cut costs, leaving you with a device that fails quickly.
 	4.	No Accountability
@@ -906,7 +906,7 @@ You get peace of mind knowing your investment is protected.
 
 When you get an iPhone, Samsung, or laptop from Sure Imports, you can expect:
 	•	No Clones, No Fakes — 100% authentic devices, every time.
-	•	Properly Refurbished — Only Grade A refurbished devices make it through our checks.
+	•	Carefully inspected pre-owned — Only Grade A pre-owned devices make it through our checks.
 	•	Original Components — From the battery to the motherboard, everything is verified genuine.
 	•	Ready-to-Use Quality — Devices arrive in top condition, just like buying new.
 
@@ -974,7 +974,7 @@ With Sure Imports, you're not just buying a phone or laptop — you're buying pe
 
 Buying a second-hand iPhone, Samsung, or laptop from China can be a brilliant decision — but it can also be one of the most expensive mistakes you ever make if you get it wrong.
 
-Every week, we hear from people who took a chance on an "amazing deal" and ended up with a counterfeit, a poorly refurbished unit, or a device that failed within weeks.
+Every week, we hear from people who took a chance on an "amazing deal" and ended up with a counterfeit, a poorly serviced unit, or a device that failed within weeks.
 
 The good news? You can avoid all of that.
 In this article, I'll walk you through the five most common mistakes buyers make when sourcing devices from China — and how Sure Imports helps you avoid every single one.
@@ -1001,10 +1001,10 @@ Every device we source is fully verified for authenticity — from the motherboa
 
 ## Mistake 3: Not Understanding Device Grading
 
-Not all second-hand or refurbished devices are equal. A "Grade A" refurbished iPhone can look and perform like new, while a "Grade C" unit may have scratches, weak battery life, or replaced screens.
+Not all pre-owned devices are equal. A "Grade A" pre-owned iPhone can look and perform like new, while a "Grade C" unit may have scratches, weak battery life, or replaced screens.
 
 How Sure Imports Helps:
-We only source Grade A refurbished or pristine pre-owned devices. That means minimal cosmetic wear, strong battery health, and original parts.
+We only source carefully selected Grade A pre-owned devices. That means minimal cosmetic wear, strong battery health, and original parts.
 
 ⸻
 
@@ -1049,7 +1049,7 @@ Pick it up or have it delivered straight to your door — fast, safe, and exactl
 
 One customer came to us after buying a "sealed" iPhone locally. The phone worked fine for a week, then started shutting down randomly. When we opened it up, we found a cheap replacement battery and a non-original display panel.
 
-We sourced a genuine, Grade A refurbished replacement through our trusted supplier, tested it thoroughly, and delivered it within 8 business days. It's still running perfectly a year later — covered by our warranty.
+We sourced a genuine, Grade A pre-owned replacement through our trusted supplier, tested it thoroughly, and delivered it within 8 business days. It's still running perfectly a year later — covered by our warranty.
 
 ⸻
 
@@ -1107,7 +1107,7 @@ Many actually come from:
 	•	The United States — from trade-ins, carrier returns, or pre-owned resale programs.
 	•	Canada — through similar buyback and resale systems.
 	•	Dubai — where a large used phone market thrives.
-	•	China — where global refurbished phone distribution is big business.
+	•	China — where global pre-owned phone distribution is big business.
 
 So why call them "London used"?
 Simple: marketing. In Nigeria, "London used" sounds premium. It makes buyers feel like they're getting a device from the UK — a place associated with quality, order, and authenticity. Sellers know the name alone moves products faster.
@@ -1118,7 +1118,7 @@ Simple: marketing. In Nigeria, "London used" sounds premium. It makes buyers fee
 
 The truth is, "London used" can be a mixed bag:
 	•	Original Pre-Owned Devices: These are phones that have been used before but remain in good working order without major repairs.
-	•	Refurbished Units: Devices that have been repaired, sometimes with original parts and sometimes with cheaper alternatives. A proper refurbishment by Apple-certified technicians can make a device almost indistinguishable from new.
+	•	Inspected and Serviced Pre-Owned Units: Previously owned devices may have had repairs or replacement parts. Ask what work was done and how the device was checked.
 	•	Parts-Replaced Devices: Phones that have had certain components swapped — such as batteries, screens, or even motherboards — before being resold.
 	•	Misrepresented Devices: Phones with hidden issues that sellers hope you won't notice until after you've paid.
 
@@ -1131,7 +1131,7 @@ The problem isn't that these categories exist. The problem is that many sellers 
 Let's say someone tells you: "This phone came from London."
 That sounds nice, but it doesn't answer the questions that actually matter:
 	•	Battery Health — Is it 95% or 65%? A low battery health means you'll soon be replacing it.
-	•	Refurbishment Status — Was it refurbished? If yes, by who, and with what parts?
+	•	Repair and Service History — Has it been repaired or serviced? If so, who carried out the work and which parts were used?
 	•	Cosmetic Condition — Does it have scratches, dents, or signs of heavy wear?
 	���	Functionality — Is the camera sharp? Do the speakers work? Are all sensors functional?
 	•	Warranty — If it fails in 3 months, can you return it?
@@ -1142,11 +1142,11 @@ Without these details, you're buying blind — and in today's market, that's ris
 
 ## 4. The Problem with Guesswork
 
-Here's a hard truth: the Nigerian second-hand phone market is flooded with fakes, clones, and poorly refurbished devices. Some sellers genuinely don't know the origin or history of the phones they're selling because they buy in bulk from middlemen.
+Here's a hard truth: the Nigerian second-hand phone market is flooded with fakes, clones, and poorly serviced devices. Some sellers genuinely don't know the origin or history of the phones they're selling because they buy in bulk from middlemen.
 
 Others know exactly what they're selling but use the "London used" label to gloss over defects or incomplete information.
 
-Either way, if a vendor can't confidently tell you a phone's battery health, refurbishment status, cosmetic condition, and origin, you have no way to confirm what you're paying for.
+Either way, if a vendor can't confidently tell you a phone's battery health, repair and service history, cosmetic condition, and origin, you have no way to confirm what you're paying for.
 
 ⸻
 
@@ -1155,8 +1155,8 @@ Either way, if a vendor can't confidently tell you a phone's battery health, ref
 At Sure Imports, we don't play the "London used" guessing game. We believe trust is better than trend. That's why:
 
 ### We Tell You Exactly What You're Buying
-	•	Our pre-owned phones are either sold "as is" (still in excellent condition) or refurbished by Apple-certified experts in China.
-	•	If it's refurbished, you'll know. If it's pre-owned but untouched, you'll know.
+	•	Our pre-owned retail phones are sourced from China, supplied fully unlocked for Nigerian networks and covered by a 1-year warranty.
+	•	The listing shows the device condition. Ask our team about the service history and condition details of the offer you are considering.
 
 ### We Ship Directly from Verified Suppliers in China
 	•	No middlemen, no random markets, no blind bulk purchases.
@@ -1174,14 +1174,14 @@ At Sure Imports, we don't play the "London used" guessing game. We believe trust
 
 ⸻
 
-## 6. Why Apple-Certified Refurbishment in China Beats Guesswork
+## 6. Why Apple-Certified Inspection and servicing in China Beats Guesswork
 
-Many people are surprised to learn that some of the best refurbishment work in the world happens in China. The difference?
-	•	Access to Original Parts — Apple-certified refurbishers have genuine components, not cheap imitations.
+Many people are surprised to learn that some of the best inspection and servicing work in the world happens in China. The difference?
+	•	Access to Original Parts — experienced device specialists have genuine components, not cheap imitations.
 	•	Expertise — These are professionals trained to restore devices to near-new condition, inside and out.
 	•	Thorough Testing — From battery life to camera sharpness, every feature is verified before the phone ships.
 
-When we source a refurbished iPhone through our verified Chinese partners, we know it meets the highest standards — and we have the warranty to back it up.
+When we source a pre-owned iPhone through our verified Chinese partners, we know it meets the highest standards — and we have the warranty to back it up.
 
 ⸻
 
@@ -1203,7 +1203,7 @@ Pick it up or have it delivered straight to your door — fast, safe, and exactl
 
 One of our customers recently contacted us about buying a "London used" iPhone 13 Pro Max. She had found one locally at a good price but decided to check with us before buying.
 
-We sourced a Grade A refurbished version from one of our verified partners in China, gave her the full battery health report, cosmetic condition details, and warranty coverage. The phone arrived in 9 business days, boxed with all original accessories.
+We sourced a Grade A pre-owned version from one of our verified partners in China, gave her the full battery health report, cosmetic condition details, and warranty coverage. The phone arrived in 9 business days, boxed with all original accessories.
 
 She later compared it with the "London used" one she had initially considered — and was shocked at the difference. The local one had a replaced battery, non-original screen, and no warranty. Ours looked and performed like new.
 
@@ -1273,7 +1273,7 @@ We don't buy from random sellers, online marketplaces, or tourist markets. Every
 
 That means:
 	•	They only sell genuine devices.
-	•	They are consistent in Grade A refurbishment for pre-owned products.
+	•	They are consistent in Grade A inspection and servicing for pre-owned products.
 	•	They can meet our strict quality requirements every single time.
 
 ⸻

@@ -377,7 +377,7 @@ export default function WarrantyPolicy() {
             </p>
             <p>
               For quality-related warranty claims, items will be replaced with a
-              factory refurbished model of equal value when available, otherwise
+              factory-serviced pre-owned model of equal value when available, otherwise
               a new item will be sent. In situations where a replacement is not
               an available or preferred option, Sure Importers Limited will
               offer a partial refund according to the usage time of the device.

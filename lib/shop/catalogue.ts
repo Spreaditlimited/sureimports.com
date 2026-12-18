@@ -80,8 +80,8 @@ export const getShopProduct = cache(
         ? {
             ...product,
             productCondition:
-              salesCopy.condition === 'Refurbished'
-                ? 'REFURBISHED'
+              salesCopy.condition === 'Pre-owned'
+                ? 'PRE_OWNED'
                 : product.productCondition,
             productDescription: salesCopy.description,
             productFeature: salesCopy.features,

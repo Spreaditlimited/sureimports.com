@@ -70,7 +70,7 @@ export async function phoneBuyingGuideMetadata(
   const title = `${guide.model} Price in Nigeria | ${Object.keys(guide.variants)
     .map((n) => `${n}GB`)
     .join(' & ')}`;
-  const description = `Buy a refurbished ${guide.model} from Sure Imports. Fully unlocked for Nigerian networks. See live storage prices, features and included doorstep delivery.`;
+  const description = `Buy a pre-owned ${guide.model} from Sure Imports. Fully unlocked for Nigerian networks. See live storage prices, features and included doorstep delivery.`;
   const url = `${origin}/shop/phones/${slug}`;
   return commerceMetadata('seo.guide.' + slug, {
     title,
@@ -103,7 +103,7 @@ export default async function PhoneBuyingGuide({ slug }: { slug: string }) {
         'Your displayed Naira price includes delivery to your address in Nigeria, plus a complimentary phone case and screen protector. We source your phone from China after you order. Estimated gadget-shop delivery is 10–15 business days under our shipping policy.',
     },
     {
-      question: `What warranty comes with our refurbished ${guide.model}?`,
+      question: `What warranty comes with our pre-owned ${guide.model}?`,
       answer:
         'Our phones have a 12-month limited warranty from delivery under our warranty policy. Contact us for after-sales support. Eligible returns may go to China for assessment, repair or replacement; return shipping and applicable fees may be payable by you.',
     },
@@ -637,7 +637,7 @@ export default async function PhoneBuyingGuide({ slug }: { slug: string }) {
                 <CommerceCopy
                   document="ui.components.shop.PhoneBuyingGuide"
                   field="text_8874df2c"
-                  fallback="We sell refurbished phones directly and handle sourcing from China for your order. If you prefer a particular colour or physical SIM/eSIM setup, tell our team so we can help you select the configuration you want. That choice is separate from our assurance that the phone is unlocked and works in Nigeria."
+                  fallback="We sell pre-owned phones directly and handle sourcing from China for your order. If you prefer a particular colour or physical SIM/eSIM setup, tell our team so we can help you select the configuration you want. That choice is separate from our assurance that the phone is unlocked and works in Nigeria."
                 />
               </p>
             </section>

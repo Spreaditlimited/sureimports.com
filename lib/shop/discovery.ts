@@ -126,7 +126,7 @@ export function productConditionLabel(
     product.productCondition === 'REFURBISHED' ||
     /refurbished/i.test(product.productName || '')
   )
-    return 'Refurbished';
+    return 'Pre-owned';
   if (product.productCondition === 'BRAND_NEW') return 'Brand new';
   if (product.productCondition === 'PRE_OWNED') return 'Pre-owned';
   if (product.productCondition === 'OPEN_BOX') return 'Open box';
@@ -151,8 +151,8 @@ export function shopProductSchema(product: ShopProduct, image?: string) {
     return { '@type': 'WebPage', '@id': `${url}#webpage`, ...common };
   }
   const condition =
-    productConditionLabel(product) === 'Refurbished'
-      ? 'https://schema.org/RefurbishedCondition'
+    productConditionLabel(product) === 'Pre-owned'
+      ? 'https://schema.org/UsedCondition'
       : product.productCondition === 'BRAND_NEW'
         ? 'https://schema.org/NewCondition'
         : product.productCondition === 'PRE_OWNED'

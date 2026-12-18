@@ -46,7 +46,7 @@ const profiles: Record<string, Profile> = {
   },
   'iPhone 12 Pro Max': {
     overview:
-      'The iPhone 12 Pro Max adds a 6.7-inch display, a larger main-camera sensor with sensor-shift stabilisation and a 2.5x telephoto view compared with the smaller 12 Pro. Compare its size, storage and exact refurbished condition before ordering.',
+      'The iPhone 12 Pro Max adds a 6.7-inch display, a larger main-camera sensor with sensor-shift stabilisation and a 2.5x telephoto view compared with the smaller 12 Pro. Compare its size, storage and exact pre-owned condition before ordering.',
     features: [
       '6.7-inch Super Retina XDR display',
       '2.5x telephoto camera',
@@ -109,7 +109,7 @@ const profiles: Record<string, Profile> = {
   },
   'iPhone 14 Pro Max': {
     overview:
-      'The iPhone 14 Pro Max gives you the 14 Pro camera system, Dynamic Island and ProMotion on a 6.7-inch display. Choose it for the larger viewing area, then compare its delivered price and refurbished condition with the smaller 14 Pro.',
+      'The iPhone 14 Pro Max gives you the 14 Pro camera system, Dynamic Island and ProMotion on a 6.7-inch display. Choose it for the larger viewing area, then compare its delivered price and pre-owned condition with the smaller 14 Pro.',
     features: [
       '6.7-inch ProMotion display',
       '48MP main camera',
@@ -137,7 +137,7 @@ const profiles: Record<string, Profile> = {
   },
   'iPhone 15 Pro Max': {
     overview:
-      'The iPhone 15 Pro Max is the large 6.7-inch Pro model with a 5x telephoto camera and USB-C. It is most useful to compare with the smaller 15 Pro on screen size, zoom reach and the condition of the specific refurbished unit.',
+      'The iPhone 15 Pro Max is the large 6.7-inch Pro model with a 5x telephoto camera and USB-C. It is most useful to compare with the smaller 15 Pro on screen size, zoom reach and the condition of the specific pre-owned unit.',
     features: [
       '6.7-inch ProMotion display',
       '5x telephoto camera',
@@ -331,7 +331,7 @@ const profiles: Record<string, Profile> = {
   },
   'Samsung Galaxy S23 Ultra': {
     overview:
-      'The Galaxy S23 Ultra keeps the large-screen, built-in S Pen format and moves to a 200MP main camera. Compare it with the S22 Ultra on the price of the actual refurbished unit, since headline camera resolution is only one part of the buying decision.',
+      'The Galaxy S23 Ultra keeps the large-screen, built-in S Pen format and moves to a 200MP main camera. Compare it with the S22 Ultra on the price of the actual pre-owned unit, since headline camera resolution is only one part of the buying decision.',
     features: [
       '6.8-inch Dynamic AMOLED display',
       'Built-in S Pen',
@@ -354,7 +354,7 @@ const profiles: Record<string, Profile> = {
   },
   'Samsung Galaxy Z Fold 3': {
     overview:
-      'The Galaxy Z Fold 3 works as a phone when closed and opens to a larger inner screen for reading and multitasking. On a refurbished foldable, the inner display, hinge movement and cover screen deserve particular attention before ordering.',
+      'The Galaxy Z Fold 3 works as a phone when closed and opens to a larger inner screen for reading and multitasking. On a pre-owned foldable, the inner display, hinge movement and cover screen deserve particular attention before ordering.',
     features: [
       'Foldable main display',
       'Cover screen for closed use',
@@ -381,7 +381,7 @@ const profiles: Record<string, Profile> = {
   },
   'Samsung Galaxy Z Fold 6': {
     overview:
-      'The Galaxy Z Fold 6 offers a 6.3-inch cover display and a 7.6-inch inner display. The outside screen handles quick phone tasks; opening it gives more room for reading and multitasking. Ask us to verify both panels and the hinge on the available refurbished device.',
+      'The Galaxy Z Fold 6 offers a 6.3-inch cover display and a 7.6-inch inner display. The outside screen handles quick phone tasks; opening it gives more room for reading and multitasking. Ask us to verify both panels and the hinge on the available pre-owned device.',
     features: [
       '7.6-inch main display',
       '6.3-inch cover display',
@@ -427,7 +427,7 @@ export function phoneEditorialCopy(product: PhoneInput) {
   const condition =
     product.productCondition === 'BRAND_NEW' || /brand new/i.test(name)
       ? 'Brand new'
-      : 'Refurbished';
+      : 'Pre-owned';
   const variant = `${condition} ${model} with ${storage}GB storage${colour ? ` in ${colour}` : ''}.`;
   const configuration = sim
     ? sim === 'SIM configuration to be confirmed'
