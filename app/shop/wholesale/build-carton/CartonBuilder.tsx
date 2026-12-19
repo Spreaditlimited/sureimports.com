@@ -6,7 +6,7 @@ import {
   CommerceImage,
 } from '@/components/commerce/CommerceContent';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import Image from 'next/image';
+import ProductImage from '@/components/shop/ProductImage';
 import Link from 'next/link';
 import { Plus, Trash2 } from 'lucide-react';
 import { useAuth } from '@/app/context/AuthContext';
@@ -249,13 +249,7 @@ export default function CartonBuilder({
               <div className="flex items-start gap-4">
                 {offer.image && (
                   <div className="relative h-16 w-16 shrink-0 rounded-xl bg-[var(--si-inset)]">
-                    <Image
-                      src={offer.image}
-                      alt=""
-                      fill
-                      sizes="64px"
-                      className="object-contain p-1"
-                    />
+                    <ProductImage src={offer.image} alt="" phone sizes="64px" />
                   </div>
                 )}
                 <div className="min-w-0 flex-1">

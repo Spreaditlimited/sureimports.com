@@ -165,6 +165,9 @@ export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
             </span>
             <div className={styles.heroImage}>
               <ProductImage
+                phone={['phone', 'phones'].includes(
+                  (hero.productCategory || '').toLowerCase(),
+                )}
                 src={resolveMediaUrl(hero.productImage) || ''}
                 alt={hero.productName || ''}
                 priority
@@ -314,6 +317,9 @@ export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
                 <div className={styles.collectionImage} aria-hidden="true">
                   {product ? (
                     <ProductImage
+                      phone={['phone', 'phones'].includes(
+                        (product.productCategory || '').toLowerCase(),
+                      )}
                       src={resolveMediaUrl(product.productImage) || ''}
                       alt=""
                     />

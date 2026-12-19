@@ -63,3 +63,12 @@
   color: #616775;
   font-size: 12px;
 }
+
+/* S21 Ultra-style subject framing: reserve the badge area and use more of the stage.
+   Only empty source margins are clipped; device proportions and pixels stay intact. */
+.phone .frame {
+  inset: 17% 6% 4%;
+}
+.phone.detail .frame {
+  inset: 12% 4% 1%;
+}

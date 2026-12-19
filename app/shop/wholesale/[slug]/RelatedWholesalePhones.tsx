@@ -4,7 +4,7 @@ import {
   CommerceLink,
   CommerceImage,
 } from '@/components/commerce/CommerceContent';
-import Image from 'next/image';
+import ProductImage from '@/components/shop/ProductImage';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { WholesaleOffer } from '@/lib/shop/wholesale/catalogue';
@@ -103,12 +103,11 @@ export default async function RelatedWholesalePhones({
             className="overflow-hidden rounded-[1.5rem] border border-[var(--si-border)] bg-[var(--si-surface)] shadow-[0_12px_32px_rgba(24,36,59,.04)]"
           >
             <div className="relative h-44 bg-[var(--si-inset)]">
-              <Image
+              <ProductImage
                 src={offer.image!}
                 alt={`${offer.model} manufacturer product image`}
-                fill
+                phone
                 sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                className="object-contain"
               />
             </div>
             <div className="p-5">

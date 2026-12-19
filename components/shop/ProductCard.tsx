@@ -48,7 +48,11 @@ export default function ProductCard({
         className={styles.visual}
         aria-label={`View ${name}`}
       >
-        <ProductImage src={image} alt={name} />
+        <ProductImage
+          src={image}
+          alt={name}
+          phone={['phone', 'phones'].includes(category.toLowerCase())}
+        />
         {conditionLabel && (
           <span className={styles.badge}>
             {

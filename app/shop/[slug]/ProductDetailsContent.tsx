@@ -262,6 +262,9 @@ export default function ProductDetailsContent({
                   src={product.productImage ? imageUrl : ''}
                   alt={product.productName || 'Product'}
                   priority
+                  phone={['phone', 'phones'].includes(
+                    (product.productCategory || '').toLowerCase(),
+                  )}
                   detail
                 />
 

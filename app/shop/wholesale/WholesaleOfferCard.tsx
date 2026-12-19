@@ -2,7 +2,7 @@ import {
   CommerceCopy,
   CommerceLiteral,
 } from '@/components/commerce/CommerceContent';
-import Image from 'next/image';
+import ProductImage from '@/components/shop/ProductImage';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { WholesaleOffer } from '@/lib/shop/wholesale/catalogue';
@@ -26,12 +26,11 @@ export default function WholesaleOfferCard({
         aria-label={`View ${offer.model}, ${offer.ramStorage}, offer ${offer.offerId}`}
       >
         {offer.image ? (
-          <Image
+          <ProductImage
             src={offer.image}
             alt={`${offer.model} manufacturer product image`}
-            fill
+            phone
             sizes="(max-width: 639px) 45vw, (max-width: 1023px) 30vw, 300px"
-            className={styles.containImage}
           />
         ) : (
           <span className={styles.imageFallback}>{offer.brand}</span>

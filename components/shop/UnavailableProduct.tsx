@@ -62,7 +62,15 @@ export default function UnavailableProduct({
           <div className="mt-8 grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
             <div className="relative order-2 aspect-square overflow-hidden rounded-[32px] border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900 lg:order-none">
               {image ? (
-                <ProductImage src={image} alt={name} detail priority />
+                <ProductImage
+                  src={image}
+                  alt={name}
+                  phone={['phone', 'phones'].includes(
+                    (product.productCategory || '').toLowerCase(),
+                  )}
+                  detail
+                  priority
+                />
               ) : (
                 <div className="flex h-full flex-col items-center justify-center gap-4 text-slate-400">
                   <Package className="h-16 w-16" strokeWidth={1} />

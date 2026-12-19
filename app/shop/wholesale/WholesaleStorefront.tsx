@@ -5,7 +5,7 @@ import {
   CommerceLink,
   CommerceImage,
 } from '@/components/commerce/CommerceContent';
-import Image from 'next/image';
+import ProductImage from '@/components/shop/ProductImage';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -134,13 +134,12 @@ export default async function WholesaleStorefront({
               />
             </span>
             <div className={styles.spotlightImage}>
-              <Image
+              <ProductImage
                 src={spotlight.image!}
                 alt={`${spotlight.model} manufacturer product image`}
-                fill
+                phone
                 priority
                 sizes="(max-width: 639px) 80vw, 500px"
-                className={styles.containImage}
               />
             </div>
             <div className={styles.spotlightInfo}>
@@ -278,13 +277,7 @@ export default async function WholesaleStorefront({
                 </div>
                 <div className={styles.brandImage} aria-hidden="true">
                   {image && (
-                    <Image
-                      src={image}
-                      alt=""
-                      fill
-                      sizes="150px"
-                      className={styles.containImage}
-                    />
+                    <ProductImage src={image} alt="" phone sizes="150px" />
                   )}
                 </div>
               </Link>

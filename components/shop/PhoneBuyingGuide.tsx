@@ -274,6 +274,7 @@ export default async function PhoneBuyingGuide({ slug }: { slug: string }) {
                     >
                       <div className="relative aspect-[4/3] bg-white">
                         <ProductImage
+                          phone
                           src={resolveMediaUrl(p.productImage) || ''}
                           alt={p.productName || guide.model}
                         />

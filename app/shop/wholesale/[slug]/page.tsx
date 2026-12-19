@@ -7,7 +7,7 @@ import {
 } from '@/components/commerce/CommerceContent';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Image from 'next/image';
+import ProductImage from '@/components/shop/ProductImage';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -184,13 +184,13 @@ export default async function WholesaleModelPage({
           <header className="mt-7 grid overflow-hidden rounded-[1.75rem] border border-[var(--si-border)] bg-[var(--si-surface)] shadow-[var(--si-shadow)] lg:grid-cols-[minmax(0,.9fr)_minmax(0,1fr)]">
             <div className="relative flex min-h-[300px] items-center justify-center bg-[var(--si-inset)] p-8 sm:min-h-[460px]">
               {model.image ? (
-                <Image
+                <ProductImage
                   src={model.image}
                   alt={`${model.name} manufacturer product image`}
-                  fill
+                  phone
                   priority
+                  detail
                   sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-contain p-8"
                 />
               ) : (
                 <div className="text-center">

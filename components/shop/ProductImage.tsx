@@ -14,11 +14,15 @@ export default function ProductImage({
   alt,
   priority = false,
   detail = false,
+  phone = false,
+  sizes,
 }: {
   src: string;
   alt: string;
   priority?: boolean;
   detail?: boolean;
+  phone?: boolean;
+  sizes?: string;
 }) {
   const [failedSource, setFailedSource] = useState<string | null>(null);
   const key =
@@ -42,7 +46,7 @@ export default function ProductImage({
     : undefined;
   return (
     <div
-      className={`${styles.stage} ${detail ? styles.detail : ''}`}
+      className={`${styles.stage} ${detail ? styles.detail : ''} ${phone || bounds ? styles.phone : ''}`}
       data-product-image
     >
       {src && failedSource !== src ? (
@@ -58,9 +62,10 @@ export default function ProductImage({
               width={bounds?.[4]}
               height={bounds?.[5]}
               sizes={
-                detail
+                sizes ||
+                (detail
                   ? '(max-width: 1023px) 80vw, 500px'
-                  : '(max-width: 639px) 80vw, (max-width: 1023px) 40vw, 260px'
+                  : '(max-width: 639px) 80vw, (max-width: 1023px) 40vw, 260px')
               }
               priority={priority}
               className={styles.image}
