@@ -24,10 +24,10 @@ const key = 'PHONES_AND_LAPTOPS'; // Preserve the service identity and historica
 const data = {
   displayName: 'Phones, laptops, watches & tablets',
   description:
-    'Fixed commission per eligible phone, laptop, watch or tablet in a paid retail order.',
+    'NGN-only commission per eligible phone, laptop, watch or tablet in a paid Nigeria retail order.',
   eligibleAmountBasis: 'PER_ELIGIBLE_GADGET',
   exclusionNotes:
-    'Accessories are excluded. Previously recorded commissions retain their original amounts.',
+    'Nigeria retail purchases only; gadget commissions are paid in NGN, never USD. Accessories are excluded. Previously recorded commissions retain their original amounts.',
 };
 (async () => {
   const before = await db.affiliate_program_services.findUnique({
@@ -51,7 +51,7 @@ const data = {
     ...data,
     fixedNgnPerGadget: 10000,
     existingRecordedCommissions: 'unchanged',
-    otherCurrencyRates: 'unchanged',
+    otherCurrencyRates: 'disabled for gadgets only; historical amounts retained',
     apply: applyLocal || applyRelease,
   };
   console.log(JSON.stringify(proposal, null, 2));
@@ -123,6 +123,15 @@ const data = {
           active: true,
         },
       });
+    for (const rate of before?.currencyRates ?? []) {
+      if (rate.currency === 'NGN' || !rate.active) continue;
+      const disabled = await tx.affiliate_service_commission_rates.updateMany({
+        where: { id: rate.id, updatedAt: rate.updatedAt },
+        data: { active: false },
+      });
+      if (disabled.count !== 1)
+        throw Error('Currency rate changed concurrently; no update applied.');
+    }
   });
   const after = await db.affiliate_conversions.findMany({
     where: { service: { serviceKey: key } },

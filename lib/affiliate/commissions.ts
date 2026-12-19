@@ -150,6 +150,12 @@ export async function recordAffiliateConversion(
   if (paymentCurrency !== 'NGN' && paymentCurrency !== 'USD') {
     return { recorded: false, reason: 'UNSUPPORTED_CURRENCY' };
   }
+  if (
+    input.serviceKey === AFFILIATE_SERVICE_KEYS.PHONES_AND_LAPTOPS &&
+    paymentCurrency !== 'NGN'
+  ) {
+    return { recorded: false, reason: 'UNSUPPORTED_CURRENCY' };
+  }
   const commissionCurrency = paymentCurrency === 'NGN' ? 'NGN' : 'USD';
   const grossAmount = money(input.grossAmount);
   const eligibleAmount = money(input.eligibleAmount);

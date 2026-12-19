@@ -80,6 +80,7 @@ function fixture({
   attributed = true,
   existing = null,
   basis = 'PER_ELIGIBLE_GADGET',
+  currency = 'NGN',
 } = {}) {
   const rows = [];
   const db = {
@@ -91,7 +92,7 @@ function fixture({
         approvalMode: 'MANUAL',
         reviewPeriodDays: 14,
         currencyRates: rate
-          ? [{ currency: 'NGN', fixedAmount: new Prisma.Decimal(rate) }]
+          ? [{ currency, fixedAmount: new Prisma.Decimal(rate) }]
           : [],
         eventRules: [],
         unitRates: [],
@@ -130,6 +131,28 @@ const input = {
   eligibleAmount: 1000000,
   commissionBasisUnit: 'GADGET',
 };
+test('gadgets cannot earn USD even if a USD rate is configured', async () => {
+  const f = fixture({ currency: 'USD', rate: '15' });
+  const result = await f.service.recordAffiliateConversion({
+    ...input,
+    paymentCurrency: 'USD',
+    commissionBasisQuantity: 2,
+  });
+  assert.equal(result.reason, 'UNSUPPORTED_CURRENCY');
+  assert.equal(f.rows.length, 0);
+});
+test('other eligible services can still earn USD', async () => {
+  const f = fixture({ currency: 'USD', rate: '5' });
+  const result = await f.service.recordAffiliateConversion({
+    ...input,
+    serviceKey: 'SUPPLIER_REPORTS',
+    paymentCurrency: 'USD',
+    commissionBasisUnit: null,
+  });
+  assert.equal(result.recorded, true);
+  assert.equal(f.rows[0].commissionCurrency, 'USD');
+  assert.equal(Number(f.rows[0].commissionAmount), 5);
+});
 test('the old per-order configuration holds new gadget credits for retry during rollout', async () => {
   const f = fixture({ rate: '20000', basis: 'QUALIFYING_PAYMENT' });
   const result = await f.service.recordAffiliateConversion({
