@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import Link from 'next/link';
 import {
   Smartphone,
   Laptop,
@@ -260,39 +261,27 @@ export default function WarrantyPolicy() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
+            {process.env.NEXT_PUBLIC_WARRANTY_ENABLED === '1' && (
+              <Link href="/claim-warranty" className="si-button si-button-default si-button-primary inline-flex items-center justify-center border px-5 py-3">
+                Start a warranty claim
+              </Link>
+            )}
             <div className="rounded-lg border border-blue-500/20 bg-blue-500/10 p-4">
               <ol className="list-inside list-decimal space-y-3 text-gray-300">
                 <li>
-                  Contact our support team via WhatsApp or email -{' '}
-                  <a
-                    href="mailto:hello@sureimports.com"
-                    className="text-blue-400 transition-colors hover:text-blue-300"
-                  >
-                    hello@sureimports.com
-                  </a>{' '}
-                  with your order number and a clear explanation of the issue.
+                  <strong>Submit your claim:</strong> For a retail phone or laptop, {process.env.NEXT_PUBLIC_WARRANTY_ENABLED === '1' ? <Link href="/claim-warranty" className="text-blue-400 underline underline-offset-4 transition-colors hover:text-blue-300">start a warranty claim online</Link> : <Link href="/contact-us#contact-options" className="text-blue-400 underline underline-offset-4 transition-colors hover:text-blue-300">contact our team</Link>}. Sign in with the account used for your purchase and provide your order reference or invoice, a clear description of the fault, any troubleshooting steps, and supporting photos or documents. You can follow an online claim and receive updates in your warranty dashboard.
                 </li>
                 <li>
-                  If the issue falls within warranty coverage, we will guide you
-                  on how to either return the device for inspection and
-                  replacement or send a replacement of the faulty part. You will
-                  bear the cost of installation if we send the faulty part
-                  replacement. You will also bear the cost to and from our Lagos
-                  office.
+                  <strong>Assessment and return instructions:</strong> We will review your purchase and the reported fault, and may ask for further checks or a device inspection. If a return is required, we will confirm the approved collection or delivery arrangements to our Lagos office. Eligible devices may be sent to China for repair or replacement. Do not send your device until we provide instructions. Any shipping, local installation or other applicable fees will be itemised for your agreement before you proceed.
                 </li>
                 <li>
-                  After verification, we will either:
-                  <ul className="ml-4 mt-2 list-inside list-disc space-y-1">
-                    <li>Repair the device at no cost, or</li>
-                    <li>Offer a replacement (if repair is not feasible), or</li>
-                    <li>
-                      Refund the value (in rare cases where replacement or
-                      repair isn't possible)
-                    </li>
-                  </ul>
+                  <strong>Repair or replacement:</strong> Once the fault is verified as covered, we will confirm the appropriate solution: a covered repair, a replacement part or device, or, in rare cases where repair or replacement is not possible, a refund. Covered repairs and replacement parts carry no charge; agreed shipping, local installation and other applicable fees remain payable. Follow your online claim for progress updates and return delivery arrangements.
                 </li>
               </ol>
             </div>
+            <p className="text-sm leading-relaxed text-gray-300">
+              Need help with your purchase record, or claiming for another product? <Link href="/contact-us#contact-options" className="text-blue-400 underline underline-offset-4 transition-colors hover:text-blue-300">Contact our team</Link> for assistance.
+            </p>
           </CardContent>
         </Card>
 
