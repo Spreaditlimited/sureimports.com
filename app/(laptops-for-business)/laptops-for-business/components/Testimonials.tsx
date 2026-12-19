@@ -670,14 +670,14 @@ export default function Testimonials() {
           </h1>
 
           <p className="mx-auto mb-8 max-w-3xl text-xl text-gray-300">
-            Discover what our 40,000+ registered customers say about their
+            Discover what our 35,000+ registered customers say about their
             experience with Sure Imports. Real reviews from real customers
             across Nigeria.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 text-sm">
             <div className="rounded-full border border-green-500/30 bg-gradient-to-r from-green-500/20 to-emerald-500/20 px-4 py-2">
-              <span className="text-green-300">40,000+ Happy Customers</span>
+              <span className="text-green-300">35,000+ Happy Customers</span>
             </div>
             <div className="rounded-full border border-yellow-500/30 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 px-4 py-2">
               <span className="text-yellow-300">Since 2018</span>
@@ -836,7 +836,7 @@ export default function Testimonials() {
             </div>
             <div className="space-y-2">
               <div className="text-3xl font-bold text-white md:text-4xl">
-                40K+
+                35K+
               </div>
               <div className="text-gray-300">Total Customers</div>
             </div>

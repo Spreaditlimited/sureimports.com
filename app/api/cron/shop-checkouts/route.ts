@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { processShopEffects, verifyShopCheckout } from '@/lib/shop/checkout';
+import { processPaySmallSmallAffiliate } from '@/lib/affiliate/pay-small-small';
 
 export const maxDuration = 300;
 export async function GET(request: Request) {
@@ -46,9 +47,28 @@ export async function GET(request: Request) {
       if (checked.status === 'PAID') await processShopEffects(row.reference);
     }),
   );
+  const gadgetPayments = await prisma.payments.findMany({
+    where: {
+      serviceName: 'PAY_SMALL_SMALL',
+      affiliatePayStatus: 'GADGET_PENDING',
+      paymentStatus: 'PAID',
+    },
+    select: { pidPayment: true },
+    orderBy: { createdAt: 'asc' },
+    take: 12,
+  });
+  const gadgetResults = await Promise.allSettled(
+    gadgetPayments.map((payment) =>
+      processPaySmallSmallAffiliate(payment.pidPayment),
+    ),
+  );
   return NextResponse.json({
     checked: results.length,
     retryRequired: results.filter((result) => result.status === 'rejected')
       .length,
+    gadgetClaimsChecked: gadgetResults.length,
+    gadgetClaimsRetryRequired: gadgetResults.filter(
+      (result) => result.status === 'rejected',
+    ).length,
   });
 }

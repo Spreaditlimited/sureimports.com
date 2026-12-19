@@ -5,19 +5,35 @@ import { NextRequest, NextResponse } from 'next/server';
 import { randomBytes } from 'crypto';
 import xMail from '@/lib/email/xMail3';
 import randomGenerator from '@/lib/helpers/randomGenerator';
+import { isCommissionableGadget } from '@/lib/affiliate/gadgets';
 import { recordWalletDebit } from '@/lib/walletLedger';
-import {
-  AFFILIATE_SERVICE_KEYS,
-  recordAffiliateConversion,
-} from '@/lib/affiliate/commissions';
+import { processPaySmallSmallAffiliate } from '@/lib/affiliate/pay-small-small';
+import { currentUser } from '@/lib/auth/current-user';
+import { shopOrigin } from '@/lib/shop/auth';
+import { ShopError } from '@/lib/shop/policy';
 
-export async function GET(request: NextRequest) {
+export async function POST(request: NextRequest) {
   try {
-    const pidUser = request.nextUrl.searchParams.get('pidUser');
-    const pidPaySmallSmall =
-      request.nextUrl.searchParams.get('pidPaySmallSmall');
-    const pidProduct = request.nextUrl.searchParams.get('pidProduct');
-    const amount = request.nextUrl.searchParams.get('amount');
+    shopOrigin(request);
+    const session = await currentUser();
+    if (!session)
+      return NextResponse.json(
+        { statusx: 'FAILED', message: 'Please sign in to claim your plan.' },
+        { status: 401 },
+      );
+    const body = await request.json();
+    const pidUser = String(body.pidUser || '');
+    const pidPaySmallSmall = String(body.pidPaySmallSmall || '');
+    const pidProduct = String(body.pidProduct || '');
+    const amount = String(body.amount || '');
+    if (pidUser !== session.pidUser)
+      return NextResponse.json(
+        {
+          statusx: 'FAILED',
+          message: 'You cannot claim another account’s plan.',
+        },
+        { status: 403 },
+      );
 
     // Validate required parameters
     if (!pidUser || !pidPaySmallSmall || !pidProduct || !amount) {
@@ -81,6 +97,54 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    if (
+      paySmallSmall.pidUser !== pidUser ||
+      paySmallSmall.pidProduct !== pidProduct ||
+      !['SAVED', 'STARTED'].includes(paySmallSmall.status) ||
+      !Number.isSafeInteger(paySmallSmall.quantity) ||
+      paySmallSmall.quantity < 1 ||
+      !Number.isFinite(Number(amount)) ||
+      Math.round(Number(amount) * 100) !==
+        Math.round(paySmallSmall.amount * 100)
+    ) {
+      return NextResponse.json(
+        {
+          statusx: 'FAILED',
+          message:
+            'This plan is unavailable or its details have changed. Please reload your plans.',
+        },
+        { status: 409 },
+      );
+    }
+
+    let quote;
+    try {
+      quote = JSON.parse(paySmallSmall.ext1 || '{}');
+    } catch {
+      quote = {};
+    }
+    const unitMinor =
+      quote.version === 1
+        ? quote.unitMinor
+        : Math.round(Number(product.productPrice) * 100);
+    if (
+      !Number.isSafeInteger(unitMinor) ||
+      unitMinor <= 0 ||
+      Math.round(paySmallSmall.amount * 100) !==
+        unitMinor * paySmallSmall.quantity ||
+      (quote.version === 1 &&
+        (quote.quantity !== paySmallSmall.quantity ||
+          quote.totalMinor !== Math.round(paySmallSmall.amount * 100)))
+    )
+      return NextResponse.json(
+        {
+          statusx: 'FAILED',
+          message:
+            'This plan’s saved price needs verification. Please contact our team before claiming it.',
+        },
+        { status: 409 },
+      );
+
     const email = user.userEmail;
     const first_name = user.userFirstname;
     const last_name = user.userLastname;
@@ -95,7 +159,9 @@ export async function GET(request: NextRequest) {
       'http://localhost:3000';
     const apiUrl = `${baseUrl}/api/paystack/get-customer/${encodeURIComponent(email)}`;
 
-    const response = await getWalletCustomer(request, { params: Promise.resolve({ email }) });
+    const response = await getWalletCustomer(request, {
+      params: Promise.resolve({ email }),
+    });
 
     if (!response.ok) {
       console.error('Failed to fetch customer data:', response.statusText);
@@ -164,7 +230,6 @@ export async function GET(request: NextRequest) {
     const pidPayment = 'PAY' + randomValue;
     const txID = 'DEB' + randomValue;
     const txREF = 'REF' + randomValue;
-    const serviceID = 'PSS' + randomValue;
 
     const affiliatePayoutAmount = product.affiliatePayout || 0;
     const affiliatePayoutPercentage = 2.5;
@@ -178,6 +243,21 @@ export async function GET(request: NextRequest) {
 
     // Use Prisma transaction to ensure data consistency
     const result = await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT pidPaySmallSmall FROM paysmallsmall WHERE pidPaySmallSmall=${pidPaySmallSmall} FOR UPDATE`;
+      const current = await tx.paysmallsmall.findUnique({
+        where: { pidPaySmallSmall },
+      });
+      if (
+        !current ||
+        !['SAVED', 'STARTED'].includes(current.status) ||
+        current.pidUser !== pidUser ||
+        current.pidProduct !== pidProduct ||
+        current.quantity !== paySmallSmall.quantity ||
+        Math.round(current.amount * 100) !== Math.round(claimAmount * 100)
+      )
+        throw new Error(
+          'This plan has already been claimed or changed. Please reload your plans.',
+        );
       // Create Debits Record
       const create_debits = await tx.debits.create({
         data: {
@@ -194,17 +274,21 @@ export async function GET(request: NextRequest) {
         },
       });
 
-      await recordWalletDebit(tx, {
-        pidUser: pidUser as string,
-        userEmail: email,
-        userFirstname: first_name,
-        userLastname: last_name,
-      }, {
-        amount: claimAmount,
-        reference: `DEBIT:${pidDebit}`,
-        description: 'Pay Small Small Claim',
-        currency: 'NGN',
-      });
+      await recordWalletDebit(
+        tx,
+        {
+          pidUser: pidUser as string,
+          userEmail: email,
+          userFirstname: first_name,
+          userLastname: last_name,
+        },
+        {
+          amount: claimAmount,
+          reference: `DEBIT:${pidDebit}`,
+          description: 'Pay Small Small Claim',
+          currency: 'NGN',
+        },
+      );
 
       // Create payment record
       const create_payment = await tx.payments.create({
@@ -219,7 +303,7 @@ export async function GET(request: NextRequest) {
           paymentType: 'WALLET_PSS',
           currency: 'NGN',
           amount: claimAmount,
-          serviceID: serviceID,
+          serviceID: pidPaySmallSmall,
           serviceName: 'PAY_SMALL_SMALL',
           serviceDescription: 'Pay Small Small Claim',
 
@@ -228,7 +312,14 @@ export async function GET(request: NextRequest) {
           superAffiliate_payout_amount: superAffiliatePayoutAmount,
           superAffiliate_payout_percentage: superAffiliatePayoutPercentage,
 
-          affiliatePayStatus: 'pending',
+          affiliatePayStatus: isCommissionableGadget(product.productCategory)
+            ? 'GADGET_PENDING'
+            : 'NOT_ELIGIBLE',
+          paymentExt1: JSON.stringify({
+            version: 1,
+            category: product.productCategory,
+            quantity: paySmallSmall.quantity,
+          }),
           affiliateRefId: affiliateRefId || 'NO_REF',
           createdAt: new Date(),
           updatedAt: new Date(),
@@ -253,9 +344,9 @@ export async function GET(request: NextRequest) {
           pidProduct: pidProduct as string,
           pidUser: pidUser as string,
           product_name: product.productName,
-          unit_price: claimAmount.toFixed(2),
+          unit_price: (claimAmount / paySmallSmall.quantity).toFixed(2),
           total_price: claimAmount.toFixed(2),
-          quantity: '1',
+          quantity: String(paySmallSmall.quantity),
           status: 'COMPLETED',
           ext1: txREF,
           ext2: 'WALLET_PSS',
@@ -273,19 +364,11 @@ export async function GET(request: NextRequest) {
       };
     });
 
-    if (
-      ['phone', 'laptop'].includes(
-        String(product.productCategory || '').trim().toLowerCase(),
-      )
-    ) {
-      await recordAffiliateConversion({
-        customerReference: String(pidUser),
-        serviceKey: AFFILIATE_SERVICE_KEYS.PHONES_AND_LAPTOPS,
-        externalOrderReference: `pay-small-small:${pidPaySmallSmall}`,
-        externalPaymentReference: `wallet:${txREF}`,
-        paymentCurrency: 'NGN',
-        grossAmount: claimAmount,
-        eligibleAmount: claimAmount,
+    try {
+      await processPaySmallSmallAffiliate(pidPayment);
+    } catch {
+      console.error('Paid Pay Small Small gadget commission will retry', {
+        pidPayment,
       });
     }
 
@@ -370,7 +453,16 @@ export async function GET(request: NextRequest) {
       );
     }
   } catch (error) {
-    if (error instanceof WalletFundsError) return NextResponse.json({ statusx: 'FAILED', message: error.message }, { status: error.status });
+    if (error instanceof ShopError)
+      return NextResponse.json(
+        { statusx: 'FAILED', message: error.message },
+        { status: error.status },
+      );
+    if (error instanceof WalletFundsError)
+      return NextResponse.json(
+        { statusx: 'FAILED', message: error.message },
+        { status: error.status },
+      );
     console.error('Pay Small Small wallet claim error:', error);
     return NextResponse.json(
       {

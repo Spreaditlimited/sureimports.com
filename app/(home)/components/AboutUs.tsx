@@ -17,7 +17,7 @@ export default function AboutUs() {
   const achievements = [
     {
       icon: Users,
-      number: '40,000+',
+      number: '35,000+',
       label: 'Registered Users',
       description: 'Growing community since 2018',
       color: 'text-blue-600 dark:text-blue-400',
@@ -152,7 +152,7 @@ export default function AboutUs() {
 
                 <div className="space-y-6 text-base leading-relaxed text-slate-600 dark:text-slate-400 mb-10">
                   <p>
-                    Leading Sure Imports with visionary expertise, Tochukwu has leveraged his background in digital marketing to grow our user base to over 40,000 registered users since 2018.
+                    Leading Sure Imports with visionary expertise, Tochukwu has leveraged his background in digital marketing to grow our user base to over 35,000 registered users since 2018.
                   </p>
                   <p>
                     His unique combination of software development and product management experience has been pivotal in directing our development teams to enhance our product sourcing platform, creating a seamless synergy between technology and commerce.

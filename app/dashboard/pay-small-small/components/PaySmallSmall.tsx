@@ -286,12 +286,10 @@ export default function App({
         '/api/pay-from-wallet-pss',
         window.location.origin,
       );
-      apiUrl.searchParams.append('pidUser', pidUser);
-      apiUrl.searchParams.append('pidPaySmallSmall', pidPaySmallSmall);
-      apiUrl.searchParams.append('pidProduct', pidProduct);
-      apiUrl.searchParams.append('amount', amount.toString());
-
-      const response = await fetch(apiUrl.toString());
+      const response = await fetch(apiUrl.toString(), {
+        method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({pidUser,pidPaySmallSmall,pidProduct,amount}),
+      });
       const data = await response.json();
 
       setIsWalletPaymentProcessing(false);

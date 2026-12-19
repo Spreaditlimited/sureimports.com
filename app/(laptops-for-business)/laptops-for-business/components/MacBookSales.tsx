@@ -155,7 +155,7 @@ export default function MacBookSales({
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 md:gap-8">
             <div className="text-center">
               <div className="mb-2 text-3xl font-bold text-white sm:text-4xl md:text-5xl">
-                40,000+
+                35,000+
               </div>
               <div className="text-sm font-medium text-blue-300 md:text-base">
                 Registered Users Since 2018
@@ -292,7 +292,7 @@ export default function MacBookSales({
                     icon: <Users className="h-6 w-6" />,
                     title: 'Proven Track Record',
                     description:
-                      'Since 2018, 40,000+ registered users. A platform built for scale, compliance, and reliable after-sales support.',
+                      'Since 2018, 35,000+ registered users. A platform built for scale, compliance, and reliable after-sales support.',
                     color: 'pink',
                   },
                 ].map((feature, index) => (
@@ -369,7 +369,7 @@ export default function MacBookSales({
                 icon: <Users className="h-6 w-6 md:h-8 md:w-8" />,
                 title: 'Proven Track Record',
                 description:
-                  'Since 2018, 40,000+ registered users. A platform built for scale, compliance, and reliable after-sales support.',
+                  'Since 2018, 35,000+ registered users. A platform built for scale, compliance, and reliable after-sales support.',
                 color: 'pink',
               },
             ].map((feature, index) => (

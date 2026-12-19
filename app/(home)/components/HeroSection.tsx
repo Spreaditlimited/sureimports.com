@@ -222,7 +222,7 @@ export default function HeroSection({
               <div className="inline-flex items-center space-x-2 rounded-full border border-blue-500/20 bg-gradient-to-r from-blue-500/10 to-purple-600/10 px-4 py-2">
                 <Shield className="h-4 w-4 text-blue-400" />
                 <span className="text-sm font-medium text-blue-400">
-                  Trusted by 40,000+ merchants
+                  Trusted by 35,000+ merchants
                 </span>
               </div>
 
@@ -291,7 +291,7 @@ export default function HeroSection({
                 <div className="flex items-center justify-center space-x-2 text-gray-400">
                   <Users className="h-4 w-4" />
                   <span className="text-sm">
-                    Join over 40,000 merchants today
+                    Join over 35,000 merchants today
                   </span>
                 </div>
               </CardHeader>

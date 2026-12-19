@@ -14,6 +14,7 @@ import {
 import { shopGuestHash } from './auth';
 import { normalizeNigerianPhone } from '@/lib/wallet/phone';
 import { claimAffiliateReferralByReference } from '@/lib/affiliate/attribution';
+import { gadgetCommissionBasis } from '@/lib/affiliate/gadgets';
 import {
   cartInput,
   checkoutInput,
@@ -450,20 +451,25 @@ export async function processShopEffects(reference: string) {
             row.pidUser,
             row.email,
           );
-        if (
-          items.some((item) =>
-            ['phone', 'laptop'].includes(item.productCategory.toLowerCase()),
-          )
-        )
-          await recordAffiliateConversion({
+        const basis = gadgetCommissionBasis(items);
+        if (basis.quantity > 0) {
+          const result = await recordAffiliateConversion({
             customerReference: row.pidUser,
             serviceKey: AFFILIATE_SERVICE_KEYS.PHONES_AND_LAPTOPS,
             externalOrderReference: `shop:${reference}`,
             externalPaymentReference: `${row.provider.toLowerCase()}:${reference}`,
             paymentCurrency: 'NGN',
             grossAmount: row.amountMinor / 100,
-            eligibleAmount: row.amountMinor / 100,
+            eligibleAmount: basis.eligibleMinor / 100,
+            commissionBasisUnit: 'GADGET',
+            commissionBasisQuantity: basis.quantity,
           });
+          if (!result.recorded && result.reason !== 'NO_ATTRIBUTION') {
+            throw new Error(
+              `Gadget commission remains pending: ${result.reason}`,
+            );
+          }
+        }
         await prisma.shop_checkouts.update({
           where: { reference },
           data: { affiliateDoneAt: new Date() },

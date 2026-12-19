@@ -91,7 +91,7 @@ export default function EmailVerificationSuccess({
                   <div className="flex items-center space-x-3">
                     <div className="h-2 w-2 flex-shrink-0 rounded-full bg-green-500"></div>
                     <span className="text-sm text-gray-300">
-                      Join our community of 40,000+ businesses
+                      Join our community of 35,000+ businesses
                     </span>
                   </div>
                 </div>

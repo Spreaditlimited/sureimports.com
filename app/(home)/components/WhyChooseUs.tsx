@@ -2,7 +2,7 @@ import { Shield, Users, Calendar, Star, CheckCircle, Globe, Clock, Award } from 
 
 export default function WhyChooseUs() {
   const stats = [
-    { number: '40,000+', label: 'Registered Users', icon: Users },
+    { number: '35,000+', label: 'Registered Users', icon: Users },
     { number: '7', label: 'Years in Business', icon: Calendar },
     { number: '4.7/5', label: 'Google Rating', icon: Star },
     { number: '100+', label: 'Chinese Websites', icon: Globe },

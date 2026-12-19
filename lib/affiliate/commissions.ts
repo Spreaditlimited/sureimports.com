@@ -37,7 +37,7 @@ export type RecordAffiliateConversionInput = {
   grossAmount: MoneyValue;
   eligibleAmount: MoneyValue;
   eventKey?: string | null;
-  commissionBasisUnit?: 'KG' | 'CBM' | null;
+  commissionBasisUnit?: 'KG' | 'CBM' | 'GADGET' | null;
   commissionBasisQuantity?: MoneyValue | null;
   destinationCountry?: string | null;
   shippingMode?: 'AIR' | 'SEA' | null;
@@ -178,6 +178,28 @@ export async function recordAffiliateConversion(
     }
     commissionAmount = currencyRate.fixedAmount.toDecimalPlaces(2);
     commissionRate = currencyRate.fixedAmount;
+    if (input.serviceKey === AFFILIATE_SERVICE_KEYS.PHONES_AND_LAPTOPS) {
+      // During a Git rollout, retain the credit for retry until the matching
+      // per-gadget rate configuration is applied. Never multiply the old rate.
+      if (service.eligibleAmountBasis !== 'PER_ELIGIBLE_GADGET') {
+        return { recorded: false, reason: 'RATE_NOT_CONFIGURED' };
+      }
+      const quantity = new Prisma.Decimal(
+        String(input.commissionBasisQuantity ?? 0),
+      );
+      if (
+        input.commissionBasisUnit !== 'GADGET' ||
+        !quantity.isFinite() ||
+        !quantity.isInteger() ||
+        quantity.lte(0) ||
+        quantity.gt(Number.MAX_SAFE_INTEGER)
+      ) {
+        return { recorded: false, reason: 'NO_ELIGIBLE_AMOUNT' };
+      }
+      commissionBasisUnit = 'GADGET';
+      commissionBasisQuantity = quantity;
+      commissionAmount = commissionRate.mul(quantity).toDecimalPlaces(2);
+    }
   } else if (commissionType === 'PERCENTAGE') {
     const percentage =
       eventRule?.percentageRate ??

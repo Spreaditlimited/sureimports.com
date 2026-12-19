@@ -21,9 +21,9 @@ export default function WhyChooseUs() {
     },
     {
       icon: Users,
-      title: 'Trusted by 40,000+',
+      title: 'Trusted by 35,000+',
       description:
-        'Join over 40,000 registered users who trust us for their importing needs from China.',
+        'Join over 35,000 registered users who trust us for their importing needs from China.',
       color: 'from-purple-500 to-blue-500',
     },
     {
@@ -57,7 +57,7 @@ export default function WhyChooseUs() {
   ];
 
   const stats = [
-    { number: '40,000+', label: 'Registered Users', icon: Users },
+    { number: '35,000+', label: 'Registered Users', icon: Users },
     { number: '7', label: 'Years in Business', icon: Calendar },
     { number: '4.7/5', label: 'Google Rating', icon: Star },
     { number: '100+', label: 'Chinese Websites', icon: Globe },
