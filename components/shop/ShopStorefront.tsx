@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import ProductImage from './ProductImage';
 import ProductCard from './ProductCard';
+import GoogleReviews from '@/components/reviews/GoogleReviews';
 import {
   productConditionLabel,
   type ShopCardProduct,
@@ -221,6 +222,7 @@ export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
           </div>
         )}
       </section>
+      <GoogleReviews focus="phones" />
       <ul className={styles.assurances} aria-label="Shopping with Sure Imports">
         <li>
           <Truck size={19} aria-hidden="true" />

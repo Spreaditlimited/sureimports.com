@@ -147,9 +147,86 @@
   text-decoration: underline;
 }
 .section a:focus-visible,
+.grid:focus-visible,
 .quote summary:focus-visible {
   outline: 2px solid var(--si-accent);
   outline-offset: 4px;
+}
+.phones {
+  margin-top: 24px;
+  padding: 28px;
+}
+.phones .heading h2 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  line-height: 1.2;
+  font-weight: var(--si-headline-weight);
+  letter-spacing: var(--si-headline-tracking);
+}
+.description {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--si-muted);
+}
+.ratingScope {
+  margin-top: 18px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--si-muted);
+}
+.phones .grid,
+.skeletons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.phones .card:last-child:nth-child(odd) {
+  grid-column: auto;
+}
+.skeletons {
+  margin-top: 24px;
+}
+.skeletons span {
+  min-height: 230px;
+  border-radius: 14px;
+  background: var(--si-inset);
+}
+.reviewControls {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .phones .reviewControls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .reviewControls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--si-border);
+    border-radius: 50%;
+    background: var(--si-surface);
+    color: var(--si-accent);
+    font-size: 20px;
+  }
+  .reviewControls button:focus-visible {
+    outline: 2px solid var(--si-accent);
+    outline-offset: 3px;
+  }
+  .phones .grid,
+  .skeletons {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 12px;
+  }
+  .phones .card,
+  .skeletons span {
+    flex: 0 0 min(340px, calc(100% - 24px));
+    scroll-snap-align: start;
+  }
 }
 @media (max-width: 640px) {
   .section {

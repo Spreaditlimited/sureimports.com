@@ -10,6 +10,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import ProductCard from './ProductCard';
+import GoogleReviews from '@/components/reviews/GoogleReviews';
 import ProductImage from './ProductImage';
 import { resolveMediaUrl } from '@/lib/cloudinary/url';
 import {
@@ -220,6 +221,7 @@ export default function UnavailableProduct({
               </div>
             </section>
           )}
+          <GoogleReviews focus="phones" />
         </div>
       </main>
       <Footer />

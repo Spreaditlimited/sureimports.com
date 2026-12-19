@@ -1,6 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { useCommerceData } from '@/components/commerce/CommerceContent';
+import {
+  phonePurchaseReviews,
+  phoneReviewsCopy,
+  phoneReviewsDocument,
+} from '@/lib/reviews/phone-reviews';
 import styles from './GoogleReviews.module.css';
 
 type Review = {
@@ -49,8 +55,23 @@ function ReviewText({ text }: { text: string }) {
   );
 }
 
-export default function GoogleReviews() {
+export default function GoogleReviews({ focus }: { focus?: 'phones' } = {}) {
+  const phoneOnly = focus === 'phones';
+  const copy = useCommerceData(phoneReviewsDocument, phoneReviewsCopy);
+  const headingId = useId();
   const root = useRef<HTMLElement>(null);
+  const reviewGrid = useRef<HTMLDivElement>(null);
+  const scrollReviews = (direction: number) => {
+    const grid = reviewGrid.current;
+    if (!grid) return;
+    const card = grid.firstElementChild as HTMLElement | null;
+    grid.scrollBy({
+      left: direction * ((card?.offsetWidth || grid.clientWidth) + 16),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+    });
+  };
   const [data, setData] = useState<Reviews | null>(null);
   const [status, setStatus] = useState<
     'waiting' | 'loading' | 'ready' | 'unavailable'
@@ -85,30 +106,47 @@ export default function GoogleReviews() {
       void load();
       return () => controller.abort();
     }
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        observer.disconnect();
-        void load();
-      }
-    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          void load();
+        }
+      },
+      { rootMargin: phoneOnly ? '200px' : '0px' },
+    );
     if (root.current) observer.observe(root.current);
     return () => {
       observer.disconnect();
       controller.abort();
     };
-  }, []);
+  }, [phoneOnly]);
+  const reviews = data
+    ? phoneOnly
+      ? phonePurchaseReviews(data.reviews)
+      : data.reviews.slice(0, 4)
+    : [];
   return (
     <section
       ref={root}
-      className={styles.section}
-      aria-labelledby="google-reviews-title"
+      className={`${styles.section} ${phoneOnly ? styles.phones : ''}`}
+      aria-labelledby={headingId}
+      data-review-focus={focus}
     >
       <div className={styles.heading}>
         <div>
           <p className={styles.source} translate="no">
             Google Maps
           </p>
-          <h2 id="google-reviews-title">More customer experiences</h2>
+          <h2 id={headingId}>
+            {phoneOnly ? copy.heading : 'More customer experiences'}
+          </h2>
+          {phoneOnly && (
+            <p className={styles.description}>{copy.description}</p>
+          )}
+          {phoneOnly && data && (
+            <p className={styles.ratingScope}>{copy.overallRatingLabel}</p>
+          )}
           {data ? (
             <p className={styles.rating}>
               <strong>{data.rating.toFixed(1)} / 5</strong>
@@ -118,7 +156,9 @@ export default function GoogleReviews() {
           ) : (
             <p className={styles.notice} role="status">
               {status === 'unavailable'
-                ? 'Read our customer reviews directly on Google.'
+                ? phoneOnly
+                  ? copy.emptyMessage
+                  : 'Read our customer reviews directly on Google.'
                 : 'Loading customer reviews from Google…'}
             </p>
           )}
@@ -134,12 +174,23 @@ export default function GoogleReviews() {
       </div>
       {data && (
         <>
-          <p className={styles.notice}>
-            Showing up to four reviews in Google's relevance order.
-            Review text is shown in its original language.
-          </p>
-          <div className={styles.grid}>
-            {data.reviews.slice(0, 4).map((review) => (
+          {!phoneOnly && (
+            <p className={styles.notice}>
+              Showing up to four reviews in Google's relevance order. Review
+              text is shown in its original language.
+            </p>
+          )}
+          {phoneOnly && reviews.length === 0 && (
+            <p className={styles.notice}>{copy.emptyMessage}</p>
+          )}
+          <div
+            ref={reviewGrid}
+            className={styles.grid}
+            tabIndex={phoneOnly && reviews.length ? 0 : undefined}
+            role={phoneOnly ? 'region' : undefined}
+            aria-label={phoneOnly ? 'Phone customer reviews' : undefined}
+          >
+            {reviews.map((review) => (
               <article className={styles.card} key={review.id}>
                 <div className={styles.author}>
                   {httpsUrl(review.avatar) && (
@@ -192,12 +243,37 @@ export default function GoogleReviews() {
               </article>
             ))}
           </div>
+          {phoneOnly && reviews.length > 1 && (
+            <div className={styles.reviewControls}>
+              <button
+                type="button"
+                aria-label="Previous review"
+                onClick={() => scrollReviews(-1)}
+              >
+                <span aria-hidden="true">←</span>
+              </button>
+              <button
+                type="button"
+                aria-label="Next review"
+                onClick={() => scrollReviews(1)}
+              >
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          )}
           {data.attributions.map((item) => (
             <p key={item.provider} className={styles.notice}>
               <a href={httpsUrl(item.providerUri)}>{item.provider}</a>
             </p>
           ))}
         </>
+      )}
+      {phoneOnly && (status === 'waiting' || status === 'loading') && (
+        <div className={styles.skeletons} aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
       )}
       <p className={styles.terms}>
         Google reviews are provided through Google Maps.{' '}

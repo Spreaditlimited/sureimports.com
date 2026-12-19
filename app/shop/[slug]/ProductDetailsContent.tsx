@@ -21,6 +21,7 @@ import ProductImage from '@/components/shop/ProductImage';
 import imageStyles from '@/components/shop/ProductImage.module.css';
 import Link from 'next/link';
 import ProductCard from '@/components/shop/ProductCard';
+import GoogleReviews from '@/components/reviews/GoogleReviews';
 import { Button } from '@/components/ui/button';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -877,6 +878,7 @@ export default function ProductDetailsContent({
               </div>
             </div>
           )}
+          <GoogleReviews focus="phones" />
         </main>
       </div>
       <CartSidebar
