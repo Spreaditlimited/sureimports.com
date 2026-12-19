@@ -84,22 +84,24 @@ export default async function BlogPage({ searchParams }: PageProps) {
         data-si-page-theme="editorial"
       >
         <div className={styles.page}>
-          <header
-            className={`relative overflow-hidden ${styles.hero} ${styles.listingIntro}`}
-          >
-            <div aria-hidden="true" className={styles.heroGlow} />
+          <header>
             <BlogIntro />
           </header>
         </div>
-        <Suspense
-          fallback={
-            <div className="min-h-[340px] px-6 py-12 text-center" role="status">
-              Loading articles…
-            </div>
-          }
-        >
-          <BlogResults params={params} initialResult={result} />
-        </Suspense>
+        <div id="blog-articles" className="scroll-mt-28">
+          <Suspense
+            fallback={
+              <div
+                className="min-h-[340px] px-6 py-12 text-center"
+                role="status"
+              >
+                Loading articles…
+              </div>
+            }
+          >
+            <BlogResults params={params} initialResult={result} />
+          </Suspense>
+        </div>
       </main>
       <Footer />
     </>

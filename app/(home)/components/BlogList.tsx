@@ -11,8 +11,6 @@ import {
   Filter,
   ChevronDown,
   TrendingUp,
-  BookOpen,
-  Users,
 } from 'lucide-react';
 import { Button } from './ui/button';
 import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
@@ -159,46 +157,23 @@ export default function BlogList({
     <div className={styles.page}>
       {/* Enhanced Hero Section */}
       <div className="relative overflow-hidden border-b border-[var(--si-border)] bg-[var(--si-canvas)]">
-        {showIntro && <div aria-hidden="true" className={styles.heroGlow} />}
+        {showIntro && <BlogIntro />}
 
         <div
-          className={`${styles.hero} ${!showIntro ? styles.listingBody : ''}`}
+          className={`${styles.hero} ${styles.listingBody}`}
+          id={showIntro ? 'blog-articles' : undefined}
         >
-          <div className="mb-12 text-center lg:mb-16">
-            {showIntro && <BlogIntro />}
-
-            {/* Stats Row Bento */}
-            <div className="mx-auto mb-10 grid max-w-3xl grid-cols-2 gap-4 sm:gap-6">
-              {[
-                {
-                  icon: BookOpen,
-                  val: `${totalPosts}`,
-                  label: 'Articles',
-                  color: 'text-indigo-600 dark:text-indigo-400',
-                },
-                {
-                  icon: Tag,
-                  val: categoriesCount,
-                  label: 'Topics Covered',
-                  color: 'text-emerald-600 dark:text-emerald-400',
-                },
-              ].map((stat, i) => (
-                <div
-                  key={i}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/50"
-                >
-                  <div className={`mb-3 flex justify-center ${stat.color}`}>
-                    <stat.icon className="h-6 w-6" />
-                  </div>
-                  <div className="mb-1 text-3xl font-semibold text-slate-900 dark:text-white">
-                    {stat.val}
-                  </div>
-                  <div className="text-xs font-medium uppercase tracking-widest text-[var(--si-muted)]">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="mx-auto mb-5 flex max-w-4xl flex-wrap items-center justify-between gap-2 text-sm text-[var(--si-muted)]">
+            <p>
+              <strong className="font-semibold text-[var(--si-ink)]">
+                {totalPosts.toLocaleString()}
+              </strong>{' '}
+              {totalPosts === 1 ? 'article' : 'articles'} to explore
+            </p>
+            <p>
+              {categoriesCount} {categoriesCount === 1 ? 'topic' : 'topics'} ·
+              Practical importing guides
+            </p>
           </div>
 
           {/* Search and Filter Section */}
