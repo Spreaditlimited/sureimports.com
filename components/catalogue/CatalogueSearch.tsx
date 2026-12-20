@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, type FormEvent } from 'react';
-import { Search } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import styles from './CatalogueSearch.module.css';
 
 export default function CatalogueSearch({
@@ -13,6 +13,7 @@ export default function CatalogueSearch({
   onClear,
   helper,
   action,
+  compact = false,
 }: {
   label: string;
   placeholder: string;
@@ -22,10 +23,11 @@ export default function CatalogueSearch({
   onClear?: () => void;
   helper?: string;
   action?: string;
+  compact?: boolean;
 }) {
   const id = useId();
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${compact ? styles.compact : ''}`}>
       <form
         role="search"
         aria-label={label}
@@ -44,16 +46,33 @@ export default function CatalogueSearch({
           type="search"
           name="q"
           maxLength={200}
+          minLength={compact ? 2 : undefined}
+          required={compact}
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}
           aria-describedby={helper ? `${id}-help` : undefined}
         />
-        <button className={styles.submit} type="submit">
-          Search
+        {compact && value && (
+          <button
+            type="button"
+            className={styles.inlineClear}
+            onClick={() => (onClear ? onClear() : onChange(''))}
+            aria-label={`Clear ${label.toLowerCase()}`}
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
+        )}
+        <button
+          className={styles.submit}
+          type="submit"
+          aria-label={compact ? label : undefined}
+          title={compact ? label : undefined}
+        >
+          {compact ? <ArrowRight size={18} aria-hidden="true" /> : 'Search'}
         </button>
       </form>
-      {(helper || value) && (
+      {!compact && (helper || value) && (
         <div className={styles.helpRow}>
           {helper && (
             <p id={`${id}-help`} className={styles.help}>

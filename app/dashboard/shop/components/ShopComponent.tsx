@@ -54,6 +54,17 @@ export default function ShopComponent() {
   const [sortBy, setSortBy] = useState(searchParams.get('sortBy') || 'newest');
   const [currentPage, setCurrentPage] = useState(parseInt(searchParams.get('page') || '1'));
 
+  // Header searches and browser navigation must update an already-open catalogue.
+  useEffect(() => {
+    setSearchQuery(searchParams.get('search') || '');
+    setSelectedCategory(searchParams.get('category') || 'all');
+    setSelectedBrand(searchParams.get('brand') || 'all');
+    setMinPrice(parseFloat(searchParams.get('minPrice') || '0'));
+    setMaxPrice(parseFloat(searchParams.get('maxPrice') || '999999999'));
+    setSortBy(searchParams.get('sortBy') || 'newest');
+    setCurrentPage(parseInt(searchParams.get('page') || '1'));
+  }, [searchParams]);
+
   const [pagination, setPagination] = useState({
     currentPage: 1,
     totalPages: 1,
@@ -118,18 +129,20 @@ export default function ShopComponent() {
     }
   };
 
-  const handleSearch = () => { setCurrentPage(1); updateURL(); };
-  const clearSearch = () => { setSearchQuery(''); setCurrentPage(1); updateURL(); };
+  const handleSearch = () => { setCurrentPage(1); updateURL({ page: 1 }); };
+  const clearSearch = () => { setSearchQuery(''); setCurrentPage(1); updateURL({ search: '', page: 1 }); };
 
-  const updateURL = () => {
+  const updateURL = (overrides: { search?: string; page?: number } = {}) => {
     const params = new URLSearchParams();
-    if (searchQuery) params.set('search', searchQuery);
+    const term = overrides.search ?? searchQuery;
+    const page = overrides.page ?? currentPage;
+    if (term) params.set('search', term);
     if (selectedCategory !== 'all') params.set('category', selectedCategory);
     if (selectedBrand !== 'all') params.set('brand', selectedBrand);
     if (minPrice > 0) params.set('minPrice', minPrice.toString());
     if (maxPrice < 999999999) params.set('maxPrice', maxPrice.toString());
     if (sortBy !== 'newest') params.set('sortBy', sortBy);
-    if (currentPage > 1) params.set('page', currentPage.toString());
+    if (page > 1) params.set('page', page.toString());
     router.push(`${shopBasePath}?${params.toString()}`);
   };
 

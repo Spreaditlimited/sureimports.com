@@ -87,3 +87,45 @@
   font-size: 13px;
   text-decoration: underline;
 }
+/* The dashboard header needs one compact control without a second help row. */
+.compact .field.field {
+  min-height: 48px;
+  padding: 1px 2px 1px 12px;
+  gap: 8px;
+  border-radius: 10px;
+}
+.compact .field.field .submit.submit[type='submit'] {
+  width: 44px;
+  padding: 0;
+  background: transparent;
+  color: var(--si-primary);
+}
+.compact .submit:hover,
+.inlineClear:hover {
+  background: var(--si-inset);
+}
+.inlineClear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--si-muted);
+  background: transparent;
+}
+.compact .field button:focus-visible {
+  outline: 2px solid var(--si-primary);
+  outline-offset: -3px;
+}
+@media (max-width: 420px) {
+  .compact .field.field {
+    gap: 2px;
+    padding-left: 8px;
+  }
+  .compact .icon {
+    width: 16px;
+  }
+}

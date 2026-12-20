@@ -1,10 +1,4 @@
-'use client';
-
-import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { useAuth } from '@/app/context/AuthContext';
 import ShopComponent from './components/ShopComponent';
-import Loading from '../loading';
 import {
   ShoppingBag,
   Smartphone,
@@ -18,23 +12,7 @@ import {
 } from 'lucide-react';
 
 export default function ShopPage() {
-  const { user } = useAuth();
-  const router = useRouter();
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Check if user is authenticated
-    if (!user) {
-      router.push('/auth/login');
-      return;
-    }
-    setLoading(false);
-  }, [user, router]);
-
-  if (loading) {
-    return <Loading />;
-  }
-
+  // The dashboard's server layout verifies the session before rendering this page.
   return (
     <div className="si-workspace">
 

@@ -4,11 +4,15 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
+  ArrowUpRight,
   Check,
+  ChevronRight,
+  ClipboardList,
   FileText,
   Loader2,
   Plus,
   ShieldCheck,
+  Truck,
   Upload,
 } from 'lucide-react';
 import {
@@ -205,6 +209,7 @@ function TextField({
   required = false,
   defaultValue = '',
   placeholder = '',
+  maxLength,
 }: {
   label: string;
   name: string;
@@ -212,6 +217,7 @@ function TextField({
   required?: boolean;
   defaultValue?: string;
   placeholder?: string;
+  maxLength?: number;
 }) {
   return (
     <label>
@@ -222,11 +228,18 @@ function TextField({
         required={required}
         defaultValue={defaultValue}
         placeholder={placeholder}
+        maxLength={maxLength}
       />
     </label>
   );
 }
-function Note({ label = 'Update / supporting evidence' }: { label?: string }) {
+function Note({
+  label = 'Update / supporting evidence',
+  customer = false,
+}: {
+  label?: string;
+  customer?: boolean;
+}) {
   return (
     <label>
       {label}
@@ -235,7 +248,12 @@ function Note({ label = 'Update / supporting evidence' }: { label?: string }) {
         required
         minLength={10}
         rows={3}
-        placeholder="Record what has been confirmed and what happens next."
+        maxLength={4000}
+        placeholder={
+          customer
+            ? 'Share an update or answer the team’s questions about your device.'
+            : 'Record what has been confirmed and what happens next.'
+        }
       />
     </label>
   );
@@ -246,6 +264,66 @@ function amount(value: FormDataEntryValue | null) {
     throw Error('Enter an amount with up to two decimal places.');
   const [whole, part = ''] = s.split('.');
   return Number(whole) * 100 + Number(part.padEnd(2, '0'));
+}
+function claimTone(stage: Stage) {
+  if (stage === 'RESOLVED') return 'success';
+  if (stage === 'DECLINED') return 'danger';
+  if (['INFORMATION', 'COSTS'].includes(stage)) return 'warning';
+  if (['DRAFT', 'CANCELLED'].includes(stage)) return 'muted';
+  return 'info';
+}
+function ClaimGuide() {
+  return (
+    <aside data-si-card="" className="wc-card wc-guide">
+      <div>
+        <p className="wc-eyebrow">How it works</p>
+        <h2>Support, step by step</h2>
+      </div>
+      <ol>
+        {[
+          [
+            ClipboardList,
+            'Tell us about the fault',
+            'Choose your phone or laptop, describe the issue and add any helpful photos.',
+          ],
+          [
+            ShieldCheck,
+            'We review your claim',
+            'Our team checks your purchase and coverage, then confirms the next steps.',
+          ],
+          [
+            Truck,
+            'Follow your return',
+            'If a return is approved, collection and repair updates appear in your claim.',
+          ],
+        ].map(([Icon, title, body]) => {
+          const Symbol = Icon as typeof ShieldCheck;
+          return (
+            <li key={String(title)}>
+              <span className="wc-guide-icon">
+                <Symbol size={18} aria-hidden="true" />
+              </span>
+              <div>
+                <h3>{String(title)}</h3>
+                <p>{String(body)}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="wc-guide-terms">
+        <strong>Before returning a device</strong>
+        <p>
+          Wait for our instructions. Repairs or replacements may take place in
+          China. Any shipping charges or applicable fees will be itemised for
+          your approval.
+        </p>
+        <Link href="/warranty-policy">
+          Read the warranty policy <ArrowUpRight size={14} aria-hidden="true" />
+        </Link>
+      </div>
+    </aside>
+  );
 }
 export default function WarrantyWorkspace({
   admin = false,
@@ -444,13 +522,22 @@ export default function WarrantyWorkspace({
   const visible = claims.filter(
     (c) =>
       (filter === 'ALL' ||
-        (filter === 'OPEN' ? !terminal(c.stage) : c.stage === filter)) &&
+        (filter === 'OPEN'
+          ? !terminal(c.stage) && c.stage !== 'DRAFT'
+          : filter === 'ACTION'
+            ? ['INFORMATION', 'COSTS'].includes(c.stage)
+            : filter === 'CLOSED'
+              ? terminal(c.stage)
+              : c.stage === filter)) &&
       `${c.reference} ${c.productName} ${c.customerEmail || ''}`
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
   );
   return (
-    <section className="wc-workspace" aria-busy={busy || loading}>
+    <section
+      className={`wc-workspace ${admin ? '' : 'wc-customer'}`}
+      aria-busy={busy || loading}
+    >
       <header className="wc-page-heading">
         <div>
           <p className="wc-eyebrow">
@@ -466,7 +553,7 @@ export default function WarrantyWorkspace({
               : 'Report a fault with your retail phone or laptop and follow every step of your claim.'}
           </p>
         </div>
-        {!selected && !creating && !admin && (
+        {!selected && !creating && !admin && claims.length > 0 && (
           <button
             className={primary}
             disabled={busy || loading}
@@ -530,44 +617,70 @@ export default function WarrantyWorkspace({
             <div onChangeCapture={() => setDirty(true)}>
               <div className="wc-case-heading" data-si-card="">
                 <div>
-                  <span className="wc-badge">{stages[detail.claim.stage]}</span>
+                  <span
+                    className="wc-badge"
+                    data-tone={claimTone(detail.claim.stage)}
+                  >
+                    {stages[detail.claim.stage]}
+                  </span>
                   <h2>{detail.entitlement.productName}</h2>
                   <p className="wc-reference">{detail.claim.reference}</p>
                 </div>
                 <div>
-                  <p className="wc-small">Next update</p>
+                  <p className="wc-small">
+                    {detail.claim.stage === 'DRAFT'
+                      ? 'Last saved'
+                      : 'Next update'}
+                  </p>
                   <strong>
-                    {detail.claim.nextUpdateAt
-                      ? date(detail.claim.nextUpdateAt)
-                      : 'Our team will confirm'}
+                    {detail.claim.stage === 'DRAFT'
+                      ? date(detail.claim.updatedAt)
+                      : detail.claim.nextUpdateAt
+                        ? date(detail.claim.nextUpdateAt)
+                        : 'Our team will confirm'}
                   </strong>
                 </div>
               </div>
-              <div className="wc-progress" aria-label="Claim progress">
-                {phaseNames.map((name, index) => {
-                  const active = phases.findIndex((p) =>
-                    p.includes(detail.claim.stage),
-                  );
-                  return (
-                    <div
-                      key={name}
-                      data-active={index === active}
-                      data-complete={index < active}
-                    >
-                      <span>
-                        {index < active ? <Check size={14} /> : index + 1}
-                      </span>
-                      {name}
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="wc-next" role="status">
-                <strong>
-                  {admin ? 'Next staff action' : 'What happens next'}
-                </strong>
-                <p>{nextAction(detail.claim.stage, admin)}</p>
-              </div>
+              {detail.claim.stage === 'DRAFT' && !admin && (
+                <div className="wc-draft-step">
+                  <span>
+                    1 <Check size={14} aria-hidden="true" /> Device selected
+                  </span>
+                  <ChevronRight size={16} aria-hidden="true" />
+                  <strong>2 · Fault report</strong>
+                </div>
+              )}
+              {detail.claim.stage !== 'DRAFT' &&
+                !['CANCELLED', 'DECLINED'].includes(detail.claim.stage) && (
+                  <div className="wc-progress" aria-label="Claim progress">
+                    {phaseNames.map((name, index) => {
+                      const active = phases.findIndex((p) =>
+                        p.includes(detail.claim.stage),
+                      );
+                      return (
+                        <div
+                          key={name}
+                          data-active={index === active}
+                          data-complete={index < active}
+                          aria-current={index === active ? 'step' : undefined}
+                        >
+                          <span>
+                            {index < active ? <Check size={14} /> : index + 1}
+                          </span>
+                          {name}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              {(admin || detail.claim.stage !== 'DRAFT') && (
+                <div className="wc-next" role="status">
+                  <strong>
+                    {admin ? 'Next staff action' : 'What happens next'}
+                  </strong>
+                  <p>{nextAction(detail.claim.stage, admin)}</p>
+                </div>
+              )}
               <div className="wc-detail-grid">
                 <div className="wc-stack">
                   {detail.claim.stage === 'DRAFT' && !admin ? (
@@ -758,6 +871,7 @@ export default function WarrantyWorkspace({
                         }}
                       >
                         <Note
+                          customer={!admin}
                           label={
                             admin ? 'Message to customer' : 'Reply to the team'
                           }
@@ -890,60 +1004,143 @@ export default function WarrantyWorkspace({
         </>
       ) : (
         <>
-          <div className="wc-filters" data-si-card="">
-            <label>
-              Find a claim
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={
-                  admin
-                    ? 'Device, reference or customer'
-                    : 'Device or reference'
-                }
-              />
-            </label>
-            <label>
-              Status
-              <select
-                value={filter}
-                onChange={(e) => setFilter(e.target.value)}
-              >
-                <option value="ALL">All claims</option>
-                <option value="OPEN">Open claims</option>
-                {Object.entries(stages)
-                  .filter(([key]) => !admin || key !== 'DRAFT')
-                  .map(([key, label]) => (
-                    <option key={key} value={key}>
-                      {label}
-                    </option>
-                  ))}
-              </select>
-            </label>
-            <p role="status">
-              {visible.length} {visible.length === 1 ? 'claim' : 'claims'}
-            </p>
-          </div>
-          {!visible.length ? (
-            <div className="wc-empty" data-si-card="">
-              <ShieldCheck size={38} />
-              <h2>
-                {claims.length
-                  ? 'No matching claims'
-                  : 'Care for your next chapter'}
-              </h2>
-              <p>
-                {admin
-                  ? 'Customer claims will appear here for review.'
-                  : 'Your retail phone and laptop warranty cases will appear here. Have your order reference or invoice ready.'}
-              </p>
-              {!admin && (
-                <button className={primary} onClick={() => navigate('', true)}>
-                  Start a claim
-                </button>
-              )}
+          {!admin && claims.length > 0 && (
+            <div className="wc-list-heading">
+              <h2>Your claims</h2>
+              <div className="wc-claim-tabs" aria-label="Filter your claims">
+                {[
+                  ['ALL', 'All', claims.length],
+                  [
+                    'OPEN',
+                    'In progress',
+                    claims.filter(
+                      (c) => !terminal(c.stage) && c.stage !== 'DRAFT',
+                    ).length,
+                  ],
+                  [
+                    'ACTION',
+                    'Needs you',
+                    claims.filter((c) =>
+                      ['INFORMATION', 'COSTS'].includes(c.stage),
+                    ).length,
+                  ],
+                  [
+                    'DRAFT',
+                    'Drafts',
+                    claims.filter((c) => c.stage === 'DRAFT').length,
+                  ],
+                  [
+                    'CLOSED',
+                    'Closed',
+                    claims.filter((c) => terminal(c.stage)).length,
+                  ],
+                ].map(([value, label, count]) => (
+                  <button
+                    key={String(value)}
+                    type="button"
+                    aria-pressed={filter === value}
+                    onClick={() => setFilter(String(value))}
+                  >
+                    {label}
+                    <span>{count}</span>
+                  </button>
+                ))}
+              </div>
             </div>
+          )}
+          {(admin || claims.length > 0) && (
+            <div className="wc-filters" data-si-card="">
+              <label>
+                Find a claim
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={
+                    admin
+                      ? 'Device, reference or customer'
+                      : 'Device or reference'
+                  }
+                />
+              </label>
+              <label>
+                Status
+                <select
+                  value={filter}
+                  onChange={(e) => setFilter(e.target.value)}
+                >
+                  <option value="ALL">All claims</option>
+                  <option value="OPEN">Open claims</option>
+                  {!admin && <option value="ACTION">Needs you</option>}
+                  {!admin && <option value="CLOSED">Closed claims</option>}
+                  {Object.entries(stages)
+                    .filter(([key]) => !admin || key !== 'DRAFT')
+                    .map(([key, label]) => (
+                      <option key={key} value={key}>
+                        {label}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              <p role="status">
+                {visible.length} {visible.length === 1 ? 'claim' : 'claims'}
+              </p>
+            </div>
+          )}
+          {!visible.length ? (
+            error ? null : claims.length || admin ? (
+              <div className="wc-empty" data-si-card="">
+                <ShieldCheck size={38} />
+                <h2>
+                  {claims.length ? 'No matching claims' : 'No claims yet'}
+                </h2>
+                <p>
+                  {admin
+                    ? 'Customer claims will appear here for review.'
+                    : 'Try another device name, claim reference or status.'}
+                </p>
+                {claims.length > 0 && (
+                  <button
+                    className={button}
+                    onClick={() => {
+                      setQuery('');
+                      setFilter('ALL');
+                    }}
+                  >
+                    Clear filters
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="wc-welcome-grid">
+                <section className="wc-card wc-start" data-si-card="">
+                  <span className="wc-start-icon">
+                    <ShieldCheck size={28} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="wc-eyebrow">Here when you need us</p>
+                    <h2>A problem with your device?</h2>
+                    <p>
+                      Start a warranty claim for a retail phone or laptop bought
+                      from Sure Imports. We’ll keep your updates, documents and
+                      next steps together here.
+                    </p>
+                  </div>
+                  <button
+                    className={primary}
+                    onClick={() => navigate('', true)}
+                  >
+                    <Plus size={17} aria-hidden="true" />
+                    Start a claim
+                  </button>
+                  <p className="wc-small">
+                    Have your order reference or invoice ready. You can save a
+                    draft and come back to it.
+                  </p>
+                </section>
+                <ClaimGuide />
+              </div>
+            )
           ) : (
             <div className="wc-claim-grid">
               {visible.map((c) => (
@@ -953,15 +1150,29 @@ export default function WarrantyWorkspace({
                   data-si-card=""
                   onClick={() => navigate(c.id)}
                 >
-                  <span className="wc-badge">{stages[c.stage]}</span>
+                  <span className="wc-badge" data-tone={claimTone(c.stage)}>
+                    {stages[c.stage]}
+                  </span>
                   <h2>{c.productName}</h2>
                   <p>{c.reference}</p>
                   {admin && (
                     <p>{c.customerEmail || 'Account email unavailable'}</p>
                   )}
+                  {!admin && (
+                    <p className="wc-card-next">
+                      {c.stage === 'COSTS'
+                        ? 'Open your claim to review the latest itemised costs.'
+                        : c.stage === 'INFORMATION'
+                          ? 'Our team needs more information. Open your claim to reply.'
+                          : nextAction(c.stage, false)}
+                    </p>
+                  )}
                   <div>
                     <span>Updated {date(c.updatedAt)}</span>
-                    <strong>Open claim →</strong>
+                    <strong>
+                      {c.stage === 'DRAFT' ? 'Continue draft' : 'View claim'}{' '}
+                      <ChevronRight size={15} aria-hidden="true" />
+                    </strong>
                   </div>
                 </button>
               ))}
@@ -1000,87 +1211,104 @@ function NewClaim({
         <ArrowLeft size={16} />
         All claims
       </button>
-      <form
-        data-si-card=""
-        className="wc-card wc-form"
-        onChange={onDirty}
-        onSubmit={(event) => {
-          event.preventDefault();
-          void onCreate(event.currentTarget);
-        }}
-      >
-        <div>
-          <h2>Choose your device</h2>
-          <p>
-            Start with the purchase. You can save the fault report as a draft
-            and return to it.
-          </p>
-        </div>
-        <label>
-          Purchase
-          <select
-            name="sale"
-            value={sale}
-            onChange={(e) => setSale(e.target.value)}
-          >
-            <option value="">Use an invoice or older purchase</option>
-            {purchases.map((p) => (
-              <option key={p.salePidStore} value={p.salePidStore}>
-                {p.productName} · {p.salePidStore}
-              </option>
-            ))}
-          </select>
-        </label>
-        {chosen ? (
-          <>
-            <p className="wc-small">
-              {chosen.productName} · {chosen.quantity}{' '}
-              {chosen.quantity === 1 ? 'device' : 'devices'} purchased. A
-              separate claim is used for each device.
+      <div className="wc-new-layout">
+        <form
+          data-si-card=""
+          className="wc-card wc-form"
+          onChange={onDirty}
+          onSubmit={(event) => {
+            event.preventDefault();
+            void onCreate(event.currentTarget);
+          }}
+        >
+          <div>
+            <p className="wc-eyebrow">Step 1 of 2 · Your purchase</p>
+            <h2>Choose your device</h2>
+            <p>
+              Select a purchase or enter your invoice details. You’ll describe
+              the fault in the next step.
             </p>
+          </div>
+          {purchases.length > 0 && (
             <label>
-              Device number
-              <input
-                name="unitIndex"
-                type="number"
-                min={1}
-                max={chosen.quantity}
-                defaultValue={1}
+              Purchase
+              <select
+                name="sale"
+                value={sale}
+                onChange={(e) => setSale(e.target.value)}
+              >
+                <option value="">Enter an order or invoice reference</option>
+                {purchases.map((p) => (
+                  <option key={p.salePidStore} value={p.salePidStore}>
+                    {p.productName} · {p.salePidStore}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {chosen ? (
+            <>
+              <p className="wc-small">
+                {chosen.productName} · {chosen.quantity}{' '}
+                {chosen.quantity === 1 ? 'device' : 'devices'} purchased. A
+                separate claim is used for each device.
+              </p>
+              <label>
+                Device number
+                <input
+                  name="unitIndex"
+                  type="number"
+                  min={1}
+                  max={chosen.quantity}
+                  defaultValue={1}
+                  required
+                />
+              </label>
+            </>
+          ) : (
+            <>
+              <Fields>
+                <label>
+                  Device type
+                  <select name="kind">
+                    <option value="phone">Retail phone</option>
+                    <option value="laptop">Retail laptop</option>
+                  </select>
+                </label>
+                <TextField
+                  label="Product / model"
+                  name="productName"
+                  maxLength={200}
+                  placeholder="e.g. iPhone 14 Pro Max 256GB"
+                  required
+                />
+              </Fields>
+              <TextField
+                label="Sure Imports order or invoice reference"
+                name="purchaseReference"
+                maxLength={191}
+                placeholder="Enter the reference on your order or invoice"
                 required
               />
-            </label>
-          </>
-        ) : (
-          <>
-            <Fields>
-              <label>
-                Device type
-                <select name="kind">
-                  <option value="phone">Retail phone</option>
-                  <option value="laptop">Retail laptop</option>
-                </select>
-              </label>
-              <TextField label="Product / model" name="productName" required />
-            </Fields>
-            <TextField
-              label="Sure Imports order or invoice reference"
-              name="purchaseReference"
-              required
-            />
+              <p className="wc-small">
+                Our team will verify your retail phone or laptop purchase.
+                Contact us for help with other products.
+              </p>
+            </>
+          )}
+          <div className="wc-new-footer">
             <p className="wc-small">
-              Our team will verify your retail phone or laptop purchase. Contact
-              us for help with other products.
+              This creates a draft. Your claim is only sent to our team when you
+              submit the fault report.
             </p>
-          </>
-        )}
-        <div data-si-notice="info">
-          Returns require approval. Do not send your device until the team
-          confirms the return instructions.
-        </div>
-        <button className={primary} disabled={busy}>
-          {busy ? 'Creating draft…' : 'Continue to fault report'}
-        </button>
-      </form>
+            <button className={primary} disabled={busy}>
+              {busy ? 'Creating draft…' : 'Continue to fault report'}
+              {!busy && <ChevronRight size={16} aria-hidden="true" />}
+            </button>
+          </div>
+        </form>
+        <ClaimGuide />
+      </div>
     </div>
   );
 }
@@ -1111,12 +1339,20 @@ function FaultEditor({
         void onSubmit();
       }}
     >
-      <h3>Tell us what happened</h3>
+      <div>
+        <p className="wc-eyebrow">Step 2 of 2 · Fault report</p>
+        <h3>Tell us what happened</h3>
+        <p className="wc-small">
+          Describe the issue, confirm your contact details and save your draft
+          before submitting.
+        </p>
+      </div>
       <Fields>
         <label>
           Serial / IMEI · if available
           <input
             value={value.serial}
+            maxLength={100}
             onChange={(e) => update('serial', e.target.value)}
           />
         </label>
@@ -1124,6 +1360,7 @@ function FaultEditor({
           When did the fault start?
           <input
             type="date"
+            max={new Date().toLocaleDateString('en-CA')}
             value={value.faultDate}
             required
             onChange={(e) => update('faultDate', e.target.value)}
@@ -1135,6 +1372,7 @@ function FaultEditor({
         <textarea
           rows={5}
           minLength={15}
+          maxLength={4000}
           required
           value={value.fault}
           onChange={(e) => update('fault', e.target.value)}
@@ -1146,6 +1384,8 @@ function FaultEditor({
         <textarea
           rows={3}
           value={value.troubleshooting}
+          maxLength={2000}
+          placeholder="e.g. Restarted the device, tried a different charger. Leave blank if you haven’t tried anything."
           onChange={(e) => update('troubleshooting', e.target.value)}
         />
       </label>
@@ -1154,6 +1394,9 @@ function FaultEditor({
           Contact number
           <input
             type="tel"
+            minLength={7}
+            maxLength={30}
+            placeholder="A number our team can reach you on"
             required
             value={value.contactPhone}
             onChange={(e) => update('contactPhone', e.target.value)}
@@ -1165,7 +1408,9 @@ function FaultEditor({
             rows={3}
             required
             minLength={10}
+            maxLength={1500}
             value={value.address}
+            placeholder="Street address, area, city and state"
             onChange={(e) => update('address', e.target.value)}
           />
         </label>
@@ -1201,13 +1446,16 @@ function FaultEditor({
       <div className="wc-actions">
         <button
           type="button"
-          className={button}
+          className={changed ? primary : button}
           disabled={busy || !changed}
           onClick={() => void onSave(value)}
         >
           Save draft
         </button>
-        <button className={primary} disabled={busy || changed || !agreed}>
+        <button
+          className={changed ? button : primary}
+          disabled={busy || changed || !agreed}
+        >
           Submit claim
         </button>
         <button

@@ -139,11 +139,21 @@
   .dashboard .si-workspace-header .grid-cols-1.sm\:grid-cols-3 svg { width:18px; height:18px; }
 }
 @media(min-width:1024px) {
+  .si-dashboard-topbar { padding-left: 48px; }
   .si-dashboard-main, .si-dashboard-header { margin-left: 78px; }
   .si-dashboard-main.si-dashboard-expanded, .si-dashboard-header.si-dashboard-expanded { margin-left: 236px; }
 }
 @media(max-width:640px) {
   .si-dashboard-topbar { padding: 0 12px; gap: 8px; }
+  .si-dashboard-with-search { height: 116px; }
+  .si-dashboard-with-search .si-dashboard-topbar { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 44px 48px; padding: 8px 12px; gap: 8px; }
+  .si-dashboard-with-search .si-dashboard-header-left { display: contents; }
+  .si-dashboard-with-search .si-dashboard-header-menu { grid-column: 1; grid-row: 1; }
+  .si-dashboard-with-search .si-dashboard-header-content { grid-column: 1 / -1; grid-row: 2; }
+  .si-dashboard-with-search .si-dashboard-header-content > div { max-width: none; }
+  .si-dashboard-with-search .si-dashboard-header-actions { grid-column: 2; grid-row: 1; }
+  .si-dashboard-shell:has(.si-dashboard-with-search) .si-dashboard-content { padding-top: 116px; }
+  .si-dashboard-shell:has(.si-dashboard-with-search) .si-dashboard-main { min-height: calc(100dvh - 116px); }
   .si-dashboard-search > svg { display: none; }
   .si-dashboard-search input::placeholder { font-size: 13px; }
 }

@@ -18,8 +18,9 @@ export default function DashboardSearch() {
   }
   if (!visible('/dashboard/shop')) return null;
   return (
-    <div className="w-full max-w-[360px]">
+    <div className="w-full max-w-[400px]">
       <CatalogueSearch
+        compact
         label="Search shop products"
         placeholder="Search shop products…"
         value={query}
