@@ -1,3 +1,4 @@
+import { queueShopReceipt } from '@/lib/shop/receipt-email';
 import { WalletFundsError } from '@/lib/walletReservations';
 import { GET as getWalletCustomer } from '@/app/api/paystack/get-customer/[email]/route';
 import { prisma } from '@/lib/prisma';
@@ -347,7 +348,7 @@ export async function POST(request: NextRequest) {
           unit_price: (claimAmount / paySmallSmall.quantity).toFixed(2),
           total_price: claimAmount.toFixed(2),
           quantity: String(paySmallSmall.quantity),
-          status: 'COMPLETED',
+          status: 'PAID',
           ext1: txREF,
           ext2: 'WALLET_PSS',
           //ext3: pidPaySmallSmall,
@@ -363,6 +364,10 @@ export async function POST(request: NextRequest) {
         create_purchase,
       };
     });
+
+    try {
+      await queueShopReceipt(prisma, result.create_purchase.pidStore);
+    } catch { console.error('Shop receipt delivery will retry', { pidPayment }); }
 
     try {
       await processPaySmallSmallAffiliate(pidPayment);

@@ -1,3 +1,4 @@
+import { queueShopReceipt } from './receipt-email';
 import { createHash, randomUUID } from 'node:crypto';
 import { prisma } from '@/lib/prisma';
 import { Prisma } from '@prisma/client';
@@ -479,13 +480,9 @@ export async function processShopEffects(reference: string) {
       }
     }
     const details = `<p>Order reference: ${escape(reference)}</p><ul>${items.map((item) => `<li>${escape(item.productName)} × ${item.quantity} — ₦${((item.unitMinor * item.quantity) / 100).toLocaleString('en-NG')}</li>`).join('')}</ul><p>Total paid: ₦${(row.amountMinor / 100).toLocaleString('en-NG')}</p><p>Delivery address: ${escape(row.shippingAddress)}</p>`;
-    const html = `${details}<p>We will keep you updated as your order is processed and shipped to your delivery address.</p><p><a href="https://www.sureimports.com/dashboard/orders">View your orders</a></p>`;
     if (!row.customerEmailSentAt) {
-      await sendEmail(
-        row.email,
-        'Your Sure Imports shop order is confirmed',
-        html,
-      );
+      const sale = await prisma.store_sales.findFirst({ where: { ext1: reference, pidUser: row.pidUser }, select: { pidStore: true } });
+      if (!sale || !(await queueShopReceipt(prisma, sale.pidStore))) throw new Error('Receipt delivery is pending.');
       await prisma.shop_checkouts.update({
         where: { reference },
         data: { customerEmailSentAt: new Date() },

@@ -1,3 +1,4 @@
+import { retryShopReceipts } from '@/lib/shop/receipt-email';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { processShopEffects, verifyShopCheckout } from '@/lib/shop/checkout';
@@ -62,7 +63,9 @@ export async function GET(request: Request) {
       processPaySmallSmallAffiliate(payment.pidPayment),
     ),
   );
+  const receipts = await retryShopReceipts(prisma);
   return NextResponse.json({
+    receipts,
     checked: results.length,
     retryRequired: results.filter((result) => result.status === 'rejected')
       .length,

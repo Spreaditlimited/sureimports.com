@@ -1,5 +1,7 @@
 'use client';
 
+import { shopStatusLabel } from '@/lib/shop/order-status';
+
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/app/context/AuthContext';
 import { Card } from '@/components/ui/card';
@@ -47,8 +49,8 @@ const STATUS_CONFIG: Record<string, { color: string; bg: string; icon: any; labe
   PAID: { color: 'text-blue-600', bg: 'bg-blue-50 border-blue-100', icon: CheckCircle, label: 'Paid', progress: 20 },
   PROCESSING: { color: 'text-amber-600', bg: 'bg-amber-50 border-amber-100', icon: Clock, label: 'Processing', progress: 40 },
   SHIPPED: { color: 'text-indigo-600', bg: 'bg-indigo-50 border-indigo-100', icon: Truck, label: 'In Transit', progress: 70 },
-  DELIVERED: { color: 'text-emerald-600', bg: 'bg-emerald-50 border-emerald-100', icon: Package, label: 'Delivered', progress: 90 },
-  COMPLETED: { color: 'text-slate-900', bg: 'bg-slate-50 border-slate-200', icon: CheckCircle, label: 'Completed', progress: 100 },
+  DELIVERED: { color: 'text-emerald-600', bg: 'bg-emerald-50 border-emerald-100', icon: Package, label: shopStatusLabel('DELIVERED'), progress: 90 },
+  COMPLETED: { color: 'text-slate-900', bg: 'bg-slate-50 border-slate-200', icon: CheckCircle, label: shopStatusLabel('COMPLETED'), progress: 100 },
   CANCELLED: { color: 'text-rose-600', bg: 'bg-rose-50 border-rose-100', icon: XCircle, label: 'Cancelled', progress: 0 },
 };
 
@@ -239,6 +241,7 @@ export default function MyOrdersPage() {
                         ₦{order.totalAmount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                       </h3>
                       <p className="mt-1 text-xs font-medium text-slate-500">Order Amount</p>
+                      <a href={`/api/shop/orders/${encodeURIComponent(order.products[0].pidStore)}/receipt`} className="mt-4 inline-flex rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold dark:border-slate-600">Download receipt</a>
 
                       <div className="mt-6 space-y-3">
                         <div className="flex items-center gap-3">
@@ -248,7 +251,7 @@ export default function MyOrdersPage() {
                         <div className="flex items-center gap-3">
                           <CreditCard className="h-4 w-4 text-slate-400" />
                           <span className="inline-flex rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-400 uppercase">
-                            {order.paymentMethod || 'PAYMENT'}
+                            {order.paymentMethod === 'INVOICE_PAID' ? 'Paid by invoice' : order.paymentMethod || 'PAYMENT'}
                           </span>
                         </div>
                       </div>

@@ -99,7 +99,7 @@ export async function GET(request: NextRequest) {
       const payment = order.ext1 ? paymentByRef.get(order.ext1) : undefined;
       const methodFromStore = (order.ext2 || '').toUpperCase();
       const hasLegacyMethod =
-        methodFromStore === 'PAYSTACK' || methodFromStore === 'WALLET';
+        ['PAYSTACK', 'WALLET', 'INVOICE_PAID'].includes(methodFromStore);
 
       return {
         ...order,
