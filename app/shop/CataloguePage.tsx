@@ -13,6 +13,7 @@ import {
 import { JsonLdScript } from '@/components/seo/JsonLd';
 import { generateBreadcrumbSchema } from '@/lib/seo/schema';
 import ShopContent from './ShopContent';
+import NccShopTrust from '@/components/shop/NccShopTrust';
 export async function catalogueMetadata(query: ShopQuery): Promise<Metadata> {
   const categories = await commerceData('retail.categories', shopCategories);
   const category = categories.find((c) => c.value === query.category);
@@ -95,6 +96,7 @@ export default async function CataloguePage({ query }: { query: ShopQuery }) {
         initialData={data}
         query={query}
         merchandising={merchandising}
+        trustNotice={isStorefront ? <NccShopTrust /> : undefined}
       />
     </>
   );

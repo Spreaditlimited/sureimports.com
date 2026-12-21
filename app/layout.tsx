@@ -5,6 +5,7 @@ import './design-system.css';
 import './public-refinements.css';
 import '../design-system/tokens.css';
 import '../design-system/components.css';
+import './control-focus.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Toaster as SonnerToaster } from 'sonner';
 import { AuthProvider } from '@/app/context/AuthContext';

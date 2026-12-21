@@ -20,7 +20,8 @@ assert.equal(u.hostname, '127.0.0.1');
 assert.equal(u.port, '13317');
 assert.equal(u.pathname, '/sureimports_cms_preview');
 const fixtures = [],
-  generalFixtures = [];
+  generalFixtures = [],
+  sourceFixtures = [];
 const { PrismaClient } = require(root + '/node_modules/@prisma/client'),
   db = new PrismaClient();
 const { shopDeliveryStore } = require(root + '/lib/fez/shop-store.ts'),
@@ -435,6 +436,267 @@ async function book(ref, id) {
     0,
   );
   pass('standalone deliveries book without inventing shop orders or payments');
+  const { deliverDeliveryNotifications } = require(
+    root + '/lib/fez/delivery-notifications.ts',
+  );
+  const mailSource = { ...env, FEZ_DELIVERY_EMAILS_ENABLED: '1' },
+    sent = [];
+  const deliver = (
+    id,
+    send = async (mail) => {
+      sent.push(mail);
+    },
+  ) =>
+    deliverDeliveryNotifications(db, { source: mailSource, jobId: id, send });
+  const notices = (id) =>
+    db.$queryRaw`SELECT * FROM shop_fez_notifications WHERE jobId=${id} ORDER BY noticeOrder`;
+  assert((await notices(jg)).every((n) => n.status === 'NEEDS_EMAIL'));
+  assert.equal((await deliver(jg)).sent, 0);
+  const frozen = JSON.stringify((await job(jg)).payload);
+  await store.change(generalRef, actor, false, {
+    action: 'email',
+    jobId: jg,
+    email: 'qa-tracking@example.test',
+    confirmedEmail: true,
+  });
+  await Promise.all([deliver(jg), deliver(jg)]);
+  assert.equal(sent.length, 1);
+  assert(sent[0].html.includes('/track/local/'));
+  assert.equal(JSON.stringify((await job(jg)).payload), frozen);
+  assert.equal(fg.creates(), 1);
+  await store.change(generalRef, actor, false, {
+    action: 'email',
+    jobId: jg,
+    email: 'qa-tracking@example.test',
+    confirmedEmail: true,
+  });
+  await deliver(jg);
+  assert.equal(sent.length, 1);
+  await assert.rejects(
+    store.change(generalRef, actor, false, {
+      action: 'email',
+      jobId: jg,
+      email: 'wrong\naddress',
+      confirmedEmail: true,
+    }),
+  );
+  await assert.rejects(
+    store.change(generalRef, actor, false, {
+      action: 'email',
+      jobId: jg,
+      email: 'first@example.test,second@example.test',
+      confirmedEmail: true,
+    }),
+  );
+  pass(
+    'missing email never fabricates a recipient; saving one queues current tracking once without changing the carrier booking',
+  );
+  const re = await fixture(),
+    fe = carrier(),
+    je = await quote(re, fe);
+  await db.$executeRaw`UPDATE shop_fez_jobs SET notificationEmail='qa-status@example.test' WHERE id=${je}`;
+  await book(re, je);
+  await processShopFezJobs(db, { source: env, client: fe.client, jobId: je });
+  assert.equal((await notices(je)).length, 1);
+  await deliver(je);
+  for (const status of [
+    'Pending Pick-Up',
+    'Picked Up',
+    'picked-up',
+    'Dispatched',
+    'In Transit',
+    'Out for delivery',
+    'out-for-delivery',
+    'In Transit',
+    'Delivered',
+    'Delivered',
+    'Dispatched',
+  ]) {
+    fe.status(status);
+    await db.$executeRaw`UPDATE shop_fez_jobs SET availableAt=NOW(3) WHERE id=${je}`;
+    await processShopFezJobs(db, { source: env, client: fe.client, jobId: je });
+    await deliver(je);
+  }
+  assert.deepEqual(
+    (await notices(je)).map((n) => n.carrierStatus),
+    ['SCHEDULED', 'COLLECTED', 'IN_TRANSIT', 'OUT_FOR_DELIVERY', 'DELIVERED'],
+  );
+  assert((await notices(je)).every((n) => n.status === 'SENT'));
+  pass(
+    'booking plus pickup, transit, out-for-delivery and delivered updates queue exactly five emails despite duplicate reports and regression',
+  );
+  const rf = await fixture(),
+    ff = carrier(),
+    jf = await quote(rf, ff);
+  await db.$executeRaw`UPDATE shop_fez_jobs SET notificationEmail='qa-failure@example.test' WHERE id=${jf}`;
+  await book(rf, jf);
+  await processShopFezJobs(db, { source: env, client: ff.client, jobId: jf });
+  let failures = 0;
+  await deliver(jf, async () => {
+    failures++;
+    throw Object.assign(Error('synthetic connect failure'), {
+      code: 'ECONNECTION',
+    });
+  });
+  assert.equal((await notices(jf))[0].status, 'PENDING');
+  await deliver(jf);
+  assert.equal((await notices(jf))[0].status, 'PENDING');
+  ff.status('Picked Up');
+  await db.$executeRaw`UPDATE shop_fez_jobs SET availableAt=NOW(3) WHERE id=${jf}`;
+  await processShopFezJobs(db, { source: env, client: ff.client, jobId: jf });
+  assert.equal((await deliver(jf)).sent, 0);
+  await db.$executeRaw`UPDATE shop_fez_notifications SET availableAt=NOW(3) WHERE jobId=${jf}`;
+  await deliver(jf);
+  assert.equal((await notices(jf))[0].status, 'SENT');
+  assert.equal((await notices(jf))[1].status, 'PENDING');
+  await deliver(jf);
+  assert.equal((await notices(jf))[1].status, 'SENT');
+  assert.equal(failures, 1);
+  pass(
+    'known pre-acceptance failures back off; a later status email waits for the earlier notice rather than arriving out of order',
+  );
+  const ru = await fixture(),
+    fu = carrier(),
+    ju = await quote(ru, fu);
+  await db.$executeRaw`UPDATE shop_fez_jobs SET notificationEmail='qa-uncertain@example.test' WHERE id=${ju}`;
+  await book(ru, ju);
+  await processShopFezJobs(db, { source: env, client: fu.client, jobId: ju });
+  let uncertainSends = 0;
+  await deliver(ju, async () => {
+    uncertainSends++;
+    throw Object.assign(Error('synthetic SMTP timeout'), {
+      code: 'ETIMEDOUT',
+      command: 'DATA',
+    });
+  });
+  assert.equal((await notices(ju))[0].status, 'REVIEW');
+  await deliver(ju, async () => {
+    uncertainSends++;
+  });
+  assert.equal(uncertainSends, 1);
+  await assert.rejects(
+    store.change(ru, actor, false, {
+      action: 'email',
+      jobId: ju,
+      email: 'qa-uncertain@example.test',
+      confirmedEmail: true,
+    }),
+    /may already/,
+  );
+  pass(
+    'ambiguous SMTP outcomes stop for review instead of blind duplicate sends',
+  );
+  for (const type of ['SHIPPING_ONLY', 'PROCUREMENT']) {
+    const id = 'QA_FEZ_LINK_' + crypto.randomUUID(),
+      gid = crypto.randomUUID(),
+      ref = 'DELIVERY-' + gid;
+    if (type === 'SHIPPING_ONLY')
+      await db.shipping_only.create({
+        data: {
+          pidShippingOnly: id,
+          pidUser: 'QA_FEZ_CUSTOMER',
+          shippingName: 'QA linked shipment',
+          shippingTo: 'Nigeria',
+          status: 'paid',
+          trackingNumber: 'QA-INTERNATIONAL-UNCHANGED',
+        },
+      });
+    else
+      await db.orders.create({
+        data: {
+          pidOrder: id,
+          pidUser: 'QA_FEZ_CUSTOMER',
+          orderName: 'QA linked procurement',
+          destinationCountry: 'Nigeria',
+          status: 'ready-for-pickup',
+          trackingNumber: 'QA-INTERNATIONAL-UNCHANGED',
+        },
+      });
+    sourceFixtures.push({ type, id });
+    generalFixtures.push(ref);
+    await db.$executeRaw`INSERT INTO fez_deliveries(id,reference,relatedReference,createdBy,sourceType,sourceId) VALUES(${gid},${ref},${id},${actor},${type},${id})`;
+    const c = carrier();
+    if (type === 'SHIPPING_ONLY')
+      await db.shipping_only.update({
+        where: { pidShippingOnly: id },
+        data: { status: 'product-arrived' },
+      });
+    else
+      await db.orders.update({
+        where: { pidOrder: id },
+        data: { status: 'in-transit' },
+      });
+    await assert.rejects(quote(ref, c));
+    assert.equal(c.creates(), 0);
+    if (type === 'SHIPPING_ONLY')
+      await db.shipping_only.update({
+        where: { pidShippingOnly: id },
+        data: { status: 'paid', shippingTo: 'United Kingdom' },
+      });
+    else
+      await db.orders.update({
+        where: { pidOrder: id },
+        data: {
+          status: 'ready-for-pickup',
+          destinationCountry: 'United Kingdom',
+        },
+      });
+    await assert.rejects(quote(ref, c));
+    if (type === 'SHIPPING_ONLY')
+      await db.shipping_only.update({
+        where: { pidShippingOnly: id },
+        data: { shippingTo: 'Nigeria' },
+      });
+    else
+      await db.orders.update({
+        where: { pidOrder: id },
+        data: { destinationCountry: 'Nigeria' },
+      });
+    let j = await quote(ref, c);
+    const read = await store.read(ref);
+    assert.equal(read.source.id, id);
+    assert.equal(read.source.ready, true);
+    if (type === 'SHIPPING_ONLY')
+      await db.shipping_only.update({
+        where: { pidShippingOnly: id },
+        data: { shippingName: 'QA changed order' },
+      });
+    else
+      await db.orders.update({
+        where: { pidOrder: id },
+        data: { orderName: 'QA changed order' },
+      });
+    await assert.rejects(book(ref, j));
+    assert.equal(c.creates(), 0);
+    await store.change(ref, actor, true, { action: 'cancel', jobId: j });
+    j = await quote(ref, c);
+    pass(
+      type.toLowerCase() +
+        ' rejects unpaid/not-ready and non-Nigeria sources, and an edited source invalidates the reviewed quote before spending',
+    );
+    await book(ref, j);
+    await processShopFezJobs(db, { source: env, client: c.client, jobId: j });
+    c.status('Delivered');
+    await db.$executeRaw`UPDATE shop_fez_jobs SET availableAt=NOW(3) WHERE id=${j}`;
+    await processShopFezJobs(db, { source: env, client: c.client, jobId: j });
+    const saved =
+      type === 'SHIPPING_ONLY'
+        ? await db.shipping_only.findUnique({ where: { pidShippingOnly: id } })
+        : await db.orders.findUnique({ where: { pidOrder: id } });
+    assert.equal(
+      saved.status,
+      type === 'SHIPPING_ONLY' ? 'product-delivered' : 'completed',
+    );
+    assert.equal(saved.trackingNumber, 'QA-INTERNATIONAL-UNCHANGED');
+    assert.equal(c.creates(), 1);
+    await assert.rejects(
+      db.$executeRaw`INSERT INTO fez_deliveries(id,reference,createdBy,sourceType,sourceId) VALUES(${crypto.randomUUID()},${'DELIVERY-' + crypto.randomUUID()},${actor},${type},${id})`,
+    );
+    pass(
+      type.toLowerCase() +
+        ' links are verified and unique; confirmed local delivery completes the correct order without replacing international tracking',
+    );
+  }
   console.log(
     'PASS ' +
       assertions +
@@ -447,11 +709,13 @@ async function book(ref, id) {
   })
   .finally(async () => {
     for (const ref of generalFixtures) {
+      await db.$executeRaw`DELETE n FROM shop_fez_notifications n JOIN shop_fez_jobs j ON j.id=n.jobId WHERE j.orderId=${ref}`;
       await db.$executeRaw`DELETE e FROM shop_fez_events e JOIN shop_fez_jobs j ON j.id=e.jobId WHERE j.orderId=${ref}`;
       await db.$executeRaw`DELETE FROM shop_fez_jobs WHERE orderId=${ref}`;
       await db.$executeRaw`DELETE FROM fez_deliveries WHERE reference=${ref}`;
     }
     for (const { ref, pid } of fixtures) {
+      await db.$executeRaw`DELETE n FROM shop_fez_notifications n JOIN shop_fez_jobs j ON j.id=n.jobId WHERE j.orderId=${ref}`;
       await db.$executeRaw`DELETE r FROM admin_activity_results r JOIN admin_activity_requests a ON a.id=r.requestId WHERE a.targetId=${ref} AND a.actorId='system:fez'`;
       await db.$executeRaw`DELETE FROM admin_activity_requests WHERE targetId=${ref} AND actorId='system:fez'`;
       await db.$executeRaw`DELETE e FROM shop_fez_events e JOIN shop_fez_jobs j ON j.id=e.jobId WHERE j.orderId=${ref}`;
@@ -461,6 +725,13 @@ async function book(ref, id) {
       await db.$executeRaw`DELETE FROM shop_phone_device_events WHERE saleId=${ref}`;
       await db.store_sales.delete({ where: { pidStore: ref } });
       await db.store.delete({ where: { pidProduct: pid } });
+    }
+    for (const { type, id } of sourceFixtures) {
+      await db.$executeRaw`DELETE r FROM admin_activity_results r JOIN admin_activity_requests a ON a.id=r.requestId WHERE a.targetId=${id} AND a.actorId='system:fez'`;
+      await db.$executeRaw`DELETE FROM admin_activity_requests WHERE targetId=${id} AND actorId='system:fez'`;
+      if (type === 'SHIPPING_ONLY')
+        await db.shipping_only.delete({ where: { pidShippingOnly: id } });
+      else await db.orders.delete({ where: { pidOrder: id } });
     }
     await db.$disconnect();
   });

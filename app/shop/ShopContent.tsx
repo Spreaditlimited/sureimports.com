@@ -47,10 +47,12 @@ export default function ShopContent({
   initialData,
   query,
   merchandising,
+  trustNotice,
 }: {
   initialData: ShopInitialData;
   query: ShopQuery;
   merchandising?: ShopMerchandising;
+  trustNotice?: React.ReactNode;
 }) {
   const shopCategories = useCommerceData(
     'retail.categories',
@@ -182,7 +184,7 @@ export default function ShopContent({
           </button>
         </nav>
         {showVideos ? (
-          <ShopStorefront data={merchandising} />
+          <ShopStorefront data={merchandising} trustNotice={trustNotice} />
         ) : (
           <header className={heroStyles.collectionHeader}>
             <CommerceLink href="/shop" document="ui.app.shop.ShopContent">

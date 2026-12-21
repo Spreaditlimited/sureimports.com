@@ -17,6 +17,7 @@ export default function WorkspaceSearch({
   );
   return (
     <div
+      data-si-focus-container
       className={styles.search}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);

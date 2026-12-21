@@ -6,6 +6,8 @@ import { fezAccountKey } from './config';
 import { fezShipmentStatus } from './protocol';
 import { assertPhoneImeis } from '../shop/devices';
 import { DeviceError } from '../shop/device-policy';
+import { queueDeliveryNotice } from './delivery-notifications';
+import { deliveryNoticeStatus } from './delivery-email-template';
 import {
   shopShipmentPayload,
   shopBookingEnabled,
@@ -22,7 +24,64 @@ import {
 const decode = <T>(v: T | string): T =>
   typeof v === 'string' ? JSON.parse(v) : v;
 async function completeDeliveredOrder(tx: DeliveryDb, j: ShopFezJob) {
-  const order = await deliveryOrder(tx, j.orderId, true);
+  const order = await deliveryOrder(tx, j.orderId, true).catch(async (e) => {
+    if (!(e instanceof ShopDeliveryError)) throw e;
+    if (j.lastError !== 'FEZ_DELIVERED_ORDER_REVIEW_REQUIRED')
+      await deliveryEvent(
+        tx,
+        j.id,
+        'fez-shop-worker',
+        'DELIVERY_REVIEW',
+        'Fez confirmed delivery, but the linked order could not be verified. Review the order before completing it.',
+      );
+    return null;
+  });
+  if (!order) return 'FEZ_DELIVERED_ORDER_REVIEW_REQUIRED';
+  if (order.kind === 'GENERAL' && order.source) {
+    const s = order.source;
+    if (s.completed) return null;
+    if (!s.ready || order.hash !== j.orderHash) {
+      if (j.lastError !== 'FEZ_DELIVERED_ORDER_REVIEW_REQUIRED')
+        await deliveryEvent(
+          tx,
+          j.id,
+          'fez-shop-worker',
+          'DELIVERY_REVIEW',
+          'Fez confirmed delivery, but the linked order changed or needs review. Its order status was not changed.',
+        );
+      return 'FEZ_DELIVERED_ORDER_REVIEW_REQUIRED';
+    }
+    const after =
+        s.type === 'SHIPPING_ONLY' ? 'product-delivered' : 'completed',
+      activityId = 'ACT_' + randomUUID(),
+      details = JSON.stringify({
+        orderId: s.id,
+        sourceType: s.type,
+        beforeStatus: s.status,
+        afterStatus: after,
+        trackingNumber: j.trackingId,
+        deliveryReference: j.reference,
+      });
+    await tx.$executeRaw`INSERT INTO admin_activity_requests(id,actorId,actorName,actorEmail,module,action,route,method,targetId,details) VALUES(${activityId},'system:fez','Fez delivery automation','',${s.type === 'SHIPPING_ONLY' ? 'shipping' : 'procurement'},'Confirm linked order delivery from Fez','/api/cron/shop-deliveries','SYSTEM',${s.id},${details})`;
+    const changed =
+      s.type === 'SHIPPING_ONLY'
+        ? await tx.$executeRaw`UPDATE shipping_only SET status='product-delivered',updatedAt=NOW(3) WHERE pidShippingOnly=${s.id} AND status=${s.status}`
+        : await tx.$executeRaw`UPDATE orders SET status='completed',updatedAt=NOW(3) WHERE pidOrder=${s.id} AND status=${s.status}`;
+    if (changed !== 1) throw new FezApiError('FEZ_ORDER_UPDATE_CONFLICT');
+    await tx.$executeRaw`INSERT INTO admin_activity_results(requestId,outcome,httpStatus,details) VALUES(${activityId},'SUCCEEDED',200,${details})`;
+    await deliveryEvent(
+      tx,
+      j.id,
+      'fez-shop-worker',
+      'ORDER_DELIVERED',
+      'Fez confirmed delivery. The linked ' +
+        (s.type === 'SHIPPING_ONLY'
+          ? 'shipping request'
+          : 'procurement order') +
+        ' was marked completed. International tracking and customer payments were not changed.',
+    );
+    return null;
+  }
   if (
     order.kind === 'GENERAL' ||
     order.items.every((i) => i.status === 'COMPLETED')
@@ -89,6 +148,13 @@ async function booked(tx: DeliveryDb, j: ShopFezJob, id: string) {
       id +
       '. Order status has not been changed.',
   );
+  await queueDeliveryNotice(
+    tx,
+    { ...j, trackingId: id },
+    'BOOKED',
+    'BOOKED',
+    'SCHEDULED',
+  );
 }
 async function tracked(tx: DeliveryDb, j: ShopFezJob, raw: string) {
   if (!raw) return;
@@ -98,15 +164,21 @@ async function tracked(tx: DeliveryDb, j: ShopFezJob, raw: string) {
   j = current;
   const next = fezShipmentStatus(raw),
     prior = fezShipmentStatus(j.providerStatus || '');
+  const noticeNext = deliveryNoticeStatus(raw),
+    noticePrior = deliveryNoticeStatus(j.providerStatus || '');
   const ranks: Record<string, number> = {
     SCHEDULED: 1,
     COLLECTED: 2,
     IN_TRANSIT: 3,
-    DELIVERED: 4,
+    OUT_FOR_DELIVERY: 4,
+    DELIVERED: 5,
   };
   if (
     (prior === 'DELIVERED' && next !== 'DELIVERED') ||
-    (next && ranks[next] && ranks[prior || ''] && ranks[next] < ranks[prior!])
+    (noticeNext &&
+      ranks[noticeNext] &&
+      ranks[noticePrior || ''] &&
+      ranks[noticeNext] < ranks[noticePrior!])
   ) {
     await tx.$executeRaw`UPDATE shop_fez_jobs SET lastCheckedAt=NOW(3),availableAt=DATE_ADD(NOW(3),INTERVAL 10 MINUTE) WHERE id=${j.id}`;
     return;
@@ -114,8 +186,8 @@ async function tracked(tx: DeliveryDb, j: ShopFezJob, raw: string) {
   const review =
     next === 'DELIVERED' ? await completeDeliveredOrder(tx, j) : null;
   await tx.$executeRaw`UPDATE shop_fez_jobs SET providerStatus=${raw.slice(0, 80)},lastError=${review || (next ? null : 'FEZ_UNKNOWN_STATUS')},lastCheckedAt=NOW(3),availableAt=DATE_ADD(NOW(3),INTERVAL 10 MINUTE),updatedAt=NOW(3) WHERE id=${j.id}`;
-  if (raw !== j.providerStatus)
-    await deliveryEvent(
+  if (raw !== j.providerStatus) {
+    const eventId = await deliveryEvent(
       tx,
       j.id,
       'fez-shop-worker',
@@ -126,6 +198,15 @@ async function tracked(tx: DeliveryDb, j: ShopFezJob, raw: string) {
           ? '. Delivery confirmation received.'
           : '. Awaiting confirmed delivery.'),
     );
+    if (noticeNext && noticeNext !== noticePrior)
+      await queueDeliveryNotice(
+        tx,
+        j,
+        'STATUS:' + eventId,
+        'STATUS',
+        noticeNext,
+      );
+  }
 }
 export async function processShopFezJobs(
   db: PrismaClient,

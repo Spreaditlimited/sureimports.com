@@ -65,7 +65,13 @@ function FeaturedProduct({ product }: { product: ShopCardProduct }) {
     />
   );
 }
-export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
+export default function ShopStorefront({
+  data,
+  trustNotice,
+}: {
+  data?: ShopMerchandising;
+  trustNotice?: React.ReactNode;
+}) {
   const hero = data?.hero;
   return (
     <div className={styles.storefront}>
@@ -221,6 +227,7 @@ export default function ShopStorefront({ data }: { data?: ShopMerchandising }) {
             </CommerceLink>
           </div>
         )}
+        {trustNotice}
       </section>
       <GoogleReviews focus="phones" />
       <ul className={styles.assurances} aria-label="Shopping with Sure Imports">

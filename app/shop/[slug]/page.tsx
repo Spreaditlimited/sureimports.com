@@ -15,6 +15,7 @@ import { resolveMediaUrl } from '@/lib/cloudinary/url';
 import { JsonLdScript } from '@/components/seo/JsonLd';
 import { generateBreadcrumbSchema } from '@/lib/seo/schema';
 import ProductDetailsContent from './ProductDetailsContent';
+import NccShopTrust from '@/components/shop/NccShopTrust';
 import UnavailableProduct from '@/components/shop/UnavailableProduct';
 import { unavailableProductMessage } from '@/lib/shop/product-availability';
 import {
@@ -112,6 +113,13 @@ export default async function ProductPage({ params }: Props) {
           key={product.pidProduct}
           product={product}
           relatedProducts={relatedProducts}
+          trustNotice={
+            ['phone', 'phones'].includes(
+              (product.productCategory || '').toLowerCase(),
+            ) ? (
+              <NccShopTrust compact />
+            ) : undefined
+          }
         />
       )}
     </>

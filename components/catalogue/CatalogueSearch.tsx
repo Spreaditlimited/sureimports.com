@@ -29,6 +29,7 @@ export default function CatalogueSearch({
   return (
     <div className={`${styles.wrapper} ${compact ? styles.compact : ''}`}>
       <form
+        data-si-focus-container
         role="search"
         aria-label={label}
         action={action}

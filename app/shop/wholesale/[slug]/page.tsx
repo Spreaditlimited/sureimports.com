@@ -1,4 +1,5 @@
 import { commerceMetadata } from '@/lib/commerce-content/metadata';
+import NccShopTrust from '@/components/shop/NccShopTrust';
 import {
   CommerceCopy,
   CommerceLiteral,
@@ -340,6 +341,7 @@ export default async function WholesaleModelPage({
                 </Link>
               </div>
             </div>
+            <NccShopTrust />
           </header>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,.72fr)]">

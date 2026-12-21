@@ -6,6 +6,7 @@ import {
   CommerceImage,
 } from '@/components/commerce/CommerceContent';
 import ProductImage from '@/components/shop/ProductImage';
+import NccShopTrust from '@/components/shop/NccShopTrust';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -175,6 +176,7 @@ export default async function WholesaleStorefront({
             </p>
           </div>
         )}
+        <NccShopTrust />
       </section>
       <ul
         className={styles.assurances}

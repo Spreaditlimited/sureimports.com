@@ -22,6 +22,7 @@ export async function GET(request: Request) {
         state: process.env.FEZ_RETURN_STATE || '',
       },
       bookingEnabled: process.env.FEZ_DELIVERY_BOOKING_ENABLED === '1',
+      emailsEnabled: process.env.FEZ_DELIVERY_EMAILS_ENABLED === '1',
     },
     { headers: { 'Cache-Control': 'private, no-store' } },
   );

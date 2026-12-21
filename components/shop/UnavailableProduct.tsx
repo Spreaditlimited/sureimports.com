@@ -12,6 +12,7 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 import ProductCard from './ProductCard';
 import GoogleReviews from '@/components/reviews/GoogleReviews';
 import ProductImage from './ProductImage';
+import NccShopTrust from './NccShopTrust';
 import { resolveMediaUrl } from '@/lib/cloudinary/url';
 import {
   shopCategories,
@@ -154,6 +155,9 @@ export default function UnavailableProduct({
                   triggerClassName="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-900 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                 />
               </div>
+              {['phone', 'phones'].includes(
+                (product.productCategory || '').toLowerCase(),
+              ) && <NccShopTrust compact />}
               <p className="mt-5 text-sm text-slate-500 dark:text-slate-400">
                 <CommerceCopy
                   document="ui.components.shop.UnavailableProduct"

@@ -88,9 +88,11 @@ import {
 export default function ProductDetailsContent({
   product,
   relatedProducts,
+  trustNotice,
 }: {
   product: ShopProduct;
   relatedProducts: ShopCardProduct[];
+  trustNotice?: React.ReactNode;
 }) {
   const router = useRouter();
   const { addToCart, isInCart, getCartItem } = useShopCart();
@@ -448,6 +450,7 @@ export default function ProductDetailsContent({
                     : 'A screen protector and phone case are included as complimentary accessories with this phone.'}
                 </p>
               )}
+              {trustNotice}
               <div className="mb-8 space-y-4">
                 {unavailable ? (
                   <div className="rounded-2xl border border-[#48439B]/20 bg-white p-5 dark:bg-slate-900">

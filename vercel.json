@@ -65,6 +65,10 @@
     {
       "path": "/api/cron/shop-deliveries",
       "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/shop-delivery-emails",
+      "schedule": "* * * * *"
     }
   ]
 }

@@ -24,11 +24,41 @@ function load(file) {
     Buffer,
     process: { env: {} },
     Date,
+    URL,
   });
   return exports;
 }
 const config = load('lib/fez/config.ts');
 const protocol = load('lib/fez/protocol.ts');
+test('delivery emails use branded tracking links, escape customer input and distinguish out-for-delivery from transit', () => {
+  const { deliveryEmail, deliveryNoticeStatus } = load(
+    'lib/fez/delivery-email-template.ts',
+  );
+  const input = {
+    id: 'synthetic-notice',
+    to: 'customer@example.test',
+    name: '<img src=x onerror=alert(1)>',
+    trackingId: 'SYNTHETIC-FEZ-1',
+    carrierStatus: 'OUT_FOR_DELIVERY',
+    kind: 'STATUS',
+  };
+  const mail = deliveryEmail(input);
+  assert(mail.html.includes('sureimports-standard-email-template'));
+  assert(
+    mail.html.includes(
+      'https://www.sureimports.com/track/local/SYNTHETIC-FEZ-1',
+    ),
+  );
+  assert(mail.html.includes('contact-us#contact-options'));
+  assert(!mail.html.includes('<img src=x'));
+  assert(mail.subject.includes('out for delivery'));
+  assert(mail.text.includes('Out for delivery'));
+  assert.equal(deliveryNoticeStatus('out-for-delivery'), 'OUT_FOR_DELIVERY');
+  assert.equal(mail.messageId, deliveryEmail(input).messageId);
+  assert.throws(() =>
+    deliveryEmail({ ...input, carrierStatus: 'Not Delivered' }),
+  );
+});
 
 test('Fez setup is sandbox-only and disabled by default; readiness reveals no secrets', () => {
   const readiness = config.fezReadiness({});
