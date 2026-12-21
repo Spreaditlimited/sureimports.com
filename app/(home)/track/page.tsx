@@ -6,15 +6,22 @@ import TrackingClient from './TrackingClient';
 export const metadata: Metadata = {
   title: 'Track Your Shipment',
   description:
-    'Track your Sure Imports Ship With Us shipment from our China warehouse through arrival and collection in Nigeria.',
+    'Track international shipments from China to Nigeria or local deliveries in Nigeria with Fez.',
   alternates: { canonical: 'https://www.sureimports.com/track' },
 };
 
-export default function TrackShipmentPage() {
+export default async function TrackShipmentPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ type?: string }>;
+}) {
+  const query = await searchParams;
   return (
     <>
       <Navbar forceLightNavbar />
-      <TrackingClient />
+      <TrackingClient
+        initialKind={query.type === 'local' ? 'local' : 'international'}
+      />
       <Footer />
     </>
   );

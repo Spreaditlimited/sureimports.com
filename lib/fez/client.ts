@@ -24,6 +24,7 @@ export function ngnMinor(value: unknown): number {
 export function createFezClient(
   source: NodeJS.ProcessEnv = process.env,
   transport: typeof fetch = fetch,
+  bookingScope: 'warranty' | 'shop' = 'warranty',
 ) {
   const config = fezConfiguration(source);
   if (config.missingCredentials.length)
@@ -107,15 +108,24 @@ export function createFezClient(
   }
   function tracking(data: RecordValue, reference?: string) {
     const d = object(data.data),
+      order = object(data.order),
       numbers = object(data.orderNos);
     const id =
       (reference ? numbers[reference] : undefined) ||
       d.orderNumber ||
       d.orderNo ||
+      order.orderNo ||
+      order.orderNumber ||
       data.orderNumber;
     return {
       trackingId: typeof id === 'string' ? id : '',
-      rawStatus: String(d.orderStatus || d.status || data.orderStatus || ''),
+      rawStatus: String(
+        order.orderStatus ||
+          d.orderStatus ||
+          d.status ||
+          data.orderStatus ||
+          '',
+      ),
       trackingUrl: '',
     };
   }
@@ -140,7 +150,12 @@ export function createFezClient(
       return { totalMinor, currency: 'NGN' as const };
     },
     create: async (payload: Array<Record<string, unknown>>) => {
-      if (!config.bookingEnabled)
+      if (
+        !(bookingScope === 'shop'
+          ? source.FEZ_DELIVERIES_ENABLED === '1' &&
+            source.FEZ_DELIVERY_BOOKING_ENABLED === '1'
+          : config.bookingEnabled)
+      )
         throw new FezApiError('FEZ_LIVE_BOOKING_DISABLED');
       const result = tracking(
         await call('/order', 'POST', payload),
@@ -164,6 +179,10 @@ export function createFezClient(
     track: async (id: string) => {
       const p = await call('/order/track/' + encodeURIComponent(id));
       const result = tracking(p);
+      if (result.trackingId && result.trackingId !== id)
+        throw new FezApiError('FEZ_TRACKING_REFERENCE_MISMATCH');
+      if (!result.rawStatus)
+        throw new FezApiError('FEZ_TRACKING_STATUS_UNAVAILABLE');
       return { ...result, trackingId: result.trackingId || id };
     },
   };

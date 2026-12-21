@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { internalFezAuthorised } from '@/lib/fez/http';
+import { processShopFezJobs } from '@/lib/fez/shop-worker';
 import { processFezJobs } from '@/lib/fez/worker';
 import { warrantyBody, warrantyFailure } from '@/lib/warranty/http';
 import { safeHeaders } from '@/lib/warranty/policy';
@@ -17,9 +18,14 @@ export async function POST(request: Request) {
         { error: 'Invalid request.' },
         { status: 400, headers: safeHeaders },
       );
-    return Response.json(await processFezJobs(prisma, { jobId: input.jobId }), {
-      headers: safeHeaders,
-    });
+    return Response.json(
+      await (input.scope === 'shop'
+        ? processShopFezJobs(prisma, { jobId: input.jobId })
+        : processFezJobs(prisma, { jobId: input.jobId })),
+      {
+        headers: safeHeaders,
+      },
+    );
   } catch (e) {
     return warrantyFailure(e);
   }

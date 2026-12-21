@@ -31,7 +31,7 @@ export function internalFezAuthorised(
     createHash('sha256').update(got).digest(),
   );
 }
-export async function kickFezJob(id: string) {
+export async function kickFezJob(id: string, scope?: 'shop') {
   const secret = process.env.FEZ_INTERNAL_SECRET,
     url = process.env.FEZ_SERVICE_URL;
   if (!secret || !url) return;
@@ -57,7 +57,7 @@ export async function kickFezJob(id: string) {
           authorization: 'Bearer ' + secret,
           'content-type': 'application/json',
         },
-        body: JSON.stringify({ jobId: id }),
+        body: JSON.stringify({ jobId: id, ...(scope ? { scope } : {}) }),
         cache: 'no-store',
         signal: AbortSignal.timeout(28000),
       });

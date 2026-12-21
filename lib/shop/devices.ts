@@ -1,5 +1,6 @@
 import { Prisma, type PrismaClient } from '@prisma/client';
 import { randomUUID } from 'node:crypto';
+import { assertDeliveryNotPending } from './delivery-lock';
 import { DeviceError, validateDevices } from './device-policy';
 type Db = Pick<PrismaClient, '$queryRaw' | '$executeRaw'>;
 export type PhoneUnit = {
@@ -87,6 +88,7 @@ export async function savePhoneDevices(
   return db.$transaction(
     async (tx) => {
       const items = await orderPhoneItems(tx, orderId, true);
+      await assertDeliveryNotPending(tx, orderId);
       const item = items.find((x) => x.pidStore === saleId);
       if (!item) throw new DeviceError('Phone order item not found.', 404);
       const data = validateDevices(input, Number(item.quantity));

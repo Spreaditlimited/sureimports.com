@@ -265,3 +265,117 @@ test('ambiguous carrier server errors are reported as uncertain without logging 
       !e.message.includes('synthetic provider internals'),
   );
 });
+test('tracking reads the actual Fez order envelope and rejects a mismatched tracking reference', async () => {
+  let id = 'SYNTHETIC-FEZ-1';
+  const client = createFezClient(credentials, async (url) =>
+    url.endsWith('/user/authenticate')
+      ? Response.json(authentication)
+      : Response.json({
+          status: 'Success',
+          order: {
+            orderNo: id,
+            orderStatus: 'Pending Pick-Up',
+            recipientName: 'PRIVATE NAME',
+            recipientAddress: 'PRIVATE ADDRESS',
+          },
+          history: [],
+        }),
+  );
+  const result = await client.track(id);
+  assert.equal(result.rawStatus, 'Pending Pick-Up');
+  assert.equal(result.trackingId, id);
+  assert(!JSON.stringify(result).includes('PRIVATE'));
+  id = 'WRONG-SHIPMENT';
+  await assert.rejects(
+    client.track('SYNTHETIC-FEZ-1'),
+    (e) => e.code === 'FEZ_TRACKING_REFERENCE_MISMATCH',
+  );
+});
+test('public local tracking exposes only progress and never parcel, contact, value or proof-of-delivery fields', () => {
+  const { localTrackingSummary } = load('lib/fez/public-tracking.ts');
+  const row = {
+    trackingId: 'SYNTHETIC-FEZ-1',
+    providerStatus: 'Delivered',
+    lastCheckedAt: new Date(),
+    updatedAt: new Date(),
+    input: {
+      recipient: {
+        name: 'PRIVATE NAME',
+        phone: 'PRIVATE PHONE',
+        address: 'PRIVATE ADDRESS',
+      },
+    },
+    payload: {},
+    valueMinor: 15000000,
+    proofOfDelivery: 'PRIVATE PROOF',
+  };
+  const result = localTrackingSummary(row);
+  assert.equal(result.currentStatus, 'DELIVERED');
+  assert.equal(result.stages[3].state, 'current');
+  const publicJson = JSON.stringify(result);
+  for (const secret of [
+    'PRIVATE',
+    'recipient',
+    'address',
+    'valueMinor',
+    'proofOfDelivery',
+    'payload',
+  ])
+    assert(!publicJson.includes(secret));
+  const failed = localTrackingSummary({
+    ...row,
+    providerStatus: 'Undelivered',
+  });
+  assert.equal(failed.needsAttention, true);
+  assert.equal(failed.stages.length, 0);
+  assert.equal(
+    localTrackingSummary({ ...row, providerStatus: 'Private unknown text' })
+      .currentStatusLabel,
+    'Awaiting carrier update',
+  );
+});
+
+test('general delivery and warranty creation switches are independent and fail before network access', async () => {
+  const { createFezClient } = load('lib/fez/client.ts');
+  let calls = 0;
+  const transport = async () => {
+    calls++;
+    throw Error('No network expected');
+  };
+  const common = {
+    FEZ_USER_ID: 'synthetic',
+    FEZ_PASSWORD: 'synthetic',
+    FEZ_ORG_SECRET_KEY: 'synthetic',
+  };
+  const deliveryOff = createFezClient(
+    {
+      ...common,
+      WARRANTY_FEZ_BOOKING_ENABLED: '1',
+      FEZ_DELIVERIES_ENABLED: '1',
+      FEZ_DELIVERY_BOOKING_ENABLED: '0',
+    },
+    transport,
+    'shop',
+  );
+  await assert.rejects(
+    deliveryOff.create([{ uniqueID: 'QA-DELIVERY' }]),
+    (e) => e.code === 'FEZ_LIVE_BOOKING_DISABLED',
+  );
+  const warrantyOff = createFezClient(
+    {
+      ...common,
+      WARRANTY_FEZ_BOOKING_ENABLED: '0',
+      FEZ_DELIVERIES_ENABLED: '1',
+      FEZ_DELIVERY_BOOKING_ENABLED: '1',
+    },
+    transport,
+  );
+  await assert.rejects(
+    warrantyOff.create([{ uniqueID: 'QA-WARRANTY' }]),
+    (e) => e.code === 'FEZ_LIVE_BOOKING_DISABLED',
+  );
+  assert.equal(calls, 0);
+  assert.throws(() =>
+    config.fezConfiguration({ FEZ_DELIVERY_BOOKING_ENABLED: 'false' }),
+  );
+});
