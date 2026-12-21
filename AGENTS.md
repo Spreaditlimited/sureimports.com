@@ -8,6 +8,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Assignable admin services
+
+- Every new operational service must include assignable access in the sibling admin project's Manage Admin and Add Admin interfaces before it is considered complete. Register it in `ADMIN_SERVICES` in `admin.sureimports.com/lib/accessControl.ts`; keep its sidebar, dashboard route and server permissions aligned with that service key.
+- Verify super-admin assignment, saving, denial and revocation. Linked orders and financial approvals retain their own permissions. Do not make a new service implicitly super-admin-only or hide it behind an unrelated service permission.
+
 ## Blog publishing
 
 - Before creating or publishing articles, read `HOW_TO_ADD_BLOGS.md`, `docs/SEO_AUTOPUBLISH_RULES.md`, and the current admin blog creation, image and publication-validation workflows in the sibling `admin.sureimports.com` repository. Current application code takes precedence over stale examples in the older guides.
