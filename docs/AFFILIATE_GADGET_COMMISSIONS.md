@@ -8,7 +8,7 @@ Owner decisions, 19 December 2026: new eligible retail purchases earn **NGN 10,0
 - Keep the fixed NGN rate in the admin-managed service configuration. The calculation multiplies that rate by the eligible device count, including multiple units on one line and mixed-device orders.
 - Store `GADGET`, the qualifying quantity and the unit commission rate on each new conversion. An order with two phones and one watch earns NGN 30,000.
 - Eligible categories come from server-priced checkout snapshots. Excluded items cannot inflate either the device count or eligible merchandise amount.
-- Existing customer ownership, self-referral exclusions, unique payment/order keys, refund reversals and manual approval remain in effect. Existing conversions are returned as duplicates without repricing them.
+- Existing customer ownership, self-referral exclusions, unique payment/order keys, refund reversals remain in effect; the new automatic-release policy is documented in `docs/affiliate-automatic-release/RELEASE.md`. Existing conversions are returned as duplicates without repricing them.
 - Gadget commissions apply only to Nigeria retail purchases and are paid in NGN. Non-NGN gadget rates are disabled without deleting their historical configuration or changing recorded commissions. USD commissions for other services remain available.
 
 ## Payment completion and retries
@@ -27,7 +27,7 @@ The existing 15-minute checkout reconciliation job processes up to 12 queued gad
 2. Check whether `payments_gadget_affiliate_queue_idx` exists; apply `prisma/migrations/20261219220000_gadget_affiliate_queue/migration.sql` once if absent. No commission ledger rewrite is required.
 3. Deploy committed code through the production Git branch and hosting Git integration. Verify the exact Git commit and READY status.
 4. Run the rate configuration script in read-only mode against the intended production database. Review the existing service/rate and private backup destination, then run `scripts/affiliate/configure-gadget-rate.cjs --apply-approved-release --backup=<absolute private file outside the repository>` only within that approved release.
-5. The script changes the NGN rate and service description/basis together and disables non-NGN gadget rates, retaining manual approval and historical rate amounts. It writes a private before-state and rejects concurrent configuration edits. It does not update existing conversion amounts or statuses, or rates belonging to other services.
+5. The script changes the NGN rate and service description/basis together and disables non-NGN gadget rates, using AUTOMATIC/14-day availability and retaining historical rate amounts. It writes a private before-state and rejects concurrent configuration edits. It does not update existing conversion amounts or statuses, or rates belonging to other services.
 6. Verify the admin-managed service displays NGN 10,000 and `PER_ELIGIBLE_GADGET`. Affiliate dashboard/resources read this shared configuration, so their rate/name update without an affiliate-site source deployment.
 7. Confirm retry work is being processed, inspect new conversion quantity/rate/status, and retain the private before/after evidence. Do not create a live payment or payout merely to test the release.
 

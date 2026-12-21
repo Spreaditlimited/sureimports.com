@@ -1,0 +1,35 @@
+import { createHmac, timingSafeEqual } from 'node:crypto';
+import type { Pool, RowDataPacket } from 'mysql2/promise';
+
+export function validProofRequest(body: string, timestamp: string | null, signature: string | null, now = Date.now()) {
+  const secret=process.env.LINESCOUT_LEDGER_SECRET?.trim();
+  if (!secret || !timestamp || !/^\d{10}$/.test(timestamp) || !signature || !/^[a-f0-9]{64}$/.test(signature)) return false;
+  if (Math.abs(now-Number(timestamp)*1000)>300000) return false;
+  const expected=createHmac('sha256',secret).update(`${timestamp}.${body}`).digest();
+  return timingSafeEqual(Buffer.from(signature,'hex'),expected);
+}
+
+/** Fixed allowlist: neither table names nor SQL come from the caller. */
+export async function readAffiliatePaymentProof(db: Pool, type: string, id: string) {
+  if (!/^[1-9]\d{0,15}$/.test(id)) return null;
+  let rows: RowDataPacket[];
+  if (type==='linescout_payment_attempts') {
+    [rows]=await db.query<RowDataPacket[]>(`SELECT p.*,u.email customer_email,p.user_id customer_id FROM linescout_payment_attempts p JOIN users u ON u.id=p.user_id WHERE p.id=? LIMIT 1`,[id]);
+  } else if (type==='linescout_quote_payments') {
+    [rows]=await db.query<RowDataPacket[]>(`SELECT p.*,q.shipping_actual_rate_unit,q.shipping_actual_weight_kg,q.shipping_actual_cbm,COALESCE(u.email,h.email) customer_email,COALESCE(p.user_id,u.id) customer_id,COALESCE(p.paid_at,p.created_at) proof_paid_at FROM linescout_quote_payments p JOIN linescout_quotes q ON q.id=p.quote_id LEFT JOIN linescout_handoffs h ON h.id=p.handoff_id LEFT JOIN users u ON u.id=p.user_id OR (p.user_id IS NULL AND u.email_normalized=LOWER(h.email)) WHERE p.id=? LIMIT 1`,[id]);
+  } else if (type==='linescout_shipping_quote_payments') {
+    [rows]=await db.query<RowDataPacket[]>(`SELECT p.*,u.email customer_email,p.user_id customer_id,q.shipping_rate_unit,q.total_weight_kg,q.total_cbm FROM linescout_shipping_quote_payments p JOIN users u ON u.id=p.user_id JOIN linescout_shipping_quotes q ON q.id=p.shipping_quote_id WHERE p.id=? LIMIT 1`,[id]);
+  } else return null;
+  const row=rows[0];if(!row) return null;
+  const success=['paid','verified','success','successful','completed'].includes(String(row.status).toLowerCase());
+  const shipping=type==='linescout_shipping_quote_payments'||String(row.purpose).toLowerCase()==='shipping_payment';
+  const unit=shipping?(String(row.shipping_rate_unit||row.shipping_actual_rate_unit).toLowerCase()==='per_cbm'?'CBM':'KG'):null;
+  const quantity=type==='linescout_shipping_quote_payments'?(unit==='CBM'?row.total_cbm:row.total_weight_kg):(unit==='CBM'?row.shipping_actual_cbm:row.shipping_actual_weight_kg);
+  return {
+    status:success?'COMPLETED':String(row.status).toUpperCase(),
+    customerReference:row.customer_id?`linescout:user:${row.customer_id}`:`linescout:guest:quote-payment:${row.id}`,
+    customerEmail:row.customer_email||null, currency:String(row.currency||'NGN').toUpperCase(),
+    amount:String(row.amount), eligibleAmount:String(type==='linescout_payment_attempts'?row.amount:(row.base_amount??row.amount)),
+    paidAt:row.verified_at||row.paid_at||row.proof_paid_at||null,billingUnit:unit,quantity:shipping?Number(quantity)||null:null,
+  };
+}

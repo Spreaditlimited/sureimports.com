@@ -22,6 +22,8 @@ const db = new PrismaClient({
 });
 const key = 'PHONES_AND_LAPTOPS'; // Preserve the service identity and historical ledger links.
 const data = {
+  approvalMode: 'AUTOMATIC',
+  reviewPeriodDays: 14,
   displayName: 'Phones, laptops, watches & tablets',
   description:
     'NGN-only commission per eligible phone, laptop, watch or tablet in a paid Nigeria retail order.',
@@ -102,8 +104,6 @@ const data = {
           pidService: 'afsvc_phones_laptops',
           serviceKey: key,
           commissionType: 'FIXED',
-          approvalMode: 'MANUAL',
-          reviewPeriodDays: 14,
           sortOrder: 30,
         },
       });
