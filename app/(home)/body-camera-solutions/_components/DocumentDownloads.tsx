@@ -14,11 +14,12 @@ export default function DocumentDownloads() {
             <FileText className="h-4 w-4" /> Downloads & pricing
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Official documents for procurement review.
+            Check the equipment before you order.
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">
-            Review the product catalogue and detailed DEM technical description.
-            These documents do not contain product prices.
+            Download the official Hytera catalogue and evidence software
+            details. For prices, request a quote for your equipment and
+            quantities.
           </p>
         </div>
         <span className="shrink-0 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
@@ -66,8 +67,8 @@ export default function DocumentDownloads() {
             Need current NGN or USD pricing?
           </p>
           <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-            Pricing is configured around camera quantities, evidence retention,
-            infrastructure, delivery and support requirements.
+            Tell us the camera quantities and the setup you need. Your quote
+            will confirm equipment, software, delivery and support costs.
           </p>
         </div>
         <Link

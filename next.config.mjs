@@ -61,10 +61,9 @@ const nextConfig = {
     experimental: {
       // Avoid merging unrelated route styles into every public page.
       cssChunking: false,
-      // Deliver styles with the first HTML response for mobile search visitors.
-      // This removes the render-blocking CSS round trip; styles are no longer
-      // cached separately on a full page load (Next.js inlineCss trade-off).
-      inlineCss: true,
+      // Shared styles belong in cacheable CSS assets. Inlining duplicates the
+      // full stylesheet in HTML and React's payload on every article response.
+      inlineCss: false,
       serverActions: {
         bodySizeLimit: '55mb',
       },

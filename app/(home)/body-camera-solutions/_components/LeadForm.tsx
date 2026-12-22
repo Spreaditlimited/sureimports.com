@@ -123,9 +123,7 @@ export default function LeadForm({
         );
       form.reset();
       setStatus('success');
-      setMessage(
-        result.message || 'Your assessment request has been received.',
-      );
+      setMessage(result.message || 'Your enquiry has been received.');
       window.dispatchEvent(
         new CustomEvent('sureimports:body-camera-lead', {
           detail: { source },
@@ -146,7 +144,7 @@ export default function LeadForm({
       <div className="flex min-h-[360px] flex-col items-center justify-center rounded-2xl bg-slate-50 p-8 text-center dark:bg-slate-950">
         <CheckCircle2 className="h-14 w-14 text-emerald-600" />
         <h3 className="mt-5 text-2xl font-bold text-slate-950">
-          Assessment request received
+          Your enquiry is with our team
         </h3>
         <p className="mt-3 max-w-md text-slate-600">{message}</p>
         <button
@@ -245,14 +243,14 @@ export default function LeadForm({
           options={timeframeOptions}
         />
         <label className="text-sm font-semibold text-slate-700 sm:col-span-2">
-          What should the solution achieve? *
+          What does your team need? *
           <textarea
             className={`${fieldClass} min-h-28 resize-y`}
             name="requirements"
             required
             minLength={20}
             maxLength={3000}
-            placeholder="Tell us about your sites, users, incidents, retention needs, deployment preference or tender requirements."
+            placeholder="Tell us your camera quantities, locations and how you plan to use them. Include any storage, live-video or tender requirements."
           />
         </label>
       </div>
@@ -275,9 +273,7 @@ export default function LeadForm({
         ) : (
           <ArrowRight className="h-5 w-5" />
         )}
-        {status === 'submitting'
-          ? 'Submitting…'
-          : 'Request a solution assessment'}
+        {status === 'submitting' ? 'Submitting…' : 'Request a quote'}
       </button>
       <p className="mt-4 text-center text-xs leading-5 text-slate-500">
         Your information is used only to assess and respond to this project

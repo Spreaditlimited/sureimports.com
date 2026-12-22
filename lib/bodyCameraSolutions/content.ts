@@ -27,21 +27,22 @@ export const solutionPages: SolutionPage[] = [
     title: 'Hytera body cameras for accountable field operations',
     shortTitle: 'Hytera body cameras',
     description:
-      'Compare Hytera body-worn cameras for evidence capture, live supervision and secure enterprise deployment in Nigeria and across Africa.',
+      'Buy Hytera body cameras for your organisation in Nigeria. Sure Imports supplies cameras, docking and evidence software, with configuration, training and support.',
     searchIntent: [
       'Hytera body cameras Nigeria',
       'body camera supplier Nigeria',
     ],
     heroPoints: [
-      'Professional field recording',
-      'Connected and record-only options',
-      'Designed around secure evidence handling',
+      'Choose GC550 or connected SC580',
+      'Cameras, docking and evidence software',
+      'Configuration, training and support',
     ],
     audience:
       'Banks, security providers, public agencies, transport operators and industrial teams',
-    challengeTitle: 'A camera is only one part of an accountable operation',
+    challengeTitle:
+      'Choose cameras your team can use, and footage you can find',
     challenge:
-      'A credible deployment must define how footage is captured, transferred, retained, accessed, reviewed and shared. Sure Imports designs the camera fleet together with docking, evidence software, storage, permissions, training and lifecycle support.',
+      'Tell us who will wear the cameras, where they work and how you need to use their recordings. We will help you choose between the compact GC550 and the connected SC580, then quote the docking, evidence software and support your team needs.',
     outcomes: [
       {
         title: 'Clearer incident records',
@@ -83,19 +84,19 @@ export const solutionPages: SolutionPage[] = [
     ],
     faqs: [
       {
-        question: 'Which Hytera body camera is right for my organisation?',
+        question: 'Which Hytera body camera should we buy?',
         answer:
-          'Choose the SC580 when live streaming, location and push-to-talk are operational requirements. Choose the GC550 when the priority is compact 2K capture and controlled evidence intake at a lower system complexity.',
+          'Choose the GC550 if you need compact 2K recording and want to collect footage when staff return to base. Consider the SC580 when supervisors also need live video, location information or push-to-talk. Tell us how your team works and we will help you choose.',
       },
       {
-        question: 'Can the system support multiple sites?',
+        question: 'Can you supply cameras for several sites?',
         answer:
-          'Yes. The deployment can be designed around multiple collection points and a central evidence environment, subject to network, storage and access requirements.',
+          'Yes. Share your locations, user numbers and shift patterns. We will work out where cameras return for charging and upload, how recordings reach your evidence system and who needs access.',
       },
       {
-        question: 'Do you sell single cameras?',
+        question: 'Can I request a quote for a single camera?',
         answer:
-          'Single-device requirements can be assessed, but Sure Imports is focused on supported organisational deployments where evidence handling and lifecycle requirements are clear.',
+          'Yes. Tell us which model you need and how you will collect and store its recordings. We will confirm the suitable equipment, accessories and support in your quote.',
       },
     ],
     relatedSlugs: [
@@ -114,7 +115,7 @@ export const solutionPages: SolutionPage[] = [
     shortTitle: 'Hytera SC580',
     productName: 'Hytera SC580 Smart 4G Body Camera',
     description:
-      'Deploy the Hytera SC580 for body-worn recording, live 4G or WLAN video, positioning and push-to-talk coordination in Nigeria.',
+      'Equip your team with Hytera SC580 4G body cameras from Sure Imports. Record incidents, share live video and coordinate staff with push-to-talk. Request a Nigeria quote.',
     searchIntent: ['Hytera SC580 Nigeria', '4G body camera Nigeria'],
     heroPoints: [
       'Live video over 4G or WLAN',
@@ -123,22 +124,21 @@ export const solutionPages: SolutionPage[] = [
     ],
     audience:
       'Operations that need command-centre visibility and immediate field coordination',
-    challengeTitle:
-      'Give supervisors context while an incident is still unfolding',
+    challengeTitle: 'See what your team is facing while you can still help',
     challenge:
-      'The SC580 combines body-worn evidence capture with connected field communications. It can record high-definition footage locally while sending a compressed live stream to authorised command personnel.',
+      'When an incident needs a quick response, a recording reviewed later is only part of the picture. We supply the SC580 for teams that need local recording alongside live video, location and voice coordination. We help you plan the connectivity and compatible command platform that make those features useful.',
     outcomes: [
       {
-        title: 'Real-time visibility',
-        text: 'Stream on-site video to the command and dispatch centre over cellular or WLAN connectivity.',
+        title: 'See the incident as it happens',
+        text: 'Give the control room live video over suitable 4G or WLAN connectivity, so supervisors can understand the situation before directing support.',
       },
       {
-        title: 'One field device',
-        text: 'Use push-to-talk voice coordination without requiring every user to carry a separate radio.',
+        title: 'Keep staff connected',
+        text: 'Use push-to-talk for field coordination through a compatible platform. We will confirm the voice and dispatch setup in your quote.',
       },
       {
-        title: 'Complete incident context',
-        text: 'Pre-event recording can preserve activity that occurred before manual activation.',
+        title: 'Keep the local recording',
+        text: 'Record locally while streaming compressed video. Pre-event recording can also capture activity before the wearer starts recording manually.',
       },
     ],
     capabilities: [
@@ -160,19 +160,37 @@ export const solutionPages: SolutionPage[] = [
       },
     ],
     specifications: [
-      { label: 'Video', value: 'Up to 1080p at 30 fps' },
-      { label: 'Battery', value: '3,200 mAh; configuration dependent' },
-      { label: 'Connectivity', value: '4G LTE, WLAN, Bluetooth 5.1' },
-      { label: 'Positioning', value: 'GPS, BDS, GLONASS and A-GPS' },
-      { label: 'Protection', value: 'IP68' },
-      { label: 'Storage', value: '16 GB, 32 GB, 64 GB or 128 GB options' },
+      {
+        label: 'Video',
+        value: 'Up to 1080p at 30 fps',
+      },
+      {
+        label: 'Battery',
+        value: '3,200 mAh; configuration dependent',
+      },
+      {
+        label: 'Connectivity',
+        value: '4G LTE, WLAN, Bluetooth 5.1',
+      },
+      {
+        label: 'Positioning',
+        value: 'GPS, BDS, GLONASS and A-GPS',
+      },
+      {
+        label: 'Protection',
+        value: 'IP68',
+      },
+      {
+        label: 'Storage',
+        value: '16 GB, 32 GB, 64 GB or 128 GB options',
+      },
     ],
     process: [
-      'Validate mobile network coverage',
-      'Define live-video and PTT user groups',
-      'Configure command permissions',
-      'Pilot bandwidth and battery performance',
-      'Roll out with DEM retention policies',
+      'Tell us your team size and locations',
+      'Check coverage and platform requirements',
+      'Confirm camera options and accessories',
+      'Test live video and battery needs',
+      'Configure, train and deploy',
     ],
     faqs: [
       {
@@ -207,7 +225,7 @@ export const solutionPages: SolutionPage[] = [
     shortTitle: 'Hytera GC550',
     productName: 'Hytera GC550 2K Mini Body Camera',
     description:
-      'Deploy the compact Hytera GC550 2K body camera for straightforward field recording and controlled digital evidence collection.',
+      'Buy the compact Hytera GC550 2K body camera from Sure Imports in Nigeria. Simple slide-to-record control, lightweight wear and support for collecting your footage.',
     searchIntent: ['Hytera GC550 Nigeria', '2K body camera Nigeria'],
     heroPoints: [
       'Ultra-compact body-worn design',
@@ -216,10 +234,9 @@ export const solutionPages: SolutionPage[] = [
     ],
     audience:
       'Teams that prioritise dependable recording and central evidence collection without live command',
-    challengeTitle:
-      'Make evidence capture simple enough for consistent daily use',
+    challengeTitle: 'A small camera that makes daily recording easier',
     challenge:
-      'The GC550 focuses on comfortable wear, quick activation and high-resolution recording. It is suited to organisations that want a controlled evidence workflow without adding live cellular command to every device.',
+      'If your team needs dependable recording without live cellular features, the GC550 keeps the job straightforward. Its compact body, physical recording switch and 2K video suit staff who wear a camera throughout their work. We help you choose the accessories and footage collection setup alongside the cameras.',
     outcomes: [
       {
         title: 'Less wearer burden',
@@ -253,17 +270,29 @@ export const solutionPages: SolutionPage[] = [
       },
     ],
     specifications: [
-      { label: 'Video', value: 'Up to 2K recording' },
-      { label: 'Weight', value: 'Less than 120 g' },
-      { label: 'Storage', value: 'Project configuration dependent' },
-      { label: 'Operation', value: 'Physical slide-to-record switch' },
+      {
+        label: 'Video',
+        value: 'Up to 2K recording',
+      },
+      {
+        label: 'Weight',
+        value: 'Less than 120 g',
+      },
+      {
+        label: 'Storage',
+        value: 'Project configuration dependent',
+      },
+      {
+        label: 'Operation',
+        value: 'Physical slide-to-record switch',
+      },
     ],
     process: [
-      'Map shifts and recording demand',
-      'Select storage and carrying options',
-      'Size docking locations',
-      'Configure evidence categories',
-      'Train users and supervisors',
+      'Share user numbers and daily recording needs',
+      'Choose wearing accessories',
+      'Plan charging and footage collection',
+      'Try the camera with representative staff',
+      'Configure and train your team',
     ],
     faqs: [
       {
@@ -298,7 +327,7 @@ export const solutionPages: SolutionPage[] = [
     shortTitle: 'Digital Evidence Management',
     productName: 'Hytera Digital Evidence Management Platform',
     description:
-      'Centralise, protect, search, review and share body-camera footage with Hytera Digital Evidence Management for Nigerian organisations.',
+      'Keep your body-camera footage organised with Hytera Digital Evidence Management from Sure Imports. Search recordings, control access and manage evidence sharing.',
     searchIntent: [
       'digital evidence management Nigeria',
       'body camera evidence software',
@@ -310,10 +339,9 @@ export const solutionPages: SolutionPage[] = [
     ],
     audience:
       'Organisations that must preserve evidence integrity, privacy and operational control at scale',
-    challengeTitle:
-      'Recording is easy. Governing the evidence is the real system.',
+    challengeTitle: 'Find the recording you need, without losing control of it',
     challenge:
-      'Digital Evidence Management creates a controlled environment for footage, audio, photographs and supporting documents. It replaces ad-hoc downloads with a traceable workflow for intake, categorisation, access, review, retention and sharing.',
+      'Recordings spread across devices and shared folders are hard to investigate. We supply and configure Hytera Digital Evidence Management so your team can bring footage and supporting files together, find material by case or recording details, and control who can view or share it.',
     outcomes: [
       {
         title: 'Preserve integrity',
@@ -347,11 +375,11 @@ export const solutionPages: SolutionPage[] = [
       },
     ],
     process: [
-      'Map evidence flows and stakeholders',
-      'Define retention and legal holds',
-      'Design roles and permissions',
-      'Size storage and resilience',
-      'Test intake, review and disclosure',
+      'Show us how recordings reach your team',
+      'Agree retention and access requirements',
+      'Choose on-premises or cloud deployment',
+      'Size storage and backup requirements',
+      'Test search, review and sharing with your staff',
     ],
     faqs: [
       {
@@ -386,7 +414,7 @@ export const solutionPages: SolutionPage[] = [
     shortTitle: 'Hytera EDS30',
     productName: 'Hytera EDS30 Portable Docking Station',
     description:
-      'Collect evidence and charge up to eight compatible body cameras simultaneously with the portable Hytera EDS30 docking station.',
+      'Buy the Hytera EDS30 eight-bay docking station from Sure Imports in Nigeria. Charge compatible body cameras and collect their recordings at the same time.',
     searchIntent: [
       'Hytera EDS30 Nigeria',
       'body camera docking station Nigeria',
@@ -398,9 +426,10 @@ export const solutionPages: SolutionPage[] = [
     ],
     audience:
       'Distributed teams that need predictable evidence intake at branches, posts or temporary locations',
-    challengeTitle: 'Make the end of every shift a controlled handover',
+    challengeTitle:
+      'Return the cameras. Collect the footage. Prepare for the next shift.',
     challenge:
-      'The docking layer turns device return into a repeatable operational process. The EDS30 can acquire evidence and charge eight compatible cameras at once while showing device status on its integrated display.',
+      'The EDS30 charges and collects recordings from eight compatible cameras at once. Its built-in display lets staff check progress at the collection point. Tell us how many cameras come back at each shift change and we will help you size docking and storage for each site.',
     outcomes: [
       {
         title: 'Faster turnaround',
@@ -438,21 +467,33 @@ export const solutionPages: SolutionPage[] = [
         label: 'Camera bays',
         value: '8 simultaneous acquisition and charging bays',
       },
-      { label: 'Display', value: '10.1-inch HD touchscreen' },
-      { label: 'Weight', value: '7.5 kg' },
+      {
+        label: 'Display',
+        value: '10.1-inch HD touchscreen',
+      },
+      {
+        label: 'Weight',
+        value: '7.5 kg',
+      },
       {
         label: 'Network',
         value: 'Gigabit Ethernet and 802.11 a/b/g/n/ac WLAN',
       },
-      { label: 'Local storage', value: 'Up to 48 TB, configuration dependent' },
-      { label: 'Operating range', value: '-10°C to +45°C' },
+      {
+        label: 'Local storage',
+        value: 'Up to 48 TB, configuration dependent',
+      },
+      {
+        label: 'Operating range',
+        value: '-10°C to +45°C',
+      },
     ],
     process: [
-      'Count devices returning per shift',
-      'Map collection locations',
-      'Measure network upload windows',
-      'Define local buffering needs',
-      'Add spare capacity and recovery procedures',
+      'Count cameras returning at each shift change',
+      'Choose collection points',
+      'Check network and upload time',
+      'Specify local storage capacity',
+      'Confirm compatible cameras and rollout',
     ],
     faqs: [
       {
@@ -485,7 +526,7 @@ export const solutionPages: SolutionPage[] = [
     title: 'Live body-camera command and dispatch',
     shortTitle: 'Live command and dispatch',
     description:
-      'Connect field body cameras to authorised dispatchers for live video, location awareness and voice coordination.',
+      'Give your control room live body-camera video, location and push-to-talk with Sure Imports. We plan compatible Hytera cameras, connectivity and dispatch setup.',
     searchIntent: [
       'live streaming body camera Nigeria',
       'body camera command centre',
@@ -498,9 +539,9 @@ export const solutionPages: SolutionPage[] = [
     audience:
       'Control rooms managing dispersed personnel, high-risk incidents or time-sensitive response',
     challengeTitle:
-      'Move from reviewing incidents to supporting them in real time',
+      'Help the person on the ground with a clearer view from the control room',
     challenge:
-      'Connected command gives supervisors current field context while preserving local evidence. The design brings together SC580 cameras, mobile connectivity, dispatch services, workstations, roles and escalation procedures.',
+      'A phone call cannot always show a supervisor what is happening. We bring connected SC580 cameras, a compatible dispatch platform and the right connectivity together so your control room can see selected live feeds and coordinate support. Start with the roles and locations where a live view will make a practical difference.',
     outcomes: [
       {
         title: 'Better situational awareness',
@@ -534,11 +575,11 @@ export const solutionPages: SolutionPage[] = [
       },
     ],
     process: [
-      'Identify live-use scenarios',
-      'Map coverage and bandwidth',
-      'Design dispatcher roles',
-      'Pilot live video and PTT',
-      'Train and measure operational response',
+      'Identify who needs live support',
+      'Check mobile and WLAN coverage',
+      'Agree dispatcher access and equipment',
+      'Test video and voice at your sites',
+      'Train field staff and control-room users',
     ],
     faqs: [
       {
@@ -563,145 +604,82 @@ export const solutionPages: SolutionPage[] = [
       'body-cameras-for-security-companies',
     ],
   },
-  ...[
-    {
-      slug: 'body-cameras-for-banks',
-      industry: 'banks and financial institutions',
-      title: 'Body-camera systems for banks and financial institutions',
-      description:
-        'Body-worn camera and digital evidence solutions for bank security, cash operations, facilities and incident accountability.',
-      audience:
-        'Bank security, facilities, operations, risk, compliance and technology teams',
-      uses: [
-        'Security and facility incidents',
-        'Cash-movement and sensitive-area operations',
-        'Dispute investigation and staff protection',
-      ],
-    },
-    {
-      slug: 'body-cameras-for-security-companies',
-      industry: 'private security companies',
-      title: 'Body cameras for private security companies',
-      description:
-        'Equip security personnel with body cameras, central evidence handling and optional live command visibility.',
-      audience:
-        'Guarding companies, control rooms, supervisors and enterprise security contractors',
-      uses: [
-        'Guard accountability and service verification',
-        'Live escalation from client locations',
-        'Complaint and incident investigation',
-      ],
-    },
-    {
-      slug: 'body-cameras-for-government',
-      industry: 'government and public safety',
-      title: 'Body-camera and evidence systems for government',
-      description:
-        'Plan scalable body-worn camera, docking and digital evidence deployments for public-sector and enforcement operations.',
-      audience:
-        'Government agencies, public safety, enforcement, customs and regulatory teams',
-      uses: [
-        'Field enforcement and inspection',
-        'Public-facing incident records',
-        'Auditable evidence and inter-agency review',
-      ],
-    },
-    {
-      slug: 'body-cameras-for-transport-and-logistics',
-      industry: 'transport and logistics',
-      title: 'Body cameras for transport and logistics operations',
-      description:
-        'Improve incident visibility and evidence capture across transport, delivery, fleet, terminal and logistics environments.',
-      audience:
-        'Transport operators, logistics providers, terminals, fleet managers and field supervisors',
-      uses: [
-        'Driver and field-team incidents',
-        'Cargo handover and dispute records',
-        'Terminal, depot and roadside operations',
-      ],
-    },
-    {
-      slug: 'body-cameras-for-oil-gas-and-industry',
-      industry: 'oil, gas and industrial operations',
-      title: 'Body cameras for oil, gas and industrial teams',
-      description:
-        'Capture and manage field evidence across industrial sites, utilities, inspections and high-accountability operations.',
-      audience:
-        'Oil and gas operators, utilities, manufacturers, inspectors and industrial security teams',
-      uses: [
-        'Site security and contractor incidents',
-        'Inspection and maintenance records',
-        'Remote supervision and safety review',
-      ],
-    },
-  ].map(({ slug, industry, title, description, audience, uses }) => ({
-    slug,
+  {
+    slug: 'body-cameras-for-banks',
     eyebrow: 'Industry solution',
-    title,
-    shortTitle: title,
-    description,
+    title: 'Body-camera systems for banks and financial institutions',
+    shortTitle: 'Body-camera systems for banks and financial institutions',
+    description:
+      'Buy body cameras and evidence management for your bank from Sure Imports. Record security incidents, investigate disputes and control access across branches.',
     searchIntent: [
-      `body cameras for ${industry} Nigeria`,
-      `body worn camera solution ${industry}`,
+      'body cameras for banks and financial institutions Nigeria',
+      'body worn camera solution banks and financial institutions',
     ],
-    heroPoints: uses,
-    audience,
-    challengeTitle: `Build accountability into ${industry} field operations`,
-    challenge: `Body-worn video is most useful when it is connected to a clear operational policy. Sure Imports designs the device fleet, evidence intake, retention, access, training and support around the real incidents and governance responsibilities of ${industry}.`,
+    heroPoints: [
+      'Security and facility incidents',
+      'Cash-movement and sensitive-area operations',
+      'Dispute investigation and staff protection',
+    ],
+    audience:
+      'Bank security, facilities, operations, risk, compliance and technology teams',
+    challengeTitle:
+      'Give branch security a clear record when an incident needs answers',
+    challenge:
+      'A complaint, security incident or disputed handover can involve several teams and locations. We help your bank choose cameras for the staff who need them, collect recordings at the right branches and give security or investigation teams controlled access to the evidence.',
     outcomes: [
       {
-        title: 'Objective incident context',
-        text: 'Give authorised reviewers a clearer record of interactions and field conditions.',
+        title: 'Review branch incidents',
+        text: 'Use footage to understand what happened during security incidents or difficult customer-facing interactions.',
       },
       {
-        title: 'Safer, more accountable teams',
-        text: 'Support personnel with visible recording practices and defined escalation workflows.',
+        title: 'Keep sensitive footage controlled',
+        text: 'Set viewing and export permissions around your security, risk and investigation responsibilities.',
       },
       {
-        title: 'Governed evidence',
-        text: 'Protect sensitive footage through controlled intake, permissions, audit and retention.',
+        title: 'Keep branches working consistently',
+        text: 'Plan charging, camera returns and footage collection around each branch and its shift pattern.',
       },
     ],
     capabilities: [
       {
-        title: 'Fit-for-purpose devices',
-        text: 'Choose compact evidence capture or connected live-command body cameras by role.',
+        title: 'Cameras by staff role',
+        text: 'Choose compact recording for routine security or connected cameras where supervisors need live support.',
       },
       {
-        title: 'Multi-site collection',
-        text: 'Position docking and upload capacity around branches, posts, depots or facilities.',
+        title: 'Branch collection points',
+        text: 'Size docking around camera numbers and the time available for upload between shifts.',
       },
       {
-        title: 'Evidence governance',
-        text: 'Define categories, retention, review, export and disclosure responsibilities.',
+        title: 'Incident files',
+        text: 'Bring related recordings and supporting documents together for review in DEM.',
       },
       {
-        title: 'Lifecycle support',
-        text: 'Plan training, spares, warranty, upgrades and service continuity.',
+        title: 'Staff training',
+        text: 'Cover camera operation, charging, recording handover and the access rules your bank agrees.',
       },
     ],
     process: [
-      'Run a stakeholder workshop',
-      'Define use cases and recording policy',
-      'Design a representative pilot',
-      'Review evidence and privacy controls',
-      'Deploy in measured phases',
+      'Share branches, roles and camera numbers',
+      'Agree recording and privacy requirements',
+      'Select cameras and collection points',
+      'Try the setup at representative branches',
+      'Train staff and expand by site',
     ],
     faqs: [
       {
-        question: `Can the solution be adapted for ${industry}?`,
+        question: 'Can several branches use one evidence system?',
         answer:
-          'Yes. Camera allocation, retention, permissions, live features and training are configured around the organisation’s operating model rather than treated as a generic package.',
+          'Yes. We can plan branch collection points with central evidence management. Your network, storage, access rules and recording retention requirements determine the final design.',
       },
       {
-        question: 'Should we begin with a pilot?',
+        question: 'Do all branch staff need connected cameras?',
         answer:
-          'Yes. A representative pilot helps validate policy, wearing, connectivity, docking throughput, evidence review and staff adoption before wider deployment.',
+          'No. Use connected SC580 cameras where live support is needed. GC550 recording cameras may be suitable where footage will be collected for later review.',
       },
       {
-        question: 'Can Sure Imports respond to an RFP or tender?',
+        question: 'What should we send for a quotation?',
         answer:
-          'Yes. Share the scope and submission timeline so we can review technical, commercial, delivery, training and support requirements.',
+          'Send the number of branches, proposed users, shift patterns and how long you need to retain recordings. Include your procurement brief or tender deadline if you have one.',
       },
     ],
     relatedSlugs: [
@@ -709,7 +687,343 @@ export const solutionPages: SolutionPage[] = [
       'digital-evidence-management',
       'live-command-and-dispatch',
     ],
-  })),
+  },
+  {
+    slug: 'body-cameras-for-security-companies',
+    eyebrow: 'Industry solution',
+    title: 'Body cameras for private security companies',
+    shortTitle: 'Body cameras for private security companies',
+    description:
+      'Equip your guards with Hytera body cameras from Sure Imports. Capture client-site incidents, collect shift recordings and add live supervisor support where needed.',
+    searchIntent: [
+      'body cameras for private security companies Nigeria',
+      'body worn camera solution private security companies',
+    ],
+    heroPoints: [
+      'Guard accountability and service verification',
+      'Live escalation from client locations',
+      'Complaint and incident investigation',
+    ],
+    audience:
+      'Guarding companies, control rooms, supervisors and enterprise security contractors',
+    challengeTitle:
+      'Back up your guards, and answer client questions with clearer evidence',
+    challenge:
+      'Your guards may be spread across client sites while supervisors cover several locations. We help you choose recording or connected cameras by assignment, plan how each site returns its footage and organise evidence so the right people can investigate an incident or respond to a client complaint.',
+    outcomes: [
+      {
+        title: 'Clearer incident reports',
+        text: 'Use recordings to add context to a guard report and review what happened at a client site.',
+      },
+      {
+        title: 'Support when it matters',
+        text: 'Choose connected cameras for assignments where a control room needs live video and voice coordination.',
+      },
+      {
+        title: 'Consistent shift handovers',
+        text: 'Give guards a clear routine for returning cameras, uploading footage and charging for the next assignment.',
+      },
+    ],
+    capabilities: [
+      {
+        title: 'Cameras for each assignment',
+        text: 'Match compact recording or live-connected options to the work at each client site.',
+      },
+      {
+        title: 'Collection across sites',
+        text: 'Plan docking at client premises or your own bases, with upload arrangements that suit the network.',
+      },
+      {
+        title: 'Controlled client disclosure',
+        text: 'Set who can review, export or share recordings rather than circulating sensitive footage freely.',
+      },
+      {
+        title: 'Practical staff training',
+        text: 'Train guards and supervisors on camera controls, returns and the agreed escalation process.',
+      },
+    ],
+    process: [
+      'Share sites, guard numbers and shifts',
+      'Identify assignments needing live support',
+      'Agree recording and client access rules',
+      'Test cameras with selected guards',
+      'Train supervisors and roll out by contract',
+    ],
+    faqs: [
+      {
+        question: 'Can we use different cameras on different contracts?',
+        answer:
+          'Yes. Some assignments may need compact GC550 recording cameras; others may benefit from SC580 live video and push-to-talk. We will quote a mix around your requirements.',
+      },
+      {
+        question: 'Can our control room support guards remotely?',
+        answer:
+          'With connected cameras, a compatible command platform and suitable coverage, supervisors can use selected live feeds and voice coordination. We assess those requirements with you.',
+      },
+      {
+        question: 'How do we request a fleet quote?',
+        answer:
+          'Send your proposed camera numbers, client-site locations and shift pattern. Tell us where guards return equipment and whether you need live video, evidence software or both.',
+      },
+    ],
+    relatedSlugs: [
+      'hytera-body-cameras',
+      'digital-evidence-management',
+      'live-command-and-dispatch',
+    ],
+  },
+  {
+    slug: 'body-cameras-for-government',
+    eyebrow: 'Industry solution',
+    title: 'Body-camera and evidence systems for government',
+    shortTitle: 'Body-camera and evidence systems for government',
+    description:
+      'Source Hytera body cameras, docking and evidence software for your agency from Sure Imports. Request a scoped proposal for field inspections, enforcement or public safety.',
+    searchIntent: [
+      'body cameras for government and public safety Nigeria',
+      'body worn camera solution government and public safety',
+    ],
+    heroPoints: [
+      'Field enforcement and inspection',
+      'Public-facing incident records',
+      'Auditable evidence and inter-agency review',
+    ],
+    audience:
+      'Government agencies, public safety, enforcement, customs and regulatory teams',
+    challengeTitle:
+      'Keep field records that your agency can retrieve and review',
+    challenge:
+      'Field inspections and public-facing enforcement need clear records and clear responsibility for those records. We help your agency specify cameras, collection points, evidence access and training around the work staff perform, with a written equipment and implementation scope for procurement.',
+    outcomes: [
+      {
+        title: 'Document field activity',
+        text: 'Give authorised reviewers recordings of inspections, encounters and incidents alongside staff reports.',
+      },
+      {
+        title: 'Organise investigations',
+        text: 'Link recordings and supporting files to cases so teams can locate relevant material.',
+      },
+      {
+        title: 'Control access and disclosure',
+        text: 'Agree viewing, export and retention responsibilities before staff begin using the system.',
+      },
+    ],
+    capabilities: [
+      {
+        title: 'A defined equipment schedule',
+        text: 'Specify camera models, docking, software and accessories against the roles and sites in your brief.',
+      },
+      {
+        title: 'Storage planning',
+        text: 'Size capacity around recording hours, retention and your chosen deployment model.',
+      },
+      {
+        title: 'Access and activity records',
+        text: 'Use evidence permissions and activity logging to support your internal review procedures.',
+      },
+      {
+        title: 'Implementation and training',
+        text: 'Plan configuration, user training and phased delivery around your procurement scope.',
+      },
+    ],
+    process: [
+      'Share your brief or procurement requirements',
+      'Confirm users, sites and retention needs',
+      'Agree equipment and implementation scope',
+      'Validate the setup with representative users',
+      'Train teams and deploy in phases',
+    ],
+    faqs: [
+      {
+        question: 'Can Sure Imports respond to an RFP or tender?',
+        answer:
+          'Yes. Send the scope, technical requirements and submission deadline. We can prepare an equipment and services proposal and seek manufacturer clarification where needed.',
+      },
+      {
+        question: 'Can recordings stay on our own infrastructure?',
+        answer:
+          'Hytera DEM supports on-premises and cloud options. We help you assess the infrastructure, connectivity and storage requirements for your preferred approach.',
+      },
+      {
+        question: 'Does buying a camera settle our recording policy?',
+        answer:
+          'No. Your agency needs to agree when recording is permitted, who may access footage, how long it is kept and how it is disclosed. We use those requirements when configuring the system.',
+      },
+    ],
+    relatedSlugs: [
+      'hytera-body-cameras',
+      'digital-evidence-management',
+      'live-command-and-dispatch',
+    ],
+  },
+  {
+    slug: 'body-cameras-for-transport-and-logistics',
+    eyebrow: 'Industry solution',
+    title: 'Body cameras for transport and logistics operations',
+    shortTitle: 'Body cameras for transport and logistics operations',
+    description:
+      'Buy body-camera solutions for transport and logistics teams from Sure Imports. Record cargo handovers, depot incidents and field activity, with central evidence collection.',
+    searchIntent: [
+      'body cameras for transport and logistics Nigeria',
+      'body worn camera solution transport and logistics',
+    ],
+    heroPoints: [
+      'Driver and field-team incidents',
+      'Cargo handover and dispute records',
+      'Terminal, depot and roadside operations',
+    ],
+    audience:
+      'Transport operators, logistics providers, terminals, fleet managers and field supervisors',
+    challengeTitle:
+      'A clearer record of the handover, the journey and the incident',
+    challenge:
+      'When a delivery, cargo handover or roadside incident is disputed, accounts may arrive from several people. We help you equip the staff who need a camera and organise how recordings return from depots, terminals or field teams, so supervisors can find the relevant footage.',
+    outcomes: [
+      {
+        title: 'Review disputed handovers',
+        text: 'Use recordings to add context when investigating cargo handover or service complaints.',
+      },
+      {
+        title: 'Support dispersed staff',
+        text: 'Consider connected cameras where supervisors need live field video, location and voice coordination.',
+      },
+      {
+        title: 'Collect evidence at base',
+        text: 'Plan camera returns and uploads around the depots, terminals and shifts your teams use.',
+      },
+    ],
+    capabilities: [
+      {
+        title: 'Cameras matched to the job',
+        text: 'Choose recording or connected cameras around depot, terminal and field responsibilities.',
+      },
+      {
+        title: 'Depot docking',
+        text: 'Size charging and evidence intake for the cameras returning at the same time.',
+      },
+      {
+        title: 'Searchable incident records',
+        text: 'Use DEM to organise recordings and supporting documents for investigation.',
+      },
+      {
+        title: 'Coverage planning',
+        text: 'Check connectivity for live operation and plan how local recordings are transferred when staff return.',
+      },
+    ],
+    process: [
+      'Map roles, routes and operating bases',
+      'Identify incidents you need to record',
+      'Plan camera returns and footage upload',
+      'Try cameras on representative assignments',
+      'Train teams and expand across locations',
+    ],
+    faqs: [
+      {
+        question: 'Do we need a live data connection for every camera?',
+        answer:
+          'No. GC550 recording cameras can suit work where footage is collected afterwards. Live SC580 operation needs suitable connectivity and a compatible platform.',
+      },
+      {
+        question: 'Can several depots feed a central evidence system?',
+        answer:
+          'Yes. We plan collection points and onward transfer around your network, recording volume and storage requirements.',
+      },
+      {
+        question: 'What details do you need to quote?',
+        answer:
+          'Send staff and camera numbers, your operating bases, shift patterns and the incidents you want to record. Tell us whether supervisors need live support or later review.',
+      },
+    ],
+    relatedSlugs: [
+      'hytera-body-cameras',
+      'digital-evidence-management',
+      'live-command-and-dispatch',
+    ],
+  },
+  {
+    slug: 'body-cameras-for-oil-gas-and-industry',
+    eyebrow: 'Industry solution',
+    title: 'Body cameras for oil, gas and industrial teams',
+    shortTitle: 'Body cameras for oil, gas and industrial teams',
+    description:
+      'Source body cameras for industrial security and inspections from Sure Imports. Plan recording, footage collection and evidence access around your sites and operating rules.',
+    searchIntent: [
+      'body cameras for oil, gas and industrial operations Nigeria',
+      'body worn camera solution oil, gas and industrial operations',
+    ],
+    heroPoints: [
+      'Site security and contractor incidents',
+      'Inspection and maintenance records',
+      'Remote supervision and safety review',
+    ],
+    audience:
+      'Oil and gas operators, utilities, manufacturers, inspectors and industrial security teams',
+    challengeTitle:
+      'Keep a useful field record, with equipment suitable for the site',
+    challenge:
+      'An inspection, contractor incident or security report is easier to review when the relevant recording is available. We help you plan cameras, collection points and evidence access for the areas where the equipment is suitable. Share your site restrictions early so the proposed devices can be checked against them.',
+    outcomes: [
+      {
+        title: 'Review inspections and incidents',
+        text: 'Bring field recordings into the review of inspection findings, contractor activity or security incidents.',
+      },
+      {
+        title: 'Help remote supervisors',
+        text: 'Assess connected cameras where live video would help a supervisor understand conditions and direct support.',
+      },
+      {
+        title: 'Keep recordings organised',
+        text: 'Agree how footage is collected, retained and accessed across sites and contractors.',
+      },
+    ],
+    capabilities: [
+      {
+        title: 'Site suitability checks',
+        text: 'Confirm environmental and equipment restrictions against the exact model and the site requirements.',
+      },
+      {
+        title: 'Collection at operating bases',
+        text: 'Plan camera return, charging and upload around the locations staff actually use.',
+      },
+      {
+        title: 'Evidence access by role',
+        text: 'Set permissions around security, inspection, operations and investigation responsibilities.',
+      },
+      {
+        title: 'Training for the assignment',
+        text: 'Cover camera use and footage handover alongside your own site rules and recording policy.',
+      },
+    ],
+    process: [
+      'Share sites, tasks and equipment restrictions',
+      'Confirm the proposed models are suitable',
+      'Plan collection, storage and access',
+      'Test in an approved operating area',
+      'Train staff and deploy by site',
+    ],
+    faqs: [
+      {
+        question: 'Can these cameras be used in a hazardous area?',
+        answer:
+          'Do not assume suitability from an IP rating or rugged design. Tell us the exact hazardous-area classification and required certification. The proposed model must be checked against your site requirements before purchase or use.',
+      },
+      {
+        question: 'Can a remote supervisor see live footage?',
+        answer:
+          'Connected SC580 cameras can provide live video through suitable 4G or WLAN connectivity and a compatible platform. We assess coverage and site restrictions with you.',
+      },
+      {
+        question: 'What should we include in our enquiry?',
+        answer:
+          'Send the intended tasks, locations, proposed user numbers and any equipment restrictions. Include your recording retention requirements and whether live supervision is needed.',
+      },
+    ],
+    relatedSlugs: [
+      'hytera-body-cameras',
+      'digital-evidence-management',
+      'live-command-and-dispatch',
+    ],
+  },
 ];
 
 export const solutionPageBySlug = new Map(

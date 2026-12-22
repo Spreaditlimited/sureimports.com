@@ -1,21 +1,5 @@
-'use client';
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
-import star from '@/public/images/star.svg';
-import Link from 'next/link';
 import Bluebtn from './ui/bluebtn';
-
-// ⭐ Star rating component
-const StarRating: React.FC = () => (
-  <div className="mb-[30px] flex gap-[8px] max-lg:mb-[20px]">
-    {Array.from({ length: 5 }).map((_, i) => (
-      <span key={i}>
-        <Image src={star} alt="star" />
-      </span>
-    ))}
-  </div>
-);
 
 interface Testimonial {
   name: string;
@@ -89,148 +73,61 @@ const testimonials3: Testimonial[] = [
   },
 ];
 
-const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({
-  testimonial,
-}) => (
-  <div className="card-block mb-[30px] w-full rounded-[30px] bg-store-lightskyblue p-[40px_30px_40px] text-gray-800 max-xl:p-[30px_20px] max-lg:mb-[15px] max-md:mb-[30px] max-sm:mb-[10px] max-sm:rounded-[20px] max-sm:p-[30px_20px]">
-    <StarRating />
-    <p className="mb-[40px] text-[16px] font-normal leading-[150%] text-black max-lg:mb-[20px] max-lg:text-[14px] max-sm:text-[16px] max-[420px]:text-[15px]">
-      {testimonial.message}
-    </p>
-    <div className="mt-auto flex items-center gap-3">
-      {testimonial.avatar ? (
-        <img
-          src={testimonial.avatar}
-          alt={testimonial.name}
-          className="h-[58px] w-[58px] rounded-full object-cover max-xl:h-[45px] max-xl:w-[45px] max-lg:h-[30px] max-lg:w-[30px] max-sm:h-[50px] max-sm:w-[50px]"
-        />
-      ) : (
-        <div className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold">
-          {testimonial.name
-            .split(' ')
-            .map((n) => n[0])
-            .join('')}
+const testimonials = [...testimonials1, ...testimonials2, ...testimonials3];
+
+export default function CustomerTestimonials() {
+  return (
+    <section
+      aria-labelledby="phone-customer-reviews"
+      className="px-5 py-16 sm:px-8 lg:py-20"
+    >
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-8 flex flex-col gap-5 text-center lg:flex-row lg:items-center lg:justify-between lg:text-left">
+          <h2
+            id="phone-customer-reviews"
+            className="gradient-text text-3xl font-semibold sm:text-4xl"
+          >
+            More reviews from real customers
+          </h2>
+          <Bluebtn
+            text="Browse Phones & Laptops Now"
+            className="self-center !px-6 !py-3 !text-sm"
+          />
         </div>
-      )}
-      <div>
-        <p className="text-[18px] font-medium leading-[166%] text-black max-xl:text-[15px] max-lg:text-[13px] max-lg:leading-[125%] max-sm:text-[16px] max-[420px]:text-[14px]">
-          {testimonial.name}
-        </p>
-        <p className="text-[16px] font-normal leading-[166%] text-black max-xl:text-[15px] max-lg:text-[13px] max-lg:leading-[125%] max-sm:text-[16px] max-[420px]:text-[14px]">
-          {testimonial.role}
-        </p>
-      </div>
-    </div>
-  </div>
-);
-
-interface TestimonialColumnProps {
-  items: Testimonial[];
-  direction?: 'up' | 'down';
-  duration?: number;
-}
-
-const TestimonialColumn: React.FC<TestimonialColumnProps> = ({
-  items,
-  direction = 'up',
-  duration = 120,
-}) => {
-  const animateY = direction === 'up' ? ['0%', '-50%'] : ['-50%', '0%'];
-  const repeatedItems = Array(6).fill(items).flat();
-
-  return (
-    <div className="relative h-full w-[100%] overflow-hidden max-md:mb-[0px] max-md:h-auto max-md:overflow-visible">
-      <motion.div
-        className="absolute flex flex-col max-md:relative max-md:mb-[0px]"
-        animate={{ y: animateY }}
-        transition={{
-          duration,
-          ease: 'linear',
-          repeat: Infinity,
-        }}
-      >
-        {repeatedItems.map((item, i) => (
-          <TestimonialCard key={i} testimonial={item} />
-        ))}
-      </motion.div>
-    </div>
-  );
-};
-
-const TestimonialMarquee: React.FC = () => {
-  const [isMobile, setIsMobile] = useState<boolean>(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const testimonials4 = [...testimonials1, ...testimonials2, ...testimonials3];
-
-  return (
-    <div className="p-[120px_0px_75px] max-xl17:p-[60px_0px_20px] max-xl15:p-[60px_0px_10px] max-xl:p-[50px_0px_10px] max-lg:p-[40px_0px_10px] max-sm:p-[50px_0px_0px]">
-      <div>
-        <div className="px-[30px] max-sm:px-[20px]">
-          <div className="fix-width">
-            <div className="relative z-[999] mb-[30px] flex items-center justify-between max-lg:flex-col">
-              <div className="max-lg:max-w-[350px]">
-                <div className="mb-[15px] max-lg:text-center">
-                  <h2 className="gradient-text inline-block text-[42px] font-semibold capitalize leading-normal max-xl:text-[36px] max-[420px]:text-[28px]">
-                    More Reviews From Real Customers
-                  </h2>
-                </div>
-                <div>
-                  <p className="hidden font-medium leading-[166%] text-black max-lg:text-center">
-                    (
-                    <Link href="/" className="text-[#0053D0] underline">
-                      Suremports.com
-                    </Link>{' '}
-                    was formerly{' '}
-                    <Link
-                      href="https://spreaditglobal.com"
-                      className="text-[#0053D0] underline"
-                    >
-                      Spreaditglobal.com
-                    </Link>
-                    )
-                  </p>
-                </div>
-              </div>
-              <div className="relative z-[9999] max-lg:mt-[20px]">
-                <Bluebtn
-                  text="Browse Phones & Laptops Now"
-                  className="p-[12px_25px!important] max-sm:p-[12px_18px!important] max-sm:!text-[14px]"
+        <div className="columns-1 gap-5 md:columns-2 xl:columns-3">
+          {testimonials.map((testimonial) => (
+            <article
+              key={testimonial.name}
+              className="mb-5 break-inside-avoid rounded-2xl bg-store-lightskyblue p-6 text-gray-800 sm:p-7"
+            >
+              <p
+                aria-label="5 out of 5 stars"
+                className="mb-5 text-xl tracking-widest text-store-blue"
+              >
+                <span aria-hidden="true">★★★★★</span>
+              </p>
+              <blockquote className="text-base leading-7 text-black">
+                {testimonial.message}
+              </blockquote>
+              <div className="mt-6 flex items-center gap-3">
+                <Image
+                  src={testimonial.avatar}
+                  alt=""
+                  width={48}
+                  height={48}
+                  sizes="48px"
+                  loading="lazy"
+                  className="h-12 w-12 shrink-0 rounded-full object-cover"
                 />
+                <div>
+                  <p className="font-semibold text-black">{testimonial.name}</p>
+                  <p className="text-sm text-slate-600">{testimonial.role}</p>
+                </div>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="testimonial-section relative">
-          <div className="px-[30px] max-sm:px-[20px]">
-            <div className="fix-width">
-              <div className="flex h-[1000px] w-full flex-col items-start justify-center gap-[30px] overflow-hidden max-lg:gap-[15px] max-md:gap-[0px] md:flex-row">
-                {!isMobile ? (
-                  <>
-                    <TestimonialColumn items={testimonials1} direction="up" />
-                    <TestimonialColumn items={testimonials2} direction="down" />
-                    <TestimonialColumn items={testimonials3} direction="up" />
-                  </>
-                ) : (
-                  <TestimonialColumn items={testimonials4} direction="up" />
-                )}
-              </div>
-            </div>
-          </div>
+            </article>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default TestimonialMarquee;
+}

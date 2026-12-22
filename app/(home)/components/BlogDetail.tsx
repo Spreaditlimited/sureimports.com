@@ -444,6 +444,8 @@ export default function BlogDetail({
                   <Link
                     key={item.href}
                     href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-brand-orange-300 dark:border-slate-700 dark:bg-slate-950 dark:hover:border-brand-orange-500"
                   >
                     <span className="text-sm font-semibold text-brand-orange-600 dark:text-brand-orange-400">

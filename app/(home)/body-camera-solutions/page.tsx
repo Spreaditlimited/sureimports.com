@@ -40,7 +40,7 @@ const pageUrl = `${bodyCameraBrand.baseUrl}${bodyCameraBrand.hubPath}`;
 export const metadata: Metadata = {
   title: 'Body Camera & Digital Evidence Solutions Nigeria',
   description:
-    'Hytera body cameras, docking, Digital Evidence Management and live command solutions designed, supplied and supported for organisations in Nigeria and Africa.',
+    'Buy Hytera body cameras, docking and evidence software from Sure Imports in Nigeria. Get a quote with configuration, training and support for your organisation.',
   keywords: [
     'body camera Nigeria',
     'body worn camera supplier Nigeria',
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Body Camera & Digital Evidence Solutions for Nigeria',
     description:
-      'From field capture to secure, auditable evidence—designed and supported by Sure Imports.',
+      'Choose Hytera body cameras, docking and evidence software with Sure Imports. Tell us your team size and requirements for a tailored quote.',
     type: 'website',
     url: pageUrl,
     siteName: 'Sure Imports',
@@ -134,12 +134,12 @@ const faqs = [
   {
     question: 'Does Sure Imports supply only the body cameras?',
     answer:
-      'We can assess device-only requirements, but our core offering is the complete operational solution: cameras, docking, evidence software, storage design, implementation, training, warranty and support.',
+      'We supply cameras as well as complete systems. Tell us what you already have and what you need. Your quote will set out the equipment, software, configuration, training and support included.',
   },
   {
     question: 'Can the solution be deployed on premises?',
     answer:
-      'Yes. Hytera Digital Evidence Management supports on-premises and cloud deployment options. We recommend an architecture after reviewing data sovereignty, connectivity, resilience and operating-cost requirements.',
+      'Yes. Hytera Digital Evidence Management supports on-premises and cloud options. We help you choose based on where recordings should be held, your connectivity, storage needs and running costs.',
   },
   {
     question: 'Can prices be quoted in naira and US dollars?',
@@ -149,12 +149,12 @@ const faqs = [
   {
     question: 'Can we run a pilot before a large deployment?',
     answer:
-      'Yes. A representative pilot is recommended for larger programmes to validate policy, user experience, connectivity, docking throughput, evidence review and storage assumptions.',
+      'Yes. For a larger order, a pilot lets your staff try the cameras and check recording, connectivity, charging and evidence collection at your own sites. We can scope it as part of your proposal.',
   },
   {
     question: 'Do you support tenders and RFPs?',
     answer:
-      'Yes. Sure Imports can review technical and commercial requirements, build a compliant solution schedule and coordinate manufacturer clarification where required.',
+      'Yes. Send your brief and submission deadline. We will review the requirements, prepare an equipment and services proposal and seek manufacturer clarification where needed.',
   },
   {
     question: 'Can Sure Imports serve organisations outside Nigeria?',
@@ -212,16 +212,20 @@ const sectionEyebrow =
 
 export default function BodyCameraSolutionsPage() {
   return (
-    <main className={`${styles.page} overflow-hidden`} data-si-page-theme="service">
+    <main
+      className={`${styles.page} overflow-hidden`}
+      data-si-page-theme="service"
+    >
       <JsonLdScript data={schema} />
 
-<section className={`${heroLayout.flow} ${styles.hero} si-body-hero relative px-4 pb-16 pt-12 sm:px-6 lg:px-8 sm:pb-20 sm:pt-16 lg:pb-24`}>
-
-        <div className="relative mx-auto grid si-public-inner items-center gap-x-14 gap-y-8 lg:grid-cols-[0.92fr_1.08fr]">
+      <section
+        className={`${heroLayout.flow} ${styles.hero} si-body-hero relative px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:pb-24`}
+      >
+        <div className="si-public-inner relative mx-auto grid items-center gap-x-14 gap-y-8 lg:grid-cols-[0.92fr_1.08fr]">
           <div className={`${styles.copy} min-w-0 max-w-2xl`}>
-<HeroPill>
+            <HeroPill>
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              Enterprise evidence technology
+              Hytera body-camera solutions
             </HeroPill>
             <p className={`${sectionEyebrow} mt-7`}>
               {bodyCameraBrand.partnerDesignation} ·{' '}
@@ -229,40 +233,42 @@ export default function BodyCameraSolutionsPage() {
             </p>
             <HeroTitle
               lines={[
-                'Evidence systems',
-                'built for the moment',
-                'it matters.',
+                'Body cameras.',
+                'Clearer evidence.',
+                'Support that stays.',
               ]}
             />
             <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 dark:text-slate-300 sm:text-lg">
-              Hytera body-worn cameras, secure evidence management and optional
-              live command—designed and supported for organisations in Nigeria
-              and across Africa.
+              Equip your team with Hytera body cameras from Sure Imports. We
+              help you choose the cameras, collect the recordings and manage the
+              evidence, with configuration, training and support.
             </p>
           </div>
 
           <TechnologyStage
             image={bodyCameraProductImages.sc580}
             eyebrow="Connected operations"
-            status="SC580 · Online"
+            status="Hytera SC580"
             priority
             className="order-3 lg:col-start-2 lg:row-span-2 lg:row-start-1"
           />
 
-          <div className={`${styles.actions} order-2 max-w-2xl lg:col-start-1 lg:row-start-2`}>
+          <div
+            className={`${styles.actions} order-2 max-w-2xl lg:col-start-1 lg:row-start-2`}
+          >
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="#assessment"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#153f87] px-6 py-3.5 text-sm font-bold text-white shadow-[0_14px_32px_rgba(21,63,135,0.24)] transition hover:-translate-y-0.5 hover:bg-[#0f326f]"
               >
-                Design your solution{' '}
+                Request a quote{' '}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link
                 href="#solutions"
                 className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white/80 px-6 py-3.5 text-sm font-bold text-slate-800 transition hover:border-slate-400 hover:bg-white dark:border-white/15 dark:bg-white/5 dark:text-white"
               >
-                Compare the two options
+                Compare body cameras
               </Link>
             </div>
             <div className="mt-9 grid max-w-xl grid-cols-3 border-y border-slate-200/80 py-4 text-left dark:border-white/10">
@@ -288,20 +294,20 @@ export default function BodyCameraSolutionsPage() {
         </div>
       </section>
 
-      <section className="si-dark-surface bg-[#07111f] px-4 py-16 text-white sm:px-6 lg:px-8 sm:py-20">
-        <div className="mx-auto si-public-inner">
+      <section className="si-dark-surface bg-[#07111f] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8">
+        <div className="si-public-inner mx-auto">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
-            The complete evidence lifecycle
+            From recording to review
           </p>
           <div className="mt-4 grid gap-10 lg:grid-cols-[0.66fr_1.34fr] lg:gap-16">
             <div>
               <h2 className="max-w-md text-4xl font-semibold leading-tight tracking-[-0.035em] sm:text-5xl">
-                One trusted chain, from field to finding.
+                Keep the recording. Find the answers.
               </h2>
               <p className="mt-5 max-w-md text-sm leading-7 text-slate-400 sm:text-base">
-                A dependable deployment governs what happens before, during and
-                after recording. We bring the field device, collection
-                infrastructure and evidence controls into one design.
+                Choose the cameras, docking and evidence software together. Your
+                team needs a simple way to record an incident, return the camera
+                and find the right footage when a question comes up.
               </p>
             </div>
             <ol className="grid overflow-hidden border border-white/10 sm:grid-cols-5">
@@ -331,9 +337,9 @@ export default function BodyCameraSolutionsPage() {
 
       <article className="mx-auto mb-16 max-w-[var(--si-content-max)] px-4 sm:px-6 lg:px-8">
         <section id="solutions" className="scroll-mt-28 py-16 sm:py-20">
-          <p className={sectionEyebrow}>Choose your operating model</p>
+          <p className={sectionEyebrow}>Choose your camera</p>
           <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            Two field options. One governed evidence platform.
+            Record for review, or connect your team live.
           </h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {[
@@ -366,7 +372,7 @@ export default function BodyCameraSolutionsPage() {
             ].map((solution) => (
               <div
                 key={solution.name}
-                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white  transition duration-300   dark:border-white/10 dark:bg-slate-900"
+                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 dark:border-white/10 dark:bg-slate-900"
               >
                 <TechnologyStage
                   image={solution.image}
@@ -401,7 +407,7 @@ export default function BodyCameraSolutionsPage() {
                     href={solution.href}
                     className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-blue-700 hover:text-brand-orange-600 dark:text-blue-300"
                   >
-                    View solution <ArrowRight className="h-4 w-4" />
+                    Explore this camera <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
@@ -448,7 +454,7 @@ export default function BodyCameraSolutionsPage() {
         </section>
 
         <section className="py-8 sm:py-12">
-          <div className="relative overflow-hidden rounded-2xl si-dark-surface bg-[#0b1930] p-7 text-white sm:p-10 lg:p-12">
+          <div className="si-dark-surface relative overflow-hidden rounded-2xl bg-[#0b1930] p-7 text-white sm:p-10 lg:p-12">
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(34,211,238,0.12),transparent_30%),linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:auto,48px_48px,48px_48px]" />
             <div className="relative">
               <div className="grid gap-7 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
@@ -502,9 +508,9 @@ export default function BodyCameraSolutionsPage() {
           id="industries"
           className="scroll-mt-28 border-t border-slate-200 py-16 dark:border-slate-800 sm:py-20"
         >
-          <p className={sectionEyebrow}>Designed around your operation</p>
+          <p className={sectionEyebrow}>Find your industry</p>
           <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            For organisations where accountability matters.
+            Built around the work your team does.
           </h2>
           <div className="mt-7 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
             {industries.map(({ title, href, icon: Icon, text }) => (
@@ -546,7 +552,7 @@ export default function BodyCameraSolutionsPage() {
         <section className="border-t border-slate-200 py-16 dark:border-slate-800 sm:py-20">
           <p className={sectionEyebrow}>Common questions</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-            Before your organisation begins.
+            Questions about buying and getting started.
           </h2>
           <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
             {faqs.map((faq) => (

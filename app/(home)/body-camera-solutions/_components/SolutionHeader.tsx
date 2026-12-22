@@ -44,7 +44,7 @@ const links: SectionLink[] = [
     href: '/body-camera-solutions',
     label: 'Overview',
     mobileLabel: 'Solutions overview',
-    description: 'The complete body-camera and evidence ecosystem',
+    description: 'Cameras, docking, evidence software and support',
     icon: LayoutGrid,
     matches: (pathname) => pathname === '/body-camera-solutions',
   },
@@ -86,7 +86,7 @@ const links: SectionLink[] = [
     href: '/body-camera-solutions#industries',
     label: 'Industries',
     mobileLabel: 'Industry solutions',
-    description: 'Solutions designed around operational context',
+    description: 'Find the setup for your industry',
     icon: Building2,
     matches: (pathname) => industryPaths.includes(pathname),
   },
@@ -167,7 +167,7 @@ export default function SolutionHeader() {
             href="/body-camera-solutions#assessment"
             className="group hidden items-center gap-2 rounded-full bg-brand-orange-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-orange-500/20 transition-all hover:bg-brand-orange-600 hover:shadow-brand-orange-500/35 active:scale-[0.98] md:inline-flex"
           >
-            Request assessment
+            Request a quote
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
 
@@ -246,13 +246,12 @@ export default function SolutionHeader() {
                     href="/body-camera-solutions#assessment"
                     className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-orange-500 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-orange-500/20 transition hover:bg-brand-orange-600"
                   >
-                    Request an assessment
+                    Request a quote
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </SheetClose>
                 <p className="mt-4 text-center text-xs leading-5 text-slate-500">
-                  Nigeria-based design, deployment and support for African
-                  organisations.
+                  Hytera equipment, configuration and support from Sure Imports.
                 </p>
               </div>
             </SheetContent>

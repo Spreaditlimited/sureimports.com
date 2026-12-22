@@ -17,7 +17,8 @@ import {
 } from '@/lib/blogListing';
 
 const baseUrl = 'https://www.sureimports.com';
-export const revalidate = 3600;
+// Always check the shared revision; individual listing data remains cached.
+export const dynamic = 'force-dynamic';
 type PageProps = { searchParams: Promise<BlogListingParams> };
 
 export async function generateMetadata({

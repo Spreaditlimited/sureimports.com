@@ -13,12 +13,12 @@ import { bodyCameraDocuments } from '../lib/bodyCameraSolutions/documents.ts';
 const read = (path) =>
   fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
-test('the unpublished solution centre has unique launch paths and content pages', () => {
+test('the public solution centre has unique indexable paths and content pages', () => {
   const slugs = solutionPages.map(({ slug }) => slug);
 
   assert.equal(new Set(slugs).size, slugs.length);
   assert.equal(bodyCameraLaunchPaths.length, solutionPages.length + 1);
-  assert.equal(BODY_CAMERA_LAUNCH_READY, false);
+  assert.equal(BODY_CAMERA_LAUNCH_READY, true);
   assert.equal(bodyCameraPlaceholders.caseStudyApproved, false);
   assert.equal(bodyCameraPlaceholders.downloadsApproved, true);
 });
@@ -97,7 +97,7 @@ test('product pages keep high-intent visitors inside Sure Imports', () => {
   const detail = read('app/(home)/body-camera-solutions/[slug]/page.tsx');
 
   assert.match(detail, /href="#related-solutions"/);
-  assert.match(detail, /Explore related solutions/);
+  assert.match(detail, /See related equipment/);
   assert.doesNotMatch(detail, /Manufacturer information/);
   assert.doesNotMatch(detail, /href=\{productImage\.sourceUrl\}/);
 });

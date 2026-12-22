@@ -1,4 +1,5 @@
-export const BODY_CAMERA_LAUNCH_READY = false;
+// Public service pages: include the hub and all solutions in search discovery.
+export const BODY_CAMERA_LAUNCH_READY = true;
 
 export const bodyCameraBrand = {
   siteName: 'Sure Imports',

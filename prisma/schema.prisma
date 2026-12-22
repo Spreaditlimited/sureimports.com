@@ -434,6 +434,7 @@ model blog {
 
   @@index([categoryId])
   @@index([publisherId])
+  @@index([blogPublished, xStaus, createdAt, id], map: "blog_publication_listing")
 }
 
 model blog_publisher {
@@ -3494,4 +3495,11 @@ model fez_deliveries {
  createdAt DateTime @default(now()) @db.DateTime(3)
  @@index([createdAt,id],map:"fez_delivery_date")
  @@unique([sourceType,sourceId],map:"fez_delivery_source")
+}
+
+// Shared cache generation, maintained transactionally by the blog-listing migration triggers.
+model blog_listing_revision {
+  id Int @id
+  revision BigInt @default(1) @db.UnsignedBigInt
+  updatedAt DateTime @default(now()) @db.DateTime(3)
 }

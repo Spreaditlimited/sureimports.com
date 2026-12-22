@@ -2,6 +2,10 @@
 
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
+import {
+  BlogListingChanged,
+  readBlogListingRevision,
+} from '@/lib/blogListingRevision';
 import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@prisma/client';
 import { resolveBlogMediaUrl } from '@/lib/blogMedia';
@@ -10,11 +14,13 @@ import { routeBlogSourcingLinks } from '@/lib/blogSourcingRouting';
 
 const MEDIA_PUBLIC_URL = process.env.NEXT_PUBLIC_CLOUDINARY_BASE_URL || '';
 
-function getPublishedBlogWhere() {
+function getPublishedBlogWhere(publishedThrough = new Date()) {
   return {
     blogPublished: true,
     xStaus: 'active',
-    AND: [{ OR: [{ createdAt: null }, { createdAt: { lte: new Date() } }] }],
+    AND: [
+      { OR: [{ createdAt: null }, { createdAt: { lte: publishedThrough } }] },
+    ],
   };
 }
 
@@ -29,14 +35,17 @@ function normalizeSearchPhrase(query: string | undefined): string {
     .trim();
 }
 
-function buildPublishedBlogPriorityWhere(searchQuery?: string) {
+function buildPublishedBlogPriorityWhere(
+  searchQuery?: string,
+  publishedThrough?: Date,
+) {
   const titlePhrase = normalizeSearchPhrase(searchQuery);
   if (!titlePhrase) return null;
 
   const slugPhrase = titlePhrase.replace(/\s+/g, '-');
 
   return {
-    ...getPublishedBlogWhere(),
+    ...getPublishedBlogWhere(publishedThrough),
     OR: [
       { blogTitle: { contains: titlePhrase } },
       { blogSlug: { contains: slugPhrase } },
@@ -44,8 +53,11 @@ function buildPublishedBlogPriorityWhere(searchQuery?: string) {
   };
 }
 
-function buildPublishedBlogWhere(searchQuery?: string) {
-  const baseWhere = getPublishedBlogWhere();
+function buildPublishedBlogWhere(
+  searchQuery?: string,
+  publishedThrough?: Date,
+) {
+  const baseWhere = getPublishedBlogWhere(publishedThrough);
   const searchPhrase = normalizeSearchPhrase(searchQuery);
 
   if (!searchPhrase) return baseWhere;
@@ -456,9 +468,30 @@ export async function fetchPublishedBlogs(): Promise<BlogPost[]> {
 
 // This app has not enabled Cache Components. Use its supported Data Cache API
 // for a short-lived public listing, without changing article publication gates.
+const getRequestBlogListingRevision = cache(() =>
+  readBlogListingRevision(prisma),
+);
+let missingRevisionWarningLogged = false;
 const cachedBlogListing = unstable_cache(
-  (page: number, pageSize: number) => loadPublishedBlogsLite(page, pageSize),
-  ['public-blog-listing-v2'],
+  async (
+    page: number,
+    pageSize: number,
+    revision: string,
+    publishedThrough: string,
+  ) => {
+    const result = await loadPublishedBlogsLite(
+      page,
+      pageSize,
+      '',
+      {},
+      new Date(publishedThrough),
+    );
+    // Do not cache a mixture of counts/cards if an editor commits during the read.
+    if ((await readBlogListingRevision(prisma)).key !== revision)
+      throw new BlogListingChanged();
+    return result;
+  },
+  ['public-blog-listing-v3'],
   { revalidate: 60, tags: ['public-blog-listing'] },
 );
 
@@ -481,7 +514,33 @@ export async function fetchPublishedBlogsLite(
       filters.sort !== 'oldest' &&
       safePage <= 100
     ) {
-      return await cachedBlogListing(safePage, safePageSize);
+      let revision;
+      try {
+        revision = await getRequestBlogListingRevision();
+      } catch {
+        // During a staged migration, use fresh reads rather than an old cache.
+        if (!missingRevisionWarningLogged) {
+          console.warn(
+            'Blog listing revision unavailable; using uncached listing reads.',
+          );
+          missingRevisionWarningLogged = true;
+        }
+        return await loadPublishedBlogsLite(safePage, safePageSize);
+      }
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          return await cachedBlogListing(
+            safePage,
+            safePageSize,
+            revision.key,
+            revision.publishedThrough,
+          );
+        } catch (error) {
+          if (!(error instanceof BlogListingChanged)) throw error;
+          revision = await readBlogListingRevision(prisma);
+        }
+      }
+      throw new BlogListingChanged();
     }
     return await loadPublishedBlogsLite(
       safePage,
@@ -509,6 +568,7 @@ async function loadPublishedBlogsLite(
   pageSize = 9,
   searchQuery = '',
   filters: { tag?: string; category?: string; sort?: 'newest' | 'oldest' } = {},
+  publishedThrough = new Date(),
 ): Promise<BlogListPageResult> {
   const safePage = Number.isFinite(page) && page > 0 ? Math.floor(page) : 1;
   const safePageSize =
@@ -518,7 +578,7 @@ async function loadPublishedBlogsLite(
   // Tags are stored in legacy JSON text. Resolve exact matches from metadata,
   // then constrain the database query BEFORE counting, sorting and pagination.
   const facets = await prisma.blog.findMany({
-    where: getPublishedBlogWhere(),
+    where: getPublishedBlogWhere(publishedThrough),
     select: {
       pidBlog: true,
       blogExt2: true,
@@ -543,11 +603,14 @@ async function loadPublishedBlogsLite(
     .map((row) => row.pidBlog);
   const where: Prisma.blogWhereInput = {
     AND: [
-      buildPublishedBlogWhere(searchQuery),
+      buildPublishedBlogWhere(searchQuery, publishedThrough),
       { pidBlog: { in: matchingIds } },
     ],
   };
-  const prioritySearch = buildPublishedBlogPriorityWhere(searchQuery);
+  const prioritySearch = buildPublishedBlogPriorityWhere(
+    searchQuery,
+    publishedThrough,
+  );
   const priorityWhere: Prisma.blogWhereInput | null = prioritySearch
     ? { AND: [where, prioritySearch] }
     : null;

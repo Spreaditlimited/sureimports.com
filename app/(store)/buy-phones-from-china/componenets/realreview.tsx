@@ -1,7 +1,4 @@
-'use client';
-import React, { useState, useEffect } from 'react';
-import Marquee from 'react-fast-marquee';
-import Image, { StaticImageData } from 'next/image';
+import Image from 'next/image';
 import reviewimage from '@/public/images/reviewimage.png';
 import review1 from '@/public/images/review1.png';
 import review2 from '@/public/images/review2.png';
@@ -10,94 +7,59 @@ import review4 from '@/public/images/review4.png';
 import review5 from '@/public/images/review5.png';
 import Bluebtn from './ui/bluebtn';
 
-const Realreview: React.FC = () => {
-  const [isMobile, setIsMobile] = useState<boolean>(false);
+const reviews = [reviewimage, review1, review2, review3, review4, review5];
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 640); // Tailwind 'sm' breakpoint
-    };
-    handleResize(); // Initial check
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const allReviews: StaticImageData[] = [
-    reviewimage,
-    review1,
-    review2,
-    review3,
-    review4,
-    review5,
-  ];
-  const mobileReviews: StaticImageData[] = [review2, review4];
-
+export default function CustomerReviewGallery() {
   return (
-    <div className="logo-slider-part py-[120px] max-xl17:py-[60px] max-xl15:py-[55px] max-xl:py-[50px] max-sm:bg-store-lightskyblue max-sm:p-[50px_0px_0px] max-sm:py-[50px] max-sm:pb-[0px]">
-      <div className="px-[30px] max-sm:px-[20px]">
-        <div className="fix-width">
-          <div className="mb-[50px] max-xl15:mb-[30px] max-sm:mb-[30px]">
-            <div className="text-center">
-              <h2 className="gradient-text inline-block text-[42px] font-semibold leading-[80px] max-lg:text-[36px] max-lg:leading-[48px] max-sm:px-[10px] max-[420px]:text-[30px]">
-                Real Reviews From Real Customers
-              </h2>
-            </div>
-            <div className="mt-[30px] hidden justify-center max-md:flex">
-              <Bluebtn
-                href="/auth/signup-store"
-                text="Create a Free Account"
-                className="p-[12px_30px!important]"
+    <section
+      aria-labelledby="phone-review-screenshots"
+      className="bg-store-lightskyblue px-5 py-16 sm:px-8 lg:py-20"
+    >
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-7 text-center">
+          <h2
+            id="phone-review-screenshots"
+            className="gradient-text text-3xl font-semibold sm:text-4xl"
+          >
+            Real reviews from real customers
+          </h2>
+          <p
+            id="phone-review-gallery-help"
+            className="mt-3 text-sm text-slate-600"
+          >
+            Swipe or scroll to read the reviews.
+          </p>
+        </div>
+        <div
+          role="region"
+          aria-label="Customer review screenshots"
+          aria-describedby="phone-review-gallery-help"
+          tabIndex={0}
+          className="flex snap-x snap-mandatory items-start gap-5 overflow-x-auto rounded-2xl pb-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-blue"
+        >
+          {reviews.map((image, index) => (
+            <figure
+              key={image.src}
+              className="w-[85%] max-w-[400px] shrink-0 snap-start overflow-hidden rounded-2xl bg-white sm:w-[400px]"
+            >
+              <Image
+                src={image}
+                alt={`Customer review screenshot ${index + 1} of ${reviews.length}`}
+                sizes="(max-width: 639px) 85vw, 400px"
+                loading="lazy"
+                className="h-auto w-full"
               />
-            </div>
-          </div>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-7 flex justify-center">
+          <Bluebtn
+            href="/auth/signup-store"
+            text="Create a Free Account"
+            className="!px-6 !py-3 !text-sm"
+          />
         </div>
       </div>
-
-      <div className="real-review-slider relative">
-        <div className="px-[30px] max-sm:px-[20px]">
-          <div className="fix-width">
-            {isMobile ? (
-              <div className="h-[1000px] overflow-hidden max-sm:h-auto max-sm:overflow-visible">
-                <div className="animate-vertical-scroll flex flex-col gap-[10px_0px]">
-                  {mobileReviews.map((img, idx) => (
-                    <Image
-                      key={idx}
-                      src={img}
-                      alt="review"
-                      className="w-full"
-                    />
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <Marquee>
-                {allReviews.concat(allReviews).map((img, idx) => (
-                  <Image
-                    key={idx}
-                    src={img}
-                    alt="review"
-                    className="w-[400px] rounded-[20px]"
-                  />
-                ))}
-              </Marquee>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <div className="px-[30px] max-sm:px-[20px]">
-        <div className="fix-width">
-          <div className="mt-[50px] flex justify-center max-md:hidden">
-            <Bluebtn
-              href="/auth/signup-store"
-              text="Create a Free Account"
-              className="p-[12px_30px!important]"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
   );
-};
-
-export default Realreview;
+}
