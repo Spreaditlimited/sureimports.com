@@ -3503,3 +3503,16 @@ model blog_listing_revision {
   revision BigInt @default(1) @db.UnsignedBigInt
   updatedAt DateTime @default(now()) @db.DateTime(3)
 }
+
+model invoice_shop_orders {
+ pidInvoice String @id @db.VarChar(191)
+ pidUser String @db.VarChar(191)
+ customerName String? @db.VarChar(191)
+ email String? @db.VarChar(191)
+ whatsappNumber String? @db.VarChar(32)
+ shippingAddress String? @db.Text
+ trackingNumber String? @db.VarChar(191)
+ trackingCompany String? @db.VarChar(191)
+ createdAt DateTime @default(now()) @db.DateTime(3)
+ @@index([pidUser],map:"invoice_shop_orders_user_idx")
+}
