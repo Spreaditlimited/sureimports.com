@@ -113,12 +113,13 @@ export async function recordAffiliateConversion(
 ): Promise<ConversionResult> {
   const orderReference = reference(input.externalOrderReference, 120);
   if (orderReference.startsWith('procurement:')) {
-    const partnerOrder = await prisma.procurement_partner_orders.findUnique({
+    const partnerOrder = await prisma.orders.findUnique({
       where: { pidOrder: orderReference.slice('procurement:'.length) },
-      select: { pidOrder: true },
+      select: { orderType: true },
     });
-    if (partnerOrder) return { recorded: false, reason: 'PARTNER_ORDER' };
+    if (partnerOrder && ['PARTNER_PROCUREMENT', 'PARTNER_API'].includes(partnerOrder.orderType || '')) return { recorded: false, reason: 'PARTNER_ORDER' };
   }
+  if(orderReference.startsWith('shop:SHOP2_PARTNER_')||orderReference.startsWith('procurement:PROC_PARTNER_'))return {recorded:false,reason:'PARTNER_ORDER'};
   const paymentReference = reference(input.externalPaymentReference, 160);
   const service = await prisma.affiliate_program_services.findFirst({
     where: { serviceKey: input.serviceKey, active: true },

@@ -177,11 +177,12 @@ export async function commissionPaymentEvidence(
       },
     );
   }
+  if(order.startsWith('shop:SHOP2_PARTNER_')||order.startsWith('procurement:PROC_PARTNER_'))return null;
   if (order.startsWith('procurement:')) {
     const pidOrder = order.slice(12);
     const partner = await tx.$queryRaw<
       Row[]
-    >`SELECT pidOrder FROM procurement_partner_orders WHERE pidOrder=${pidOrder} LIMIT 1`;
+    >`SELECT pidOrder FROM orders WHERE pidOrder=${pidOrder} AND orderType IN ('PARTNER_PROCUREMENT','PARTNER_API') LIMIT 1`;
     if (partner.length) return null;
     if (payment.startsWith('bank:')) {
       const [r] = await tx.$queryRaw<

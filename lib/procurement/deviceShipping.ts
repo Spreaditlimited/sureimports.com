@@ -16,11 +16,13 @@ export const defaultDeviceRates: DeviceRates = {
 };
 export function orderDeviceRates(
   order: {
+    orderType?: string | null;
     devicePhoneRateNgn?: number | null;
     deviceLaptopRateNgn?: number | null;
   },
   country: string,
 ): DeviceRates | null {
+  if(order.orderType==='PARTNER_API'&&country.trim().toLowerCase()==='nigeria')return {phoneNgn:order.devicePhoneRateNgn??0,laptopNgn:order.deviceLaptopRateNgn??0};
   if (
     country.trim().toLowerCase() !== 'nigeria' ||
     order.devicePhoneRateNgn == null ||

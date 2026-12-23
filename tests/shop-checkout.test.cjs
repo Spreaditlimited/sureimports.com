@@ -13,6 +13,7 @@ function load(file, mocks = {}) {
     };
   if (file === 'lib/shop/checkout.ts')
     mocks = {
+      './receipt-email': { queueShopReceipt: async () => true },
       '@/lib/auth/resolvePublicAccount': {},
       '@/lib/affiliate/attribution': {},
       '@/lib/affiliate/gadgets': load('lib/affiliate/gadgets.ts'),
@@ -210,6 +211,7 @@ function serviceFixture({
       },
     },
     store_sales: {
+      findFirst: async ({ where }) => records.orders.find(order => order.ext1 === where.ext1 && order.pidUser === where.pidUser) || null,
       create: async ({ data }) => {
         records.orders.push(data);
         return data;
@@ -249,6 +251,7 @@ function serviceFixture({
     },
   };
   const service = load('lib/shop/checkout.ts', {
+    './receipt-email': { queueShopReceipt: async () => { records.emails.push(row.email); return true; } },
     '@/lib/auth/resolvePublicAccount': {
       resolvePublicAccount: async ({ accountSetupKey }) => {
         if (account) return { status: 'login_required' };
@@ -420,6 +423,7 @@ test('returned commission configuration failures remain retryable without blocki
     'NO_ELIGIBLE_AMOUNT',
   ]) {
     const f = serviceFixture({ affiliateResult: { recorded: false, reason } });
+    f.records.orders.push({ pidStore: 'PAID_SALE', ext1: f.row.reference, pidUser: f.row.pidUser });
     f.row.status = 'PAID';
     await f.service.processShopEffects(f.row.reference);
     assert.equal(f.row.affiliateDoneAt, undefined);

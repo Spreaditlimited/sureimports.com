@@ -60,8 +60,9 @@ export async function getProcurementOrderLifecycle(
 
   if (!financial) throw new Error('Financial configuration was not found.');
 
+  if(order.orderType==='PARTNER_API'&&country?.countryName?.toLowerCase()==='nigeria'&&products.some(product=>(product.productCategory==='PHONE'&&order.devicePhoneRateNgn==null)||(product.productCategory==='LAPTOP'&&order.deviceLaptopRateNgn==null)))throw new Error('This partner order needs an approved device shipping rate before these products can be paid for.');
   const usesMeasurementPricing = order.shippingPricingVersion === 2;
-  const useLatestEstimate = EDITABLE_ESTIMATE_STATUSES.has(order.status || '');
+  const useLatestEstimate = EDITABLE_ESTIMATE_STATUSES.has(order.status || '') && order.orderType !== 'PARTNER_API';
   const ngnPerUsd = useLatestEstimate
     ? finiteNumber(financial.exNairaToDollar)
     : finiteNumber(
@@ -97,7 +98,7 @@ export async function getProcurementOrderLifecycle(
   );
   const productsTotalUsd = productValue.usd;
   const deviceRates =
-    order.status === 'saved' &&
+    order.status === 'saved' && order.orderType !== 'PARTNER_API' &&
     country?.countryName?.trim().toLowerCase() === 'nigeria'
       ? await getDeviceShippingSettings()
       : orderDeviceRates(order, country?.countryName || '');
@@ -272,17 +273,17 @@ export async function getProcurementOrderLifecycle(
       minimumOrderNgn,
     },
     snapshot: {
-      devicePhoneRateNgn: deviceRates?.phoneNgn ?? null,
-      deviceLaptopRateNgn: deviceRates?.laptopNgn ?? null,
+      devicePhoneRateNgn: order.orderType === 'PARTNER_API' ? order.devicePhoneRateNgn ?? null : deviceRates?.phoneNgn ?? null,
+      deviceLaptopRateNgn: order.orderType === 'PARTNER_API' ? order.deviceLaptopRateNgn ?? null : deviceRates?.laptopNgn ?? null,
       productPricingVersion,
       orderTotalCost: String(dynamicGrandTotalUsd),
       orderWeight: String(totalMeasurement),
       orderShippingCost: String(dynamicEstimatedShippingCostUsd),
       vat: String(vatPercent),
-      serviceCharge: String(financial.service_charge ?? serviceChargePercent),
-      exchangeRate1: String(financial.exNairaToDollar ?? ngnPerUsd),
-      exchangeRate2: String(financial.exYuanToDollar ?? cnyPerUsd),
-      exchangeRate3: String(financial.exNairaToYuan ?? 0),
+      serviceCharge: String(serviceChargePercent),
+      exchangeRate1: String(ngnPerUsd),
+      exchangeRate2: String(cnyPerUsd),
+      exchangeRate3: String(ngnPerCny),
     },
   };
 }

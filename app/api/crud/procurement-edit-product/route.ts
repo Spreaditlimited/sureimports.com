@@ -114,7 +114,7 @@ export async function POST(request: Request) {
         { status: 404 },
       );
     }
-    if (existingProduct.orders.orderType === 'PARTNER_PROCUREMENT' || !['saved', 'on-hold'].includes(String(existingProduct.orders.status || ''))) {
+    if (['PARTNER_PROCUREMENT','PARTNER_API'].includes(existingProduct.orders.orderType || '') || !['saved', 'on-hold'].includes(String(existingProduct.orders.status || ''))) {
       const responsex = {
         message: 'Products can only be changed while an order is saved or on hold.',
         status: 'ORDER_NOT_EDITABLE',

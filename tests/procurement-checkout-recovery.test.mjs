@@ -157,6 +157,7 @@ const inline = (s) => ({
 });
 const hook = registerHooks({
   resolve(s, c, n) {
+    if (s === '@/lib/notifications/adminPaymentEmail') return inline('export const adminPaymentEmail=async()=>{}');
     if (s === '@/lib/prisma')
       return inline('export const prisma=globalThis.__recovery.db');
     if (s === '@/lib/procurement/orderLifecycle')

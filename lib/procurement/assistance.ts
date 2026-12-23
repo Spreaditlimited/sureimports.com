@@ -88,7 +88,7 @@ export async function mergeSavedOrders(input: {
         (order) =>
           order.status !== 'saved' ||
           order.mergedIntoOrderId ||
-          order.orderType === 'PARTNER_PROCUREMENT',
+          ['PARTNER_PROCUREMENT','PARTNER_API'].includes(order.orderType || ''),
       )
     ) {
       throw new Error('Only active saved orders can be merged.');

@@ -23,7 +23,7 @@ export async function GET(
         pidUser: pidUser,
         pidProduct: pidProduct,
         orders: {
-          partnerOwnership: { is: null },
+          OR: [{ orderType: null }, { orderType: { notIn: ['PARTNER_PROCUREMENT', 'PARTNER_API'] } }],
           status: { in: ['saved', 'on-hold'] },
         },
       },
