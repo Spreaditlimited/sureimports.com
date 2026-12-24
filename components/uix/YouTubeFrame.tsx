@@ -54,10 +54,10 @@ const YouTubeFrame: React.FC<YouTubeFrameProps> = ({
   const thumbnailUrl =
     poster ||
     `https://i.ytimg.com/vi/${resolvedVideoId}/${thumbnailQuality}.jpg`;
-  const embedUrl = `https://www.youtube-nocookie.com/embed/${resolvedVideoId}?autoplay=1&rel=0`;
+  const embedUrl = `https://www.youtube-nocookie.com/embed/${resolvedVideoId}?autoplay=${loadImmediately ? 0 : 1}&rel=0&playsinline=1`;
 
   if (!resolvedVideoId) return null;
-  if (poster)
+  if (poster && !loadImmediately)
     return (
       <YouTubePosterPlayer
         key={resolvedVideoId}
@@ -84,7 +84,7 @@ const YouTubeFrame: React.FC<YouTubeFrameProps> = ({
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
-          loading="lazy"
+          loading={loadImmediately ? 'eager' : 'lazy'}
         />
       ) : (
         <button

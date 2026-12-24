@@ -157,7 +157,6 @@ const faqSchema = {
   })),
 };
 
-
 const paySupplierHref = '/china-supplier-payment-service-nigeria';
 const inlineServiceLinkClass =
   'font-bold text-brand-orange-600 underline decoration-brand-orange-300 underline-offset-4 transition hover:text-brand-orange-700 dark:text-brand-orange-400 dark:decoration-brand-orange-500/60 dark:hover:text-brand-orange-300';
@@ -292,13 +291,24 @@ export default async function BuyFromChineseWebsitesPage() {
               </h2>
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[var(--si-surface)] shadow-none dark:border-slate-800">
                 <YouTubeFrame
+                  loadImmediately
                   videoId={currentVideoId}
                   title={video.title}
                   thumbnailQuality="hqdefault"
-                  poster={videoThumbnail(currentVideoId).url.replace('https://www.sureimports.com', '')}
+                  poster={videoThumbnail(currentVideoId).url.replace(
+                    'https://www.sureimports.com',
+                    '',
+                  )}
                 />
               </div>
-              <p className="mt-4 text-center"><Link href="/buy-from-chinese-websites/video" className="font-medium text-[var(--si-accent)] underline underline-offset-4">Watch the full buying guide</Link></p>
+              <p className="mt-4 text-center">
+                <Link
+                  href="/buy-from-chinese-websites/video"
+                  className="font-medium text-[var(--si-accent)] underline underline-offset-4"
+                >
+                  Watch the full buying guide
+                </Link>
+              </p>
             </div>
           </div>
         </section>
@@ -314,10 +324,10 @@ export default async function BuyFromChineseWebsitesPage() {
                 Stop guessing your way through Chinese shopping websites.
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-                Chinese websites have the best prices, but non Chinese buyers face
-                language barriers, RMB payment blocks, and complex logistics. We
-                give you a structured way to submit order details, checkout, and
-                keep everything tied to a trackable record.
+                Chinese websites have the best prices, but non Chinese buyers
+                face language barriers, RMB payment blocks, and complex
+                logistics. We give you a structured way to submit order details,
+                checkout, and keep everything tied to a trackable record.
               </p>
             </div>
 

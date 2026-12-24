@@ -7,6 +7,9 @@ import pageStyles from '@/components/home/PublicServicePage.module.css';
 import AboutUs from '../components/AboutUs';
 import company from '@/config/company-profile.json';
 import licence from '@/config/ncc-licence.json';
+import { companyVideo, companyFilmPage } from '@/lib/website-videos/company';
+import { videoSchema, videoThumbnail } from '@/lib/website-videos/policy';
+import { JsonLdScript } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: { absolute: 'Our Story | About Sure Imports' },
@@ -21,6 +24,15 @@ export const metadata: Metadata = {
       'From Spreadit to Sure Imports: helping people and businesses source, buy and ship from China since 2018.',
     url: 'https://www.sureimports.com/about',
     type: 'website',
+    images: [
+      { ...videoThumbnail(companyVideo.videoId), alt: companyVideo.title },
+    ],
+    videos: [
+      {
+        url: `https://www.youtube-nocookie.com/embed/${companyVideo.videoId}`,
+        type: 'text/html',
+      },
+    ],
   },
 };
 
@@ -60,6 +72,13 @@ export default function AboutPage() {
                 founder: { '@type': 'Person', name: company.founder },
               },
             }).replace(/</g, '\\u003c'),
+          }}
+        />
+        <JsonLdScript
+          data={{
+            ...videoSchema(companyVideo, companyFilmPage),
+            '@id': `${companyFilmPage}#video`,
+            mainEntityOfPage: { '@id': companyFilmPage },
           }}
         />
         <AboutUs />

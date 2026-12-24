@@ -32,6 +32,7 @@ test('stored video and SEO metadata update together and stale saves cannot overw
 test('admin endpoint enforces settings permissions, origin checks and link validation',async()=>{
  let allowed=false,calls=0;const store={read:async()=>{calls++;return {videoUrl:policy.defaultVideoUrl,revision:0}},save:async()=>{calls++;return {revision:1}}};
  const route=load('../admin.sureimports.com/app/api/website-videos/route.ts',{
+  '@/lib/activity/route':{withAdminActivity:(_route,handler)=>handler},
   '@/app/api/_lib/adminAccess':{requireAdminServiceAccess:async()=>allowed?{ok:true,admin:{pidUser:'test-admin'}}:{ok:false,response:Response.json({}, {status:403})}},
   '@/lib/prisma':{prisma:{}},'@/lib/website-videos/policy':policy,'@/lib/website-videos/metadata':{fetchVideoMetadata:async()=>{throw Error('must not fetch invalid input')}},
   '@/lib/website-videos/store':{websiteVideos:()=>store,VideoSettingConflict:class extends Error{}}

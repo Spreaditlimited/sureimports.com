@@ -73,10 +73,21 @@ export function validVideoMetadata(
 }
 export function videoThumbnail(videoId: string) {
   return videoId === '5nhM9Vv1V8M'
-    ? { url: 'https://www.sureimports.com/videos/buy-from-china-thumbnail.png', width: 1672, height: 941 }
-    : { url: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`, width: 480, height: 360 };
+    ? {
+        url: 'https://www.sureimports.com/videos/buy-from-china-thumbnail.png',
+        width: 1672,
+        height: 941,
+      }
+    : {
+        url: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+        width: 480,
+        height: 360,
+      };
 }
-export function videoSchema(video: VideoMetadata) {
+export function videoSchema(
+  video: VideoMetadata,
+  pageUrl = 'https://www.sureimports.com/buy-from-chinese-websites/video',
+) {
   return {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
@@ -86,6 +97,6 @@ export function videoSchema(video: VideoMetadata) {
     uploadDate: video.uploadDate,
     duration: `PT${video.durationSeconds}S`,
     embedUrl: `https://www.youtube-nocookie.com/embed/${video.videoId}`,
-    url: 'https://www.sureimports.com/buy-from-chinese-websites/video',
+    url: pageUrl,
   };
 }

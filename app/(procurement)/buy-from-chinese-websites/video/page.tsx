@@ -146,9 +146,13 @@ export default async function BuyingGuideVideo() {
         <section aria-label="Watch the buying guide" className={styles.watch}>
           <div className={styles.player}>
             <YouTubeFrame
+              loadImmediately
               videoId={video.videoId}
               title={video.title}
-              poster={videoThumbnail(video.videoId).url.replace('https://www.sureimports.com', '')}
+              poster={videoThumbnail(video.videoId).url.replace(
+                'https://www.sureimports.com',
+                '',
+              )}
             />
           </div>
         </section>
@@ -278,7 +282,10 @@ export default async function BuyingGuideVideo() {
               importing: finding products, working with suppliers and getting
               orders delivered.
             </p>
-            <nav className={styles.founderSocials} aria-label="Follow Tochukwu Nkwocha">
+            <nav
+              className={styles.founderSocials}
+              aria-label="Follow Tochukwu Nkwocha"
+            >
               <a
                 href="https://www.facebook.com/share/19Tmj5y7fp/?mibextid=wwXIfr"
                 target="_blank"
@@ -305,7 +312,10 @@ export default async function BuyingGuideVideo() {
             </p>
             <p>
               Still deciding where to find your products?{' '}
-              <Link href="/blog/1688-vs-taobao-vs-alibaba-vs-aliexpress-best-china-website-for-nigerians" className={styles.textLink}>
+              <Link
+                href="/blog/1688-vs-taobao-vs-alibaba-vs-aliexpress-best-china-website-for-nigerians"
+                className={styles.textLink}
+              >
                 Compare the 1688 website with Taobao, Alibaba and AliExpress
               </Link>{' '}
               before you choose a product link.

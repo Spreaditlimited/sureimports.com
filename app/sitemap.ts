@@ -1,3 +1,4 @@
+import { companyVideo, companyFilmPage } from '@/lib/website-videos/company';
 import { videoThumbnail } from '@/lib/website-videos/policy';
 import { procurementVideo } from '@/lib/website-videos/public';
 import { MetadataRoute } from 'next';
@@ -49,6 +50,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/about`,
       changeFrequency: 'monthly',
       priority: 0.8,
+      videos: [
+        {
+          title: companyVideo.title,
+          description: companyVideo.description,
+          thumbnail_loc: videoThumbnail(companyVideo.videoId).url,
+          player_loc: `https://www.youtube-nocookie.com/embed/${companyVideo.videoId}`,
+          publication_date: companyVideo.uploadDate,
+          duration: companyVideo.durationSeconds,
+        },
+      ],
     },
     {
       url: `${baseUrl}/blog`,
@@ -379,6 +390,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   const video = await procurementVideo();
   const videoPages: MetadataRoute.Sitemap = [
+    {
+      url: companyFilmPage,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      videos: [
+        {
+          title: companyVideo.title,
+          description: companyVideo.description,
+          thumbnail_loc: videoThumbnail(companyVideo.videoId).url,
+          player_loc: `https://www.youtube-nocookie.com/embed/${companyVideo.videoId}`,
+          publication_date: companyVideo.uploadDate,
+          duration: companyVideo.durationSeconds,
+        },
+      ],
+    },
     {
       url: `${baseUrl}/buy-from-chinese-websites/video`,
       changeFrequency: 'weekly',

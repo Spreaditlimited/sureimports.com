@@ -8,6 +8,7 @@ import {
 } from '@/components/home/about-us/StoryReviews';
 import styles from '@/components/home/about-us/AboutCompany.module.css';
 import company from '@/config/company-profile.json';
+import { companyVideo } from '@/lib/website-videos/company';
 import licence from '@/config/ncc-licence.json';
 import { getCompanyContactSettings } from '@/lib/intelligence/companyContacts';
 
@@ -27,11 +28,14 @@ export default async function AboutUs() {
         </div>
         <div className={styles.heroFilm} id="our-story-on-film">
           <CompanyFilm
-            youtubeId={company.film.youtubeId}
-            title={company.film.title}
+            youtubeId={companyVideo.videoId}
+            title={companyVideo.title}
           />
         </div>
         <div className={styles.heroActions}>
+          <Link href="/about/video" className={styles.heroStoryLink}>
+            Film and transcript <ArrowRight size={16} aria-hidden="true" />
+          </Link>
           <a href="#our-story" className={styles.heroStoryLink}>
             Get to know us <ArrowRight size={16} aria-hidden="true" />
           </a>
