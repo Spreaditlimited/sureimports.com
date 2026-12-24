@@ -103,6 +103,28 @@ test('missing images still have an accessible fallback', () => {
   );
 });
 
+test('new Cloudinary phone images support safe automatic measurement; other categories stay unchanged', () => {
+  const ProductImage = loadImage();
+  for (const phone of [true, false]) {
+    const html = renderToStaticMarkup(
+      React.createElement(
+        ImageConfigContext.Provider,
+        {
+          value: { ...imageConfigDefault, unoptimized: true },
+        },
+        React.createElement(ProductImage, {
+          src: 'https://res.cloudinary.com/djprcwnsz/image/upload/new-phone-fixture.png',
+          alt: 'Product',
+          phone,
+        }),
+      ),
+    );
+    assert.match(html, /uncropped/);
+    if (phone) assert.match(html, /crossorigin="anonymous"/i);
+    else assert.doesNotMatch(html, /crossorigin=/i);
+  }
+});
+
 test('new admin uploads and wholesale images use measured framing with caller-sized thumbnails', () => {
   const ProductImage = loadImage();
   const sources = [

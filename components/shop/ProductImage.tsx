@@ -8,6 +8,11 @@ import Image from 'next/image';
 import { Package } from 'lucide-react';
 import styles from './ProductImage.module.css';
 import phoneLayouts from '@/lib/shop/phone-image-layouts.json';
+import {
+  cachedPhoneImageBounds,
+  measurePhoneImage,
+  type PhoneImageBounds,
+} from '@/lib/shop/phone-image-framing';
 /** One non-destructive presentation for the entire shop catalogue. */
 export default function ProductImage({
   src,
@@ -25,12 +30,23 @@ export default function ProductImage({
   sizes?: string;
 }) {
   const [failedSource, setFailedSource] = useState<string | null>(null);
+  const [measured, setMeasured] = useState<{
+    src: string;
+    bounds: PhoneImageBounds;
+  } | null>(null);
   const key =
     src
       .split('/image/upload/')
       .pop()
       ?.replace(/^v\d+\//, '') || '';
-  const bounds = (phoneLayouts as Record<string, number[]>)[key];
+  const reviewedBounds = (phoneLayouts as Record<string, number[]>)[key];
+  const bounds =
+    reviewedBounds ||
+    (phone
+      ? measured?.src === src
+        ? measured.bounds
+        : cachedPhoneImageBounds(src)
+      : undefined);
   const cropStyle = bounds
     ? ({ '--phone-ratio': bounds[2] / bounds[3] } as CSSProperties)
     : undefined;
@@ -70,6 +86,21 @@ export default function ProductImage({
               priority={priority}
               className={styles.image}
               style={imageStyle}
+              crossOrigin={
+                phone &&
+                !reviewedBounds &&
+                src.startsWith('https://res.cloudinary.com/')
+                  ? 'anonymous'
+                  : undefined
+              }
+              onLoad={(event) => {
+                if (!phone || reviewedBounds) return;
+                const result = measurePhoneImage(event.currentTarget, src);
+                if (result)
+                  setMeasured((current) =>
+                    current?.src === src ? current : { src, bounds: result },
+                  );
+              }}
               onError={() => setFailedSource(src)}
             />
           </div>

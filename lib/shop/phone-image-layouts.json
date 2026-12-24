@@ -513,5 +513,8 @@
   "/images/wholesale/poco-f8-ultra.webp": [0, 0, 1200, 741, 1200, 741],
   "/images/wholesale/poco-f9-pro.webp": [0, 0, 1200, 656, 1200, 656],
   "/images/wholesale/poco-f9-ultra.webp": [0, 0, 1200, 609, 1200, 609],
-  "/images/wholesale/xiaomi-mix-flip-cutout.png": [0, 0, 1829, 859, 1829, 860]
+  "/images/wholesale/xiaomi-mix-flip-cutout.png": [0, 0, 1829, 859, 1829, 860],
+  "sureimports/shop/samsung/s22-256gb-official-20261224.jpg": [
+    223, 55, 354, 423, 800, 533
+  ]
 }
