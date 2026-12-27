@@ -1,3 +1,4 @@
+import { brevoFetch, assertBrevoRelayConfig } from '../brevo-transport.mjs';
 import { randomUUID } from 'node:crypto';
 import { prisma } from '@/lib/prisma';
 import { SHOP_AUDIENCE_LIST_ID, shopAudienceDecision, shopAudienceSyncEnabled } from './shopAudiencePolicy';
@@ -64,10 +65,9 @@ class ProviderError extends Error {
   constructor(public status: number, public retrySeconds: number) { super(`Brevo status ${status}`); }
 }
 async function api(path: string, method = 'GET', body?: unknown) {
-  const key = process.env.BREVO_API_KEY;
-  if (!key) throw new Error('Shop audience Brevo API key is missing');
-  const response = await fetch(`https://api.brevo.com/v3${path}`, {
-    method, headers: { 'api-key': key, accept: 'application/json', 'content-type': 'application/json' },
+  assertBrevoRelayConfig();
+  const response = await brevoFetch(`https://api.brevo.com/v3${path}`, {
+    method, headers: { accept: 'application/json', 'content-type': 'application/json' },
     ...(body ? { body: JSON.stringify(body) } : {}), cache: 'no-store', signal: AbortSignal.timeout(12000),
   });
   if (response.status === 404 && method === 'GET') return null;

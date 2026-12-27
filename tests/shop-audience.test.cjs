@@ -1,3 +1,4 @@
+const transport=require('../lib/brevo-transport.mjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript');
 function load(file,deps={}){const m={exports:{}};const js=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;new Function('require','module','exports',js)(id=>id in deps?deps[id]:require(id),m,m.exports);return m.exports;}
 const policy=load('lib/marketing/shopAudiencePolicy.ts');
@@ -18,14 +19,15 @@ function harness(options={}){
  const db={marketing_contacts:{findUnique:async()=>contact},users:{count:async()=>options.verified===false?0:1},
   $executeRaw:async(strings,...values)=>{const sql=strings.join('?');writes.push({sql,values});if(sql.startsWith('UPDATE shop_audience_sync_control SET leaseToken=')){if(claimed)return 0;claimed=true;return 1;}return 1;},
   $queryRaw:async(strings)=>{const sql=strings.join('?');if(sql.includes('weeklyResumeAt'))return[{weeklyResumeAt:null}];if(sql.includes('shop_audience_exclusions'))return options.historical?[{email:'buyer@example.com'}]:[];return[{email:'buyer@example.com',revision:4,attempts:0}];}};
- const oldFetch=global.fetch,oldKey=process.env.BREVO_API_KEY;process.env.BREVO_API_KEY='test-key';
- global.fetch=async(url,init)=>{calls.push({url,init});if(options.rateLimit)return new Response('{}',{status:429,headers:{'retry-after':'7200'}});if(init.method==='POST'){
+ const env={BREVO_RELAY_URL:'https://brevo-relay.sureimports.com/v1/brevo',BREVO_RELAY_TOKEN:'a'.repeat(64)};
+ const provider=async(url,init)=>{calls.push({url,init});if(options.rateLimit)return new Response('{}',{status:429,headers:{'retry-after':'7200'}});if(init.method==='POST'){
    if(url.endsWith('/remove'))remote={...remote,listIds:[]};else if(!options.rejectMembership)remote={email:'buyer@example.com',listIds:[31]};
    if(options.withdrawDuringAdd&&!url.endsWith('/remove'))contact={...confirmed,consentStatus:'OPTED_OUT',unsubscribedAt:new Date()};
    return new Response('{}',{status:200});
   }return remote?new Response(JSON.stringify(remote),{status:200}):new Response('{}',{status:404});};
- const worker=load('lib/marketing/shopAudience.ts',{'@/lib/prisma':{prisma:db},'./shopAudiencePolicy':{...policy,shopAudienceSyncEnabled:()=>options.enabled!==false}});
- return{worker,writes,calls,restore(){global.fetch=oldFetch;if(oldKey===undefined)delete process.env.BREVO_API_KEY;else process.env.BREVO_API_KEY=oldKey;}};
+ const boundary={assertBrevoRelayConfig:()=>transport.assertBrevoRelayConfig(env),brevoFetch:(path,init)=>transport.brevoFetch(path,init,{env,request:async(url,options)=>{assert.equal(url,env.BREVO_RELAY_URL);assert.equal(options.headers['api-key'],undefined);const input=JSON.parse(options.body);return provider('https://api.brevo.com/v3'+input.path,{method:input.method,body:input.body===undefined?undefined:JSON.stringify(input.body)});}})};
+ const worker=load('lib/marketing/shopAudience.ts',{'../brevo-transport.mjs':boundary,'@/lib/prisma':{prisma:db},'./shopAudiencePolicy':{...policy,shopAudienceSyncEnabled:()=>options.enabled!==false}});
+ return{worker,writes,calls,restore(){}};
 }
 test('disabled rollout performs no database or provider operations',async()=>{const h=harness({enabled:false});try{assert.deepEqual(await h.worker.processShopAudienceSync(),{enabled:false});assert.equal(h.writes.length,0);assert.equal(h.calls.length,0);}finally{h.restore();}});
 test('new active account joins list 31 without fabricating consent or changing other lists',async()=>{const h=harness();try{assert.equal((await h.worker.processShopAudienceSync()).completed,1);const mutation=h.calls.find(c=>c.init.method==='POST');const body=JSON.parse(mutation.init.body);assert.deepEqual(body.listIds,[31]);assert.equal(body.updateEnabled,true);assert.ok(!('emailBlacklisted'in body));assert.ok(!h.writes.some(w=>/UPDATE marketing_contacts/.test(w.sql)));}finally{h.restore();}});

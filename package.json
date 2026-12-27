@@ -23,7 +23,9 @@
     "prepare": "husky install",
     "test:vehicles": "node --test --experimental-strip-types tests/vehicle-commerce.test.mjs",
     "test:social-auth": "node --test tests/social-auth.test.mjs tests/auth-session-cookies.test.mjs",
-    "design:check": "node scripts/design-system/check.mjs"
+    "design:check": "node scripts/design-system/check.mjs",
+    "prebuild": "node --test tests/brevo-egress-guard.test.mjs",
+    "test:brevo": "node --test tests/brevo-transport.test.mjs tests/brevo-egress-guard.test.mjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.1.5",

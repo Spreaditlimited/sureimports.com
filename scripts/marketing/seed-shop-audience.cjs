@@ -1,3 +1,4 @@
+const { brevoFetch } = require('../../lib/brevo-transport.mjs');
 // Private reconciliation input stays outside Git. Dry run is the default.
 const fs = require('node:fs');
 const { randomUUID } = require('node:crypto');
@@ -20,7 +21,7 @@ const cert = url.searchParams.get('sslcert');
 if (cert && !cert.startsWith('/')) url.searchParams.set('sslcert', require('node:path').resolve(cert));
 const db = new PrismaClient({ datasources: { db: { url: url.toString() } } });
 async function remote(path) {
-  const response = await fetch('https://api.brevo.com/v3' + path, { headers: { 'api-key': process.env.BREVO_API_KEY, accept: 'application/json' } });
+  const response = await brevoFetch('https://api.brevo.com/v3' + path, { headers: { accept: 'application/json' } });
   if (!response.ok) throw Error('Brevo read failed ' + response.status);
   return response.json();
 }
