@@ -294,10 +294,12 @@ export async function syncLegacyWalletDebits(db: WalletDb, user: WalletUser) {
     },
   });
 
+  const recorded = rows.length ? await recordedWalletReferences(db, user) : new Set<string>();
   for (const row of rows) {
     const isRefundCredit =
       String(row.paymentStatus || '').toUpperCase() === 'REFUND_CREDIT';
     const reference = `${isRefundCredit ? 'REFUND' : 'DEBIT'}:${row.pidDebit}`;
+    if (recorded.has(`${isRefundCredit ? TransactionType.CREDIT : TransactionType.DEBIT}:${reference}`)) continue;
     const description =
       row.serviceDescription ||
       row.serviceName ||
@@ -317,6 +319,22 @@ export async function syncLegacyWalletDebits(db: WalletDb, user: WalletUser) {
       }, true);
     }
   }
+}
+
+// A wallet visit used to lock/upsert the wallet and open a transaction for
+// every historical entry, even when already recorded. One owner-scoped read
+// skips those replays. New entries still go through the existing locked,
+// idempotent writer, including when two reconciliations overlap.
+async function recordedWalletReferences(db: WalletDb, user: WalletUser) {
+  const wallet = await db.wallet.findUnique({
+    where: { pidUser: user.pidUser }, select: { id: true },
+  });
+  if (!wallet) return new Set<string>();
+  const entries = await db.transaction.findMany({
+    where: { walletId: wallet.id, categoryId: { not: null } },
+    select: { type: true, categoryId: true },
+  });
+  return new Set(entries.map(entry => `${entry.type}:${entry.categoryId}`));
 }
 
 export async function syncPaystackDedicatedNubanCredits(user: WalletUser) {
@@ -409,8 +427,10 @@ export async function syncPaystackDedicatedNubanCredits(user: WalletUser) {
       String(transaction.status || '').toLowerCase() === 'success',
   );
 
+  const recorded = walletCredits.length ? await recordedWalletReferences(prisma, user) : new Set<string>();
   for (const transaction of walletCredits) {
     const reference = `PAYSTACK:${transaction.id || transaction.reference}`;
+    if (recorded.has(`${TransactionType.CREDIT}:${reference}`)) continue;
     await recordWalletCredit(prisma, user, {
       amount: toAmount(transaction.amount) / 100,
       reference,

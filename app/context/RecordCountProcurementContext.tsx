@@ -9,6 +9,7 @@ import {
 } from 'react';
 
 import { useAuth } from '@/app/context/AuthContext';
+import { fetchProcurementCounts } from '@/lib/procurement/count-client';
 
 interface Record {
   savedOrderCount: number;
@@ -63,11 +64,7 @@ export const RecordCountProcurementProvider = ({
 
     async function fetchRecord() {
       try {
-        const response = await fetch(`/api/get-data/procurement-count/${pidUser}/saved`, {
-          signal: controller.signal,
-        });
-        if (!response.ok) return;
-        const data = await response.json();
+        const data = await fetchProcurementCounts(pidUser!);
         if (controller.signal.aborted) return;
         setRecord(data);
         try {

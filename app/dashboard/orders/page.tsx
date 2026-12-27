@@ -79,7 +79,7 @@ export default function MyOrdersPage() {
   useEffect(() => { if (new URLSearchParams(window.location.search).get('view') === 'wholesale') setOrderView('wholesale'); }, []);
 
   // Logic remains untouched (fetchOrders, groupOrdersByTransaction, categorizeOrders)
-  useEffect(() => { if (user?.pidUser) fetchOrders(); }, [user]);
+  useEffect(() => { if (user?.pidUser) fetchOrders(); }, [user?.pidUser]);
 
   const fetchOrders = async () => {
     setLoading(true);

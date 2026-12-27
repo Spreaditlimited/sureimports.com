@@ -20,24 +20,9 @@ export default function ProfileReminder() {
   const router = useRouter();
 
   useEffect(() => {
-    if (!user?.pidUser) return;
-
-    const fetchUser = async () => {
-      try {
-        const response = await fetch(
-          `/api/profile-update-check?pidUser=${encodeURIComponent(user.pidUser)}`,
-        );
-        if (!response.ok) return;
-
-        const data = (await response.json()) as { phone?: string | null } | null;
-        setShowPopup(!data?.phone);
-      } catch (error) {
-        console.error('Unable to check profile completion:', error);
-      }
-    };
-
-    fetchUser();
-  }, [user?.pidUser]);
+    // The verified account response already includes both phone fields.
+    setShowPopup(Boolean(user?.pidUser && !(user.phone || user.userPhone)));
+  }, [user?.pidUser, user?.phone, user?.userPhone]);
 
   if (!showPopup || !user) return null;
 

@@ -4,7 +4,14 @@ import { executePublicCaptcha } from '@/lib/security/useRecaptchaV3';
 import { buildFacebookLeadMeta } from '@/lib/marketing/facebookLeadMeta';
 import { trackRegistrationConversion } from '@/lib/marketing/facebookEvents';
 import type React from 'react';
-import { createContext, useContext, useState, useEffect } from 'react';
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+} from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   getSafeLoginRedirect,
@@ -64,42 +71,75 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const router = useRouter();
   const pathname = usePathname();
+  const needsAuth = shouldHydrateAuthPath(pathname);
+  const authCheck = useRef<Promise<boolean> | null>(null);
+  const authVersion = useRef(0);
+  const lastAuthCheck = useRef(0);
   //////////////////////////////////// CHECK AUTH
-  const checkAuth = async () => {
-    try {
-      const res = await fetch('/api/auth/me', {
-        headers: {
-          'Cache-Control': 'no-cache',
-        },
-      });
-      if (!res.ok) {
-        setUser(null);
+  const checkAuth = useCallback((): Promise<boolean> => {
+    if (authCheck.current) return authCheck.current;
+    const version = authVersion.current;
+    const request = (async () => {
+      try {
+        const res = await fetch('/api/auth/me', {
+          headers: {
+            'Cache-Control': 'no-cache',
+          },
+        });
+        if (version !== authVersion.current) return false;
+        if (!res.ok) {
+          if (res.status === 401 || res.status === 403) setUser(null);
+          return false;
+        }
+        const data = await res.json();
+        if (version !== authVersion.current) return false;
+        lastAuthCheck.current = Date.now();
+        if (data.user) {
+          setUser(data.user);
+          return true;
+        } else {
+          setUser(null);
+          return false;
+        }
+      } catch (error) {
+        if (version !== authVersion.current) return false;
+        console.error('Error checking auth:', error);
         return false;
       }
-      const data = await res.json();
-      if (data.user) {
-        setUser(data.user);
-        return true;
-      } else {
-        setUser(null);
-        return false;
-      }
-    } catch (error) {
-      console.error('Error checking auth:', error);
-      setUser(null);
-      return false;
-    }
-  };
+    })().finally(() => {
+      if (authCheck.current === request) authCheck.current = null;
+    });
+    authCheck.current = request;
+    return request;
+  }, []);
 
   //////////////////////////////////// RUN AUTH-CHECK
   useEffect(() => {
-    if (!shouldHydrateAuthPath(pathname)) {
+    if (!needsAuth) {
+      authVersion.current += 1;
+      authCheck.current = null;
       setUser(null);
       return;
     }
 
-    checkAuth();
-  }, [pathname]);
+    void checkAuth();
+    // Navigation within the dashboard keeps the same session. Revalidate on
+    // return to the tab; every data endpoint still verifies its own session.
+    const revalidate = () => {
+      if (
+        document.visibilityState === 'visible' &&
+        Date.now() - lastAuthCheck.current >= 60_000
+      ) {
+        void checkAuth();
+      }
+    };
+    window.addEventListener('focus', revalidate);
+    document.addEventListener('visibilitychange', revalidate);
+    return () => {
+      window.removeEventListener('focus', revalidate);
+      document.removeEventListener('visibilitychange', revalidate);
+    };
+  }, [needsAuth, checkAuth]);
 
   //////////////////////////////////// LOGIN
   const login = async (
@@ -132,6 +172,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
     const data = await res.json();
     if (res.ok) {
+      authVersion.current += 1;
+      authCheck.current = null;
       setUser(data.user);
 
       if (data.statusx === 'MIGRATION_REQUIRED' || data.statusx === 'RESET') {
@@ -184,6 +226,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       throw new Error(data.message || 'Google sign-in failed.');
     }
 
+    authVersion.current += 1;
+    authCheck.current = null;
     setUser(data.user);
     if (typeof window !== 'undefined') {
       window.localStorage.removeItem(POST_LOGOUT_REDIRECT_KEY);
@@ -194,6 +238,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   /////////////////////////////////// LOGOUT
   const logout = async () => {
+    authVersion.current += 1;
+    authCheck.current = null;
+    setUser(null);
     await fetch('/api/auth/logout', { method: 'POST' });
     setUser(null);
     if (typeof window !== 'undefined') {
@@ -222,6 +269,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
     const data = await res.json();
     if (res.ok) {
+      authVersion.current += 1;
+      authCheck.current = null;
       setUser(data.user);
       router.push('/dashboard');
     } else {

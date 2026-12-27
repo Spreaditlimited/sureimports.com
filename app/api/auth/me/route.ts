@@ -1,19 +1,9 @@
 import { NextResponse } from 'next/server';
-import { createPrismaClient } from '@/lib/prisma';
+import { prisma } from '@/lib/prisma';
 import { verifyToken } from '@/lib/jwt';
 import { cookies } from 'next/headers';
 
-const prisma = createPrismaClient();
-
-async function getBusinessName(pidUser: string) {
-  const rows = (await prisma.$queryRawUnsafe(
-    `SELECT businessName FROM users WHERE pidUser = ? LIMIT 1`,
-    pidUser,
-  )) as Array<{ businessName: string | null }>;
-  return rows[0]?.businessName || null;
-}
-
-export async function GET() {
+async function getUser() {
   const cookieStore = await cookies();
   const token = (await cookieStore).get('token')?.value;
 
@@ -30,12 +20,16 @@ export async function GET() {
       sameSite: 'strict',
     });
     return response;
-    return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
   }
 
   try {
     const payload = verifyToken(token);
-    if (!payload || typeof payload !== 'object' || !('pidUser' in payload)) {
+    if (
+      !payload ||
+      typeof payload !== 'object' ||
+      !('pidUser' in payload) ||
+      typeof payload.pidUser !== 'string'
+    ) {
       // Token is invalid, log out the user
       const response = NextResponse.json(
         { message: 'Invalid token' },
@@ -48,13 +42,24 @@ export async function GET() {
         sameSite: 'strict',
       });
       return response;
-
-      //return NextResponse.json({ message: "Invalid token" }, { status: 401 })
     }
 
-    const user = await prisma.users.findUnique({
-      where: { pidUser: payload.pidUser as string },
-    });
+    // businessName is a legacy column outside the generated Prisma model.
+    // Fetch only public account fields in one parameterized query, rather
+    // than loading the full account and issuing a second database round trip.
+    const [user] = await prisma.$queryRaw<
+      Array<{
+        pidUser: string;
+        userEmail: string;
+        userFirstname: string | null;
+        userLastname: string | null;
+        businessName: string | null;
+        userPhone: string | null;
+        phone: string | null;
+        userImage: string | null;
+      }>
+    >`SELECT pidUser, userEmail, userFirstname, userLastname, businessName,
+             userPhone, phone, userImage FROM users WHERE pidUser = ${payload.pidUser} LIMIT 1`;
     if (!user) {
       // Token is invalid, log out the user
       const response = NextResponse.json(
@@ -68,39 +73,32 @@ export async function GET() {
         sameSite: 'strict',
       });
       return response;
-      return NextResponse.json({ message: 'User not found' }, { status: 404 });
     }
 
-    const businessName = await getBusinessName(user.pidUser);
     return NextResponse.json({
       user: {
         pidUser: user.pidUser,
         userEmail: user.userEmail,
         userFirstname: user.userFirstname,
         userLastname: user.userLastname,
-        businessName,
+        businessName: user.businessName || null,
         userPhone: user.userPhone,
         phone: user.phone,
         userImage: user.userImage,
       },
     });
   } catch (error) {
-    // Token is invalid, log out the user
-    const response = NextResponse.json(
-      { message: 'Invalid token' },
-      { status: 401 },
-    );
-    response.cookies.set('token', '', {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      expires: new Date(0),
-      sameSite: 'strict',
-    });
-    return response;
-    console.error('Auth error:', error);
+    // A database outage must not destroy an otherwise valid session.
+    console.error('Unable to load account profile');
     return NextResponse.json(
-      { message: 'Internal server error' },
-      { status: 500 },
+      { message: 'Account temporarily unavailable. Please try again.' },
+      { status: 503 },
     );
   }
+}
+
+export async function GET() {
+  const response = await getUser();
+  response.headers.set('Cache-Control', 'private, no-store');
+  return response;
 }

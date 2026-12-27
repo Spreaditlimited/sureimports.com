@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/dashboard/navigation/DashboardLink';
 import { useFeatureVisibility } from '@/components/dashboard/features/FeatureAvailability';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';

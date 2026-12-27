@@ -19,6 +19,7 @@ const tx = {
     throw Error(sql);
   },
   wallet: {
+    async findUnique({where}) { return where.pidUser === user.pidUser ? { id:'wallet', currency:'NGN', balance:state.balance } : null; },
     async upsert() { return { id:'wallet', currency:'NGN', balance:state.balance }; },
     async update({data}) { if(typeof data.balance === 'number') state.balance=data.balance; else state.balance+=data.balance.increment; return {id:'wallet'}; },
   },

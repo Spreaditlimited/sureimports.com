@@ -3,6 +3,8 @@
 import React, { useEffect, useState, use } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/app/context/AuthContext';
+import { useRecord } from '@/app/context/RecordCountProcurementContext';
+import { fetchProcurementCounts } from '@/lib/procurement/count-client';
 import ProcurementTrackerFrame from '../components/ProcurementTrackerFrame';
 import ProcurementEmptyState from '../components/ProcurementEmptyState';
 import OrderSection from '../../view-orders/components/order-section';
@@ -47,17 +49,17 @@ export function ViewOrders({ params }: orderStatus) {
   const [loading, setLoading] = useState(true);
 
   const [refresh, setRefresh] = useState(0);
-  const [counts, setCounts] = useState<Record<string, number>>();
+  const { recordx: counts, setRecord: setCounts } = useRecord();
   useEffect(() => {
+    // Join the provider's initial request, but still refresh on page entry
+    // and after mutations so newly created or paid orders are reflected.
     if (!pidUser) return;
     const controller = new AbortController();
-    setCounts(undefined);
-    fetch(`/api/get-data/procurement-count/${pidUser}/saved`, { signal: controller.signal, cache: 'no-store' })
-      .then(async response => { if (!response.ok) throw new Error('Counts unavailable'); return response.json(); })
+    fetchProcurementCounts(pidUser, refresh > 0)
       .then(data => { if (!controller.signal.aborted) setCounts(data); })
       .catch(() => { /* Orders remain accessible if counts are unavailable. */ });
     return () => controller.abort();
-  }, [pidUser, normalizedStatus, refresh]);
+  }, [pidUser, normalizedStatus, refresh, setCounts]);
 
   const [error, setError] = useState('');
 
@@ -90,7 +92,7 @@ export function ViewOrders({ params }: orderStatus) {
     router.push(`/dashboard/procurement/view-orders/${newStatus}`);
   };
 
-  return <ProcurementTrackerFrame status={normalizedStatus} onStatusChange={handleStatusChange} count={countRecords.length} counts={counts} loading={loading} createControl={<CreateOrder className="h-12 rounded-xl bg-[#2E62D9] px-6 text-sm font-semibold text-white" />}>
+  return <ProcurementTrackerFrame status={normalizedStatus} onStatusChange={handleStatusChange} count={countRecords.length} counts={counts ? { ...counts } : undefined} loading={loading} createControl={<CreateOrder className="h-12 rounded-xl bg-[#2E62D9] px-6 text-sm font-semibold text-white" />}>
         {loading ? <div className={styles.feedback} role="status">Loading your orders…</div> : error ? <div className={styles.feedback} role="alert">{error}<br /><button onClick={() => setRefresh(value => value + 1)}>Try again</button></div> : <>
 
 

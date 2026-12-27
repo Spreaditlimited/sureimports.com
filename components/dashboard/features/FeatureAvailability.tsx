@@ -1,7 +1,7 @@
 'use client';
 import { createContext, useContext, useState, type ReactNode, type FormEvent } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/components/dashboard/navigation/DashboardLink';
 import countries from '@/lib/data/countries';
 import { canSeeFeature, featureForPath, type FeatureRules } from '@/lib/features/catalog';
 import styles from './FeatureAvailability.module.css';
