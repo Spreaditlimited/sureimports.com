@@ -5,9 +5,9 @@ import type { Metadata } from 'next';
 import { BackToTopButton } from '@/app/(home)/components/BackToTopButton';
 
 export const metadata: Metadata = {
-  title: 'Buy From Chinese Websites in Nigeria | 1688, Alibaba, Taobao & More',
+  title: { absolute: 'Buy From Chinese Websites in Nigeria | Sure Imports' },
   description:
-    'Buy from Chinese websites like 1688, Alibaba, Taobao, Pinduoduo and DHgate from Nigeria. Sure Imports handles supplier checks, payment, shipping and delivery support.',
+    'Buy from 1688, Taobao, Alibaba and Pinduoduo through Sure Imports. Submit product links, review your costs, and arrange purchasing and shipping to Nigeria.',
   keywords: [
     'buy from Chinese websites Nigeria',
     'buy from 1688 to Nigeria',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Buy From Chinese Websites in Nigeria | Sure Imports',
     description:
-      'Submit product links from 1688, Alibaba, Taobao, Pinduoduo, DHgate and other Chinese websites. Sure Imports helps with purchasing, checks and China-to-Nigeria delivery.',
+      'Submit product links, specify your variants and review the costs. Sure Imports arranges purchasing and shipping from Chinese websites to Nigeria.',
     url: 'https://www.sureimports.com/buy-from-chinese-websites',
     siteName: 'Sure Imports',
     images: [

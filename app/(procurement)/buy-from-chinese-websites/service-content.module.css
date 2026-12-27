@@ -1,0 +1,446 @@
+/* Local layout only: shared branding, controls and the ordering flow stay canonical. */
+.page > section:first-child {
+  padding-top: 136px;
+  padding-bottom: 44px;
+}
+.page > section:first-child h1 {
+  max-width: 18ch;
+  margin-top: 16px;
+  font-size: clamp(40px, 4.4vw, 60px);
+}
+.page > section:first-child h1 + p {
+  max-width: 48ch;
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  min-width: 0;
+}
+.section {
+  padding-block: 56px;
+}
+.sectionHeading {
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+.page .sectionHeading h2 {
+  margin: 10px 0 0;
+  color: var(--si-ink);
+  font-size: clamp(26px, 2.7vw, 36px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.sectionHeading > p:not(.eyebrow) {
+  margin-top: 14px;
+  color: var(--si-muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.eyebrow {
+  color: var(--si-accent);
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.platformStrip {
+  padding-block: 20px;
+  background: var(--si-surface);
+}
+.platformStrip .container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 28px;
+}
+.platformStrip p {
+  color: var(--si-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.platformStrip ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.platformStrip li {
+  color: var(--si-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.walkthrough {
+  background: var(--si-surface);
+}
+.walkthroughGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.videoFrame {
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--si-inset);
+}
+.videoLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--si-accent);
+  font-size: 14px;
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+.processList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.processList li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 14px;
+  padding-block: 16px;
+  border-top: 1px solid var(--si-border);
+}
+.processList li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.processList li:last-child {
+  padding-bottom: 0;
+}
+.stepNumber {
+  color: var(--si-accent);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding-top: 3px;
+}
+.processList h3,
+.costGrid dt,
+.routeItem h3,
+.costNote h3 {
+  color: var(--si-ink);
+  font-size: 17px;
+  line-height: 1.4;
+}
+.processList p,
+.costGrid dd,
+.routeItem p {
+  margin-top: 6px;
+  color: var(--si-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.orderSection {
+  padding-block: 40px;
+}
+.formPadding {
+  padding: 28px;
+}
+.costLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.costGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0;
+}
+.costGrid > div {
+  padding-top: 18px;
+  border-top: 1px solid var(--si-border);
+}
+.costNote {
+  padding: 26px;
+  border-radius: 16px;
+  background: var(--si-surface);
+}
+.costNote p {
+  margin-top: 12px;
+  color: var(--si-muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.costNote > a,
+.routeItem a,
+.sectionHeading > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.costNote .smallNote {
+  font-size: 13px;
+}
+.preparation {
+  background: var(--si-surface);
+}
+.preparationGrid,
+.guidesLayout,
+.faqLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 56px;
+  align-items: start;
+}
+.preparationGrid .sectionHeading,
+.guidesLayout .sectionHeading,
+.faqLayout .sectionHeading {
+  margin-bottom: 0;
+}
+.checklist {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.checklist li {
+  display: flex;
+  gap: 12px;
+  padding-block: 13px;
+  color: var(--si-ink);
+  font-size: 14px;
+  line-height: 1.7;
+  border-top: 1px solid var(--si-border);
+}
+.checklist li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.checklist li:last-child {
+  padding-bottom: 0;
+}
+.checklist svg {
+  color: var(--si-accent);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.routeGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+.routeItem {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding-top: 18px;
+  border-top: 1px solid var(--si-border);
+}
+.routeItem p {
+  margin-bottom: 18px;
+}
+.routeItem a {
+  margin-top: auto;
+}
+.routeItem a svg,
+.costNote a svg {
+  flex-shrink: 0;
+}
+.corporateLink {
+  margin-top: 26px;
+  color: var(--si-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.guidesSection {
+  background: var(--si-surface);
+}
+.guideLinks {
+  min-width: 0;
+}
+.guideLinks a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-block: 17px;
+  color: var(--si-ink);
+  font-size: 15px;
+  line-height: 1.6;
+  border-bottom: 1px solid var(--si-border);
+  text-decoration: none;
+}
+.guideLinks a:first-child {
+  padding-top: 0;
+}
+.guideLinks a:hover {
+  color: var(--si-accent);
+}
+.guideLinks svg {
+  flex-shrink: 0;
+  color: var(--si-accent);
+}
+.faqSection {
+  border-top: 1px solid var(--si-border);
+}
+.faqList {
+  min-width: 0;
+}
+.faqList details {
+  border-bottom: 1px solid var(--si-border);
+}
+.faqList details:first-child {
+  border-top: 1px solid var(--si-border);
+}
+.faqList summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-block: 20px;
+  color: var(--si-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+}
+.faqList summary::-webkit-details-marker {
+  display: none;
+}
+.faqList summary svg {
+  flex-shrink: 0;
+  color: var(--si-muted);
+}
+.faqList details[open] summary svg {
+  transform: rotate(180deg);
+}
+.faqAnswer {
+  padding: 0 32px 20px 0;
+  color: var(--si-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.page a:focus-visible,
+.faqList summary:focus-visible {
+  outline: 2px solid var(--si-accent);
+  outline-offset: 5px;
+}
+.page :is(h2[id], section[id]) {
+  scroll-margin-top: 110px;
+}
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 24px;
+  }
+}
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 32px;
+  }
+}
+@media (max-width: 1000px) {
+  .walkthroughGrid,
+  .costLayout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .preparationGrid,
+  .guidesLayout,
+  .faqLayout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .processList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .processList li {
+    padding: 0;
+    border: 0;
+  }
+  .routeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page > section:first-child {
+    padding-top: 124px;
+  }
+}
+@media (max-width: 600px) {
+  .page > section:first-child {
+    padding-top: 112px;
+    padding-bottom: 32px;
+  }
+  .page > section:first-child h1 {
+    font-size: clamp(32px, 8.6vw, 42px);
+    max-width: 17ch;
+    margin-top: 14px;
+  }
+  .page > section:first-child h1 + p {
+    font-size: 16px;
+    margin-top: 16px;
+    line-height: 1.75;
+  }
+  .section {
+    padding-block: 36px;
+  }
+  .sectionHeading {
+    margin-bottom: 24px;
+  }
+  .sectionHeading > p:not(.eyebrow) {
+    font-size: 15px;
+  }
+  .platformStrip .container {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .platformStrip ul {
+    gap: 8px 18px;
+  }
+  .processList {
+    display: block;
+  }
+  .processList li {
+    padding-block: 16px;
+    border-top: 1px solid var(--si-border);
+  }
+  .processList li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .orderSection {
+    padding-block: 24px;
+  }
+  .formPadding {
+    padding: 16px;
+  }
+  .costGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .costNote {
+    padding: 22px;
+  }
+  .routeGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .routeItem p {
+    margin-bottom: 10px;
+  }
+  .faqList summary {
+    padding-block: 17px;
+    font-size: 15px;
+  }
+  .faqAnswer {
+    padding-right: 0;
+  }
+}

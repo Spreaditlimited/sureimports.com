@@ -2,31 +2,16 @@ import { videoThumbnail } from '@/lib/website-videos/policy';
 import GoogleReviews from '@/components/reviews/GoogleReviews';
 import ServiceHero from '@/components/home/ServiceHero';
 import pageStyles from '@/components/home/PublicServicePage.module.css';
-import type { Metadata } from 'next';
+import styles from './service-content.module.css';
 import Link from 'next/link';
 import { Suspense } from 'react';
-import {
-  ArrowRight,
-  BadgeCheck,
-  ClipboardCheck,
-  CreditCard,
-  FileSearch,
-  Globe2,
-  ShieldCheck,
-  Truck,
-  ChevronDown,
-  Info,
-  CheckCircle2,
-} from 'lucide-react';
+import { ArrowRight, ChevronDown, CheckCircle2 } from 'lucide-react';
 import PublicOrderFlow from './components/PublicOrderFlow';
 import Header from '@/app/(home)/components/Navigation';
 import Footer from '@/app/(home)/components/Footer';
 import { JsonLdScript } from '@/components/seo/JsonLd';
 import YouTubeFrame from '@/components/uix/YouTubeFrame';
-import {
-  LINESCOUT_BULK_SOURCING_URL,
-  LINESCOUT_WHITE_LABEL_URL,
-} from '@/lib/linescoutLinks';
+import { LINESCOUT_BULK_SOURCING_URL } from '@/lib/linescoutLinks';
 
 const baseUrl = 'https://www.sureimports.com';
 const pageUrl = `${baseUrl}/buy-from-chinese-websites`;
@@ -48,80 +33,124 @@ const platforms = [
 
 const process = [
   {
-    icon: Globe2,
-    title: 'Submit product links',
-    text: 'Paste the links from 1688, Alibaba, Taobao, Pinduoduo or another Chinese website and add the quantity, price, weight and product notes.',
+    title: 'Add the exact products',
+    text: 'Choose a destination, shipping method and website. Add each product link, quantity, supplier price and the variants you want us to buy.',
   },
   {
-    icon: FileSearch,
-    title: 'We review the order',
-    text: 'Your product details help us confirm the item, expected cost, shipping route, product category and any obvious risk before payment.',
+    title: 'Review your estimate',
+    text: 'Save the order to your account, confirm your delivery details and review the goods value, purchasing fee, applicable VAT and estimated shipping before paying.',
   },
   {
-    icon: CreditCard,
-    title: 'Pay securely',
-    text: 'You continue through your Sure Imports dashboard so the order, payment and updates are tied to your account.',
+    title: 'Pay for purchasing',
+    text: 'Pay the amount shown in your dashboard. We use your order details to arrange the purchase; stock or price changes may need your attention before we can proceed.',
   },
   {
-    icon: Truck,
-    title: 'We coordinate shipping',
-    text: 'Goods are handled through the China-to-destination logistics process with order updates and delivery support.',
+    title: 'Receive and ship',
+    text: 'Suppliers send the goods to our China warehouse. We bring the order together, confirm shipping charges and coordinate onward shipping to your destination.',
   },
 ];
 
-const useCases = [
+const serviceRoutes = [
   {
-    title: 'Mini importation products',
-    text: 'Accessories, home items, fashion add-ons, kitchen tools and small products where landed cost must be watched carefully.',
+    title: 'I have product links',
+    text: 'Build your order here so we can purchase the specified products and arrange shipping.',
+    href: '#start-order',
+    action: 'Add your products',
   },
   {
-    title: 'Phones, laptops and gadgets',
-    text: 'Tech products need more attention to specification, battery, model, warranty and inspection before dispatch.',
+    title: 'I have already bought the goods',
+    text: 'Have your suppliers deliver to our warehouse. We can consolidate eligible purchases and ship them by air or sea.',
+    href: '/ship-with-us',
+    action: 'Arrange shipping only',
   },
   {
-    title: 'Business inventory',
-    text: 'Repeat stock for retailers, ecommerce sellers and teams that want predictable pricing and procurement records.',
+    title: 'I only need to pay a supplier',
+    text: 'Use our supplier payment service when you have agreed the purchase and need help making the payment.',
+    href: '/china-supplier-payment-service-nigeria',
+    action: 'Pay your supplier',
   },
   {
-    title: 'Product samples',
-    text: 'Small trial orders before committing to higher-volume sourcing, white label or corporate procurement.',
+    title: 'I need help finding the product',
+    text: 'Use LineScout for supplier sourcing, bulk stock or white-label production. Organisations can use our corporate sourcing service.',
+    href: LINESCOUT_BULK_SOURCING_URL,
+    action: 'Find a supplier with LineScout',
   },
 ];
 
 const checks = [
-  'Product link, variant, color, size and quantity',
-  'Supplier price, currency and product category',
-  'Estimated unit weight and shipping method',
-  'Battery, liquid, powder or restricted-item warning signs',
-  'Destination, shipping method and shopping website',
-  'Order record before payment and dashboard tracking',
+  'A working product link and the exact colour, size, model or specification',
+  'Quantity and unit of sale: one piece, a pair, a set or a carton',
+  'Supplier unit price in the selected currency; keep each order in one currency',
+  'Packed weight per item for kg-based shipping, or volume per item for CBM-based shipping, where required',
+  'Any batteries, liquids, powders or other handling requirements',
+  'Any checks, tests or inspection you need agreed before onward shipping',
+];
+
+const costItems = [
+  {
+    title: 'Products',
+    text: 'The selected unit price multiplied by quantity. A listing’s lowest advertised price may cover a different variant or a larger quantity than you need.',
+  },
+  {
+    title: 'Purchasing fee and VAT',
+    text: 'Our purchasing fee is calculated on the goods value. For Nigeria, applicable VAT is calculated on that fee. Your dashboard shows the applicable percentages and amounts before payment.',
+  },
+  {
+    title: 'Shipping within China',
+    text: 'Delivery from the supplier to our warehouse is part of the shipping cost. The initial order uses an estimate; the actual supplier-to-warehouse charge is used when shipping is reconciled.',
+  },
+  {
+    title: 'International shipping',
+    text: 'The estimate uses your selected route and entered measurement. Air uses kg and Nigeria sea shipping uses CBM. Phones and laptops to Nigeria have a separate per-device shipping charge.',
+  },
 ];
 
 const faqs = [
   {
-    question: 'Can I buy from 1688 in Nigeria through Sure Imports?',
+    question: 'How do I buy from 1688 in Nigeria through Sure Imports?',
     answer:
-      'Yes. You can submit 1688 product links through the Buy From Chinese Websites flow. Sure Imports helps connect the product purchase, payment flow and shipping process through your account.',
+      'Choose 1688 in the order builder, enter the supplier’s RMB prices and add product links, quantities and specifications. Sign in to save the order, confirm your delivery details and review the full estimate before payment. We arrange purchasing and shipping through your Sure Imports order.',
   },
   {
-    question: 'Can I buy from Alibaba, Taobao and Pinduoduo too?',
+    question: 'Can I order from Taobao and ship to Nigeria?',
     answer:
-      'Yes. The service is built for product links from major Chinese websites including Alibaba, Taobao, Pinduoduo, DHgate, 1688 and similar platforms.',
+      'Yes. Submit the Taobao product link and the exact size, colour or variant here. With our buying service, the supplier sends to our China warehouse and we arrange onward shipping to Nigeria. You do not need the seller to offer direct Nigeria delivery for this route; the product must be suitable for the selected shipping method.',
   },
   {
-    question: 'What details do I need before submitting an order?',
+    question: 'How do I order from Pinduoduo to Nigeria?',
     answer:
-      'Choose a destination, shipping method and shopping website, then add product links, names, unit prices, quantities and per-item weight or volume. You can add multiple products in one currency. Sign in when you are ready to save your order and add your delivery address.',
+      'Choose Pinduoduo, add a working product link and enter the price in RMB. Specify the exact option and quantity rather than relying on the main product photo. We arrange the purchase and shipment through our China warehouse. If the link or offer is unclear, contact us before paying so we can clarify what you want to buy.',
   },
   {
-    question: 'Is this the same as Pay Supplier?',
+    question: 'Which Chinese websites can I buy from?',
     answer:
-      'No. Buy From Chinese Websites is for link-based purchases where you want Sure Imports to help process the product order. Pay Supplier is for users who already have a confirmed supplier and mainly need supplier payment support after signing in.',
+      'The builder has options for 1688, Taobao, Pinduoduo and Alibaba, plus Other website for another supplier link. Alibaba orders in this flow use USD; the Chinese domestic shop options use RMB. Other website lets you select RMB or USD. Keep products in the same currency within an order and confirm unfamiliar websites with us before payment.',
   },
   {
-    question: 'Can I use this service for phones and laptops?',
+    question: 'Is shipping included in my first payment?',
     answer:
-      'Yes, but phones and laptops require careful specification and inspection. You can also browse available products directly from the Sure Imports shop.',
+      'Your initial order total includes estimated shipping as well as the goods value, purchasing fee and applicable VAT. After the goods arrive at our China warehouse, actual shipping charges are reconciled against the estimate. If there is an additional shipping amount to pay, it appears in your dashboard; it is not a second charge for the entire shipment.',
+  },
+  {
+    question: 'Can several suppliers’ products ship together?',
+    answer:
+      'Yes. We bring the purchases in your order together at our China warehouse before onward shipping. Arrival depends on each supplier, so one late delivery can hold up a combined shipment. If some goods are urgent, discuss a separate shipment and its cost with us before dispatch.',
+  },
+  {
+    question: 'Can I ship goods I have already purchased?',
+    answer:
+      'Use Ship With Us for shipping only. Your suppliers can send goods to our China warehouse for consolidation and air or sea shipping. We typically create a private WhatsApp group with our Nigeria and China teams to coordinate your shipment. Obtain the current warehouse address and shipment labelling instructions before asking a supplier to dispatch.',
+  },
+  {
+    question:
+      'Does this service include a full product inspection or warranty?',
+    answer:
+      'Tell us what needs checking before purchase or onward dispatch. Receiving a carton is different from testing every item or performing a factory inspection; agree the required work with us. Do not assume that a product sourced from your chosen website has the same warranty as a gadget sold directly through the Sure Imports shop.',
+  },
+  {
+    question: 'Where do I receive my order in Nigeria?',
+    answer:
+      'Nigeria-bound orders arrive at our Lagos office for pickup or local forwarding. Confirm any onward delivery charge and arrangement for your address. The international shipping estimate should not be treated as an automatic doorstep-delivery quote for every Nigerian location.',
   },
 ];
 
@@ -157,71 +186,36 @@ const faqSchema = {
   })),
 };
 
-const paySupplierHref = '/china-supplier-payment-service-nigeria';
 const inlineServiceLinkClass =
   'font-bold text-brand-orange-600 underline decoration-brand-orange-300 underline-offset-4 transition hover:text-brand-orange-700 dark:text-brand-orange-400 dark:decoration-brand-orange-500/60 dark:hover:text-brand-orange-300';
 
-function renderFaqQuestion(question: string) {
-  if (question === 'Is this the same as Pay Supplier?') {
-    return (
-      <>
-        Is this the same as{' '}
-        <Link href={paySupplierHref} className={inlineServiceLinkClass}>
-          Pay Supplier
-        </Link>
-        ?
-      </>
-    );
-  }
-
-  if (question === 'Can I use this service for phones and laptops?') {
-    return (
-      <>
-        Can I use this service for phones and{' '}
-        <Link href="/laptops-for-business" className={inlineServiceLinkClass}>
-          laptops
-        </Link>
-        ?
-      </>
-    );
-  }
-
-  return question;
-}
-
 function renderFaqAnswer(question: string, answer: string) {
-  if (question === 'Is this the same as Pay Supplier?') {
-    return (
-      <>
-        No. Buy From Chinese Websites is for link-based purchases where you want
-        Sure Imports to help process the product order.{' '}
-        <Link href={paySupplierHref} className={inlineServiceLinkClass}>
-          Pay Supplier
-        </Link>{' '}
-        is for users who already have a confirmed supplier and mainly need
-        supplier payment support after signing in.
-      </>
-    );
-  }
-
-  if (question === 'Can I use this service for phones and laptops?') {
-    return (
-      <>
-        Yes, but phones and{' '}
-        <Link href="/laptops-for-business" className={inlineServiceLinkClass}>
-          laptops
-        </Link>{' '}
-        require careful specification and inspection. You can also browse
-        available products directly from the{' '}
-        <Link href="/shop" className={inlineServiceLinkClass}>
-          Sure Imports shop
-        </Link>
-        .
-      </>
-    );
-  }
-
-  return answer;
+  return (
+    <>
+      {answer}
+      {question === 'Can I ship goods I have already purchased?' && (
+        <>
+          {' '}
+          <Link href="/ship-with-us" className={inlineServiceLinkClass}>
+            Start a shipping-only request
+          </Link>
+          .
+        </>
+      )}
+      {question === 'How do I order from Pinduoduo to Nigeria?' && (
+        <>
+          {' '}
+          <Link
+            href="/contact-us#contact-options"
+            className={inlineServiceLinkClass}
+          >
+            Contact our team
+          </Link>
+          .
+        </>
+      )}
+    </>
+  );
 }
 
 export default async function BuyFromChineseWebsitesPage() {
@@ -232,12 +226,15 @@ export default async function BuyFromChineseWebsitesPage() {
     <>
       <JsonLdScript data={[serviceSchema, faqSchema, currentVideoSchema]} />
       <Header />
-      <main className={pageStyles.page} data-si-page-theme="service">
+      <main
+        className={`${pageStyles.page} ${styles.page}`}
+        data-si-page-theme="service"
+      >
         {/* --- HERO SECTION --- */}
         <ServiceHero
           eyebrow="Buying from China"
-          title="Buy from Chinese websites with confidence."
-          description="Paste product links from 1688, Taobao, Alibaba and other Chinese shops. Build one order, then let us handle purchasing and shipping."
+          title="Buy from Chinese websites."
+          description="Choose products from 1688, Taobao, Alibaba or Pinduoduo. We arrange purchasing and shipping from China to Nigeria and other available destinations. Start with the exact links and specifications."
           summaryTitle="Many products. One order."
           primary={{ href: '#start-order', label: 'Start your order' }}
           secondary={{ href: '#how-it-works', label: 'See how it works' }}
@@ -260,110 +257,79 @@ export default async function BuyFromChineseWebsitesPage() {
           ]}
         />
 
-        {/* --- SUPPORTED PLATFORMS BAR --- */}
-        <section className="overflow-hidden bg-[var(--si-surface)] py-8">
-          <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-6 px-4 text-center sm:px-6 lg:px-8">
-            <p className="shrink-0 text-xs font-medium uppercase tracking-widest text-slate-400">
-              Supported Websites:
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
+        <div
+          className={styles.platformStrip}
+          aria-label="Supported shopping websites"
+        >
+          <div className={styles.container}>
+            <p>Shop from</p>
+            <ul>
               {platforms.map((platform) => (
-                <span
-                  key={platform}
-                  className="rounded-lg border border-slate-200 bg-[var(--si-surface)] px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-brand-orange-400 dark:border-slate-800 dark:text-slate-300"
-                >
-                  {platform}
-                </span>
+                <li key={platform}>{platform}</li>
               ))}
-            </div>
+            </ul>
           </div>
-        </section>
+        </div>
 
-        {/* --- VIDEO WALKTHROUGH --- */}
         <section
           id="how-it-works"
-          className="scroll-mt-24 overflow-hidden bg-[var(--si-surface)] py-14 md:py-20"
+          className={`${styles.section} ${styles.walkthrough}`}
+          aria-labelledby="process-title"
         >
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-6xl">
-              <h2 className="mb-6 text-center text-xs font-medium uppercase tracking-[0.2em] text-brand-orange-400 sm:text-sm">
-                Step by Step Video Guide
-              </h2>
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[var(--si-surface)] shadow-none dark:border-slate-800">
-                <YouTubeFrame
-                  loadImmediately
-                  videoId={currentVideoId}
-                  title={video.title}
-                  thumbnailQuality="hqdefault"
-                  poster={videoThumbnail(currentVideoId).url.replace(
-                    'https://www.sureimports.com',
-                    '',
-                  )}
-                />
-              </div>
-              <p className="mt-4 text-center">
+          <div className={styles.container}>
+            <header className={styles.sectionHeading}>
+              <p className={styles.eyebrow}>From product link to shipment</p>
+              <h2 id="process-title">How your order works</h2>
+              <p>
+                You choose what to buy. Review the costs in your account before
+                paying, then follow your purchase and shipment through Sure
+                Imports.
+              </p>
+            </header>
+            <div className={styles.walkthroughGrid}>
+              <div>
+                <div className={styles.videoFrame}>
+                  <YouTubeFrame
+                    loadImmediately
+                    videoId={currentVideoId}
+                    title={video.title}
+                    thumbnailQuality="hqdefault"
+                    poster={videoThumbnail(currentVideoId).url.replace(
+                      'https://www.sureimports.com',
+                      '',
+                    )}
+                  />
+                </div>
                 <Link
                   href="/buy-from-chinese-websites/video"
-                  className="font-medium text-[var(--si-accent)] underline underline-offset-4"
+                  className={styles.videoLink}
                 >
-                  Watch the full buying guide
+                  Watch the full buying guide{' '}
+                  <ArrowRight size={16} aria-hidden="true" />
                 </Link>
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* --- WHY USE THIS SERVICE --- */}
-        <section className="py-20 md:py-28">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto mb-16 max-w-3xl text-center">
-              <span className="text-xs font-medium uppercase tracking-widest text-brand-orange-500">
-                Sourcing made clearer
-              </span>
-              <h2 className="mt-4 text-3xl font-medium leading-tight tracking-tight text-slate-950 dark:text-white md:text-4xl">
-                Stop guessing your way through Chinese shopping websites.
-              </h2>
-              <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-                Chinese websites have the best prices, but non Chinese buyers
-                face language barriers, RMB payment blocks, and complex
-                logistics. We give you a structured way to submit order details,
-                checkout, and keep everything tied to a trackable record.
-              </p>
-            </div>
-
-            {/* PROCESS TIMELINE */}
-            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {process.map((item, index) => (
-                <div
-                  key={item.title}
-                  className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-[var(--si-surface)] p-8 shadow-sm transition-all hover:shadow-none dark:border-slate-800"
-                >
-                  <span className="pointer-events-none absolute -right-4 -top-4 text-8xl font-medium text-slate-100 transition-transform group-hover:scale-110 dark:text-white/[0.02]">
-                    {index + 1}
-                  </span>
-                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-orange-50 text-brand-orange-500 dark:bg-brand-orange-500/10">
-                    <item.icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="relative text-xl font-medium text-slate-950 dark:text-white">
-                    {item.title}
-                  </h3>
-                  <p className="relative mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    {item.text}
-                  </p>
-                </div>
-              ))}
+              </div>
+              <ol className={styles.processList}>
+                {process.map((item, index) => (
+                  <li key={item.title}>
+                    <span className={styles.stepNumber} aria-hidden="true">
+                      0{index + 1}
+                    </span>
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
 
         {/* Order builder */}
-        <section
-          id="start-order"
-          className="relative overflow-hidden border-y border-slate-200 bg-[var(--si-canvas)] py-12 dark:border-slate-800 md:py-20"
-        >
+        <section id="start-order" className={styles.orderSection}>
           <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <div className={pageStyles.formFrame}>
-              <div className="p-4 sm:p-6 lg:p-8">
+              <div className={styles.formPadding}>
                 <Suspense fallback={null}>
                   <PublicOrderFlow />
                 </Suspense>
@@ -372,177 +338,188 @@ export default async function BuyFromChineseWebsitesPage() {
           </div>
         </section>
 
-        {/* --- CHECKS & USE CASES BENTO --- */}
-        <section className="py-20 md:py-28">
-          <div className="mx-auto grid max-w-[1440px] gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-            {/* Checklist Box */}
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[var(--si-surface)] p-8 shadow-sm dark:border-slate-800 md:p-12">
-              <div>
-                <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-orange-50 text-brand-orange-500 dark:bg-slate-800">
-                  <ShieldCheck className="h-6 w-6" />
-                </div>
-                <h2 className="text-3xl font-medium tracking-tight text-slate-950 dark:text-white">
-                  What to confirm before submitting
-                </h2>
-                <p className="mb-8 mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-                  The better your product information, the easier it is to avoid
-                  wrong variants, incorrect quantities, and surprise shipping
-                  fees.
-                </p>
-              </div>
-              <ul className="space-y-4">
-                {checks.map((check) => (
-                  <li
-                    key={check}
-                    className="flex items-start gap-3 rounded-xl border border-slate-100 p-4 dark:border-slate-800 dark:bg-slate-950/50"
-                  >
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500" />
-                    <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                      {check}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Use Cases Box */}
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[var(--si-surface)] p-8 shadow-sm dark:border-slate-800 md:p-12">
-              <div>
-                <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-[var(--si-surface)] text-brand-orange-500 dark:border-slate-700">
-                  <ClipboardCheck className="h-6 w-6" />
-                </div>
-                <h2 className="text-3xl font-medium tracking-tight text-slate-950 dark:text-white">
-                  Best use cases for this service
-                </h2>
-                <p className="mb-8 mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-                  Buy From Chinese Websites works best when you already have
-                  product links. If you still need suppliers for white-label
-                  products or bulk stock, use{' '}
-                  <Link
-                    href={LINESCOUT_BULK_SOURCING_URL}
-                    className={inlineServiceLinkClass}
-                  >
-                    LineScout
-                  </Link>
-                  .
-                </p>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {useCases.map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-xl border border-slate-200 bg-[var(--si-surface)] p-5 shadow-sm dark:border-slate-700"
-                  >
-                    <h3 className="mb-2 text-sm font-medium text-slate-950 dark:text-white">
-                      {item.title === 'Phones, laptops and gadgets' ? (
-                        <Link
-                          href="/shop"
-                          className="transition hover:text-brand-orange-500"
-                        >
-                          {item.title}
-                        </Link>
-                      ) : (
-                        item.title
-                      )}
-                    </h3>
-                    <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      {item.title === 'Product samples' ? (
-                        <>
-                          Small trial orders before committing to higher-volume
-                          sourcing or{' '}
-                          <Link
-                            href={LINESCOUT_WHITE_LABEL_URL}
-                            className={inlineServiceLinkClass}
-                          >
-                            white-label production
-                          </Link>
-                          .
-                        </>
-                      ) : (
-                        item.text
-                      )}
-                    </p>
+        <section aria-labelledby="order-costs" className={styles.section}>
+          <div className={styles.container}>
+            <header className={styles.sectionHeading}>
+              <p className={styles.eyebrow}>Understand your estimate</p>
+              <h2 id="order-costs">What makes up your order total?</h2>
+              <p>
+                The goods value in the builder is a starting point. Your
+                dashboard adds the purchasing fee, applicable VAT and estimated
+                shipping before payment. Nigeria orders are payable in naira
+                using the rates applied to your order.
+              </p>
+            </header>
+            <div className={styles.costLayout}>
+              <dl className={styles.costGrid}>
+                {costItems.map((item) => (
+                  <div key={item.title}>
+                    <dt>{item.title}</dt>
+                    <dd>{item.text}</dd>
                   </div>
                 ))}
-              </div>
+              </dl>
+              <aside
+                className={styles.costNote}
+                aria-labelledby="shipping-balance-title"
+              >
+                <h3 id="shipping-balance-title">
+                  From estimate to final shipping
+                </h3>
+                <p>
+                  Estimated shipping is included initially. Once the goods
+                  arrive, actual shipping is reconciled against that estimate.
+                  If the final charge is higher, your dashboard shows the
+                  additional amount to pay.
+                </p>
+                <p>
+                  The available shipping rates include freight, customs
+                  clearance and taxes. Product costs and our purchasing fee are
+                  separate. Confirm any inspection, repacking or other requested
+                  work with us, as well as local forwarding from Lagos, before
+                  treating the estimate as your complete budget.
+                </p>
+                <Link
+                  href="/shipping-rate#shipping-rates"
+                  className={inlineServiceLinkClass}
+                >
+                  Check current shipping rates{' '}
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+                <p className={styles.smallNote}>
+                  Select Nigeria in the table and check the currency and billing
+                  unit. Your dashboard also shows the minimum order value before
+                  payment.
+                </p>
+              </aside>
             </div>
           </div>
         </section>
 
-        {/* --- EDUCATION & BLOG LINKS --- */}
-        <section className="si-dark-surface relative overflow-hidden bg-[#15171c] py-20 text-white md:py-28">
-          <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 bg-brand-orange-500/20 blur-[100px]" />
+        <section
+          className={`${styles.section} ${styles.preparation}`}
+          aria-labelledby="preparation-title"
+        >
+          <div className={`${styles.container} ${styles.preparationGrid}`}>
+            <header className={styles.sectionHeading}>
+              <p className={styles.eyebrow}>Before you submit</p>
+              <h2 id="preparation-title">Give us the details that matter.</h2>
+              <p>
+                The listing photo alone is not an order instruction. Tell us
+                exactly which option to buy and ask the supplier for packing
+                measurements. If a required detail is missing, contact us before
+                entering a guess.
+              </p>
+            </header>
+            <ul className={styles.checklist}>
+              {checks.map((check) => (
+                <li key={check}>
+                  <CheckCircle2 size={19} aria-hidden="true" />
+                  <span>{check}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-          <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-              <div>
-                <span className="mb-4 flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-brand-orange-500">
-                  <Info className="h-4 w-4" /> Buyer Education
-                </span>
-                <h2 className="text-3xl font-medium leading-tight tracking-tight md:text-4xl">
-                  1688, Alibaba and Taobao are not the same experience.
-                </h2>
-                <div className="mt-6 space-y-6 text-lg leading-relaxed text-slate-400">
-                  <p>
-                    Alibaba is usually easier for export buyers because
-                    suppliers understand international orders. 1688 offers
-                    stronger domestic wholesale pricing but is harder for
-                    Nigerian buyers due to language barriers and RMB payments.
-                  </p>
-                  <p>
-                    The platform is only one part of the decision. A profitable
-                    import still needs correct product details, realistic landed
-                    cost calculations, and a structured shipping plan.
-                  </p>
+        <section
+          className={styles.section}
+          aria-labelledby="service-choice-title"
+        >
+          <div className={styles.container}>
+            <header className={styles.sectionHeading}>
+              <p className={styles.eyebrow}>Choose the right service</p>
+              <h2 id="service-choice-title">
+                Where are you in the buying process?
+              </h2>
+              <p>
+                Start here when you have product links and want us to buy. If
+                you have already paid a supplier or still need to find one,
+                choose the service that matches the work you need.
+              </p>
+            </header>
+            <div className={styles.routeGrid}>
+              {serviceRoutes.map((item) => (
+                <div key={item.title} className={styles.routeItem}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                  <Link href={item.href} className={inlineServiceLinkClass}>
+                    {item.action}
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
                 </div>
-              </div>
-
-              <div className="rounded-2xl border border-white/10 bg-[var(--si-surface)] p-8 backdrop-blur-sm md:p-10">
-                <BadgeCheck className="mb-6 h-10 w-10 text-brand-orange-400" />
-                <h3 className="mb-6 text-2xl font-medium">
-                  Useful guides before you buy
-                </h3>
-                <div className="grid gap-4">
-                  {[
-                    [
-                      '1688 website: compare Chinese platforms',
-                      '/blog/1688-vs-taobao-vs-alibaba-vs-aliexpress-best-china-website-for-nigerians',
-                    ],
-                    [
-                      'How to buy from 1688 safely',
-                      '/blog/how-to-buy-from-1688-and-ship-to-nigeria-safely',
-                    ],
-                    [
-                      'How to buy from Alibaba safely',
-                      '/blog/how-to-buy-from-alibaba-and-ship-to-nigeria-safely-in-2026',
-                    ],
-                    [
-                      'Alibaba vs 1688 for Nigerians',
-                      '/blog/alibaba-vs-1688-which-is-better-for-nigerian-importers-in-2026',
-                    ],
-                    [
-                      'Paying Chinese suppliers safely',
-                      '/blog/how-to-pay-chinese-suppliers-from-nigeria-safely-in-2026',
-                    ],
-                    [
-                      'Cost of shipping to Nigeria',
-                      '/blog/cost-of-shipping-from-china-to-nigeria-in-2026-air-sea-express-breakdown',
-                    ],
-                  ].map(([title, href]) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      className="group flex items-center justify-between rounded-xl border border-white/10 bg-[var(--si-surface)] p-4 transition hover:border-brand-orange-500/50 hover:bg-white/10"
-                    >
-                      <span className="font-medium text-slate-200 transition-colors group-hover:text-brand-orange-300">
-                        {title}
-                      </span>
-                      <ArrowRight className="h-4 w-4 text-slate-500 transition-transform group-hover:translate-x-1 group-hover:text-brand-orange-400" />
-                    </Link>
-                  ))}
-                </div>
-              </div>
+              ))}
             </div>
+            <p className={styles.corporateLink}>
+              Buying for an organisation?{' '}
+              <Link
+                href="/corporate-sourcing"
+                className={inlineServiceLinkClass}
+              >
+                Discuss corporate sourcing
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+
+        <section
+          className={`${styles.section} ${styles.guidesSection}`}
+          aria-labelledby="buyer-guides-title"
+        >
+          <div className={`${styles.container} ${styles.guidesLayout}`}>
+            <header className={styles.sectionHeading}>
+              <p className={styles.eyebrow}>Before choosing a supplier</p>
+              <h2 id="buyer-guides-title">
+                Buying from a website that does not deliver to Nigeria?
+              </h2>
+              <p>
+                Our buying route does not depend on the seller offering direct
+                Nigeria delivery. We arrange the purchase and delivery to our
+                China warehouse, then the international shipment. We must still
+                confirm that your goods can travel on the selected route.
+              </p>
+              <p>
+                Use these guides for platform-specific decisions. Keep the exact
+                variant, quantity and supplier price in your order record.
+              </p>
+            </header>
+            <nav
+              className={styles.guideLinks}
+              aria-label="Chinese website buying guides"
+            >
+              {[
+                [
+                  'Compare Chinese shopping platforms',
+                  '/blog/1688-vs-taobao-vs-alibaba-vs-aliexpress-best-china-website-for-nigerians',
+                ],
+                [
+                  'How to buy from 1688 safely',
+                  '/blog/how-to-buy-from-1688-and-ship-to-nigeria-safely',
+                ],
+                [
+                  'How to buy from Alibaba safely',
+                  '/blog/how-to-buy-from-alibaba-and-ship-to-nigeria-safely-in-2026',
+                ],
+                [
+                  'Alibaba vs 1688 for Nigerians',
+                  '/blog/alibaba-vs-1688-which-is-better-for-nigerian-importers-in-2026',
+                ],
+                [
+                  'Paying Chinese suppliers safely',
+                  '/blog/how-to-pay-chinese-suppliers-from-nigeria-safely-in-2026',
+                ],
+                [
+                  'Cost of shipping to Nigeria',
+                  '/blog/cost-of-shipping-from-china-to-nigeria-in-2026-air-sea-express-breakdown',
+                ],
+              ].map(([title, href]) => (
+                <Link key={href} href={href}>
+                  <span>{title}</span>
+                  <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+              ))}
+            </nav>
           </div>
         </section>
 
@@ -550,25 +527,33 @@ export default async function BuyFromChineseWebsitesPage() {
           <GoogleReviews />
         </div>
 
-        {/* --- NATIVE ACCORDION FAQS --- */}
-        <section className="py-20 md:py-28">
-          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <h2 className="mb-12 text-center text-3xl font-medium tracking-tight text-slate-950 dark:text-white md:text-4xl">
-              Buying from China FAQs
-            </h2>
-            <div className="space-y-4">
+        <section
+          className={`${styles.section} ${styles.faqSection}`}
+          aria-labelledby="faq-title"
+        >
+          <div className={`${styles.container} ${styles.faqLayout}`}>
+            <header className={styles.sectionHeading}>
+              <p className={styles.eyebrow}>Questions before you order</p>
+              <h2 id="faq-title">Buying from China FAQs</h2>
+              <p>
+                Find the right buying route, understand your payment and plan
+                how your goods reach Nigeria.
+              </p>
+              <Link
+                href="/contact-us#contact-options"
+                className={inlineServiceLinkClass}
+              >
+                Ask our team <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </header>
+            <div className={styles.faqList}>
               {faqs.map((faq) => (
-                <details
-                  key={faq.question}
-                  className="group rounded-2xl border border-slate-200 bg-[var(--si-surface)] shadow-sm dark:border-slate-800 [&_summary::-webkit-details-marker]:hidden"
-                >
-                  <summary className="flex cursor-pointer items-center justify-between p-6 text-lg font-medium text-slate-950 outline-none transition hover:text-brand-orange-500 dark:text-white dark:hover:text-brand-orange-400">
-                    <span>{renderFaqQuestion(faq.question)}</span>
-                    <span className="ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--si-surface)] transition group-open:rotate-180">
-                      <ChevronDown className="h-4 w-4 text-slate-500" />
-                    </span>
+                <details key={faq.question}>
+                  <summary>
+                    <span>{faq.question}</span>
+                    <ChevronDown size={18} aria-hidden="true" />
                   </summary>
-                  <div className="px-6 pb-6 leading-relaxed text-slate-600 dark:text-slate-400">
+                  <div className={styles.faqAnswer}>
                     <p>{renderFaqAnswer(faq.question, faq.answer)}</p>
                   </div>
                 </details>
