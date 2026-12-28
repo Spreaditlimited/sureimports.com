@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { checkAuth } from '@/lib/auth/checkAuth';
 import { customerVehicleOrder } from '@/lib/vehicles/customer';
 import { STAGE_LABELS, VEHICLE_STAGES, naira } from '@/lib/vehicles/policy';
+import { requestedVehicleOptionals } from '@/lib/vehicles/policy';
 import PaymentProof from './PaymentProof';
 export default async function VehicleOrderPage({
   params,
@@ -34,6 +35,18 @@ export default async function VehicleOrderPage({
       <p className="vehicle-eyebrow">{order.id}</p>
       <h1>{order.vehicleName}</h1>
       <p>{order.quantity} vehicle(s) · Arrival: Lagos</p>
+      {requestedVehicleOptionals(order.selectedOptions).length > 0 && (
+        <section className="vehicle-order-panel">
+          <h2>Your optional extras</h2>
+          <ul>
+            {requestedVehicleOptionals(order.selectedOptions).map((o) => (
+              <li key={o.id}>
+                {o.name} · {order.quantity} vehicle(s)
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <p className="vehicle-footnote">
         You arrange collection and any onward delivery from Lagos.
       </p>
@@ -107,6 +120,12 @@ export default async function VehicleOrderPage({
                   <dt>Vehicle price</dt>
                   <dd>{naira(Number(order.price?.vehicleNgn || 0))}</dd>
                 </div>
+                {(order.price?.options || []).map((o) => (
+                  <div key={o.id}>
+                    <dt>{o.name}</dt>
+                    <dd>{naira(o.totalNgn)}</dd>
+                  </div>
+                ))}
                 <div>
                   <dt>Estimated shipping</dt>
                   <dd>{naira(Number(order.price?.shippingNgn || 0))}</dd>

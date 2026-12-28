@@ -1,4 +1,6 @@
+import { vehicleOptionalIds } from './policy.ts';
 export type VehicleRequestDraft = {
+  selectedOptionalIds?: string[];
   paymentOption?: 'FULL' | 'PAY_SMALL_SMALL';
   modelSlug: string;
   variantId: string;
@@ -40,6 +42,7 @@ export function readVehicleDraft(
       typeof value.whatsappConsent !== 'boolean'
     )
       return null;
+    vehicleOptionalIds(value.selectedOptionalIds);
     return value;
   } catch {
     return null;

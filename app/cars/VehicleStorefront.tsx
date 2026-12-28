@@ -1,3 +1,4 @@
+import TrustedOrganizations from '@/app/(home)/components/TrustedOrganizations';
 import { commerceData } from '@/lib/commerce-content/server';
 import {
   CommerceCopy,
@@ -188,6 +189,10 @@ export default async function VehicleStorefront({
           </div>
         )}
       </section>
+      <TrustedOrganizations
+        embedded
+        label="Trusted by organizations across Nigeria"
+      />
       <ul
         className={styles.assurances}
         aria-label="Planning your vehicle import"

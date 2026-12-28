@@ -2370,3 +2370,169 @@
     display: none;
   }
 }
+
+.vehicle-optionals {
+  margin: 24px 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.vehicle-optionals legend {
+  font-weight: 700;
+  font-size: 18px;
+}
+.vehicle-optionals > p {
+  font-size: 13px;
+  margin: 8px 0 14px;
+}
+.vehicle-optional {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--si-border);
+  cursor: pointer;
+}
+.vehicle-optional input {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--si-primary);
+  flex-shrink: 0;
+}
+.vehicle-optional span {
+  flex: 1;
+  min-width: 0;
+}
+.vehicle-optional small {
+  display: block;
+  font-size: 12px;
+  margin-top: 6px;
+}
+.vehicle-optional b {
+  white-space: nowrap;
+  font-size: 14px;
+}
+.vehicle-optional:has(input:checked) strong {
+  color: var(--si-primary);
+}
+@media (max-width: 480px) {
+  .vehicle-optional {
+    flex-wrap: wrap;
+  }
+  .vehicle-optional b {
+    margin-left: 30px;
+  }
+}
+
+/* Product detail: model overview, media gallery and a clear configuration panel. */
+.vehicle-detail-heading {
+  margin: 0 0 32px;
+  max-width: 940px;
+}
+.vehicle-detail-heading .vehicle-eyebrow {
+  margin: 0 0 12px;
+  color: var(--v-muted);
+}
+.vehicle-detail-heading h1 {
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin: 0 0 18px;
+}
+.vehicle-detail-heading > p:last-child {
+  max-width: 76ch;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--v-muted);
+  margin: 0;
+}
+.vehicle-detail .vehicle-detail-grid {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+.vehicle-detail-intro {
+  min-width: 0;
+  background: var(--si-surface);
+  padding: 28px;
+  border-radius: 22px;
+}
+.vehicle-detail-intro > .vehicle-config-label {
+  margin: 0 0 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--v-muted);
+}
+.vehicle-detail-intro .vehicle-field {
+  margin-block: 18px;
+}
+.vehicle-detail-intro .vehicle-price-box {
+  margin-block: 20px;
+  border-radius: 16px;
+  padding: 22px;
+  background: var(--si-inset);
+}
+.vehicle-detail-intro .vehicle-price-box h2 {
+  font-size: clamp(25px, 2.5vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 20px;
+}
+.vehicle-detail-intro .vehicle-price-box small {
+  font-size: 11px;
+}
+.vehicle-detail-intro > .vehicle-button {
+  width: 100%;
+  justify-content: center;
+}
+.vehicle-detail .vehicle-spec-section {
+  padding-block: 52px;
+  margin-top: 14px;
+}
+.vehicle-detail .vehicle-spec-section h2 {
+  font-size: 25px;
+  letter-spacing: -0.025em;
+  margin-bottom: 28px;
+}
+.vehicle-detail .vehicle-spec-grid {
+  gap: 24px 32px;
+}
+.vehicle-detail .vehicle-spec-grid > div {
+  padding-block: 4px 14px;
+}
+.vehicle-detail .vehicle-enquiry {
+  gap: 60px;
+}
+@media (max-width: 1000px) and (min-width: 801px) {
+  .vehicle-detail-intro {
+    padding: 20px;
+  }
+  .vehicle-detail .vehicle-detail-grid {
+    gap: 24px;
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+@media (max-width: 800px) {
+  .vehicle-detail-heading {
+    margin-bottom: 24px;
+  }
+  .vehicle-detail-heading > p:last-child {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .vehicle-detail .vehicle-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .vehicle-detail-intro {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+  .vehicle-detail .vehicle-enquiry {
+    gap: 20px;
+  }
+}

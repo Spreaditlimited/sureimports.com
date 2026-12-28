@@ -1,3 +1,4 @@
+import { requestedVehicleOptionals } from './policy';
 import 'server-only';
 import { getVehiclePlan } from './plans';
 import { prisma } from '@/lib/prisma';
@@ -67,12 +68,20 @@ export async function customerVehicleOrder(id: string, pidUser: string) {
     vehicleNgn?: number;
     shippingNgn?: number;
     totalNgn?: number;
+    options?: {
+      id: string;
+      name: string;
+      unitNgn: number;
+      quantity: number;
+      totalNgn: number;
+    }[];
   } | null;
   // Explicit projection: supplier cost and margin must never reach the customer.
   return {
     plan,
     id: order.id,
     vehicleName: order.vehicleName,
+    selectedOptions: requestedVehicleOptionals(order.selectedOptions),
     quantity: order.quantity,
     status: order.status,
     destination: order.destination,
@@ -93,6 +102,13 @@ export async function customerVehicleOrder(id: string, pidUser: string) {
           vehicleNgn: snapshot.vehicleNgn,
           shippingNgn: snapshot.shippingNgn,
           totalNgn: snapshot.totalNgn,
+          options: (snapshot.options || []).map((o) => ({
+            id: o.id,
+            name: o.name,
+            unitNgn: o.unitNgn,
+            quantity: o.quantity,
+            totalNgn: o.totalNgn,
+          })),
         }
       : null,
     invoiceUrl: tokens[0] ? `/invoice/${tokens[0].accessToken}` : null,

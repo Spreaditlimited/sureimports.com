@@ -1,9 +1,15 @@
+import {
+  vehicleOptionalIds,
+  VehicleOptionalSelectionError,
+  priceSelectedVehicleOptionals,
+  type VehicleSpec,
+} from '@/lib/vehicles/policy';
 import { getPlanSettings } from '@/lib/vehicles/plans';
 import { createHash } from 'node:crypto';
 import { normalizeNigerianPhone } from '@/lib/wallet/phone';
 import { prisma } from '@/lib/prisma';
 import { checkAuth } from '@/lib/auth/checkAuth';
-import { vehicleCatalogue } from '@/lib/vehicles/data';
+import { vehicleCatalogue, vehicleRates } from '@/lib/vehicles/data';
 import { vehicleEvent, vehicleId } from '@/lib/vehicles/events';
 import { sameOrigin, inputText, failure } from '@/lib/vehicles/http';
 
@@ -13,6 +19,7 @@ export async function POST(request: Request) {
     return Response.json({ message: 'Sign in to continue.' }, { status: 401 });
   let body;
   let paySmallSmall = false;
+  let selectedOptionalIds: string[] = [];
   try {
     sameOrigin(request);
     const input = await request.json();
@@ -21,6 +28,7 @@ export async function POST(request: Request) {
       !['FULL', 'PAY_SMALL_SMALL'].includes(input.paymentOption)
     )
       throw new Error('Choose a valid payment option.');
+    selectedOptionalIds = vehicleOptionalIds(input.selectedOptionalIds);
     paySmallSmall = input.paymentOption === 'PAY_SMALL_SMALL';
     body = {
       modelSlug: inputText(input.modelSlug, 'model', 100),
@@ -68,6 +76,7 @@ export async function POST(request: Request) {
         { message: 'This configuration is no longer available.' },
         { status: 409 },
       );
+    const rates = selectedOptionalIds.length ? await vehicleRates() : null;
     const user = await prisma.users.findUnique({
       where: { pidUser: auth.pidUser },
     });
@@ -116,9 +125,20 @@ export async function POST(request: Request) {
         throw new Error(
           'Pay Small Small is currently unavailable. Choose pay in full or contact us.',
         );
+      const currentVariant = (
+        savedModel.variants as unknown as VehicleSpec[]
+      ).find((v) => v.id === body.variantId)!;
+      const selectedOptions = rates
+        ? priceSelectedVehicleOptionals(
+            currentVariant,
+            rates,
+            selectedOptionalIds,
+          ).map((o) => ({ id: o.id, name: o.name }))
+        : [];
       const row = await tx.vehicle_orders.create({
         data: {
           ...body,
+          selectedOptions,
           id: vehicleId('VO'),
           pidUser: auth.pidUser,
           email: user.userEmail,
@@ -138,6 +158,8 @@ export async function POST(request: Request) {
     });
     return Response.json({ id: order.id }, { status: 201 });
   } catch (error) {
+    if (error instanceof VehicleOptionalSelectionError)
+      return Response.json({ message: error.message }, { status: 409 });
     return failure(error);
   }
 }

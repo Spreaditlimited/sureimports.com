@@ -60,3 +60,6 @@ next-env.d.ts
 .vscode/extensions.json
 
 /.local-archive/
+
+# Persistent private local databases and recovery files
+/.local/

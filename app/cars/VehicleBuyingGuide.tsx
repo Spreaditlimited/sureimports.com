@@ -16,8 +16,10 @@ import { vehicleEditorial } from '@/lib/vehicles/editorial';
 export default async function VehicleBuyingGuide({
   model,
   related,
+  listingContent,
 }: {
   model: PublicVehicle;
+  listingContent?: ListingContent;
   related: {
     slug: string;
     name: string;
@@ -27,10 +29,12 @@ export default async function VehicleBuyingGuide({
     'vehicle.guide.' + model.slug,
     vehicleEditorial[model.slug],
   );
-  const listing = await commerceData<ListingContent | null>(
-    'listing.vehicle.' + model.slug,
-    null,
-  );
+  const listing =
+    listingContent ??
+    (await commerceData<ListingContent | null>(
+      'listing.vehicle.' + model.slug,
+      null,
+    ));
   const editorial = listing
     ? {
         title: listing.heading || legacyEditorial?.title || model.name,
