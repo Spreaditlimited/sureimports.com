@@ -184,6 +184,23 @@ async function run() {
       },
     });
   }
+  await db.users.update({
+    where: { pidUser: owner.pidUser },
+    data: { userStatus: 'AL2' },
+  });
+  try {
+    await assert.rejects(
+      () =>
+        rewards.applyTrainingReward(owner.pidUser, orders[0], reward.code, db),
+      /account is not available/,
+    );
+  } finally {
+    await db.users.update({
+      where: { pidUser: owner.pidUser },
+      data: { userStatus: 'AL1' },
+    });
+  }
+  results.push('Suspended accounts cannot redeem an earned reward.');
   const paymentId = 'QAINV-PAY-' + crypto.randomUUID();
   try {
     await db.payments.create({

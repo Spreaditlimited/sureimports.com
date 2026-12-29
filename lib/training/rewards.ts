@@ -15,7 +15,13 @@ export async function applyTrainingReward(
   return db.$transaction(
     async (tx) => {
       await tx.$queryRaw`SELECT pidOrder FROM orders WHERE pidOrder=${pidOrder} FOR UPDATE`;
-      await tx.$queryRaw`SELECT pidUser FROM users WHERE pidUser=${pidUser} FOR UPDATE`;
+      const [account] = await tx.$queryRaw<
+        Array<{ userStatus: string }>
+      >`SELECT userStatus FROM users WHERE pidUser=${pidUser} FOR UPDATE`;
+      if (account?.userStatus !== 'AL1')
+        throw Error(
+          'This account is not available for a reward. Please contact our team.',
+        );
       const order = await tx.orders.findUnique({ where: { pidOrder } });
       if (
         !order ||
