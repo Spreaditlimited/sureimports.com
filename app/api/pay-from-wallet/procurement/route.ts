@@ -1,3 +1,7 @@
+import {
+  reservedTrainingOrder,
+  consumeTrainingReward,
+} from '@/lib/procurement/trainingReward';
 import { WalletFundsError } from '@/lib/walletReservations';
 import { GET as getWalletCustomer } from '@/app/api/paystack/get-customer/[email]/route';
 import { NextRequest, NextResponse } from 'next/server';
@@ -70,7 +74,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (lifecycle.deviceShipping.unclassified > 0) return NextResponse.json({ statusx: 'ACTION_FAILED', message: 'Edit each product and confirm Phone, Laptop or Other goods before paying.' }, { status: 400 });
+    if (lifecycle.deviceShipping.unclassified > 0)
+      return NextResponse.json(
+        {
+          statusx: 'ACTION_FAILED',
+          message:
+            'Edit each product and confirm Phone, Laptop or Other goods before paying.',
+        },
+        { status: 400 },
+      );
     if (!lifecycle.deliveryAddress) {
       return NextResponse.json(
         {
@@ -123,7 +135,9 @@ export async function POST(request: NextRequest) {
       transactionDetails?: { totalAmount?: number | string };
     } | null = null;
     try {
-      const walletCheck = await getWalletCustomer(request, { params: Promise.resolve({ email: user.userEmail }) });
+      const walletCheck = await getWalletCustomer(request, {
+        params: Promise.resolve({ email: user.userEmail }),
+      });
       if (!walletCheck.ok) {
         return NextResponse.json(
           {
@@ -183,6 +197,23 @@ export async function POST(request: NextRequest) {
     const pidDebit = `DEB${randomGenerator(12)}`;
 
     await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT pidOrder FROM orders WHERE pidOrder=${String(pidOrder)} FOR UPDATE`;
+      await tx.$queryRaw`SELECT pidUser FROM users WHERE pidUser=${String(pidUser)} FOR UPDATE`;
+      const current = await tx.orders.findUnique({
+        where: { pidOrder: String(pidOrder) },
+      });
+      const reserved = await reservedTrainingOrder(String(pidUser), tx);
+      if (
+        !current ||
+        current.updatedAt?.getTime() !== lifecycle.order.updatedAt?.getTime() ||
+        current.status !== currentOrderStatus ||
+        (currentOrderStatus === 'saved' &&
+          reserved &&
+          reserved !== String(pidOrder))
+      )
+        throw Error(
+          'Your order or invitation reward changed. Refresh before paying.',
+        );
       await tx.debits.create({
         data: {
           pidDebit,
@@ -239,6 +270,8 @@ export async function POST(request: NextRequest) {
         },
       });
 
+      if (currentOrderStatus !== 'pay-for-shipping')
+        await consumeTrainingReward(tx, String(pidOrder));
       const updatedOrder = await tx.orders.updateMany({
         where: {
           pidOrder: String(pidOrder),
@@ -284,9 +317,15 @@ export async function POST(request: NextRequest) {
           exchangeRate3: shouldUpdateOrderTotals
             ? lifecycle.snapshot.exchangeRate3
             : undefined,
-          devicePhoneRateNgn: shouldUpdateOrderTotals ? lifecycle.snapshot.devicePhoneRateNgn : undefined,
-          deviceLaptopRateNgn: shouldUpdateOrderTotals ? lifecycle.snapshot.deviceLaptopRateNgn : undefined,
-          productPricingVersion: shouldUpdateOrderTotals ? lifecycle.snapshot.productPricingVersion : undefined,
+          devicePhoneRateNgn: shouldUpdateOrderTotals
+            ? lifecycle.snapshot.devicePhoneRateNgn
+            : undefined,
+          deviceLaptopRateNgn: shouldUpdateOrderTotals
+            ? lifecycle.snapshot.deviceLaptopRateNgn
+            : undefined,
+          productPricingVersion: shouldUpdateOrderTotals
+            ? lifecycle.snapshot.productPricingVersion
+            : undefined,
           updatedAt: new Date(),
         },
       });
@@ -320,7 +359,11 @@ export async function POST(request: NextRequest) {
       nextStatus: targetStatus,
     });
   } catch (error) {
-    if (error instanceof WalletFundsError) return NextResponse.json({ statusx: 'FAILED', message: error.message }, { status: error.status });
+    if (error instanceof WalletFundsError)
+      return NextResponse.json(
+        { statusx: 'FAILED', message: error.message },
+        { status: error.status },
+      );
     console.error('Procurement wallet payment failed:', error);
     return NextResponse.json(
       {

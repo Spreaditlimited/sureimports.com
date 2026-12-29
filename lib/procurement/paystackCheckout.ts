@@ -1,3 +1,7 @@
+import {
+  reservedTrainingOrder,
+  consumeTrainingReward,
+} from '@/lib/procurement/trainingReward';
 import { adminPaymentEmail } from '@/lib/notifications/adminPaymentEmail';
 import { createHash, randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
@@ -68,6 +72,12 @@ export async function createProcurementCheckout(
   await prisma.$transaction(
     async (tx) => {
       await tx.$queryRaw`SELECT pidOrder FROM orders WHERE pidOrder=${pidOrder} FOR UPDATE`;
+      await tx.$queryRaw`SELECT pidUser FROM users WHERE pidUser=${pidUser} FOR UPDATE`;
+      const reserved = await reservedTrainingOrder(pidUser, tx);
+      if (order.status === 'saved' && reserved && reserved !== pidOrder)
+        throw Error(
+          'Your invitation reward is attached to another saved order. Complete that order first.',
+        );
       const current = await tx.orders.findUnique({ where: { pidOrder } });
       const products = await tx.products.findMany({
         where: { pidOrder },
@@ -117,6 +127,7 @@ export async function settleProcurementCheckout(
   const result = await prisma.$transaction(
     async (tx) => {
       await tx.$queryRaw`SELECT pidOrder FROM orders WHERE pidOrder=${initial.pidOrder} FOR UPDATE`;
+      await tx.$queryRaw`SELECT pidUser FROM users WHERE pidUser=${initial.pidUser} FOR UPDATE`;
       const rows = await tx.$queryRaw<
         Checkout[]
       >`SELECT * FROM procurement_paystack_checkouts WHERE reference=${reference} FOR UPDATE`;
@@ -231,6 +242,8 @@ export async function settleProcurementCheckout(
         if (missingProducts.length)
           await tx.products.createMany({ data: missingProducts });
       }
+      if (snapshot.originalStatus !== 'pay-for-shipping')
+        await consumeTrainingReward(tx, checkout.pidOrder);
       const status = review ? 'REVIEW' : 'PAID';
       await tx.$executeRaw`UPDATE procurement_paystack_checkouts SET status=${status},lastError=${review ? 'Paid; original order changed or missing. Manual review required.' : null},updatedAt=NOW(3) WHERE reference=${reference}`;
       return {
@@ -300,20 +313,26 @@ export async function completeProcurementPaymentEffects(reference: string) {
     const user = await prisma.users.findUnique({
       where: { pidUser: checkout.pidUser },
     });
-    if (user?.userEmail) await xMail({
-      xEmail: user.userEmail,
-      xTitle: 'Procurement payment received',
-      xBodyTitle: 'Payment received',
-      xBody1: `Order ${checkout.pidOrder}: ${checkout.currency} ${(Number(checkout.amountMinor) / 100).toLocaleString('en-NG', { minimumFractionDigits: 2 })} has been received. Your order is being processed.`,
-      xButtonTitle: 'View orders',
-      xButtonLink: 'https://www.sureimports.com/dashboard/procurement/view-orders/pending',
-    });
+    if (user?.userEmail)
+      await xMail({
+        xEmail: user.userEmail,
+        xTitle: 'Procurement payment received',
+        xBodyTitle: 'Payment received',
+        xBody1: `Order ${checkout.pidOrder}: ${checkout.currency} ${(Number(checkout.amountMinor) / 100).toLocaleString('en-NG', { minimumFractionDigits: 2 })} has been received. Your order is being processed.`,
+        xButtonTitle: 'View orders',
+        xButtonLink:
+          'https://www.sureimports.com/dashboard/procurement/view-orders/pending',
+      });
     await xMail({
       xEmail: 'hello@sureimports.com',
       ...adminPaymentEmail({
-        service: 'Procurement', orderReference: checkout.pidOrder, paymentReference: reference,
+        service: 'Procurement',
+        orderReference: checkout.pidOrder,
+        paymentReference: reference,
         amount: `${checkout.currency} ${(Number(checkout.amountMinor) / 100).toFixed(2)}`,
-        customerName: `${user?.userFirstname || ''} ${user?.userLastname || ''}`.trim(), customerEmail: user?.userEmail,
+        customerName:
+          `${user?.userFirstname || ''} ${user?.userLastname || ''}`.trim(),
+        customerEmail: user?.userEmail,
       }),
     });
     await prisma.$executeRaw`UPDATE procurement_paystack_checkouts SET effectsStatus='DONE',updatedAt=NOW(3) WHERE reference=${reference}`;

@@ -1,3 +1,7 @@
+import {
+  reservedTrainingOrder,
+  consumeTrainingReward,
+} from '@/lib/procurement/trainingReward';
 import { createHash, randomUUID } from 'node:crypto';
 import { prisma } from '@/lib/prisma';
 import { getProcurementOrderLifecycle } from './orderLifecycle';
@@ -84,10 +88,20 @@ export async function startProcurementPayPalCheckout(
     )
     .digest('hex');
   const id = `PPROC_${randomUUID()}`;
-  await prisma.$executeRaw`
-    INSERT IGNORE INTO paypal_procurement_checkouts (id, stageKey, pidOrder, pidUser, amountMinor, context)
-    VALUES (${id}, ${stageKey}, ${pidOrder}, ${pidUser}, ${amountMinor}, ${JSON.stringify(context)})
-  `;
+  await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT pidOrder FROM orders WHERE pidOrder=${pidOrder} FOR UPDATE`;
+    await tx.$queryRaw`SELECT pidUser FROM users WHERE pidUser=${pidUser} FOR UPDATE`;
+    const current = await tx.orders.findUnique({ where: { pidOrder } });
+    const reserved = await reservedTrainingOrder(pidUser, tx);
+    if (
+      !current ||
+      current.updatedAt?.getTime() !== lifecycle.order.updatedAt?.getTime() ||
+      current.status !== lifecycle.order.status ||
+      (current.status === 'saved' && reserved && reserved !== pidOrder)
+    )
+      throw Error('Your order changed. Refresh before paying.');
+    await tx.$executeRaw`INSERT IGNORE INTO paypal_procurement_checkouts (id,stageKey,pidOrder,pidUser,amountMinor,context) VALUES (${id},${stageKey},${pidOrder},${pidUser},${amountMinor},${JSON.stringify(context)})`;
+  });
   const [checkout] = await prisma.$queryRaw<
     Checkout[]
   >`SELECT * FROM paypal_procurement_checkouts WHERE stageKey = ${stageKey}`;
@@ -251,6 +265,8 @@ export async function confirmProcurementPayPalCheckout(
           : {}),
       },
     });
+    if (context.status !== 'pay-for-shipping')
+      await consumeTrainingReward(tx, checkout.pidOrder);
     const status = updated.count === 1 ? 'PAID' : 'REVIEW';
     await tx.$executeRaw`UPDATE paypal_procurement_checkouts SET status = ${status}, captureReference = ${String(capture.id)}, updatedAt = NOW(3) WHERE id = ${checkout.id}`;
     return status;

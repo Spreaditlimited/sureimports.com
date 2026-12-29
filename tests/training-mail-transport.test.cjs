@@ -10,6 +10,7 @@ function load(send, env = {}) {
     'node:crypto': crypto,
     '@/lib/prisma': {},
     '@/lib/training/prisma': {},
+    './invitations': {},
     './email': {},
     './store': {},
     '@/lib/brevo-transport.mjs': {

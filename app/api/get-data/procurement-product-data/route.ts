@@ -16,6 +16,8 @@ export async function GET(request: NextRequest) {
     const currencyType = lifecycle.order.currencyType || '';
 
     return NextResponse.json({
+      rewardBlocked: lifecycle.rewardBlocked,
+      invitationReward: lifecycle.invitationReward,
       productsGetAll: lifecycle.products,
       shippingPlanEligible: lifecycle.shippingPlanEligible,
       deviceShipping: lifecycle.deviceShipping,

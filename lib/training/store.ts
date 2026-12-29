@@ -1,9 +1,11 @@
+import { emailIdentity } from './invitation-policy';
 import { Prisma, type PrismaClient } from '@prisma/client';
-import { randomBytes, randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { prisma } from '@/lib/prisma';
 import randomGenerator from '@/lib/helpers/randomGenerator';
 import { nextSaturday, PROGRAMME, reminderSchedule, SETUP_KEY } from './policy';
+import { attachInvitation, invitationProfile } from './invitations';
 import { validTrainingZoomUrl } from './zoom-policy';
 
 export type Programme = {
@@ -25,6 +27,7 @@ export type Registration = {
   setupAccount: boolean | number;
   remindersStoppedAt: Date | null;
   joinedAt: Date | null;
+  confirmedAt?: Date | null;
   sessionStatus: string;
 };
 type Db = Prisma.TransactionClient;
@@ -76,6 +79,7 @@ export async function enrol(
     email: string;
     whatsapp: string;
     affiliateRef?: string;
+    inviteCode?: string;
   },
   db: PrismaClient = prisma,
   at?: Date,
@@ -135,6 +139,9 @@ export async function enrol(
       await tx.$executeRaw`INSERT IGNORE INTO training_sessions(startsAt) VALUES(${startsAt})`;
       const id = randomUUID();
       await tx.$executeRaw`INSERT INTO training_registrations(id,programmeId,pidUser,email,fullName,whatsapp,startsAt,setupAccount,consentVersion,consentAt) VALUES(${id},${PROGRAMME},${user.pidUser},${input.email},${input.name},${input.whatsapp},${startsAt},${setupAccount},'training-reminders-v1',${now})`;
+      await tx.$executeRaw`UPDATE training_registrations SET emailIdentityKey=${createHash('sha256').update(emailIdentity(input.email)).digest('hex')} WHERE id=${id}`;
+      await invitationProfile(id, tx);
+      await attachInvitation(id, input.inviteCode, tx);
       for (const notice of [
         { kind: 'CONFIRMATION', dueAt: now },
         ...reminderSchedule(startsAt, now),

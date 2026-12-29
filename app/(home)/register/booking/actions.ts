@@ -1,7 +1,7 @@
 'use server';
 import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
-import { registrationId } from '@/lib/training/tokens';
+import { validTrainingEmailProof, registrationId } from '@/lib/training/tokens';
 import { findRegistration, programme } from '@/lib/training/store';
 
 export async function stopTrainingReminders(form: FormData) {
@@ -18,5 +18,14 @@ export async function stopTrainingReminders(form: FormData) {
     await tx.$executeRaw`UPDATE training_registrations SET remindersStoppedAt=COALESCE(remindersStoppedAt,NOW(3)),updatedAt=NOW(3) WHERE id=${id}`;
     await tx.$executeRaw`UPDATE training_outbox SET status='CANCELLED',updatedAt=NOW(3) WHERE registrationId=${id} AND kind NOT IN ('CONFIRMATION','CANCELLED') AND status='PENDING'`;
   });
+  revalidatePath('/register/booking');
+}
+
+export async function confirmEmail(form: FormData) {
+  const id = registrationId(String(form.get('token') || ''));
+  if (!id || !validTrainingEmailProof(id, String(form.get('emailProof') || '')))
+    throw Error('Open your emailed confirmation link to confirm your email.');
+  const { confirmTrainingEmail } = await import('@/lib/training/invitations');
+  await confirmTrainingEmail(id);
   revalidatePath('/register/booking');
 }

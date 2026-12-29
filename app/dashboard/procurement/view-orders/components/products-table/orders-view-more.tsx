@@ -1,4 +1,5 @@
 'use client';
+import RewardCode from '@/app/dashboard/training/RewardCode';
 
 import { shippingOptionLabel } from '@/lib/shippingPresentation';
 import { procurementStatusLabel } from '@/app/dashboard/procurement/constants/order-statuses';
@@ -121,6 +122,8 @@ export default function MoreOrders({
   const [exNairaToYuan, setExNairaToYuan] = useState(0);
   const [directRmbToNgn, setDirectRmbToNgn] = useState(false);
 
+  const [trainingRewardApplied, setTrainingRewardApplied] = useState(false);
+  const [rewardBlocked, setRewardBlocked] = useState(false);
   const [serviceCharge, setServiceCharge] = useState<number>(0);
   const [serviceChargeValue, setServiceChargeValue] = useState<number>(0);
   const [vat, setVat] = useState<number>(0);
@@ -204,6 +207,8 @@ export default function MoreOrders({
 
       if (data.productsGetAll && data.productsGetAll.length > 0) {
         setGetAllProducts(data.productsGetAll);
+        setTrainingRewardApplied(Boolean(data.invitationReward));
+        setRewardBlocked(Boolean(data.rewardBlocked));
         setDeviceShipping(data.deviceShipping || null);
         setProductsTotalPrice(
           replaceNullWithZero(data.productsTotalPrice) as number,
@@ -963,10 +968,37 @@ export default function MoreOrders({
                 </>
               )}
 
+              {status2 === 'saved' && (
+                <RewardCode
+                  pidOrder={pidOrder}
+                  onApplied={() => {
+                    void getProductsDetails();
+                  }}
+                />
+              )}
+              {rewardBlocked && (
+                <p className="text-sm text-amber-700 dark:text-amber-300">
+                  Your invitation reward is attached to another saved order.
+                  Complete that order first, or contact our team if you need
+                  help.
+                </p>
+              )}
+              {trainingRewardApplied && (
+                <div className="rounded-xl bg-primary/10 p-4 text-sm">
+                  <p className="font-medium text-primary">
+                    Invitation reward · 33% off our purchasing fee
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    15% reduced to 10%. Purchasing fee saving:{' '}
+                    {formatOrderAmount(serviceChargeValue * 0.5)}. Goods and
+                    shipping prices stay the same.
+                  </p>
+                </div>
+              )}
               {/* Fees */}
               <div className="flex justify-between pt-2">
                 <span className="text-slate-500">
-                  Service Charge ({serviceCharge}%)
+                  Purchasing fee ({serviceCharge}%)
                 </span>
                 <span className="text-slate-500">
                   {formatOrderAmount(serviceChargeValue)}

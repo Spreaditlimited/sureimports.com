@@ -1,3 +1,11 @@
+import {
+  INVITE_COOKIE,
+  inviteFromCookie,
+} from '@/lib/training/invitation-policy';
+import {
+  invitationProfile,
+  invitationsEnabled,
+} from '@/lib/training/invitations';
 import { guardPublicForm } from '@/lib/security/publicFormGuard';
 import { after, type NextRequest } from 'next/server';
 import { resolveAffiliateReference } from '@/lib/affiliate/attribution';
@@ -36,13 +44,15 @@ export async function POST(request: NextRequest) {
     // Check required signing configuration before persisting an enrolment.
     trainingToken('00000000-0000-0000-0000-000000000000');
     const affiliateRef = await resolveAffiliateReference(request, input.email);
+    const inviteCode =
+      inviteFromCookie(request.cookies?.get(INVITE_COOKIE)?.value) || undefined;
     // An account created concurrently through another entry point is safely reused.
     let registration;
     try {
-      registration = await enrol({ ...input, affiliateRef });
+      registration = await enrol({ ...input, affiliateRef, inviteCode });
     } catch (error) {
       if ((error as { code?: string }).code !== 'P2002') throw error;
-      registration = await enrol({ ...input, affiliateRef });
+      registration = await enrol({ ...input, affiliateRef, inviteCode });
     }
     const leadEventId = trainingLeadEventId(request, registration);
     after(async () => {
@@ -62,6 +72,10 @@ export async function POST(request: NextRequest) {
       {
         ok: true,
         leadEventId,
+        inviteUrl:
+          registration.queued && registration.id && (await invitationsEnabled())
+            ? (await invitationProfile(registration.id)).url
+            : undefined,
         message:
           process.env.NODE_ENV === 'development'
             ? 'Local preview: your registration is saved. Emails are held for review and have not been sent.'

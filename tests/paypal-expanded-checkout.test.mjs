@@ -39,6 +39,7 @@ function load(file, overrides = {}) {
     fetch: overrides.fetch,
     require: (id) =>
       overrides.modules?.[id] ??
+      (id === '@/lib/procurement/trainingReward' ? {reservedTrainingOrder:async()=>null,consumeTrainingReward:async()=>{}} : undefined) ??
       (id === './paypalCheckoutSession' ? sessions : id === '@/lib/notifications/adminPaymentEmail' ? load('../lib/notifications/adminPaymentEmail.ts', { modules: { '@/lib/email/temp/mailTemplate2': load('../lib/email/temp/mailTemplate2.ts') } }) : require(id)),
   });
   return exports;

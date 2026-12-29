@@ -26,3 +26,15 @@ export function publicUrl(path: string) {
     'https://www.sureimports.com';
   return new URL(path, base).toString();
 }
+
+// A separate capability appears only in email, never in the signed-in dashboard.
+export function trainingEmailProof(id: string) {
+  return signature(`email-confirmation:${id}`);
+}
+export function validTrainingEmailProof(id: string, value: string) {
+  if (!/^[\w-]{43}$/.test(value)) return false;
+  return timingSafeEqual(
+    Buffer.from(value),
+    Buffer.from(trainingEmailProof(id)),
+  );
+}

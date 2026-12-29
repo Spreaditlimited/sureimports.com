@@ -1,3 +1,4 @@
+import ThankYouBoard from './ThankYouBoard';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -93,7 +94,14 @@ const questions = [
     text: 'We will use your existing Sure Imports account if you have one. If you are new, we will create an account and email a secure password-setup link. You do not need to choose a password before attending the class.',
   },
 ];
-export default async function RegisterPage() {
+export default async function RegisterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ previewInvitations?: string }>;
+}) {
+  const previewInvitations =
+    process.env.NODE_ENV === 'development' &&
+    (await searchParams).previewInvitations === '1';
   const [{ open, start: session }, signedIn] = await Promise.all([
     trainingAvailability(),
     currentUser(),
@@ -262,6 +270,7 @@ export default async function RegisterPage() {
             </p>
           </div>
         </section>
+        <ThankYouBoard preview={previewInvitations} />
         <section
           className={styles.curriculum}
           aria-labelledby="curriculum-title"

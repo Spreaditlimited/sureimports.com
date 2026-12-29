@@ -1,3 +1,4 @@
+import { invitationProfile, invitationsEnabled } from './invitations';
 import { randomUUID } from 'node:crypto';
 import type { PrismaClient } from '@prisma/client';
 import { brevoFetch, isBrevoRelayConfigured } from '@/lib/brevo-transport.mjs';
@@ -122,7 +123,14 @@ export async function deliverTrainingEmails(
     if (!claimed) continue;
     try {
       const providerId = await (options.send || sendTrainingEmail)(
-        trainingEmail(claimed.registration, row.kind, claimed.user),
+        trainingEmail(
+          claimed.registration,
+          row.kind,
+          claimed.user,
+          (await invitationsEnabled(db))
+            ? (await invitationProfile(claimed.registration.id, db)).url
+            : undefined,
+        ),
         row.id,
       );
       const recorded =

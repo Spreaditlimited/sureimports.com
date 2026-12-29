@@ -189,6 +189,8 @@ test('HTTP handler only returns/tracks a conversion after a new registration com
     const route = load(
       'app/api/training/register/route.ts',
       {
+        '@/lib/training/invitation-policy': { INVITE_COOKIE: 'si_training_invite', inviteFromCookie:()=>null },
+        '@/lib/training/invitations': { invitationsEnabled:async()=>false },
         'next/server': { after: (fn) => callbacks.push(fn) },
         '@/lib/security/publicFormGuard': { guardPublicForm: async () => null },
         '@/lib/affiliate/attribution': {

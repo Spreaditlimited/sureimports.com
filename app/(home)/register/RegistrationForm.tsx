@@ -25,6 +25,7 @@ export default function RegistrationForm({
   initial?: { name: string; email: string; whatsapp: string };
   preview: boolean;
 }) {
+  const [inviteUrl, setInviteUrl] = useState<string>();
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -63,6 +64,7 @@ export default function RegistrationForm({
       const result = await response.json();
       if (response.ok && result.ok) {
         setNotice(result.message);
+        setInviteUrl(result.inviteUrl);
         setComplete(true);
         setConfirmationEmail(String(data.get('email') || '').trim());
         setConfirmationOpen(true);
@@ -229,6 +231,7 @@ export default function RegistrationForm({
         </form>
       </div>
       <RegistrationConfirmation
+        inviteUrl={inviteUrl}
         open={confirmationOpen}
         onOpenChange={setConfirmationOpen}
         email={confirmationEmail}

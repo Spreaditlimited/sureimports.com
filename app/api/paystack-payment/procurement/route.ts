@@ -1,4 +1,8 @@
-import { findProcurementCheckout, verifyProcurementCheckout } from '@/lib/procurement/paystackCheckout';
+import { consumeTrainingReward } from '@/lib/procurement/trainingReward';
+import {
+  findProcurementCheckout,
+  verifyProcurementCheckout,
+} from '@/lib/procurement/paystackCheckout';
 import { prisma } from '@/lib/prisma';
 import xMail from '@/lib/email/xMail';
 import randomGenerator from '@/lib/helpers/randomGenerator';
@@ -76,17 +80,40 @@ export async function POST(request: Request) {
 
     const checkout = await findProcurementCheckout(reference);
     if (checkout) {
-      if (checkout.pidOrder !== service_id || checkout.pidUser !== consumer_id) return NextResponse.json({ status: 'error', message: 'Payment belongs to another order.' }, { status: 400 });
+      if (checkout.pidOrder !== service_id || checkout.pidUser !== consumer_id)
+        return NextResponse.json(
+          { status: 'error', message: 'Payment belongs to another order.' },
+          { status: 400 },
+        );
       const result = await verifyProcurementCheckout(reference);
-      if (!['PAID', 'REVIEW'].includes(result.status)) return NextResponse.json({ status: 'pending', message: 'Payment confirmation is pending. Do not pay again; we will check automatically.' }, { status: 202 });
-      return NextResponse.json({ status: 'success', nextStatus: result.nextStatus, message: 'Payment verified successfully' });
+      if (!['PAID', 'REVIEW'].includes(result.status))
+        return NextResponse.json(
+          {
+            status: 'pending',
+            message:
+              'Payment confirmation is pending. Do not pay again; we will check automatically.',
+          },
+          { status: 202 },
+        );
+      return NextResponse.json({
+        status: 'success',
+        nextStatus: result.nextStatus,
+        message: 'Payment verified successfully',
+      });
     }
 
     const existingPayment = await prisma.payments.findFirst({
       where: { txRef: reference, paymentStatus: 'PAID' },
     });
     if (existingPayment) {
-      if (existingPayment.pidUser !== consumer_id || existingPayment.serviceID !== service_id) return NextResponse.json({ status: 'error', message: 'Payment belongs to another order.' }, { status: 400 });
+      if (
+        existingPayment.pidUser !== consumer_id ||
+        existingPayment.serviceID !== service_id
+      )
+        return NextResponse.json(
+          { status: 'error', message: 'Payment belongs to another order.' },
+          { status: 400 },
+        );
       const paidLifecycle = await getProcurementOrderLifecycle(
         service_id,
         consumer_id,
@@ -117,7 +144,15 @@ export async function POST(request: Request) {
       );
     }
 
-    if (lifecycle.deviceShipping.unclassified > 0) return NextResponse.json({ statusx: 'ACTION_FAILED', message: 'Edit each product and confirm Phone, Laptop or Other goods before paying.' }, { status: 400 });
+    if (lifecycle.deviceShipping.unclassified > 0)
+      return NextResponse.json(
+        {
+          statusx: 'ACTION_FAILED',
+          message:
+            'Edit each product and confirm Phone, Laptop or Other goods before paying.',
+        },
+        { status: 400 },
+      );
     if (!lifecycle.payment.isPayable) {
       return NextResponse.json(
         { status: 'error', message: 'This order has no payment due.' },
@@ -206,7 +241,14 @@ export async function POST(request: Request) {
     }
 
     const paymentData = data.data;
-    if (paymentData.metadata?.consumer_id !== consumer_id || paymentData.metadata?.service_id !== service_id) return NextResponse.json({ status: 'error', message: 'Payment does not belong to this order.' }, { status: 400 });
+    if (
+      paymentData.metadata?.consumer_id !== consumer_id ||
+      paymentData.metadata?.service_id !== service_id
+    )
+      return NextResponse.json(
+        { status: 'error', message: 'Payment does not belong to this order.' },
+        { status: 400 },
+      );
     const verifiedAmount = Number(paymentData.amount || 0) / 100;
     const paidCurrency = String(paymentData.currency || '').toUpperCase();
 
@@ -234,6 +276,8 @@ export async function POST(request: Request) {
     const shouldUpdateOrderTotals = currentOrderStatus !== 'pay-for-shipping';
 
     await prisma.$transaction(async (tx) => {
+      if (String(lifecycle.order.status) !== 'pay-for-shipping')
+        await consumeTrainingReward(tx, String(service_id));
       await tx.payments.create({
         data: {
           pidPayment: paymentID,
@@ -303,9 +347,15 @@ export async function POST(request: Request) {
             exchangeRate3: shouldUpdateOrderTotals
               ? lifecycle.snapshot.exchangeRate3
               : undefined,
-            devicePhoneRateNgn: shouldUpdateOrderTotals ? lifecycle.snapshot.devicePhoneRateNgn : undefined,
-          deviceLaptopRateNgn: shouldUpdateOrderTotals ? lifecycle.snapshot.deviceLaptopRateNgn : undefined,
-          productPricingVersion: shouldUpdateOrderTotals ? lifecycle.snapshot.productPricingVersion : undefined,
+            devicePhoneRateNgn: shouldUpdateOrderTotals
+              ? lifecycle.snapshot.devicePhoneRateNgn
+              : undefined,
+            deviceLaptopRateNgn: shouldUpdateOrderTotals
+              ? lifecycle.snapshot.deviceLaptopRateNgn
+              : undefined,
+            productPricingVersion: shouldUpdateOrderTotals
+              ? lifecycle.snapshot.productPricingVersion
+              : undefined,
             updatedAt: new Date(),
           },
         });

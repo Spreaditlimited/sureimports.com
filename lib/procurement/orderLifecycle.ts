@@ -1,3 +1,4 @@
+import { procurementTrainingReward } from '@/lib/procurement/trainingReward';
 import { isShippingPlanAllowed } from './shippingEligibility';
 import { getDeviceShippingSettings } from './deviceShippingSettings';
 import { orderDeviceRates, deviceShippingBreakdown } from './deviceShipping';
@@ -60,9 +61,24 @@ export async function getProcurementOrderLifecycle(
 
   if (!financial) throw new Error('Financial configuration was not found.');
 
-  if(order.orderType==='PARTNER_API'&&country?.countryName?.toLowerCase()==='nigeria'&&products.some(product=>(product.productCategory==='PHONE'&&order.devicePhoneRateNgn==null)||(product.productCategory==='LAPTOP'&&order.deviceLaptopRateNgn==null)))throw new Error('This partner order needs an approved device shipping rate before these products can be paid for.');
+  if (
+    order.orderType === 'PARTNER_API' &&
+    country?.countryName?.toLowerCase() === 'nigeria' &&
+    products.some(
+      (product) =>
+        (product.productCategory === 'PHONE' &&
+          order.devicePhoneRateNgn == null) ||
+        (product.productCategory === 'LAPTOP' &&
+          order.deviceLaptopRateNgn == null),
+    )
+  )
+    throw new Error(
+      'This partner order needs an approved device shipping rate before these products can be paid for.',
+    );
   const usesMeasurementPricing = order.shippingPricingVersion === 2;
-  const useLatestEstimate = EDITABLE_ESTIMATE_STATUSES.has(order.status || '') && order.orderType !== 'PARTNER_API';
+  const useLatestEstimate =
+    EDITABLE_ESTIMATE_STATUSES.has(order.status || '') &&
+    order.orderType !== 'PARTNER_API';
   const ngnPerUsd = useLatestEstimate
     ? finiteNumber(financial.exNairaToDollar)
     : finiteNumber(
@@ -98,7 +114,8 @@ export async function getProcurementOrderLifecycle(
   );
   const productsTotalUsd = productValue.usd;
   const deviceRates =
-    order.status === 'saved' && order.orderType !== 'PARTNER_API' &&
+    order.status === 'saved' &&
+    order.orderType !== 'PARTNER_API' &&
     country?.countryName?.trim().toLowerCase() === 'nigeria'
       ? await getDeviceShippingSettings()
       : orderDeviceRates(order, country?.countryName || '');
@@ -136,12 +153,18 @@ export async function getProcurementOrderLifecycle(
     );
   const dynamicEstimatedShippingCostUsd =
     domesticShippingCostUsd + internationalShippingCostUsd;
-  const serviceChargePercent = useLatestEstimate
-    ? finiteNumber(financial.service_charge, 15)
-    : finiteNumber(
-        order.serviceCharge,
-        finiteNumber(financial.service_charge, 15),
-      );
+  const invitationReward = useLatestEstimate
+    ? await procurementTrainingReward(pidOrder, order.pidUser)
+    : null;
+  const serviceChargePercent =
+    useLatestEstimate && invitationReward?.discounted
+      ? 10
+      : useLatestEstimate
+        ? finiteNumber(financial.service_charge, 15)
+        : finiteNumber(
+            order.serviceCharge,
+            finiteNumber(financial.service_charge, 15),
+          );
   const configuredVat = destinationVatPercent(
     country?.countryName || '',
     financial.vat,
@@ -211,12 +234,16 @@ export async function getProcurementOrderLifecycle(
   const paymentDue = money(
     paymentCurrency === 'NGN' ? paymentDueUsd * ngnPerUsd : paymentDueUsd,
   );
+  const rewardBlocked =
+    order.status === 'saved' && Boolean(invitationReward?.blocked);
   const minimumOrderNgn = normalizeProcurementMinimumOrderNgn(
     financial.procurementMinimumOrderNgn,
   );
 
   return {
     order,
+    rewardBlocked,
+    invitationReward: Boolean(invitationReward?.discounted),
     deviceShipping,
     products,
     destinationCountry,
@@ -264,6 +291,7 @@ export async function getProcurementOrderLifecycle(
       currency: paymentCurrency,
       nextStatus: nextPaidStatus,
       isPayable:
+        !rewardBlocked &&
         (order.status !== 'saved' ||
           isShippingPlanAllowed(order.orderCategory, plan?.shippingPlanName)) &&
         deviceShipping.unclassified === 0 &&
@@ -273,8 +301,14 @@ export async function getProcurementOrderLifecycle(
       minimumOrderNgn,
     },
     snapshot: {
-      devicePhoneRateNgn: order.orderType === 'PARTNER_API' ? order.devicePhoneRateNgn ?? null : deviceRates?.phoneNgn ?? null,
-      deviceLaptopRateNgn: order.orderType === 'PARTNER_API' ? order.deviceLaptopRateNgn ?? null : deviceRates?.laptopNgn ?? null,
+      devicePhoneRateNgn:
+        order.orderType === 'PARTNER_API'
+          ? (order.devicePhoneRateNgn ?? null)
+          : (deviceRates?.phoneNgn ?? null),
+      deviceLaptopRateNgn:
+        order.orderType === 'PARTNER_API'
+          ? (order.deviceLaptopRateNgn ?? null)
+          : (deviceRates?.laptopNgn ?? null),
       productPricingVersion,
       orderTotalCost: String(dynamicGrandTotalUsd),
       orderWeight: String(totalMeasurement),

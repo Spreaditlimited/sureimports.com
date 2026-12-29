@@ -1,5 +1,6 @@
 'use client';
 
+import ShareInvitation from '@/app/dashboard/training/ShareInvitation';
 import { Check, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -11,12 +12,14 @@ import {
 import styles from './register.module.css';
 
 export default function RegistrationConfirmation({
+  inviteUrl,
   open,
   onOpenChange,
   email,
   preview,
   onCloseFocus,
 }: {
+  inviteUrl?: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   email: string;
@@ -55,6 +58,14 @@ export default function RegistrationConfirmation({
             ? 'You can review the registration in the local admin.'
             : 'Please check Spam or Promotions if you don’t see it. Already registered? Your original booking stays the same.'}
         </p>
+        {inviteUrl && (
+          <div className="my-3 text-left">
+            <p className="mb-3 text-sm font-medium">
+              Know someone who would find this useful?
+            </p>
+            <ShareInvitation url={inviteUrl} compact />
+          </div>
+        )}
         <Button
           type="button"
           className={styles.confirmationDone}

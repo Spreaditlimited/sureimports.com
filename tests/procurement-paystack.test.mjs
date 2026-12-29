@@ -10,6 +10,7 @@ const inline=s=>({url:'data:text/javascript,'+encodeURIComponent(s),shortCircuit
 const hook=registerHooks({resolve(s,c,n){
  if(s==='next/server')return inline('export const NextResponse=Response');
  if(s==='@/lib/procurement/paystackCheckout')return inline('export const findProcurementCheckout=async()=>null; export const verifyProcurementCheckout=async()=>({})');
+ if(s==='@/lib/procurement/trainingReward')return inline('export const reservedTrainingOrder=async()=>null;export const consumeTrainingReward=async()=>{};export const procurementTrainingReward=async()=>({discounted:false,blocked:false});');
  if(s==='@/lib/prisma')return inline('export const prisma=globalThis.__procPay.db');
  if(s==='@/lib/email/xMail')return inline('export default async function mail(v){globalThis.__procPay.mails.push(v)}');
  if(s==='@/lib/helpers/randomGenerator')return inline('export default ()=>"synthetic"');

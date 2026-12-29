@@ -25,15 +25,17 @@ function setup(status, usesDefaultPickup, affiliateFails = false) {
     rates: { ngnPerUsd: 1500 },
   };
   const tx = {
+    $queryRaw:async()=>[],
     debits: { create: async ({ data }) => { writes.debits.push(data); return data; } },
     payments: { create: async ({ data }) => { writes.payments.push(data); return data; } },
-    orders: { updateMany: async (input) => { writes.orders.push(input); return { count: 1 }; } },
+    orders: { findUnique:async()=>lifecycle.order, updateMany: async (input) => { writes.orders.push(input); return { count: 1 }; } },
   };
   const db = {
     users: { findUnique: async () => ({ userEmail: 'customer@example.test', userFirstname: 'Ada', userLastname: 'Test' }) },
     $transaction: async (fn) => fn(tx),
   };
   const deps = {
+    '@/lib/procurement/trainingReward': { reservedTrainingOrder:async()=>null, consumeTrainingReward:async()=>{} },
     'next/server': { NextResponse: { json: Response.json.bind(Response) } },
     '@/lib/walletReservations': { WalletFundsError: class WalletFundsError extends Error {} },
     '@/app/api/paystack/get-customer/[email]/route': { GET: async () => Response.json({ statusx: 'WALLET_READY', transactionDetails: { totalAmount: 100000 } }) },

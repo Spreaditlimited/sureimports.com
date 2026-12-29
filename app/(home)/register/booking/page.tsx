@@ -3,10 +3,15 @@ import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
-import { registrationId } from '@/lib/training/tokens';
+import { validTrainingEmailProof, registrationId } from '@/lib/training/tokens';
 import { findRegistration } from '@/lib/training/store';
 import { sessionLabel } from '@/lib/training/policy';
-import { stopTrainingReminders } from './actions';
+import {
+  invitationProfile,
+  invitationsEnabled,
+} from '@/lib/training/invitations';
+import ShareInvitation from '@/app/dashboard/training/ShareInvitation';
+import { confirmEmail, stopTrainingReminders } from './actions';
 import styles from '../register.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -18,9 +23,11 @@ export const metadata: Metadata = {
 export default async function TrainingBooking({
   searchParams,
 }: {
-  searchParams: Promise<{ token?: string }>;
+  searchParams: Promise<{ token?: string; emailProof?: string }>;
 }) {
-  const token = (await searchParams).token || '';
+  const params = await searchParams;
+  const token = params.token || '';
+  const emailProof = params.emailProof || '';
   const id = registrationId(token);
   const registration = id ? await findRegistration(id) : null;
   if (
@@ -28,6 +35,7 @@ export default async function TrainingBooking({
     Date.now() > registration.startsAt.getTime() + 7 * 86400000
   )
     notFound();
+  const canConfirm = validTrainingEmailProof(registration.id, emailProof);
   const cancelled =
     registration.sessionStatus !== 'OPEN' ||
     registration.status === 'CANCELLED';
@@ -36,6 +44,10 @@ export default async function TrainingBooking({
     !cancelled &&
     !ended &&
     Date.now() >= registration.startsAt.getTime() - 15 * 60000;
+  const profile =
+    !cancelled && (await invitationsEnabled())
+      ? await invitationProfile(registration.id)
+      : null;
   return (
     <>
       <Navbar />
@@ -54,6 +66,33 @@ export default async function TrainingBooking({
             ? 'We have stopped the reminders for this session.'
             : 'Here are your registration details.'}
         </p>
+        {!cancelled && (
+          <section className={styles.bookingCard}>
+            <h2>
+              {registration.confirmedAt
+                ? 'Email confirmed. You’re all set.'
+                : 'One last thing: confirm your email'}
+            </h2>
+            <p>
+              {registration.confirmedAt
+                ? 'Thank you. If someone invited you, your confirmed registration now counts towards their invitations.'
+                : 'Confirm that you received this email. If a friend invited you, this also gives them credit for welcoming you.'}
+            </p>
+            {!registration.confirmedAt && canConfirm && (
+              <form action={confirmEmail}>
+                <input type="hidden" name="emailProof" value={emailProof} />
+                <input type="hidden" name="token" value={token} />
+                <Button type="submit">Confirm my email</Button>
+              </form>
+            )}
+            {!registration.confirmedAt && !canConfirm && (
+              <p className={styles.bookingHint}>
+                Open the joining-details button in your training email to
+                confirm. Signing in alone does not confirm an email address.
+              </p>
+            )}
+          </section>
+        )}
         <section className={styles.bookingCard}>
           <h2>{sessionLabel(registration.startsAt)}</h2>
           <p>7–8pm WAT · Live on Zoom · 60 minutes</p>
@@ -100,6 +139,20 @@ export default async function TrainingBooking({
             )
           )}
         </section>
+        {profile && (
+          <section className={styles.bookingCard}>
+            <h2>Bring someone along</h2>
+            <p>
+              Know someone who wants to buy from China? Invite them to the next
+              available Saturday. Your link keeps working after your own
+              session.
+            </p>
+            <ShareInvitation url={profile.url} />
+            <a className={styles.calendarLink} href="/dashboard/training">
+              View your invitations and badges
+            </a>
+          </section>
+        )}
         <p>
           Need help?{' '}
           <a className={styles.calendarLink} href="/contact-us#contact-options">
