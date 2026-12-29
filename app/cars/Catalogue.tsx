@@ -40,7 +40,7 @@ export default function Catalogue({ models }: { models: PublicVehicle[] }) {
     const next = { ...filters, ...patch };
     const search = new URLSearchParams();
     for (const [key, value] of Object.entries(next))
-      if (value && !(key === 'sort' && value === 'relevance'))
+      if (value && !(key === 'sort' && value === emptyFilters.sort))
         search.set(key, value);
     window.history.replaceState(
       null,

@@ -48,6 +48,7 @@ export async function vehicleRates(): Promise<Rates> {
 export function publicVehicle(model: VehicleModel, rates: Rates) {
   return {
     slug: model.slug,
+    createdAt: model.createdAt ? new Date(model.createdAt).toISOString() : null,
     name: model.name,
     category: model.category,
     powertrain: model.powertrain,

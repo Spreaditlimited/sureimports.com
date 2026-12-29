@@ -82,6 +82,7 @@ export type VehicleSpec = {
 };
 export type VehicleModel = {
   slug: string;
+  createdAt?: Date | string;
   name: string;
   category: string;
   powertrain: string;

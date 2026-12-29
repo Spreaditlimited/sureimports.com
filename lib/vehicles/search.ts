@@ -10,11 +10,11 @@ export const uses = [
   ['leisure', 'Leisure & camping'],
 ] as const;
 export const sorts = [
+  ['newest', 'Recently added'],
   ['relevance', 'Recommended'],
   ['price', 'Lowest landed estimate'],
   ['range', 'Highest published range'],
   ['seats', 'Most seats'],
-  ['newest', 'Recently added'],
 ] as const;
 export type VehicleFilters = {
   q: string;
@@ -44,7 +44,7 @@ export const emptyFilters: VehicleFilters = {
   maxLength: '',
   cargo: '',
   body: '',
-  sort: 'relevance',
+  sort: 'newest',
 };
 export function readVehicleFilters(params: {
   get: (key: string) => string | null;
@@ -64,7 +64,7 @@ export function readVehicleFilters(params: {
     if (!Number.isFinite(Number(result[key])) || Number(result[key]) <= 0)
       result[key] = '';
   if (!sorts.some(([value]) => value === result.sort))
-    result.sort = 'relevance';
+    result.sort = emptyFilters.sort;
   return result;
 }
 const normalise = (text: string) =>
@@ -348,6 +348,10 @@ export function searchVehicles(
     Math.min(...r.variants.map((v) => landedBounds(v)?.min ?? Infinity));
   const max = (r: VehicleMatch, key: 'rangeKm' | 'seats') =>
     Math.max(...r.variants.map((v) => v[key] || 0));
+  const listedAt = (r: VehicleMatch) => {
+    const timestamp = Date.parse(r.model.createdAt || '');
+    return Number.isFinite(timestamp) ? timestamp : 0;
+  };
   return results.sort((a, b) => {
     if (filters.sort === 'price')
       return price(a) - price(b) || a.index - b.index;
@@ -355,7 +359,8 @@ export function searchVehicles(
       return max(b, 'rangeKm') - max(a, 'rangeKm') || a.index - b.index;
     if (filters.sort === 'seats')
       return max(b, 'seats') - max(a, 'seats') || a.index - b.index;
-    if (filters.sort === 'newest') return b.index - a.index;
+    if (filters.sort === 'newest')
+      return listedAt(b) - listedAt(a) || b.index - a.index;
     return b.score - a.score || a.index - b.index;
   });
 }

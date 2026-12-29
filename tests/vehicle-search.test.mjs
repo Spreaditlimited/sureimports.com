@@ -137,7 +137,7 @@ test('use, cargo, size, range and battery filters use available facts', () => {
   assert.equal(search({ q: 'delivery van' })[0].variants.length, 2);
   assert.deepEqual(
     search({ use: 'family' }).map((r) => r.model.slug),
-    ['byd-yuan-plus', 'avatr-11'],
+    ['avatr-11', 'byd-yuan-plus'],
   );
   assert.deepEqual(
     search({ maxLength: '3500' }).map((r) => r.model.slug),
@@ -180,8 +180,30 @@ test('shareable filters normalise invalid numbers and preserve existing category
   assert.equal(filters.category, '');
   assert.equal(filters.maxPrice, '');
   assert.equal(filters.range, '');
-  assert.equal(filters.sort, 'relevance');
+  assert.equal(filters.sort, 'newest');
   assert.equal(filters.q, 'BYD');
   assert.equal(search({ q: 'something nonexistent' }).length, 0);
   assert.equal(search(emptyFilters).length, models.length);
+});
+test('default browsing puts newly listed unpriced vehicles first by creation date', () => {
+  const catalogue = [
+    { ...models[1], createdAt: '2026-12-01T00:00:00.000Z' },
+    { ...models[3], createdAt: '2026-12-29T09:00:00.000Z' },
+    { ...models[0], createdAt: '2026-12-20T00:00:00.000Z' },
+  ];
+  const filters = readVehicleFilters(new URLSearchParams());
+  assert.deepEqual(
+    searchVehicles(catalogue, filters).map(({ model }) => model.slug),
+    ['changan-lumin', 'byd-yuan-plus', 'avatr-11'],
+  );
+  // Catalogue input order and missing prices do not determine listing age.
+  assert.equal(catalogue[0].slug, 'avatr-11');
+  assert.equal(
+    searchVehicles(catalogue, { ...filters, sort: 'price' })[0].model.slug,
+    'byd-yuan-plus',
+  );
+  assert.equal(
+    searchVehicles(catalogue, { ...filters, sort: 'relevance' })[0].model.slug,
+    'avatr-11',
+  );
 });
