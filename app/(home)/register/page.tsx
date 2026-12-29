@@ -21,11 +21,35 @@ import { currentUser } from '@/lib/auth/current-user';
 import { prisma } from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
+const pageUrl = 'https://www.sureimports.com/register';
+const pageTitle = 'Free China Import Training in Nigeria';
+const pageDescription =
+  'Learn to buy from Alibaba, 1688, Taobao and Pinduoduo and ship to Nigeria. Join Sure Imports’ free live Zoom training on Saturdays, 7–8pm WAT.';
 export const metadata: Metadata = {
-  title: 'Free Live Training: Buy from China & Ship to Nigeria',
-  description:
-    'Join Tochukwu Nkwocha for a free live class on buying from Alibaba, 1688 and Taobao, understanding your costs, and shipping to Nigeria. Saturday, 7–8pm WAT.',
-  alternates: { canonical: 'https://www.sureimports.com/register' },
+  title: pageTitle,
+  description: pageDescription,
+  alternates: { canonical: pageUrl },
+  openGraph: {
+    type: 'website',
+    url: pageUrl,
+    siteName: 'Sure Imports',
+    title: `${pageTitle} | Sure Imports`,
+    description: pageDescription,
+    images: [
+      {
+        url: 'https://www.sureimports.com/images/sure-imports-social-card.png',
+        width: 1200,
+        height: 630,
+        alt: 'Sure Imports',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${pageTitle} | Sure Imports`,
+    description: pageDescription,
+    images: ['https://www.sureimports.com/images/sure-imports-social-card.png'],
+  },
 };
 const lessons = [
   {
@@ -95,6 +119,47 @@ export default async function RegisterPage() {
   const date = sessionLabel(session);
   return (
     <div className={styles.landing}>
+      {open && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'EducationEvent',
+              '@id': `${pageUrl}#session-${session.toISOString().slice(0, 10)}`,
+              name: 'Free Sure Imports China Import Training',
+              description: pageDescription,
+              url: pageUrl,
+              startDate: session.toISOString(),
+              endDate: new Date(
+                session.getTime() + 60 * 60 * 1000,
+              ).toISOString(),
+              eventAttendanceMode:
+                'https://schema.org/OnlineEventAttendanceMode',
+              eventStatus: 'https://schema.org/EventScheduled',
+              isAccessibleForFree: true,
+              location: {
+                '@type': 'VirtualLocation',
+                name: 'Live on Zoom',
+                url: pageUrl,
+              },
+              organizer: {
+                '@type': 'Organization',
+                name: 'Sure Imports',
+                url: 'https://www.sureimports.com',
+              },
+              performer: { '@type': 'Person', name: 'Tochukwu Nkwocha' },
+              offers: {
+                '@type': 'Offer',
+                price: 0,
+                priceCurrency: 'NGN',
+                url: pageUrl,
+                availability: 'https://schema.org/InStock',
+              },
+            }).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link href="/" aria-label="Sure Imports home" className={styles.logo}>
