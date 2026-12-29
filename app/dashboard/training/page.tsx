@@ -53,7 +53,7 @@ export default async function MyTraining() {
           </p>
         </div>
         <Link
-          href="/buy-from-chinese-websites"
+          href="/dashboard/procurement/create-order"
           className="inline-flex items-center gap-2 text-sm font-medium text-primary"
         >
           Start an order <ArrowUpRight size={16} />
