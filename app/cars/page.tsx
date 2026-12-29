@@ -71,7 +71,7 @@ async function loadPublicCatalogue() {
 // This app uses the Data Cache API until Cache Components is enabled.
 const publicCatalogueSnapshot = unstable_cache(
   loadPublicCatalogue,
-  ['public-vehicle-catalogue-v1'],
+  ['public-vehicle-catalogue-v2-shipping'],
   { revalidate: 60, tags: ['public-vehicle-catalogue'] },
 );
 type CatalogueData = {

@@ -5,7 +5,8 @@ import { cbm, priceVehicle, canQuote, canAdvance, youtubeId } from '../lib/vehic
 import { getSafeLoginRedirect, DEFAULT_LOGIN_REDIRECT } from '../lib/auth/loginRedirect.ts';
 
 const variant = { id: 'ec75', name: 'Freight', manufacturerRmb: 100000, lengthMm: 5130, widthMm: 1860, heightMm: 2020, cargoM3: 7.7, batteryKwh: 61.94, rangeKm: 420, rangeStandard: '', seats: 2, source: '', priceConfirmed: true, specificationsConfirmed: true };
-const rates = { ngnPerRmb: 220, ngnPerCbm: 500000 };
+// Explicit legacy rate fixture: historical quotation arithmetic remains unchanged.
+const rates = { ngnPerRmb: 220, ngnPerCbm: 500000, markupPercent: 20 };
 test('login returns to the selected vehicle configuration without permitting external redirects', () => {
   const path = '/cars/models/ruichi-ec75?configuration=passenger-9&quantity=3#enquire';
   assert.equal(getSafeLoginRedirect(path), path);
