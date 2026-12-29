@@ -8,13 +8,13 @@ import type { NoticeKind } from './policy';
 
 type Mail = ReturnType<typeof trainingEmail>;
 type Send = (mail: Mail, key: string) => Promise<string>;
-async function sendThroughRelay(mail: Mail, key: string) {
+export async function sendTrainingEmail(mail: Mail, key: string) {
   const response = await brevoFetch('/smtp/email', {
     method: 'POST',
     body: JSON.stringify({
       sender: {
         name: 'Sure Imports',
-        email: process.env.TRAINING_FROM_EMAIL || 'hello@sureimports.com',
+        email: process.env.TRAINING_FROM_EMAIL || 'insights@sureimports.com',
       },
       to: [{ email: mail.to }],
       subject: mail.subject,
@@ -33,9 +33,17 @@ async function sendThroughRelay(mail: Mail, key: string) {
     }),
   });
   if (!response.ok) {
+    const data = await response.json().catch(() => null);
+    const code = data?.code;
     // A positive rejection is safe to retry; a lost acknowledgement is not.
     throw Object.assign(Error('EMAIL_REJECTED'), {
       retryable: response.status === 429 || response.status >= 500,
+      providerStatus: response.status,
+      providerCode:
+        typeof code === 'string' && /^[A-Za-z_][A-Za-z0-9_.-]{0,63}$/.test(code)
+          ? code
+          : undefined,
+      relayRequestId: response.headers.get('x-brevo-relay-request-id'),
     });
   }
   const result = await response.json();
@@ -113,7 +121,7 @@ export async function deliverTrainingEmails(
     });
     if (!claimed) continue;
     try {
-      const providerId = await (options.send || sendThroughRelay)(
+      const providerId = await (options.send || sendTrainingEmail)(
         trainingEmail(claimed.registration, row.kind, claimed.user),
         row.id,
       );
@@ -126,6 +134,19 @@ export async function deliverTrainingEmails(
         error instanceof Error && error.message === 'EMAIL_REJECTED';
       const retryable =
         knownRejection && (error as { retryable?: boolean }).retryable;
+      if (knownRejection) {
+        const details = error as {
+          providerStatus?: number;
+          providerCode?: string;
+          relayRequestId?: string;
+        };
+        console.error('Training confirmation/reminder rejected', {
+          noticeId: row.id,
+          status: details.providerStatus,
+          code: details.providerCode,
+          relayRequestId: details.relayRequestId,
+        });
+      }
       await db.$executeRaw`UPDATE training_outbox SET status=IF(${Boolean(retryable)} AND attempts<5,'PENDING',${knownRejection ? 'FAILED' : 'REVIEW'}),lastError=${knownRejection ? 'EMAIL_REJECTED' : 'EMAIL_OUTCOME_UNCONFIRMED'},dueAt=DATE_ADD(NOW(3),INTERVAL 5 MINUTE),leaseToken=NULL,leaseUntil=NULL,updatedAt=NOW(3) WHERE id=${row.id} AND status='SENDING' AND leaseToken=${lease}`;
     }
   }

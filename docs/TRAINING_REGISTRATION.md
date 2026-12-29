@@ -43,7 +43,7 @@ Zoom can be created once as a dedicated reusable `type: 3` room or verified by e
 | `TRAINING_TOKEN_SECRET` | Website | Dedicated random secret, at least 32 characters, for signed registration links. Existing `JWT_SECRET` is the fallback. Keep stable for the lifetime of registrations. |
 | `TRAINING_ADMIN_SECRET` | Website and admin | Matching project-owned random secret, at least 32 characters, authorising admin-to-website Zoom setup. Never expose to browsers. |
 | `TRAINING_EMAILS_ENABLED` | Website | Set to `1` only after the transactional sender, relay permission and test send are verified. Local development ignores this flag and never sends real training mail. |
-| `TRAINING_FROM_EMAIL` | Website | Authorised Brevo transactional sender; defaults to `hello@sureimports.com`. |
+| `TRAINING_FROM_EMAIL` | Website | Authorised Brevo transactional sender; defaults to the existing verified `insights@sureimports.com`. The website's own relay profile must allow transactional sending from this address. Configuration presence alone does not establish send permission. |
 | `BREVO_RELAY_URL`, `BREVO_RELAY_TOKEN` | Website | Existing website-scoped fixed-IP relay connection. Verify permission for `POST /smtp/email`, sender and required throughput. No direct Brevo key fallback. |
 | `ZOOM_ACCOUNT_ID`, `ZOOM_CLIENT_ID`, `ZOOM_CLIENT_SECRET`, `ZOOM_HOST_USER_ID` | Website | Existing Sure Imports-owned Zoom OAuth configuration. Do not reuse another site's training meeting. |
 | `CRON_SECRET` | Website | Existing scheduled-worker authentication. |

@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CalendarDays, Clock3, Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import RegistrationConfirmation from './RegistrationConfirmation';
 import { executePublicCaptcha } from '@/lib/security/useRecaptchaV3';
 import {
   buildFacebookLeadMeta,
@@ -28,7 +29,10 @@ export default function RegistrationForm({
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [complete, setComplete] = useState(false);
+  const [confirmationOpen, setConfirmationOpen] = useState(false);
+  const [confirmationEmail, setConfirmationEmail] = useState('');
   const submissionInFlight = useRef(false);
+  const submitButton = useRef<HTMLButtonElement>(null);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!open || complete) return;
@@ -60,6 +64,8 @@ export default function RegistrationForm({
       if (response.ok && result.ok) {
         setNotice(result.message);
         setComplete(true);
+        setConfirmationEmail(String(data.get('email') || '').trim());
+        setConfirmationOpen(true);
         if (typeof result.leadEventId === 'string') {
           try {
             trackBrowserLeadEvent({
@@ -172,16 +178,16 @@ export default function RegistrationForm({
             </span>
           </label>
           <Button
-            type="submit"
+            ref={submitButton}
+            type={complete ? 'button' : 'submit'}
             className={styles.submit}
-            disabled={submitting || !open || complete}
+            disabled={submitting || !open}
+            onClick={complete ? () => setConfirmationOpen(true) : undefined}
           >
             {submitting
               ? 'Reserving your place…'
               : complete
-                ? preview
-                  ? 'Registration saved'
-                  : 'Check your email'
+                ? 'View confirmation'
                 : 'Reserve my free place'}{' '}
             <ArrowRight size={18} />
           </Button>
@@ -222,6 +228,13 @@ export default function RegistrationForm({
           </p>
         </form>
       </div>
+      <RegistrationConfirmation
+        open={confirmationOpen}
+        onOpenChange={setConfirmationOpen}
+        email={confirmationEmail}
+        preview={preview}
+        onCloseFocus={() => submitButton.current?.focus()}
+      />
     </section>
   );
 }
