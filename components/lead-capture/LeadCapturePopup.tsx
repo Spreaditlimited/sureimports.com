@@ -55,6 +55,7 @@ function popupSuppressed() {
 const LEAD_SEGMENT_ID = '67699403ee348d7f8cb68f3a';
 
 const excludedPathPrefixes = [
+  '/register',
   '/cars',
   '/auth',
   '/dashboard',

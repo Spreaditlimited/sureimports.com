@@ -26,6 +26,7 @@ export const NavItems: NavItem[] = [
     href: '/dashboard',
     color: 'text-white',
   },
+  { title: 'My training', icon: Video, href: '/dashboard/training', color: 'text-white' },
   {
     title: 'Videos',
     icon: Video,

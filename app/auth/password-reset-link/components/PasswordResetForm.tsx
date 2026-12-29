@@ -117,7 +117,7 @@ export default function PasswordResetForm() {
     <AuthFrame>
       <AuthHeading
         title="Choose your password"
-        description="Choose a new password to secure your account."
+        description="Choose a password to secure your account."
       />{' '}
       {isSuccess ? (
         <div className="flex flex-col items-center justify-center py-6 text-center duration-500 animate-in fade-in slide-in-from-bottom-4">
@@ -125,11 +125,11 @@ export default function PasswordResetForm() {
             <CheckCircle2 className="h-8 w-8" />
           </div>
           <h3 className="mb-2 text-xl font-bold text-slate-900 dark:text-white">
-            Password Reset Complete!
+            Your password is set.
           </h3>
           <p className="mb-8 text-sm text-slate-500 dark:text-slate-400">
-            Your password has been successfully updated. Redirecting you to
-            login...
+            You can now sign in to your Sure Imports account. Redirecting you
+            to sign in…
           </p>
           <Button
             onClick={() => router.push('/auth/login')}

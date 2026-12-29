@@ -122,7 +122,7 @@ export function isCandidateSlot(slotStartIso: string) {
   return buildCandidateSlots(35).some((slot) => slot.startIso === slotStartIso);
 }
 
-async function zoomAccessToken() {
+export async function zoomAccessToken() {
   const now = Date.now();
   if (zoomTokenCache.token && zoomTokenCache.expiresAtMs - 30000 > now) {
     return zoomTokenCache.token;
@@ -144,6 +144,7 @@ async function zoomAccessToken() {
         Authorization: `Basic ${auth}`,
         Accept: 'application/json',
       },
+      signal: AbortSignal.timeout(10000),
     },
   );
   const data = await response.json().catch(() => null);
@@ -250,6 +251,7 @@ export async function getZoomMeeting(meetingId: string) {
         Accept: 'application/json',
       },
       cache: 'no-store',
+      signal: AbortSignal.timeout(10000),
     },
   );
   const data = await response.json().catch(() => null);

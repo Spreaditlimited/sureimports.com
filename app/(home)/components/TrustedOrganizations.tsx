@@ -58,15 +58,17 @@ const clients = [
 
 export default function TrustedOrganizations({
   embedded = false,
+  compact = false,
   label = 'Trusted by organizations across Nigeria',
 }: {
   embedded?: boolean;
+  compact?: boolean;
   label?: string;
 }) {
   const [paused, setPaused] = useState(false);
   return (
     <section
-      className={`${styles.trust} ${embedded ? styles.embedded : ''}`}
+      className={`${styles.trust} ${embedded ? styles.embedded : ''} ${compact ? styles.compact : ''}`}
       aria-label="Organizations that trust Sure Imports"
     >
       <p>{label}</p>
@@ -96,7 +98,7 @@ export default function TrustedOrganizations({
                     <div
                       className={styles.logoArtwork}
                       style={{
-                        width: displayWidth,
+                        width: compact ? displayWidth * 0.5 : displayWidth,
                         aspectRatio: `${cropWidth} / ${cropHeight}`,
                       }}
                     >
@@ -105,7 +107,7 @@ export default function TrustedOrganizations({
                         alt={duplicate ? '' : name}
                         width={width}
                         height={height}
-                        sizes={`${Math.ceil((displayWidth * width) / cropWidth)}px`}
+                        sizes={`${Math.ceil((displayWidth * (compact ? 0.5 : 1) * width) / cropWidth)}px`}
                         style={{
                           width: `${(width / cropWidth) * 100}%`,
                           height: `${(height / cropHeight) * 100}%`,

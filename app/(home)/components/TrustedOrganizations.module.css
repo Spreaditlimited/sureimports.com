@@ -122,6 +122,45 @@
   margin-block: 40px 0;
   padding-block: 24px;
 }
+.trust.compact {
+  width: 100%;
+  margin: 0;
+  padding: 19px 0 0;
+  border-bottom: 0;
+}
+.compact > p {
+  text-align: left;
+  font-size: 10px;
+}
+.compact .logos {
+  margin-top: 13px;
+  overflow: visible;
+}
+.compact .track {
+  display: block;
+  width: 100%;
+  animation: none;
+}
+.compact .group {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+}
+.compact .group > div {
+  width: auto;
+  height: 48px;
+  padding: 0;
+}
+.compact .group[aria-hidden='true'] {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .compact .group {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 16px;
+  }
+}
 .embedded .group {
   gap: 16px;
 }
@@ -132,5 +171,45 @@
   .embedded {
     margin-top: 32px;
     padding-block: 20px 12px;
+  }
+  .compact .logos {
+    overflow: hidden;
+  }
+  .compact .track {
+    display: flex;
+    width: max-content;
+    animation: logoScroll 28s linear infinite;
+  }
+  .compact .track[data-paused='true'],
+  .compact .logos:focus-within .track {
+    animation-play-state: paused;
+  }
+  .compact .group,
+  .compact .group[aria-hidden='true'] {
+    display: flex;
+    flex-shrink: 0;
+    gap: 18px;
+    padding-right: 18px;
+  }
+  .compact .group > div {
+    flex: 0 0 112px;
+    width: 112px;
+    height: 48px;
+  }
+  .compact .motionControl {
+    margin-top: 0;
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .compact .track {
+    animation: none;
+  }
+  .compact .logos {
+    overflow-x: auto;
+  }
+  .compact .group[aria-hidden='true'],
+  .compact .motionControl {
+    display: none;
   }
 }

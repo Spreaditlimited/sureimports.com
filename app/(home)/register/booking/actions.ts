@@ -1,0 +1,22 @@
+'use server';
+import { revalidatePath } from 'next/cache';
+import { prisma } from '@/lib/prisma';
+import { registrationId } from '@/lib/training/tokens';
+import { findRegistration, programme } from '@/lib/training/store';
+
+export async function stopTrainingReminders(form: FormData) {
+  const id = registrationId(String(form.get('token') || ''));
+  if (!id) throw Error('This registration link is invalid.');
+  await prisma.$transaction(async (tx) => {
+    await programme(tx, true);
+    const registration = await findRegistration(id, tx);
+    if (
+      !registration ||
+      Date.now() > registration.startsAt.getTime() + 7 * 86400000
+    )
+      throw Error('This registration link has expired.');
+    await tx.$executeRaw`UPDATE training_registrations SET remindersStoppedAt=COALESCE(remindersStoppedAt,NOW(3)),updatedAt=NOW(3) WHERE id=${id}`;
+    await tx.$executeRaw`UPDATE training_outbox SET status='CANCELLED',updatedAt=NOW(3) WHERE registrationId=${id} AND kind NOT IN ('CONFIRMATION','CANCELLED') AND status='PENDING'`;
+  });
+  revalidatePath('/register/booking');
+}
