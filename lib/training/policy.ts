@@ -45,13 +45,27 @@ export function reminderSchedule(start: Date, now = new Date()) {
     }))
     .filter((row) => row.dueAt > now);
 }
+export function normalizeTrainingPhone(value: unknown) {
+  const raw = typeof value === 'string' ? value.trim() : '';
+  const message =
+    'Enter your WhatsApp number with its country code, for example +234 806 123 4567.';
+  if (!raw || raw.length > 64 || !/^[+\d\s().\-\u2010-\u2015]+$/.test(raw))
+    throw Error(message);
+  // A parenthesised zero after a country code denotes an optional domestic prefix.
+  let phone = raw
+    .replace(/^(\+?\d{1,3}|00\d{1,3})[\s.\-]*\(0\)/, '$1')
+    .replace(/[\s().\-\u2010-\u2015]/g, '');
+  if (phone.startsWith('00')) phone = `+${phone.slice(2)}`;
+  else if (!phone.startsWith('+')) phone = `+${phone}`;
+  // Nigerian numbers commonly retain the local 0 when the +234 is added.
+  phone = phone.replace(/^\+2340(\d{10})$/, '+234$1');
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) throw Error(message);
+  return phone;
+}
 export function registrationInput(body: Record<string, unknown>) {
   const name = typeof body.name === 'string' ? body.name.trim() : '';
   const email =
     typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
-  const rawPhone =
-    typeof body.whatsapp === 'string' ? body.whatsapp.trim() : '';
-  const whatsapp = rawPhone.replace(/ /g, '');
   if (
     !name ||
     name.length > 80 ||
@@ -60,14 +74,7 @@ export function registrationInput(body: Record<string, unknown>) {
     throw Error('Enter your full name, using no more than 80 characters.');
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     throw Error('Enter a valid email address.');
-  if (
-    rawPhone.length > 22 ||
-    !/^\+[1-9][0-9 ]+$/.test(rawPhone) ||
-    !/^\+[1-9]\d{7,14}$/.test(whatsapp)
-  )
-    throw Error(
-      'Enter your WhatsApp number with its country code, for example +234 806 123 4567.',
-    );
+  const whatsapp = normalizeTrainingPhone(body.whatsapp);
   if (body.reminders !== true)
     throw Error('Please agree to receive your training details and reminders.');
   return { name, email, whatsapp };

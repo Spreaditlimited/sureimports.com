@@ -156,10 +156,8 @@ export default function RegistrationForm({
               inputMode="tel"
               defaultValue={initial?.whatsapp}
               required
-              maxLength={22}
-              pattern="\+[1-9][0-9 ]{6,20}"
+              maxLength={64}
               placeholder="+234 800 000 0000"
-              title="Include your country code using digits and spaces, for example +234 806 123 4567."
             />
             <p>
               Include your country code, for example +234. We may also send

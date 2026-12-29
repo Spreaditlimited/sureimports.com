@@ -71,6 +71,45 @@ test('WhatsApp, reminder consent, name and email are validated and normalized', 
   ])
     assert.throws(() => policy.registrationInput({ ...input, ...patch }));
 });
+test('normal phone formatting is accepted and stored in a consistent international format', () => {
+  for (const value of [
+    '+2348061234567',
+    '+234 806 123 4567',
+    '+234 (806) 123-4567',
+    '(234) 806.123.4567',
+    '2348061234567',
+    '00234 806 123 4567',
+    '+234 (0) 806 123 4567',
+    '+23408061234567',
+    ' +234\u00a0806\u2011123\u20114567 ',
+  ])
+    assert.equal(policy.normalizeTrainingPhone(value), '+2348061234567');
+  for (const value of [
+    '+44 (0)20 7946 0958',
+    '0044 (0)20 7946 0958',
+    '44 20 7946-0958',
+  ])
+    assert.equal(policy.normalizeTrainingPhone(value), '+442079460958');
+  assert.equal(
+    policy.normalizeTrainingPhone('+1 (202) 555-0123'),
+    '+12025550123',
+  );
+});
+test('phone normalization still rejects missing country codes, letters and invalid lengths', () => {
+  for (const value of [
+    '',
+    null,
+    '08061234567',
+    '+234 call me',
+    '+2348061234567 ext 4',
+    '+23480+61234567',
+    '++2348061234567',
+    '+1234',
+    '+1234567890123456',
+    ' '.repeat(64) + '+2348061234567' + '-'.repeat(64),
+  ])
+    assert.throws(() => policy.normalizeTrainingPhone(value));
+});
 test('registration links reject tampering and missing signing configuration', () => {
   const tokens = load(
     'lib/training/tokens.ts',

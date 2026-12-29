@@ -77,8 +77,11 @@ async function enrol(data, now) {
 }
 async function run() {
   const settings = await store.programme(db);
-  const priorSessions = await db.$queryRaw`SELECT startsAt,status FROM training_sessions`;
-  const priorSessionStatus = new Map(priorSessions.map(row => [row.startsAt.toISOString(), row.status]));
+  const priorSessions =
+    await db.$queryRaw`SELECT startsAt,status FROM training_sessions`;
+  const priorSessionStatus = new Map(
+    priorSessions.map((row) => [row.startsAt.toISOString(), row.status]),
+  );
   let cancelledSession;
   async function commerceCounts() {
     const found =
@@ -227,7 +230,7 @@ async function run() {
       'Uncertain provider outcomes are held for review and never blindly resent.',
     );
     // A real HTTP call exercises the CAPTCHA guard and API against local data only.
-    const data = input('http');
+    const data = { ...input('http'), whatsapp: '00234 (0) 800-000-0000' };
     const response = await fetch(
       'http://localhost:3024/api/training/register',
       {
@@ -245,8 +248,11 @@ async function run() {
       where: { userEmail: data.email },
     });
     users.push(created.pidUser);
+    assert.equal(created.userPhone, '+2348000000000');
+    assert.equal(created.phone, '+2348000000000');
     const [r] =
-      await db.$queryRaw`SELECT id FROM training_registrations WHERE email=${data.email}`;
+      await db.$queryRaw`SELECT id,whatsapp FROM training_registrations WHERE email=${data.email}`;
+    assert.equal(r.whatsapp, '+2348000000000');
     registrations.push(r.id);
     const goodToken = tokens.trainingToken(r.id),
       booking = await fetch(
@@ -369,7 +375,8 @@ async function run() {
     console.log(report.join('\n'));
   } finally {
     for (const id of registrations) {
-      const [row] = await db.$queryRaw`SELECT startsAt FROM training_registrations WHERE id=${id}`;
+      const [row] =
+        await db.$queryRaw`SELECT startsAt FROM training_registrations WHERE id=${id}`;
       if (row) sessions.push(row.startsAt);
       await db.$executeRaw`DELETE FROM training_outbox WHERE registrationId=${id}`;
       await db.$executeRaw`DELETE FROM training_registrations WHERE id=${id}`;
@@ -379,9 +386,14 @@ async function run() {
         where: { pidUser: id, userEmail: { endsWith: '@example.invalid' } },
       });
     for (const startsAt of sessions) {
-      if (!priorSessionStatus.has(startsAt.toISOString())) await db.$executeRaw`DELETE FROM training_sessions WHERE startsAt=${startsAt} AND NOT EXISTS(SELECT 1 FROM training_registrations r WHERE r.startsAt=training_sessions.startsAt)`;
+      if (!priorSessionStatus.has(startsAt.toISOString()))
+        await db.$executeRaw`DELETE FROM training_sessions WHERE startsAt=${startsAt} AND NOT EXISTS(SELECT 1 FROM training_registrations r WHERE r.startsAt=training_sessions.startsAt)`;
     }
-    if (cancelledSession && priorSessionStatus.has(cancelledSession.toISOString())) await db.$executeRaw`UPDATE training_sessions SET status=${priorSessionStatus.get(cancelledSession.toISOString())} WHERE startsAt=${cancelledSession}`;
+    if (
+      cancelledSession &&
+      priorSessionStatus.has(cancelledSession.toISOString())
+    )
+      await db.$executeRaw`UPDATE training_sessions SET status=${priorSessionStatus.get(cancelledSession.toISOString())} WHERE startsAt=${cancelledSession}`;
     await db.$executeRaw`UPDATE training_programmes SET enabled=${Boolean(settings.enabled)},zoomMeetingId=${settings.zoomMeetingId},zoomJoinUrl=${settings.zoomJoinUrl},zoomVerifiedAt=${settings.zoomVerifiedAt},zoomProvisionStatus=${settings.zoomProvisionStatus} WHERE id='china-import-training'`;
   }
 }
