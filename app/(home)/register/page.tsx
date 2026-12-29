@@ -24,6 +24,8 @@ import { prisma } from '@/lib/prisma';
 export const dynamic = 'force-dynamic';
 const pageUrl = 'https://www.sureimports.com/register';
 const pageTitle = 'Free China Import Training in Nigeria';
+const trainingSocialImage =
+  'https://res.cloudinary.com/djprcwnsz/image/upload/c_fill,g_center,h_630,w_1200/f_jpg,q_auto:good/v1798577771/sureimports/training/social/free-china-import-training-blog-portrait-v3';
 const pageDescription =
   'Learn to buy from Alibaba, 1688, Taobao and Pinduoduo and ship to Nigeria. Join Sure Imports’ free live Zoom training on Saturdays, 7–8pm WAT.';
 export const metadata: Metadata = {
@@ -38,10 +40,10 @@ export const metadata: Metadata = {
     description: pageDescription,
     images: [
       {
-        url: 'https://www.sureimports.com/images/sure-imports-social-card.png',
+        url: trainingSocialImage,
         width: 1200,
         height: 630,
-        alt: 'Sure Imports',
+        alt: 'Free live China import training with Tochukwu Nkwocha, Saturdays 7–8pm WAT',
       },
     ],
   },
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${pageTitle} | Sure Imports`,
     description: pageDescription,
-    images: ['https://www.sureimports.com/images/sure-imports-social-card.png'],
+    images: [trainingSocialImage],
   },
 };
 const lessons = [
