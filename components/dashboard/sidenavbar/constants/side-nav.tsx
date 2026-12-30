@@ -20,6 +20,7 @@ import { type NavItem } from '../types';
 import { BsTiktok, BsYoutube } from 'react-icons/bs';
 
 export const NavItems: NavItem[] = [
+  {title: 'Group Buy', icon: ShoppingBag, href: '/dashboard/group-buy', color: 'text-white'},
   {
     title: 'Overview',
     icon: LayoutDashboard,

@@ -6,7 +6,10 @@
     }
   },
   "crons": [
-    { "path": "/api/cron/training", "schedule": "* * * * *" },
+    {
+      "path": "/api/cron/training",
+      "schedule": "* * * * *"
+    },
     {
       "path": "/api/cron/affiliate-commissions",
       "schedule": "*/5 * * * *"
@@ -69,6 +72,10 @@
     },
     {
       "path": "/api/cron/shop-delivery-emails",
+      "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/cron/group-buy",
       "schedule": "* * * * *"
     }
   ]

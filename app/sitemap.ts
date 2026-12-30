@@ -1,3 +1,4 @@
+import { campaigns as groupBuyCampaigns } from '@/lib/group-buy/store';
 import { companyVideo, companyFilmPage } from '@/lib/website-videos/company';
 import { videoThumbnail } from '@/lib/website-videos/policy';
 import { procurementVideo } from '@/lib/website-videos/public';
@@ -431,7 +432,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       images: [new URL(catalog.coverImageUrl, baseUrl).href],
     }),
   );
+  let groupBuyPages: MetadataRoute.Sitemap = [];
+  try { groupBuyPages = [{url: `${baseUrl}/group-buy`, changeFrequency: 'daily', priority: 0.7}, ...(await groupBuyCampaigns()).map(c => ({url: `${baseUrl}/group-buy/${c.slug}`, lastModified: new Date(c.updatedAt), changeFrequency: 'daily' as const, priority: 0.6, images:[c.imageUrl]}))]; } catch { /* Additive migration may be pending. Existing sitemap remains available. */ }
   return [
+    ...groupBuyPages,
     ...staticPages,
     ...blogPages,
     ...reportPages,

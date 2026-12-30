@@ -63,3 +63,6 @@ next-env.d.ts
 
 # Persistent private local databases and recovery files
 /.local/
+
+# Isolated Group Buy preview output
+/.next-group-buy/

@@ -17,19 +17,23 @@ export const SUPPLIER_VERIFICATION_DRAFT_VERSION = 1;
 export const SUPPLIER_VERIFICATION_RESUME_PATH =
   '/checkout/resume-supplier-verification';
 export const SUPPLIER_INTELLIGENCE_PATH = '/supplier-intelligence';
-export const WHOLESALE_CARTON_RESUME_PATH = '/shop/wholesale/build-carton?resumeCarton=1';
+export const WHOLESALE_CARTON_RESUME_PATH =
+  '/shop/wholesale/build-carton?resumeCarton=1';
 
 export function shouldHydrateAuthPath(pathname: string): boolean {
-  return pathname.startsWith('/dashboard') ||
+  return (
+    pathname.startsWith('/dashboard') ||
     pathname.startsWith('/checkout/') ||
     pathname.startsWith('/buy-from-chinese-websites') ||
     pathname.startsWith('/ship-with-us') ||
     pathname.startsWith('/intelligence') ||
     pathname.startsWith('/auth') ||
     pathname === '/login' ||
+    pathname.startsWith('/group-buy') ||
     pathname.startsWith('/shop/checkout') ||
     pathname.startsWith('/shop/order-success') ||
-    pathname === '/shop/wholesale/build-carton';
+    pathname === '/shop/wholesale/build-carton'
+  );
 }
 
 export function getSupplierReportResumePath(reportSlug: string) {
@@ -54,6 +58,9 @@ export function getSafeLoginRedirect(redirectCandidate: string | null): string {
 
   try {
     const url = new URL(redirectCandidate, 'https://sureimports.local');
+    const isGroupBuyPath = /^\/group-buy(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?$/.test(
+      url.pathname,
+    );
     const isDashboardPath = url.pathname.startsWith('/dashboard');
     const isVehicleModel = /^\/cars\/models\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(
       url.pathname,
@@ -82,6 +89,7 @@ export function getSafeLoginRedirect(redirectCandidate: string | null): string {
       );
 
     if (
+      isGroupBuyPath ||
       isDashboardPath ||
       isVehicleModel ||
       url.pathname === VEHICLE_RESUME_PATH ||

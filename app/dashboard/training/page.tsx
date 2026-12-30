@@ -184,7 +184,8 @@ export default async function MyTraining() {
                 Your circle, levelled up.
               </h2>
             </div>
-            <MilestoneJourney
+            <div className="rounded-2xl bg-card p-6"><h2 className="text-xl font-semibold">Put what you learn into practice</h2><p className="mt-2 text-sm text-muted-foreground">Suggest a product or join an approved Group Buy. Share the bulk quantity while Sure Imports handles purchasing, shipping and clearing to Lagos.</p><Link href="/group-buy" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary">Explore Group Buy <ArrowUpRight size={16} /></Link></div>
+      <MilestoneJourney
               confirmed={stats.confirmed}
               profileCode={stats.profile.code}
             />

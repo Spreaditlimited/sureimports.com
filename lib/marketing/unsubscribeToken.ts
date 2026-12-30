@@ -45,3 +45,9 @@ export function readMarketingUnsubscribeToken(token: string) {
     return null;
   }
 }
+
+/** Uses the existing preference endpoint and token format for service invitations. */
+export function createMarketingUnsubscribeToken(email: string, pidContact: string) {
+  const payload=Buffer.from(JSON.stringify({v:1,e:email.trim().toLowerCase(),p:pidContact})).toString('base64url');
+  return payload+'.'+signature(payload).toString('base64url');
+}

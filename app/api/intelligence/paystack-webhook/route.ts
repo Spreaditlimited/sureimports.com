@@ -1,3 +1,5 @@
+import { settleGroupBuyPayment, holdGroupBuyDispute } from '@/lib/group-buy/store';
+import { deliverGroupBuyEmails } from '@/lib/group-buy/delivery';
 import { notifyWalletPayout } from '@/lib/walletPayoutNotification';
 import { reconcileWalletPayout } from '@/lib/walletPayouts';
 import { findProcurementCheckout, settleProcurementCheckout } from '@/lib/procurement/paystackCheckout';
@@ -123,6 +125,19 @@ export async function POST(request: Request) {
 
   const payload = JSON.parse(rawBody);
   const event = String(payload?.event || '').trim();
+  if (event.startsWith('charge.dispute.') && String(payload?.data?.transaction?.reference || payload?.data?.reference || '').startsWith('GB_')) {
+    await holdGroupBuyDispute(payload.data.transaction?.reference || payload.data.reference, event);
+    return NextResponse.json({ received: true });
+  }
+  if (event === 'charge.success' && String(payload?.data?.reference || '').startsWith('GB_')) {
+    try {
+      await settleGroupBuyPayment(payload.data.reference, payload.data);
+      after(() => deliverGroupBuyEmails());
+      return NextResponse.json({ received: true });
+    } catch {
+      return NextResponse.json({ message: 'Group Buy payment needs reconciliation.' }, { status: 503 });
+    }
+  }
   if (event === 'charge.success' && String(payload?.data?.reference || '').startsWith('PROCPAY_')) {
     try {
       const payment = payload.data;

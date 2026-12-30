@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    distDir: process.env.NODE_ENV === 'development' && process.env.GROUP_BUY_LOCAL_PREVIEW === '1' ? '.next-group-buy' : '.next',
     outputFileTracingIncludes: {
       '/api/shop/phone-price-list': ['./public/images/logo.png'],
       '/**': ['./certificates/mysql-ca.crt'],

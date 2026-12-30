@@ -54,6 +54,7 @@ import ThemeToggle from '@/components/home/ThemeToggle';
 
 const MENU_ITEMS = {
   shop: [
+    { title: 'Group Buy', href: '/group-buy', icon: ShoppingCart, desc: 'Buy together at a verified group price' },
     {
       title: 'Gadgets',
       href: '/shop',

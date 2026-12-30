@@ -6,7 +6,10 @@ import {
   SHOP_CHECKOUT_RESUME,
 } from '@/lib/shop/checkoutDraft';
 import { readWholesaleCartonDraft } from '@/lib/shop/wholesale/cartonDraft';
-import { WHOLESALE_CARTON_RESUME_PATH } from '@/lib/auth/loginRedirect';
+import {
+  WHOLESALE_CARTON_RESUME_PATH,
+  getSafeLoginRedirect,
+} from '@/lib/auth/loginRedirect';
 
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -24,11 +27,12 @@ export default function LoginForm() {
   const executeRecaptcha = useRecaptchaV3();
   const nextParam = searchParams.get('next');
   useEffect(() => {
-    const draft = nextParam === SHOP_CHECKOUT_RESUME
-      ? readShopCheckoutDraft()
-      : nextParam === WHOLESALE_CARTON_RESUME_PATH
-        ? readWholesaleCartonDraft()
-        : null;
+    const draft =
+      nextParam === SHOP_CHECKOUT_RESUME
+        ? readShopCheckoutDraft()
+        : nextParam === WHOLESALE_CARTON_RESUME_PATH
+          ? readWholesaleCartonDraft()
+          : null;
     if (draft) setEmail((current) => current || draft.email);
   }, [nextParam]);
   const signUpHref = nextParam
@@ -78,6 +82,7 @@ export default function LoginForm() {
         error={loginError}
         forgotHref="/auth/forgot-password"
         signupHref={signUpHref}
+        next={getSafeLoginRedirect(nextParam)}
       />
     </AuthFrame>
   );
