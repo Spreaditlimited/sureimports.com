@@ -1,0 +1,759 @@
+{
+  "title": "Clear answers before your next import.",
+  "intro": "Importing from China to Nigeria? Find clear answers about 1688 purchases, our Guangzhou warehouse, shipping, payments and buying from Sure Imports.",
+  "sections": [
+    {
+      "id": "getting-started",
+      "title": "Your first import",
+      "description": "Start with the right service and know what to prepare.",
+      "items": [
+        {
+          "id": "what-we-do",
+          "question": "What does Sure Imports do?",
+          "answer": "We help individuals and businesses buy, source and ship products from China. If you already have product links, we can handle purchasing. If you buy from your own supplier, we can receive and ship your goods. We also sell gadgets and vehicles, support business procurement, and offer supplier verification and consultations.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Explore our services",
+              "href": "/start"
+            }
+          ]
+        },
+        {
+          "id": "choose-service",
+          "question": "Which service should I choose?",
+          "answer": "Have product links from 1688, Taobao, Alibaba or Pinduoduo? Use Buy from Chinese Websites to build your order and see the estimated landed cost. Already paid your supplier and only need shipping? Use Ship With Us. Need us to find a supplier, machinery or a product for your brand? Start a sourcing project in LineScout for a quote. For phones, laptops and watches listed by Sure Imports, order from our gadget shop.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Buy from Chinese Websites",
+              "href": "/buy-from-chinese-websites"
+            },
+            {
+              "label": "Ship With Us",
+              "href": "/ship-with-us"
+            },
+            {
+              "label": "Browse the gadget shop",
+              "href": "/shop"
+            }
+          ]
+        },
+        {
+          "id": "small-first-order",
+          "question": "Can I import as an individual or start with a small order?",
+          "answer": "Yes. Individuals and trial orders are welcome. For our Buy from Chinese Websites service, the minimum total order amount for Nigeria is {{procurementMinimumOrderNgn}}. Your saved order must reach this amount before you can proceed to payment. The supplier’s minimum quantity and the full cost of buying and shipping still matter, so check your order total before paying.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "prepare-order",
+          "question": "How can I see the estimated landed cost of products I want to buy?",
+          "answer": "Use Buy from Chinese Websites to build your order with the product links, quantities and exact variants you want. Review the estimated landed cost in the order flow before paying. You do not need to send the links to an agent for a cost estimate. Shipping is estimated initially and reconciled against the confirmed shipment measurements. If you need us to find a product or supplier instead, start a sourcing project in LineScout to get a quote.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Estimate my order cost",
+              "href": "/buy-from-chinese-websites"
+            },
+            {
+              "label": "Start a sourcing project in LineScout",
+              "href": "https://linescout.sureimports.com/sourcing-project?route_type=simple_sourcing"
+            }
+          ]
+        },
+        {
+          "id": "total-budget",
+          "question": "How do I work out the full cost before buying?",
+          "answer": "For products you have already found on Chinese websites, use Buy from Chinese Websites to build your order and review the estimated costs before payment. Your order summary includes the products, our purchasing fee, applicable VAT and estimated shipping. Shipping is reconciled once the goods are measured; any separately charged services or onward delivery should also form part of your budget. If you need a product or supplier sourced, start a project in LineScout for a quote.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Estimate my order cost",
+              "href": "/buy-from-chinese-websites"
+            },
+            {
+              "label": "Start a sourcing project in LineScout",
+              "href": "https://linescout.sureimports.com/sourcing-project?route_type=simple_sourcing"
+            },
+            {
+              "label": "Current shipping rates",
+              "href": "/shipping-rate"
+            }
+          ]
+        },
+        {
+          "id": "first-training",
+          "question": "Can someone teach me how to import before I place an order?",
+          "answer": "Yes. Our free live China import training runs on Saturdays from 7pm to 8pm WAT. Registration is for the next available session. For advice focused on your own product, supplier or business decision, you can book a paid consultation.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Register for free training",
+              "href": "/register"
+            },
+            {
+              "label": "Book a consultation",
+              "href": "/book-consultation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buying",
+      "title": "Buying from Chinese websites",
+      "description": "Product links, specifications, purchasing and payment.",
+      "items": [
+        {
+          "id": "buy-1688",
+          "question": "Can you buy from 1688 for me?",
+          "answer": "Yes. Submit your 1688 product links through Buy from Chinese Websites, with the quantity and exact variant for each item. We review the order, confirm the applicable costs and arrange purchasing after the required payment. You do not need to pay the supplier yourself when using this service.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Start a buying request",
+              "href": "/buy-from-chinese-websites"
+            }
+          ]
+        },
+        {
+          "id": "1688-shipping-to-nigeria",
+          "question": "Can Sure Imports ship my 1688 order to Nigeria?",
+          "answer": "Yes. Your supplier can send your 1688 purchases to our Guangzhou warehouse, and we can consolidate and ship them to Nigeria. If you want us to purchase the goods too, use Buy from Chinese Websites. If you pay the supplier yourself, use Ship With Us. Treat supplier delivery within China and international shipping to Nigeria as separate stages.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Buying through a 1688 agent",
+              "href": "/blog/1688-buying-agent-in-nigeria-what-a-good-agent-should-actually-do"
+            },
+            {
+              "label": "Arrange shipping",
+              "href": "/ship-with-us"
+            }
+          ]
+        },
+        {
+          "id": "other-websites",
+          "question": "Which Chinese websites can I buy from?",
+          "answer": "You can submit links from 1688, Taobao, Alibaba and Pinduoduo, among other Chinese websites. We check whether the product and supplier can be handled before proceeding. A product being visible on a website does not by itself confirm stock, export suitability or shipping eligibility.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "multiple-products",
+          "question": "Can I buy different products from different suppliers?",
+          "answer": "Yes. Add each product link and its quantity, size, colour and other choices clearly. Products may reach our warehouse at different times. If you want everything shipped together, we wait for the expected deliveries before consolidation; tell us about any split-shipment requirements before dispatch.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "variants",
+          "question": "How do I make sure you buy the right colour, size or specification?",
+          "answer": "Record your choices against each product, not just in a general message. Include model numbers, measurements, voltage, plug type, material or packaging requirements where relevant. Send reference images if they help. Raise any change before purchasing, because a supplier may not accept a change or return afterwards.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "purchase-fee",
+          "question": "What is your purchasing fee?",
+          "answer": "Our standard purchasing fee is {{purchasingFeePercent}} of the product cost. It covers our complete buyer-protection service: verifying the supplier, paying the supplier on your behalf, receiving your products at our China warehouse and consolidating purchases from different suppliers for shipping. The fee is separate from the product cost and shipping charges. Any eligible discount is reflected in your own order breakdown before payment.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Build your order and view the cost breakdown",
+              "href": "/buy-from-chinese-websites"
+            }
+          ]
+        },
+        {
+          "id": "purchase-payment",
+          "question": "Do I pay for the goods before they are purchased?",
+          "answer": "Yes. You pay for the products and estimated shipping before we purchase the goods. The shipping estimate is based on the weight or volume in cubic metres (CBM) entered when creating your order. Once the actual shipment weight or CBM is confirmed, we reconcile the shipping charge: you pay any outstanding balance or receive a refund if you paid more than the final charge. Any refund is available in your dashboard, where you can choose to move it to your Sure Imports wallet or request payment directly to your bank account.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "supplier-stock",
+          "question": "What happens if a supplier changes the price or has no stock?",
+          "answer": "We confirm the available options with you. A product link is a starting point, not a guarantee of stock or a permanently fixed supplier price. Review any revised specification, amount or substitute before proceeding, and ask our team how any balance will be handled for your order.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "paying-for-1688",
+          "question": "How do I pay for a 1688 order from Nigeria?",
+          "answer": "Use Buy from Chinese Websites if you want us to handle purchasing. Submit the product links and variants, review the costs and pay the naira amount shown for your order. We arrange the supplier purchase after the required payment. The RMB product price, applicable exchange rate, purchasing fee and shipping are different parts of the cost; check the breakdown before paying.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Buy from Chinese Websites",
+              "href": "/buy-from-chinese-websites"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warehouse",
+      "title": "Our China warehouse & consolidation",
+      "description": "Receiving goods, supplier labels and combining deliveries.",
+      "items": [
+        {
+          "id": "own-warehouse",
+          "question": "Do you have your own warehouse in China?",
+          "answer": "Yes. We have a warehouse operation in Guangzhou, China, where we receive goods for purchasing and shipping customers. Contact us or create your shipping request before sending goods so our team knows what to expect.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Arrange shipping",
+              "href": "/ship-with-us"
+            }
+          ]
+        },
+        {
+          "id": "use-address",
+          "question": "Can I use your warehouse address when buying directly from 1688?",
+          "answer": "Yes. You can buy from 1688 or your own supplier and have the goods sent to our Guangzhou warehouse. Use Ship With Us if you only need shipping. Get the current receiving address, contact details and shipment label from our team or your shipping request before the supplier dispatches anything.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "warehouse-postcode",
+          "question": "What is the postal code for your Guangzhou warehouse?",
+          "answer": "The postal code is 510000. Ask for the complete current warehouse address and receiving contact as well: the postal code alone is not enough for delivery. Give your supplier the full Chinese address and the shipment identification instructions supplied for your request.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "consolidation-free",
+          "question": "Is consolidation of goods from different suppliers free?",
+          "answer": "Yes. Standard consolidation is free. We can combine eligible goods from different suppliers into your shipment once the expected deliveries have arrived. If you need something beyond standard consolidation, such as special packing or a particular handling arrangement, discuss it with us before the work is done.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "identify-packages",
+          "question": "How will you know which supplier packages belong to me?",
+          "answer": "Create your shipping request and follow the shipment marking or label instructions provided. Share the supplier’s tracking numbers and tell us how many deliveries to expect. A supplier’s order number alone may not identify your shipment to our warehouse team.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "warehouse-checks",
+          "question": "Does warehouse receipt mean you have checked the quality of my products?",
+          "answer": "No. Receipt confirms the packages or goods received for shipping. It is not automatically a product quality inspection, functional test or confirmation that every specification is correct. Agree any inspection or verification checks separately before the goods are dispatched.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "hold-goods",
+          "question": "Can you hold my goods while I wait for more suppliers?",
+          "answer": "Tell us which deliveries are still expected and ask our team to agree the hold before the shipment is finalised. Do not assume goods will be stored indefinitely or that a last-minute message will stop dispatch. Confirm any special storage, packing or handling arrangement and its cost in advance.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "whatsapp-group",
+          "question": "How will I communicate with the Nigeria and China teams?",
+          "answer": "Start by creating a Ship With Us request using the service form. For shipping-only customers, we typically create a private WhatsApp group with our Nigeria and China teams. Use it to share supplier tracking numbers, identify expected packages and discuss your shipment. Keep your order or shipment reference in messages so updates can be matched correctly.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Create a Ship With Us request",
+              "href": "/ship-with-us#start-shipment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rates",
+      "title": "Shipping rates, measurements & charges",
+      "description": "Understand the rate, the chargeable quantity and what is included.",
+      "items": [
+        {
+          "id": "air-rates",
+          "question": "What is your current air freight rate per kilogram?",
+          "answer": "Our air rates depend on the shipping method and the goods. Check the live Nigeria rate panel on this page or our shipping-rate table rather than relying on an old screenshot. Goods with built-in batteries may need a different service from ordinary cargo. The final charge uses the applicable rate and confirmed chargeable quantity.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Current Nigeria rates",
+              "href": "/faqs#nigeria-rates"
+            },
+            {
+              "label": "View the full rate table",
+              "href": "/shipping-rate"
+            }
+          ]
+        },
+        {
+          "id": "sea-rates",
+          "question": "What is your sea freight rate?",
+          "answer": "See the current Nigeria sea rate in the live rate panel or shipping-rate table. Sea freight is generally quoted by cubic metre (CBM), which measures packed volume. Use the dimensions of the final packed goods for an estimate; we confirm the chargeable volume for the shipment.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Current Nigeria rates",
+              "href": "/faqs#nigeria-rates"
+            },
+            {
+              "label": "Shipping rates",
+              "href": "/shipping-rate"
+            },
+            {
+              "label": "CBM calculator",
+              "href": "/tools/cbm-volumetric-weight-calculator"
+            }
+          ]
+        },
+        {
+          "id": "clearance-included",
+          "question": "Do your shipping charges include customs clearance and duties?",
+          "answer": "Our published shipping rates cover freight, customs clearance and taxes for the applicable service. This does not mean every other service or local delivery is included. Confirm the treatment of your specific goods and read your itemised quote, especially where special handling or a different delivery arrangement is involved.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Shipping policy",
+              "href": "/shipping-policy"
+            }
+          ]
+        },
+        {
+          "id": "extra-charges",
+          "question": "Are there any additional charges apart from the shipping rate?",
+          "answer": "There can be, depending on the order. Examples include the supplier’s delivery charge within China, a purchasing or sourcing service, separately agreed inspection or special packing, and onward delivery from Lagos for shipping-only customers. Standard consolidation is free. Ask for an itemised breakdown before agreeing to any additional work.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "weight-volume",
+          "question": "Will I pay by actual weight or by the space my goods occupy?",
+          "answer": "The applicable service determines whether charges use weight or volume. Where volumetric weight applies, a large lightweight package can cost more than its scale weight suggests. Packaging and consolidation can change the final measurement. Ask us to confirm the billing method for your goods before comparing quotes.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "weight-concern",
+          "question": "What if I think my Nigeria shipment has been weighed incorrectly?",
+          "answer": "Raise the concern with our team. You may verify the shipment’s weight at our Lagos office before paying the shipping charges and collecting the goods. If the bill is based on volumetric weight, the package dimensions also need to be considered. Raising a weight concern does not automatically put the shipment on hold.",
+          "enabled": true,
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery times, local delivery & tracking",
+      "description": "From warehouse dispatch to collection or your doorstep.",
+      "items": [
+        {
+          "id": "transit-times",
+          "question": "How long does shipping from China to Nigeria take?",
+          "answer": "Our shipping-policy estimates after dispatch are about 7 business days for normal air cargo, 3–4 weeks for special air cargo, 60–90 days for sea shipping, and within 5 business days for eligible express shipments. These are estimates, not guaranteed arrival dates. Supplier preparation, delivery to our warehouse, consolidation and dispatch scheduling are additional to these shipping-stage estimates.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Read shipping timelines",
+              "href": "/shipping-policy"
+            }
+          ]
+        },
+        {
+          "id": "when-clock-starts",
+          "question": "Does the shipping time start when I pay my supplier?",
+          "answer": "No. The shipping-stage estimate starts when the complete shipment is dispatched from our China warehouse. A supplier may still need time to produce or prepare the goods and deliver them to us. With several suppliers, we also need the expected packages to arrive before shipping them together.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "dispatch-days",
+          "question": "Which days do you dispatch shipments?",
+          "answer": "We typically dispatch on Tuesdays and Fridays. A complete shipment is prepared for the next available dispatch, subject to the selected shipping service, its availability and the applicable payment requirements. Tell us about a hold or split shipment before dispatch is finalised.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "doorstep-delivery",
+          "question": "Do you offer door-to-door delivery in Nigeria?",
+          "answer": "Yes. For shipping-only customers, onward delivery from Lagos to your address is an additional charge. We typically use Fez and provide tracking, unless you choose another waybill method. Confirm the address, courier charge and any delivery arrangements with our team. Nationwide doorstep delivery for gadgets bought from our retail shop is already included in their displayed price.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "track-warehouse",
+          "question": "Can I track my goods from your Chinese warehouse to Nigeria?",
+          "answer": "You can follow available shipment updates through your Sure Imports account and our team. Your supplier’s China tracking number covers the supplier-to-warehouse leg; international tracking follows the reference supplied for the onward shipment. Not every cargo route provides continuous parcel-style location scans, so contact us for the latest operational update when no scan is available.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Track a shipment",
+              "href": "/track"
+            }
+          ]
+        },
+        {
+          "id": "local-tracking",
+          "question": "How do I track delivery from Lagos to my address?",
+          "answer": "For a Fez delivery, use the local tracking link we provide. Our tracking page separates international shipments from local deliveries, so use the correct section and reference. If you choose another waybill method, follow that provider’s tracking instructions.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "International and local tracking",
+              "href": "/track"
+            }
+          ]
+        },
+        {
+          "id": "shipping-payment-timing",
+          "question": "When do I pay shipping charges for Nigeria-bound goods?",
+          "answer": "For Buy from Chinese Websites orders, you pay estimated shipping together with the product payment upfront. The estimate uses the weight or volume in cubic metres (CBM) entered during order creation. We reconcile it against the confirmed shipment measurements, and you either pay the balance or receive a refund for any overpayment. If you have already bought the goods yourself and are using Ship With Us, follow the payment instructions for your shipping request. Any refund is available in your dashboard, where you can choose to move it to your Sure Imports wallet or request payment directly to your bank account.",
+          "enabled": true,
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "goods",
+      "title": "Electronics, batteries & product checks",
+      "description": "Check the goods before you buy or send them.",
+      "items": [
+        {
+          "id": "electrical-goods",
+          "question": "Can you ship electrical appliances and electronics?",
+          "answer": "Yes, subject to product eligibility and the appropriate shipping service. Tell us the exact item, packed dimensions, weight and whether it contains a battery, liquid or gas before sending it. Check voltage, plug type, specifications and any installation needs with the supplier so the product suits its intended use.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "built-in-batteries",
+          "question": "Do you accept electronics containing lithium batteries?",
+          "answer": "Eligible products with built-in batteries can use the applicable special service, subject to carrier acceptance and transport requirements. Our policy describes special air cargo via Hong Kong for eligible battery-containing goods. Some phones and laptops may qualify for express arrangements. Send the exact product details so we can confirm the route before you buy or dispatch.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "power-banks",
+          "question": "Can power banks or standalone batteries go by air?",
+          "answer": "No. Under our current shipping policy, power banks and standalone batteries must go by sea. If they are packed with products intended for air cargo, tell us before consolidation so the goods can be separated or an agreed sea shipment can be arranged.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "mixed-cargo",
+          "question": "Can ordinary goods and battery-containing products go in one shipment?",
+          "answer": "They may need different services. A mixed carton is not automatically eligible for normal air cargo. List the contents accurately and tell us about batteries, liquids or gas before packing and consolidation. Our team can confirm whether to separate the items or use an eligible service for the whole shipment.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "check-before-pay",
+          "question": "Can you check a supplier before I pay?",
+          "answer": "Yes. We offer online company checks and physical supplier visits in China, with the scope agreed for the request. A warehouse receipt or a low online price is not a substitute for supplier verification. Tell us what you want checked before committing to a supplier.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Supplier verification",
+              "href": "/supplier-verification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "title": "Payments, currency & invoices",
+      "description": "Pay through the right channel and keep a clear record.",
+      "items": [
+        {
+          "id": "rmb-yuan-rate",
+          "question": "What is your current RMB / Chinese yuan to naira rate?",
+          "answer": "{{rmbRateStatement}} RMB and yuan refer to the same currency. This rate comes from our current exchange-rate settings and can change. Use Buy from Chinese Websites to see the conversion and estimated landed cost for your order. Product costs, our purchasing fee and shipping are shown separately; for an existing order, use the rate recorded in its cost breakdown.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Estimate your order cost",
+              "href": "/buy-from-chinese-websites"
+            }
+          ]
+        },
+        {
+          "id": "pay-naira",
+          "question": "Can I pay for shipping in Nigerian naira, or must I pay in dollars?",
+          "answer": "You can pay in Nigerian naira. Some published air rates are shown in US dollars per kilogram, but that does not mean you must source dollars yourself. Your order or invoice shows the payable amount and applicable conversion. Use the current invoice or account breakdown rather than an old exchange-rate estimate.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "payment-methods",
+          "question": "Which payment methods do you accept?",
+          "answer": "You can pay in naira through the Paystack options shown at checkout or by bank transfer using the official payment instructions for your invoice or order. Where wallet payment is offered, you can use your available Sure Imports wallet balance. Use the options shown for that transaction and include the correct payment reference so the payment is matched to your order.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "bank-payment-record",
+          "question": "What should I do after making a bank transfer?",
+          "answer": "Follow the confirmation instructions on the invoice or in your account and keep your transfer reference or proof of payment. Use the exact order or invoice reference when contacting us. A bank debit notification alone does not confirm that the payment has been matched to the correct order.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "invoice-receipt",
+          "question": "Will I receive an invoice or receipt?",
+          "answer": "We use invoices to show the charges due for the transaction. A receipt records a confirmed payment; an unpaid invoice is not proof of payment. For shop purchases, receipts are available through the purchase record and customer dashboard, with the applicable customer notifications.",
+          "enabled": true,
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "shops",
+      "title": "Gadgets, wholesale phones & vehicles",
+      "description": "Buying directly from the Sure Imports shops.",
+      "items": [
+        {
+          "id": "retail-condition",
+          "question": "Are the phones in your retail shop brand new or pre-owned?",
+          "answer": "Our retail phones are pre-owned. Check the exact listing for storage, SIM configuration, condition, current price and availability. Our phones are fully unlocked for Nigerian networks. Retail phones come in their packs with a complimentary phone case and screen protector.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Browse retail phones",
+              "href": "/shop/category/phones"
+            }
+          ]
+        },
+        {
+          "id": "retail-delivery",
+          "question": "Are shop gadgets already in Nigeria, and is delivery included?",
+          "answer": "Our shop gadgets are sourced from China after payment. The current policy estimates 10–15 business days from order to your address in Nigeria, subject to delays. Nationwide doorstep delivery is included in the displayed gadget-shop price. This differs from shipping-only orders, where onward delivery from Lagos costs extra.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "phone-warranty",
+          "question": "Do your phones come with a warranty?",
+          "answer": "Our retail and wholesale phones include a one-year limited warranty from Sure Imports, subject to its terms. The warranty does not mean every kind of fault or damage is covered or that return shipping is always free. Read the policy and use the claim process for an eligible purchase.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Warranty terms",
+              "href": "/warranty-policy"
+            },
+            {
+              "label": "Claim warranty",
+              "href": "/claim-warranty"
+            }
+          ]
+        },
+        {
+          "id": "wholesale-condition",
+          "question": "Are your wholesale phones also pre-owned?",
+          "answer": "No. Our wholesale phone offers are brand new. They are intended for resellers buying cartons, with a one-year limited warranty from Sure Imports subject to its terms. Read the exact model and offer details and confirm supplier availability before payment.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Wholesale phone shop",
+              "href": "/shop/wholesale"
+            }
+          ]
+        },
+        {
+          "id": "mixed-cartons",
+          "question": "Can I mix wholesale phone models and colours in one carton?",
+          "answer": "Yes. You can request a mixed 20-phone carton across the available models, memory options and colours. We confirm the exact mix, supplier availability and final quote before payment. An indicative price for 20 of one offer is not automatically the price for a mixed carton.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Build a mixed carton",
+              "href": "/shop/wholesale/build-carton"
+            }
+          ]
+        },
+        {
+          "id": "phone-ncc",
+          "question": "Do you help with NCC registration for the phones you import?",
+          "answer": "Yes. We help verify and register the phones we import on behalf of our customers at no extra cost to them. Sure Importers Limited holds NCC licence NCC/CL/S&I/2026/001310. If you have a question about a particular phone or its IMEI record, contact us with the order details.",
+          "enabled": true,
+          "links": []
+        },
+        {
+          "id": "vehicle-price",
+          "question": "Are car-shop landed prices final?",
+          "answer": "Treat displayed landed amounts as estimates where the listing says they are estimated. The final quote depends on the chosen vehicle and specification, supplier availability, exchange rate, shipping and clearing assumptions, and any selected optional equipment. Request confirmation before ordering.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Explore vehicles",
+              "href": "/cars"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "title": "Sourcing, business orders & working with us",
+      "description": "For brands, teams, resellers and people making referrals.",
+      "items": [
+        {
+          "id": "source-supplier",
+          "question": "Can you find a supplier or help me make a product for my brand?",
+          "answer": "Yes. Start a sourcing project in LineScout to get a quote. In your project brief, include the product, specifications, intended use, quantity, packaging or branding requirements and destination. Add reference images if they help explain what you want. Samples, production requirements and final terms can then be agreed for your project.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Start a sourcing project in LineScout",
+              "href": "https://linescout.sureimports.com/sourcing-project?route_type=simple_sourcing"
+            },
+            {
+              "label": "Sourcing for businesses",
+              "href": "/china-sourcing-agent-nigeria"
+            }
+          ]
+        },
+        {
+          "id": "corporate-procurement",
+          "question": "Can you handle procurement for a company or organisation?",
+          "answer": "Yes. We support corporate procurement from China, including supplier search, verification, inspection, shipping and delivery. Share your quantities, specification, approval requirements and deadline so we can define the scope and provide a suitable quotation.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Corporate sourcing",
+              "href": "/corporate-sourcing"
+            }
+          ]
+        },
+        {
+          "id": "supplier-payment-only",
+          "question": "Can you pay a Chinese supplier if I already found one?",
+          "answer": "Use our Pay Supplier service when you have a confirmed supplier and mainly need documented supplier-payment support. Prepare the supplier and invoice details and submit the request through your account. Review the applicable charges and payment requirements before proceeding.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Pay a Chinese supplier",
+              "href": "/china-supplier-payment-service-nigeria"
+            }
+          ]
+        },
+        {
+          "id": "body-camera",
+          "question": "Do you supply Hytera body cameras and evidence systems?",
+          "answer": "Yes. We supply body cameras, docking and digital evidence solutions for organisations in Nigeria. The right configuration depends on team size, recording, storage, connectivity and evidence-management requirements. Share your needs for a tailored quote rather than treating every camera as an interchangeable device.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Body-camera solutions",
+              "href": "/body-camera-solutions"
+            }
+          ]
+        },
+        {
+          "id": "affiliate-partner",
+          "question": "What is the difference between becoming an affiliate and a business partner?",
+          "answer": "Affiliates refer customers through their links and earn the eligible commission under the programme terms. Business partners use Sure Imports as a back end for their own offering, subject to approved partner pricing and access. We deliver to the partner, who manages its own customers. Choose the programme that matches how you want to work with us.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Affiliate programme",
+              "href": "https://affiliate.sureimports.com"
+            },
+            {
+              "label": "Business partners",
+              "href": "https://partner.sureimports.com"
+            }
+          ]
+        },
+        {
+          "id": "machine-sourcing",
+          "question": "Can you source machinery or equipment for my business?",
+          "answer": "Yes. Start a sourcing project in LineScout for a quote. Describe what the machine must produce, the required capacity, materials, power supply, available space and destination. Include any installation or training requirements in the project brief so they can be considered alongside the machine specification, packing and freight.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Start a sourcing project in LineScout",
+              "href": "https://linescout.sureimports.com/sourcing-project?route_type=simple_sourcing"
+            },
+            {
+              "label": "Machine sourcing",
+              "href": "/machines"
+            }
+          ]
+        },
+        {
+          "id": "supplier-reports",
+          "question": "Can I research suppliers before making a sourcing request?",
+          "answer": "Yes. Our Supplier Intelligence resources include researched supplier reports and free product catalogues. Use them to explore product options and prepare a clearer brief. A report is a research starting point; confirm the supplier, current offer, sample requirements and order terms before committing money.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Supplier reports and catalogues",
+              "href": "/supplier-intelligence/reports"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "title": "Support, trust & after-sales",
+      "description": "Know who you are buying from and where to get help.",
+      "items": [
+        {
+          "id": "registered-company",
+          "question": "Is Sure Imports a registered company?",
+          "answer": "Yes. Sure Imports is the brand of Sure Importers Limited, formerly Spreadit Limited. Our Nigerian CAC registration number is RC 1467211. We have been in business since 2018 and work with individuals, small businesses and organisations.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Our story",
+              "href": "/about"
+            }
+          ]
+        },
+        {
+          "id": "warranty-report",
+          "question": "How do I report a fault with a phone or laptop I bought from you?",
+          "answer": "Use Claim Warranty in your Sure Imports account for an eligible retail phone or laptop. Select the purchase, explain the issue and provide the requested evidence. Follow the instructions in the claim before returning the device; do not send it to an address without an agreed return arrangement.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Start a warranty claim",
+              "href": "/claim-warranty"
+            }
+          ]
+        },
+        {
+          "id": "return-costs",
+          "question": "Are warranty return and delivery costs always free?",
+          "answer": "No. Coverage and the remedy depend on the warranty terms and the assessment. Return transit, onward shipping or other applicable fees may be payable by you. Eligible devices may need to go to China for repair or replacement. Review the claim’s instructions and charges before agreeing to transport.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Read the warranty policy",
+              "href": "/warranty-policy"
+            }
+          ]
+        },
+        {
+          "id": "reach-team",
+          "question": "How can I reach the right team about my order?",
+          "answer": "Use our contact options and include the order, shipment or invoice reference, plus a clear explanation of what you need. For a supplier delivery, include the tracking number too. Do not send passwords, one-time codes or card details.",
+          "enabled": true,
+          "links": [
+            {
+              "label": "Contact our team",
+              "href": "/contact-us#contact-options"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seo": {
+    "title": "Importing from China to Nigeria FAQs | Sure Imports",
+    "description": "Answers about 1688 orders, our Guangzhou warehouse, free consolidation, shipping to Nigeria, batteries, naira payments, gadgets and business sourcing."
+  }
+}

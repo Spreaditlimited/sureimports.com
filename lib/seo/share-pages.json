@@ -233,5 +233,10 @@
     "title": "Meet Sure Imports",
     "label": "COMPANY VIDEO",
     "description": ""
+  },
+  "/faqs": {
+    "title": "Clear answers before your next import.",
+    "label": "SURE IMPORTS FAQs",
+    "description": "Buying, shipping, payments and our shops, explained."
   }
 }

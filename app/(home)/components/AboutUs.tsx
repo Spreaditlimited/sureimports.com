@@ -330,6 +330,14 @@ export default async function AboutUs() {
               </Link>
             </div>
           </section>
+          <section className={styles.story} aria-labelledby="about-faqs-heading">
+            <div className={styles.chapterLabel}><span>YOUR QUESTIONS, ANSWERED</span><p>A clearer start to your next import.</p></div>
+            <div className={styles.prose}>
+              <h2 id="about-faqs-heading">Wondering how it all works?</h2>
+              <p>Can your 1688 supplier send goods to our Guangzhou warehouse? Is consolidation free? Which shipping service can carry a battery? Our FAQs bring these everyday questions together, with clear answers about buying, shipping, payments and our shops.</p>
+              <Link href="/faqs" className={styles.primaryLink}>Explore the FAQs <ArrowRight size={17} aria-hidden="true" /></Link>
+            </div>
+          </section>
           <aside
             className={styles.companyRecord}
             aria-label="Company registration details"
