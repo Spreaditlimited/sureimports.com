@@ -1,6 +1,5 @@
 'use client';
 
-import { DisclosureSummary } from '@/components/ui/disclosure';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useCommerceData } from '@/components/commerce/CommerceContent';
 import {
@@ -45,12 +44,12 @@ function ReviewText({ text }: { text: string }) {
       className={styles.quote}
       onToggle={(event) => setExpanded(event.currentTarget.open)}
     >
-      <DisclosureSummary>
+      <summary>
         <span>{text}</span>
         <span className={styles.readMore}>
           {expanded ? 'Show less' : 'Read review'}
         </span>
-      </DisclosureSummary>
+      </summary>
       <p>{text}</p>
     </details>
   );

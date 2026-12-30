@@ -20,7 +20,7 @@ export function trainingLeadEventId(
 ) {
   if (
     process.env.NODE_ENV !== 'production' ||
-    !hasOptionalCookieConsent(request.headers.get('cookie') || '') ||
+    !hasOptionalCookieConsent(request.headers.get('cookie') || '', '/register') ||
     !registration.queued ||
     !registration.id
   )
@@ -37,7 +37,7 @@ export async function deliverTrainingLead(input: {
   attribution: unknown;
 }) {
   if (!input.registrationId) return;
-  if (!hasOptionalCookieConsent(input.request.headers.get('cookie') || ''))
+  if (!hasOptionalCookieConsent(input.request.headers.get('cookie') || '', '/register'))
     return;
   const id = input.registrationId;
   // Measurement failures cannot affect the saved booking or its email delivery.

@@ -1,10 +1,21 @@
 'use client';
 
-import { DisclosureIndicator } from '@/components/ui/disclosure';
 import Link from 'next/link';
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Plus, RefreshCcw, Package, CalendarDays, MapPin, Layers, Clock, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import {
+  Plus,
+  RefreshCcw,
+  Package,
+  CalendarDays,
+  MapPin,
+  Layers,
+  Clock,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  ArrowUpRight,
+} from 'lucide-react';
 import darkHeader from '@/components/dashboard/WorkspaceHeader.module.css';
 import { STAGE_LABELS, VEHICLE_STAGES } from '@/lib/vehicles/policy';
 
@@ -239,7 +250,11 @@ export default function VehicleOrdersView({ orders }: { orders: Order[] }) {
                         }
                         className="rounded-lg bg-slate-100 p-2 text-slate-600 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                       >
-                        {<DisclosureIndicator expanded={isExpanded} />}
+                        {isExpanded ? (
+                          <ChevronUp className="h-4 w-4" />
+                        ) : (
+                          <ChevronDown className="h-4 w-4" />
+                        )}
                       </button>
                     </div>
                   </div>

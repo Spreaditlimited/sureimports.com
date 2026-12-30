@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { isTrainingRegistrationPath } from '@/lib/marketing/optionalConsent';
 import { Button } from '@/components/ui/button';
 import { X, Cookie } from 'lucide-react';
 
@@ -13,8 +15,12 @@ export default function CookieConsent({
   onNavigateToPrivacyPolicy,
 }: CookieConsentProps) {
   const [isVisible, setIsVisible] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
+    setIsVisible(false);
+    // The registration page has default measurement; preferences remain available on request.
+    if (isTrainingRegistrationPath(pathname || '')) return;
     // Tracking reads this cookie, so an old localStorage preference cannot
     // suppress a fresh choice when the consent cookie is missing or expired.
     if (
@@ -25,7 +31,7 @@ export default function CookieConsent({
       const timer = setTimeout(() => setIsVisible(true), 1000);
       return () => clearTimeout(timer);
     }
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const open = () => setIsVisible(true);

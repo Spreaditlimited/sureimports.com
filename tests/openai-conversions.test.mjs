@@ -8,12 +8,12 @@ const source = fs.readFileSync(
   new URL('../lib/marketing/openaiEvents.ts', import.meta.url),
   'utf8',
 );
-function setup(cookie = '') {
+function setup(cookie = '', pathname = '/') {
   const scripts = [];
   const storage = new Map();
   const context = vm.createContext({
     exports: {},
-    window: {},
+    window: { location: { pathname } },
     document: {
       cookie,
       createElement: () => ({}),
@@ -24,6 +24,9 @@ function setup(cookie = '') {
       setItem: (k, v) => storage.set(k, v),
     },
   });
+  const consent = { exports: {}, document: context.document, window: context.window };
+  vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/marketing/optionalConsent.ts','utf8'), {compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText, consent);
+  context.require = (id) => { if(id === './optionalConsent') return consent.exports; throw Error(id); };
   vm.runInContext(
     ts.transpileModule(source, {
       compilerOptions: {
@@ -61,6 +64,7 @@ test('consented registration is initialized once and deduplicated across module 
     window: context.window,
     document: context.document,
     sessionStorage: context.sessionStorage,
+    require: context.require,
   };
   vm.runInNewContext(
     ts.transpileModule(source, {
@@ -85,4 +89,10 @@ test('consented registration is initialized once and deduplicated across module 
     context.window.oaiq.q.filter((a) => a[0] === 'measure').length,
     1,
   );
+});
+
+test('training enables measurement by default while explicit rejection and other pages stay gated',()=>{
+ const training=setup('', '/register');training.api.syncOpenAIConsent();assert.equal(training.scripts.length,1);
+ training.context.window.location.pathname='/shop';training.api.syncOpenAIConsent();assert.equal(training.context.window.oaiq.q.at(-1)[1],false);
+ const declined=setup('consent=false','/register');declined.api.syncOpenAIConsent();assert.equal(declined.scripts.length,0);
 });

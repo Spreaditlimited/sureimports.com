@@ -145,7 +145,7 @@ export async function enrol(
         consent: 'UNSET',
         source: null,
       };
-      const track = measurement.consent === 'ACCEPTED';
+      const track = ['ACCEPTED', 'DEFAULT'].includes(measurement.consent);
       const reason = track ? null : `CONSENT_${measurement.consent}`;
       const source = measurement.source
         ? JSON.stringify(measurement.source)

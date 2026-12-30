@@ -1,6 +1,4 @@
 'use client';
-
-import { DisclosureSummary } from '@/components/ui/disclosure';
 import {
   CommerceCopy,
   CommerceLiteral,
@@ -239,7 +237,7 @@ export default function WholesaleCatalogue({
           ))}
         </div>
         <details className={styles.moreFilters}>
-          <DisclosureSummary>
+          <summary>
             <CommerceCopy
               document="ui.app.shop.wholesale.WholesaleCatalogue"
               field="text_34ced1c6"
@@ -251,7 +249,7 @@ export default function WholesaleCatalogue({
                 ),
               }}
             />
-          </DisclosureSummary>
+          </summary>
           <div className={styles.filterFields}>
             <label>
               <CommerceCopy

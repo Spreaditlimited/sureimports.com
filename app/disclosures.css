@@ -1,4 +1,4 @@
-/* One disclosure language across native details, Radix accordions and controlled panels. */
+/* FAQ and explanatory accordions: down when closed, up when open. */
 .si-disclosure-indicator {
   display: inline-block;
   width: 18px;
@@ -8,19 +8,19 @@
   transform: none !important;
   pointer-events: none;
 }
-.si-disclosure-indicator [data-disclosure-vertical] {
+.si-disclosure-indicator [data-disclosure-chevron] {
   transform-origin: 10px 10px;
   transition: transform 160ms ease;
 }
-.si-disclosure-indicator[data-expanded='true'] [data-disclosure-vertical],
+.si-disclosure-indicator[data-expanded='true'] [data-disclosure-chevron],
 [data-state='open']
   > .si-disclosure-indicator:not([data-expanded])
-  [data-disclosure-vertical],
+  [data-disclosure-chevron],
 details[open]
   > .si-disclosure-summary
   > .si-disclosure-indicator
-  [data-disclosure-vertical] {
-  transform: scaleY(0);
+  [data-disclosure-chevron] {
+  transform: rotate(180deg);
 }
 .si-disclosure-summary {
   position: relative;
@@ -50,7 +50,7 @@ html body details > .si-disclosure-summary > .si-disclosure-indicator {
   transform: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  .si-disclosure-indicator [data-disclosure-vertical] {
+  .si-disclosure-indicator [data-disclosure-chevron] {
     transition: none;
   }
 }

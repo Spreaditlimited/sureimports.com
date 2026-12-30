@@ -46,7 +46,7 @@ const sessionStorage = {
   setItem: (key, value) => values.set(key, value),
   removeItem: (key) => values.delete(key),
 };
-const consent = load('lib/marketing/optionalConsent.ts', {}, {}, { document });
+const consent = load('lib/marketing/optionalConsent.ts', {}, {}, { document, window });
 const acquisition = load(
   'lib/training/acquisition.ts',
   { '@/lib/marketing/optionalConsent': consent },
@@ -75,7 +75,7 @@ test('server allows only bounded campaign labels and never accepts private URLs 
     ad_id: '12345',
     referrer: 'facebook',
   });
-  for (const cookie of ['', 'consent=false']) {
+  for (const cookie of ['consent=false']) {
     const saved = acquisition.trainingMeasurement(
       new Request('https://www.sureimports.com/api/training/register', {
         headers: { cookie },
@@ -83,7 +83,7 @@ test('server allows only bounded campaign labels and never accepts private URLs 
       raw,
     );
     assert.equal(saved.source, null);
-    assert.equal(saved.consent, cookie ? 'DECLINED' : 'UNSET');
+    assert.equal(saved.consent, 'DECLINED');
   }
 });
 
@@ -167,4 +167,12 @@ test('fresh ad click wins over an old Meta cookie; no choice means no click stor
   assert.equal(values.has('si:meta:attribution'), false);
   assert.equal(meta.buildFacebookLeadMeta().fbc, null);
   assert.equal(values.has('si:meta:attribution'), false);
+});
+
+test('registration defaults keep campaign data without recording a clicked acceptance', () => {
+ const result = acquisition.trainingMeasurement(new Request('https://www.sureimports.com/api/training/register'), {utm_source:'fb',utm_medium:'paid_social'});
+ assert.equal(result.consent,'DEFAULT'); assert.equal(result.source.utm_source,'fb');
+ document.cookie=''; window.location.pathname='/register';
+ try { assert.equal(consent.hasOptionalCookieConsent(),true); assert.ok(acquisition.captureTrainingSource()); document.cookie='consent=false'; assert.equal(consent.hasOptionalCookieConsent(),false); assert.equal(acquisition.captureTrainingSource(),null); }
+ finally { window.location.pathname='/'; document.cookie=''; }
 });

@@ -1,6 +1,4 @@
 'use client';
-
-import { DisclosureSummary } from '@/components/ui/disclosure';
 import {
   CommerceCopy,
   CommerceLiteral,
@@ -152,7 +150,7 @@ export default function VehicleSearchFilters({
           {panelPicker('use', 'What will you use it for?', uses, 'Any use')}
         </div>
         <details className="vehicle-discovery-more">
-          <DisclosureSummary>
+          <summary>
             <CommerceCopy
               document="ui.app.cars.VehicleSearchFilters"
               field="text_69fab1da"
@@ -170,7 +168,7 @@ export default function VehicleSearchFilters({
                 ),
               }}
             />
-          </DisclosureSummary>
+          </summary>
           <div className="vehicle-discovery-secondary">
             {panelPicker('seats', 'Minimum seats', [
               ['2', '2+ seats'],

@@ -11,7 +11,7 @@ export async function claimTrainingLead(input: {
   hasFbc: boolean;
 }) {
   const count =
-    await prisma.$executeRaw`UPDATE training_measurement SET status='SENDING',eventId=${input.eventId},hasFbp=${input.hasFbp},hasFbc=${input.hasFbc},updatedAt=NOW(3) WHERE registrationId=${input.id} AND status='PENDING' AND consent='ACCEPTED'`;
+    await prisma.$executeRaw`UPDATE training_measurement SET status='SENDING',eventId=${input.eventId},hasFbp=${input.hasFbp},hasFbc=${input.hasFbc},updatedAt=NOW(3) WHERE registrationId=${input.id} AND status='PENDING' AND consent IN ('ACCEPTED','DEFAULT')`;
   return count === 1;
 }
 

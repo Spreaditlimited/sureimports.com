@@ -1,6 +1,5 @@
 'use client';
 
-import { DisclosureSummary } from '@/components/ui/disclosure';
 import React, { useEffect, useState, use } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/app/context/AuthContext';
@@ -107,10 +106,10 @@ export function ViewOrders({ params }: orderStatus) {
         )}
         {normalizedStatus === 'saved' && (
           <details className={styles.help}>
-            <DisclosureSummary>
+            <summary>
               <span className={styles.helpTitle}>Order help</span>
               <span className={styles.helpDescription}>Get admin assistance or combine your saved orders.</span>
-            </DisclosureSummary>
+            </summary>
             <div className={styles.helpContent}>
               <ProcurementDraftTools onChanged={() => setRefresh(value => value + 1)} />
             </div>

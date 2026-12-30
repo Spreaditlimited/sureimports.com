@@ -1,6 +1,4 @@
 'use client';
-
-import { DisclosureSummary } from '@/components/ui/disclosure';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -271,10 +269,10 @@ export default function FreeCatalogsSection({
             </div>
             {!isSearching && productCatalogs.length > 6 && (
               <details className={styles.moreCatalogs}>
-                <DisclosureSummary>
+                <summary>
                   View all {productCatalogs.length} product catalogs{' '}
                   <ArrowUpRight aria-hidden="true" size={16} />
-                </DisclosureSummary>
+                </summary>
                 <div className={styles.productGrid}>
                   {productCatalogs.slice(6).map(renderProductCatalog)}
                 </div>

@@ -112,16 +112,16 @@ export function captureTrainingSource(): TrainingSource | null {
 }
 
 export function trainingConsent(cookie: string) {
-  if (hasOptionalCookieConsent(cookie)) return 'ACCEPTED';
+  if (hasOptionalCookieConsent(cookie, '')) return 'ACCEPTED';
   return cookie.split(';').some((v) => v.trim() === 'consent=false')
     ? 'DECLINED'
-    : 'UNSET';
+    : 'DEFAULT';
 }
 
 export function trainingMeasurement(request: Request, raw: unknown) {
   const consent = trainingConsent(request.headers.get('cookie') || '');
   return {
     consent,
-    source: consent === 'ACCEPTED' ? cleanTrainingSource(raw) : null,
+    source: ['ACCEPTED', 'DEFAULT'].includes(consent) ? cleanTrainingSource(raw) : null,
   };
 }

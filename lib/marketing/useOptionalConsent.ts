@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { usePathname } from 'next/navigation';
 import { hasOptionalCookieConsent } from './optionalConsent';
 
 function subscribe(callback: () => void) {
@@ -13,9 +14,10 @@ function subscribe(callback: () => void) {
 }
 
 export function useOptionalConsent() {
+  const pathname = usePathname();
   return useSyncExternalStore(
     subscribe,
-    () => hasOptionalCookieConsent(),
+    () => hasOptionalCookieConsent(undefined, pathname || ''),
     () => false,
   );
 }

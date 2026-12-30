@@ -1,4 +1,4 @@
-/* Shared across Sure Imports sites. No persistent identifier without analytics consent. */
+/* Shared across Sure Imports sites; training has a route-specific measurement default. */
 (function () {
   'use strict';
   if (window.__sureImportsWhatsAppTracking) return;
@@ -13,6 +13,9 @@
     try { var referringHost = new URL(document.referrer).hostname; if (referringHost !== location.hostname) initialSource = clean(referringHost); } catch (_) {}
   }
   function consent() {
+    if ((location.hostname === 'sureimports.com' || location.hostname === 'www.sureimports.com') && /^\/register\/?$/.test(location.pathname)) {
+      return !document.cookie.split(';').some(function (value) { return value.trim() === 'consent=false'; });
+    }
     try {
       var partner = JSON.parse(localStorage.getItem('sure-imports-partner-consent-v1') || 'null');
       return document.cookie.split('; ').includes('consent=true') ||

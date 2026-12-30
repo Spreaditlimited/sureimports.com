@@ -1,3 +1,4 @@
+import { hasOptionalCookieConsent } from './optionalConsent';
 // Public pixel ID; no API credential or customer contact information is used.
 export const OPENAI_PIXEL_ID = 'EQMUckBR96itM6rKeWCjUD';
 type Queue = ((...args: unknown[]) => void) & { q?: unknown[][] };
@@ -8,7 +9,7 @@ const SENT_KEY = 'si:openai:registrations:v1';
 export function hasOpenAIConsent() {
   return (
     typeof document !== 'undefined' &&
-    document.cookie.split(';').some((value) => value.trim() === 'consent=true')
+    hasOptionalCookieConsent()
   );
 }
 

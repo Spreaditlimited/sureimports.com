@@ -275,7 +275,14 @@ export default function PrivacyPolicy() {
                 information about how you interact with our website.
               </p>
               <p className="mb-4 leading-relaxed text-slate-600">
-                With your cookie consent, we use the OpenAI advertising
+                Analytics and advertising measurement are enabled by default on
+                our free Saturday training registration page, unless you have
+                already declined optional cookies. On other pages, optional
+                measurement follows your cookie choice. You can review or change
+                your choice using Cookie preferences.
+              </p>
+              <p className="mb-4 leading-relaxed text-slate-600">
+                Where optional measurement is enabled, we use the OpenAI advertising
                 measurement pixel to measure completed free account
                 registrations and attribute them to ChatGPT ads. It receives a
                 registration event identifier and browser and advertising

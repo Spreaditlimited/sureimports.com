@@ -1,6 +1,5 @@
 'use client';
 
-import { DisclosureIndicator } from '@/components/ui/disclosure';
 import { shippingOptionLabel } from '@/lib/shippingPresentation';
 import { normalizeAccountCountry } from '@/lib/features/country';
 import { deliveryGuidance } from '@/lib/procurement/deliveryGuidance';
@@ -529,7 +528,7 @@ const CreateOrderForm: React.FC<ReportFormProps> = ({ setIsOpen, partner }) => {
                 className={styles.helpToggle}
               >
                 <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
-                Currency guide <DisclosureIndicator expanded={showCurrencyHelp} />
+                Currency guide
               </button>
               <p
                 id={currencyHelpId}

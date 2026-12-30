@@ -109,12 +109,12 @@ test('server preserves a fresh client click over an old cookie and rejects malfo
     'fb.1.100.old_click',
   );
 });
-test('tracking needs affirmative optional-cookie consent and is disabled locally', async () => {
+test('tracking honours explicit refusal and is disabled locally', async () => {
   const calls = [];
   const row = { id: 'fixture', queued: true };
   for (const env of [production, { ...production, NODE_ENV: 'development' }]) {
     const m = marketing(env, async (data) => calls.push(data));
-    for (const cookie of ['', 'consent=false']) {
+    for (const cookie of ['consent=false']) {
       assert.equal(m.trainingLeadEventId(request(cookie), row), null);
       await m.deliverTrainingLead({
         request: request(cookie),
@@ -391,4 +391,13 @@ test('a duplicate delivery claim cannot send; missing configuration and local ru
   }).deliverTrainingLead(data);
   assert.equal(sends, 0);
   assert.deepEqual(skipped, ['NOT_CONFIGURED', 'NON_PRODUCTION']);
+});
+
+test('new training registrations send a deduplicated lead by default in production',async()=>{
+ const sent=[]; const m=marketing(production,async data=>{sent.push(data);return {events_received:1};});
+ const req=request(''); const row={id:'default-fixture',queued:true}; const eventId=m.trainingLeadEventId(req,row);
+ assert.match(eventId,/^training_[a-f0-9]{64}$/);
+ await m.deliverTrainingLead({request:req,registrationId:row.id,eventId,email:'fixture@example.invalid',whatsapp:'+2348000000000'});
+ assert.equal(sent.length,1);assert.equal(sent[0].eventId,eventId);
+ assert.equal(marketing({...production,NODE_ENV:'development'}).trainingLeadEventId(req,row),null);
 });

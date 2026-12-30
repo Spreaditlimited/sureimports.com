@@ -20,10 +20,10 @@ export function DisclosureIndicator({
       stroke="currentColor"
       strokeWidth="1.6"
       strokeLinecap="round"
+      strokeLinejoin="round"
       className={'si-disclosure-indicator ' + className}
     >
-      <path d="M4 10h12" />
-      <path data-disclosure-vertical="" d="M10 4v12" />
+      <path data-disclosure-chevron="" d="M5 7.5l5 5 5-5" />
     </svg>
   );
 }

@@ -1,6 +1,4 @@
 'use client';
-
-import { DisclosureSummary } from '@/components/ui/disclosure';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import styles from './EcosystemSupportLauncher.module.css';
@@ -43,7 +41,7 @@ export default function EcosystemSupportLauncher() {
       {open && <iframe className={styles.frame} title="Sure Imports customer support" src="https://www.sureimports.com/support/embed" referrerPolicy="strict-origin-when-cross-origin" />}
       <footer className={styles.footer}>
         <a href="https://www.sureimports.com/support" target="_blank" rel="noopener noreferrer">Open support in a new tab</a>
-        <details className={styles.contacts} data-whatsapp-placement="page"><DisclosureSummary>Reach us on WhatsApp</DisclosureSummary><div className={styles.picker}>
+        <details className={styles.contacts} data-whatsapp-placement="page"><summary>Reach us on WhatsApp</summary><div className={styles.picker}>
           <p>Choose the right team</p>{contacts.map(contact => <a key={contact.id} href={contactUrl(contact)!} target="_blank" rel="noopener noreferrer" data-whatsapp-contact="managed"><strong>{contact.label}</strong>{contact.description && <span>{contact.description}</span>}</a>)}
         </div></details>
       </footer>

@@ -220,8 +220,8 @@ export default function OrderCard({ id, order, onDelete, partner }: OrderCardPro
               )}
 
               {/* Custom Accordion Trigger */}
-              <AccordionTrigger aria-label={`View order ${order.orderName}`} className="flex h-10 w-10 !flex-none items-center !justify-center rounded-xl bg-slate-50 p-0 !py-0 text-slate-400 transition hover:bg-slate-100 hover:text-slate-900 dark:bg-slate-800/50 dark:hover:bg-slate-800 dark:hover:text-white">
-
+              <AccordionTrigger aria-label={`View order ${order.orderName}`} className="flex h-10 w-10 !flex-none items-center !justify-center rounded-xl bg-slate-50 p-0 !py-0 text-slate-400 transition hover:bg-slate-100 hover:text-slate-900 dark:bg-slate-800/50 dark:hover:bg-slate-800 dark:hover:text-white [&>svg:last-child]:hidden [&[data-state=open]>svg:first-child]:rotate-180">
+                <ChevronDown className="h-5 w-5 transition-transform duration-200" />
               </AccordionTrigger>
             </div>
           </div>

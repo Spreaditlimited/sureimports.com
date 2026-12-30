@@ -1,6 +1,4 @@
 'use client';
-
-import { DisclosureSummary } from '@/components/ui/disclosure';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import styles from './AboutCompany.module.css';
@@ -115,7 +113,7 @@ export function StoryReview({ topic }: { topic: 'sourcing' | 'gadgets' }) {
           {review.date && <p className={styles.reviewDate}>{review.date}</p>}
           {excerpt !== review.text && (
             <details>
-              <DisclosureSummary>Read the full review</DisclosureSummary>
+              <summary>Read the full review</summary>
               <p className={styles.fullReview}>{review.text}</p>
             </details>
           )}

@@ -1,6 +1,4 @@
 'use client';
-
-import { DisclosureSummary } from '@/components/ui/disclosure';
 import FezWarrantyPanel from './FezWarrantyPanel';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -1583,7 +1581,7 @@ function AdminActions({
       </p>
       <fieldset disabled={busy || !detail.canEdit}>
         <details open={!e.verifiedAt}>
-          <DisclosureSummary>Verify purchase &amp; coverage</DisclosureSummary>
+          <summary>Verify purchase &amp; coverage</summary>
           <form
             className="wc-form"
             onSubmit={submit('verify', (data) => ({
@@ -1635,7 +1633,7 @@ function AdminActions({
           </form>
         </details>
         <details>
-          <DisclosureSummary>Eligibility decision</DisclosureSummary>
+          <summary>Eligibility decision</summary>
           <form
             className="wc-form"
             onSubmit={submit('eligibility', (data) => ({
@@ -1662,7 +1660,7 @@ function AdminActions({
           </form>
         </details>
         <details>
-          <DisclosureSummary>Update stage</DisclosureSummary>
+          <summary>Update stage</summary>
           <form
             className="wc-form"
             onSubmit={submit('stage', (data) => ({
@@ -1716,7 +1714,7 @@ function AdminActions({
           </form>
         </details>
         <details>
-          <DisclosureSummary>Record shipment / tracking</DisclosureSummary>
+          <summary>Record shipment / tracking</summary>
           <form
             className="wc-form"
             onSubmit={submit('shipment', (data) => ({
@@ -1789,7 +1787,7 @@ function AdminActions({
           </form>
         </details>
         <details>
-          <DisclosureSummary>Assignment &amp; next update</DisclosureSummary>
+          <summary>Assignment &amp; next update</summary>
           <form className="wc-form" onSubmit={submit('assign')}>
             <label>
               Assigned team member
@@ -1825,7 +1823,7 @@ function AdminActions({
         <p className="wc-small">You have view-only access.</p>
       )}
       <details>
-        <DisclosureSummary>Notification delivery</DisclosureSummary>
+        <summary>Notification delivery</summary>
         <p className="wc-small">
           Updates are queued independently from case changes.
         </p>
@@ -1853,7 +1851,7 @@ function FinanceActions({
   return (
     <fieldset disabled={busy}>
       <details>
-        <DisclosureSummary>Itemised cost quote</DisclosureSummary>
+        <summary>Itemised cost quote</summary>
         <form
           className="wc-form"
           onSubmit={(event) => {
@@ -1945,7 +1943,7 @@ function FinanceActions({
       {!!detail.quotes.length && (
         <>
           <details>
-            <DisclosureSummary>Verify received payment</DisclosureSummary>
+            <summary>Verify received payment</summary>
             <form
               className="wc-form"
               onSubmit={(event) => {
@@ -1974,7 +1972,7 @@ function FinanceActions({
             </form>
           </details>
           <details>
-            <DisclosureSummary>Waive unpaid customer fees</DisclosureSummary>
+            <summary>Waive unpaid customer fees</summary>
             <form
               className="wc-form"
               onSubmit={(event) => {
