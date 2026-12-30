@@ -1,3 +1,4 @@
+import { shareSummary } from '@/lib/seo/share';
 import { commerceData } from '@/lib/commerce-content/server';
 import { emptyListingContent } from '@/lib/commerce-content/listing';
 import {
@@ -36,6 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     slug === 'byd-yuan-plus' ? 'BYD Atto 3 (Yuan Plus)' : model.name;
   const title = `${searchName} Price in Nigeria | Specs & Import Quote`;
   const description = `Compare ${model.name} specifications and Naira import estimates for Nigeria only. Sourced from China on order; shipping includes clearing, duties and taxes.`;
+  const socialDescription = shareSummary(
+    `${model.name}. ${model.description || description}`,
+  );
   const url = `https://www.sureimports.com/cars/models/${slug}`;
   const photo = model.images.find((image) =>
     image.startsWith('https://res.cloudinary.com/'),
@@ -58,7 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       alternates: { canonical: url },
       openGraph: {
         title,
-        description,
+        description: socialDescription,
         url,
         type: 'website',
         siteName: 'Sure Imports',
@@ -67,7 +71,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       twitter: {
         card: 'summary_large_image',
         title,
-        description,
+        description: socialDescription,
         images: [{ url: socialImage.url, alt: socialImage.alt }],
       },
     }),

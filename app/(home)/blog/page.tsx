@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import BlogIntro from '../components/BlogIntro';
@@ -33,7 +34,7 @@ export async function generateMetadata({
     'Practical guides to sourcing products, checking suppliers, planning shipping and calculating import costs from China to Nigeria.';
   const canonical = `${baseUrl}${blogListingHref(params)}`;
   const image = `${baseUrl}/images/sure-imports-social-card.png`;
-  return {
+  return pageShareMetadata('/blog', {
     title,
     description,
     robots: { index: !filtered, follow: true },
@@ -60,7 +61,7 @@ export async function generateMetadata({
       description,
       images: [image],
     },
-  };
+  });
 }
 
 export default async function BlogPage({ searchParams }: PageProps) {

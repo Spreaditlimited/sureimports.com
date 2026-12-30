@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import ServiceHero from '@/components/home/ServiceHero';
 import pageStyles from '@/components/home/PublicServicePage.module.css';
 import HeroPill from '@/components/home/HeroPill';
@@ -21,12 +22,12 @@ import PublicHeroBackground from '@/components/home/PublicHeroBackground';
 
 const pageUrl = 'https://www.sureimports.com/book-consultation';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/book-consultation", {
   title: 'Book a Paid Import Consultation | Sure Imports',
   description:
     'Pay and book a focused Sure Imports consultation for China sourcing, supplier checks, landed cost, shipping, or import decisions.',
   alternates: { canonical: pageUrl },
-};
+});
 
 const benefits = [
   {

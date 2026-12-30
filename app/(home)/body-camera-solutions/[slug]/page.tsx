@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import styles from '../Solutions.module.css';
 import HeroPill from '@/components/home/HeroPill';
 import heroLayout from '@/components/home/HeroLayout.module.css';
@@ -35,7 +36,7 @@ export async function generateMetadata({
   const url = `${bodyCameraBrand.baseUrl}${bodyCameraBrand.hubPath}/${slug}`;
   const productImage = solutionImageBySlug[slug];
 
-  return {
+  return pageShareMetadata(`/body-camera-solutions/${slug}`, {
     title: `${page.shortTitle} Nigeria`,
     description: page.description,
     keywords: page.searchIntent,
@@ -58,7 +59,7 @@ export async function generateMetadata({
           ]
         : undefined,
     },
-  };
+  });
 }
 
 const sectionEyebrow =

@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import { getIntelligenceUsdPricing } from '@/lib/intelligence/usdPricing';
 import { formatIntelligencePrice } from '@/lib/intelligence/formatPrice';
 import ServiceHero from '@/components/home/ServiceHero';
@@ -34,7 +35,7 @@ export const dynamic = 'force-dynamic';
 const baseUrl = 'https://www.sureimports.com';
 const pageUrl = 'https://www.sureimports.com/supplier-intelligence';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/supplier-intelligence", {
   title: 'China Supplier Intelligence for Global Importers | Sure Imports',
   description:
     'Access researched China supplier leads from anywhere in the world. Compare manufacturers, contact routes, product fit and buyer risks before payment.',
@@ -72,7 +73,7 @@ export const metadata: Metadata = {
       'Research-backed supplier intelligence and pre-payment review support for importers buying from China.',
     images: [`${baseUrl}/images/sure-imports-social-card.png`],
   },
-};
+});
 
 const valueProps = [
   {

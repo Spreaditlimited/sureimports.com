@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import ThankYouBoard from './ThankYouBoard';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -28,7 +29,7 @@ const trainingSocialImage =
   'https://res.cloudinary.com/djprcwnsz/image/upload/c_fill,g_center,h_630,w_1200/f_jpg,q_auto:good/v1798577771/sureimports/training/social/free-china-import-training-blog-portrait-v3';
 const pageDescription =
   'Learn to buy from Alibaba, 1688, Taobao and Pinduoduo and ship to Nigeria. Join Sure Imports’ free live Zoom training on Saturdays, 7–8pm WAT.';
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/register", {
   title: pageTitle,
   description: pageDescription,
   alternates: { canonical: pageUrl },
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     description: pageDescription,
     images: [trainingSocialImage],
   },
-};
+});
 const lessons = [
   {
     icon: ShoppingBag,

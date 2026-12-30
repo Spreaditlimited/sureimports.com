@@ -1,16 +1,17 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import type { Metadata } from 'next';
 import { ReactNode } from 'react';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { BackToTopButton } from '@/app/(home)/components/BackToTopButton';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/ship-with-us", {
   title: 'Ship With Us | China Logistics & Shipping',
   description:
     'Already have a supplier? Create a shipping-only request with Sure Imports. Send your goods to our China warehouse and track your shipment directly from your dashboard.',
   alternates: {
     canonical: 'https://www.sureimports.com/ship-with-us',
   },
-};
+});
 
 interface ShipWithUsLayoutProps {
   children: ReactNode;

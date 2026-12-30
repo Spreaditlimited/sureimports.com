@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import ServiceHero from '@/components/home/ServiceHero';
 import pageStyles from '@/components/home/PublicServicePage.module.css';
 import type { Metadata } from 'next';
@@ -34,7 +35,7 @@ const startHref = '#start-verification';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata('/supplier-verification', {
   title: 'China Supplier Verification Service for Importers | Sure Imports',
   description:
     'Verify a Chinese supplier before payment. Choose online company checks or a physical supplier visit in China, with a documented verification report.',
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
       'Check supplier identity, registration and business details before committing funds.',
     images: [`${baseUrl}/images/sure-imports-social-card.png`],
   },
-};
+});
 
 const checks = [
   'Chinese registered company name and Unified Social Credit Code',

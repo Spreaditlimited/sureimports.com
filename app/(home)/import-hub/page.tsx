@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import ServiceHero from '@/components/home/ServiceHero';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -7,12 +8,12 @@ import ImportMarkets from '@/components/home/ImportMarkets';
 import ImportReadingPath from '@/components/home/ImportReadingPath';
 import styles from '@/components/home/ImportGuide.module.css';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/import-hub", {
   title: 'China Import Hub: Nigeria & UK Guides',
   description:
     'Choose your destination. Practical China importing guides for Nigeria and the UK, covering sourcing, white labelling, buying, shipping and costs.',
   alternates: { canonical: 'https://www.sureimports.com/import-hub' },
-};
+});
 
 export default function ImportHubPage() {
   return (

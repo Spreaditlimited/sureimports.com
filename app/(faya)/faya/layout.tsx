@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import type { Metadata } from 'next';
 import './globals.css';
 //import Footer from '@/components/home/Footer';
@@ -8,14 +9,14 @@ import { BackToTopButton } from '@/app/(home)/components/BackToTopButton';
 import Header from '@/app/(home)/components/Navigation';
 import Footer from '@/app/(home)/components/Footer';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/faya", {
   title: 'Faya',
   description:
     'Explore Faya by Sure Imports for curated products, clear pricing, and reliable fulfillment.',
   alternates: {
     canonical: 'https://www.sureimports.com/faya',
   },
-};
+});
 
 export default function RootLayout({
   children,

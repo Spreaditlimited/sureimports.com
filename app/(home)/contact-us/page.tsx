@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Mail, MessageCircle, PackageCheck, Phone, MapPin } from 'lucide-react';
@@ -9,11 +10,11 @@ import { getCompanyContactSettings } from '@/lib/intelligence/companyContacts';
 import styles from './contact.module.css';
 
 export const revalidate = 3600;
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/contact-us", {
   title: 'Contact Us',
   description: 'Talk to Sure Imports about sourcing, shipping and your orders. Find our contact details and locations in Nigeria, the United Kingdom and China.',
   alternates: { canonical: 'https://www.sureimports.com/contact-us' },
-};
+});
 export default async function ContactPage() {
   const contacts = await getCompanyContactSettings();
   const phones = contacts.lagosContact.split(/[,;\n]+/).map(p => p.trim()).filter(Boolean);

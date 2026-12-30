@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import styles from '@/components/intelligence/ReportSearchExperience.module.css';
 import type { Metadata } from 'next';
 
@@ -9,7 +10,7 @@ import { getPublicPublishedReports } from '@/lib/intelligence/reports';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/supplier-intelligence/reports", {
   title: 'China Supplier Reports and Free Product Catalogs',
   description:
     'Search paid China supplier reports and browse free catalogs for sourcing wigs, phone cases, chargers and other products from China. Download a PDF and request a quote for your destination.',
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.sureimports.com/supplier-intelligence/reports',
   },
-};
+});
 
 export default async function SupplierIntelligenceReportsPage() {
   const { reports } = await getPublicPublishedReports();

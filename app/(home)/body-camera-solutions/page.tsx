@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import styles from './Solutions.module.css';
 import HeroPill from '@/components/home/HeroPill';
 import heroLayout from '@/components/home/HeroLayout.module.css';
@@ -37,7 +38,7 @@ import { bodyCameraProductImages } from '@/lib/bodyCameraSolutions/images';
 
 const pageUrl = `${bodyCameraBrand.baseUrl}${bodyCameraBrand.hubPath}`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata('/body-camera-solutions', {
   title: 'Body Camera & Digital Evidence Solutions Nigeria',
   description:
     'Buy Hytera body cameras, docking and evidence software from Sure Imports in Nigeria. Get a quote with configuration, training and support for your organisation.',
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
       },
     ],
   },
-};
+});
 
 const workflow = [
   {

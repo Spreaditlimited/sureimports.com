@@ -1,7 +1,8 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/tools/generator-sizing", {
   "title": {
     "absolute": "Generator Sizing Calculator for Industrial Machines | Sure Imports"
   },
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     "title": "Generator Sizing Calculator for Industrial Machines | Sure Imports",
     "description": "Estimate generator capacity for your machine loads. Plan running power and starting requirements before confirming sizing with a qualified engineer."
   }
-};
+});
 
 export default function CalculatorLayout({ children }: { children: ReactNode }) {
   return children;

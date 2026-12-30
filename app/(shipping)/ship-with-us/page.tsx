@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import ServiceHero from '@/components/home/ServiceHero';
 import pageStyles from '@/components/home/PublicServicePage.module.css';
 import type { Metadata } from 'next';
@@ -32,7 +33,7 @@ const baseUrl = 'https://www.sureimports.com';
 const pageUrl = `${baseUrl}/ship-with-us`;
 const paySupplierHref = '/auth/login?next=%2Fdashboard%2Fpay-supplier%2Fcreate';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata('/ship-with-us', {
   title: 'Ship From China to Nigeria After Buying Goods | Sure Imports',
   description:
     'Already bought from a Chinese supplier? Ship with Sure Imports. Send goods to our China warehouse for shipping-only logistics, consolidation, optional verification and delivery to Nigeria.',
@@ -72,7 +73,7 @@ export const metadata: Metadata = {
       'Shipping-only logistics for Nigerian importers who already bought goods from Chinese suppliers.',
     images: [`${baseUrl}/images/sure-imports-social-card.png`],
   },
-};
+});
 
 const workflow = [
   {

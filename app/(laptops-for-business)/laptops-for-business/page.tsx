@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import ServiceHero from '@/components/home/ServiceHero';
 import pageStyles from '@/components/home/PublicServicePage.module.css';
 import type { Metadata } from 'next';
@@ -31,7 +32,7 @@ import { LINESCOUT_BULK_SOURCING_URL } from '@/lib/linescoutLinks';
 const baseUrl = 'https://www.sureimports.com';
 const pageUrl = `${baseUrl}/laptops-for-business`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata('/laptops-for-business', {
   title: 'Laptops for Business in Nigeria | Bulk Laptop Sourcing from China',
   description:
     'Source business laptops from China for Nigerian companies, schools, startups and resellers. Sure Imports handles supplier verification, inspection, shipping and delivery.',
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
       'Source tested laptops from China for your Nigerian business, school or reseller operation.',
     images: [`${baseUrl}/images/laptops.png`],
   },
-};
+});
 
 const laptopTypes = [
   'MacBook Air and MacBook Pro for executives, creators and development teams',

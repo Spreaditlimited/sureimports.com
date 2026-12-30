@@ -71,14 +71,21 @@ export async function generateMetadata({
   const ogTitle = seo.ogTitle || `${title} | Sure Imports Blog`;
   const ogDescription = seo.ogDescription || description;
   const ogImage =
-    seo.ogImage ||
+    (seo.ogImage &&
+    !seo.ogImage.includes('/images/sure-imports-social-card.png')
+      ? seo.ogImage
+      : undefined) ||
     post.image ||
     `${SITE_URL}/images/sure-imports-social-card.png`;
 
   // Twitter values
   const twitterTitle = seo.twitterTitle || ogTitle;
   const twitterDescription = seo.twitterDescription || ogDescription;
-  const twitterImage = seo.twitterImage || ogImage;
+  const twitterImage =
+    (seo.twitterImage &&
+    !seo.twitterImage.includes('/images/sure-imports-social-card.png')
+      ? seo.twitterImage
+      : undefined) || ogImage;
 
   // Build robots directive
   const robotsConfig = {
@@ -168,7 +175,10 @@ export default async function BlogDetailsPage({ params }: PageProps) {
   const seo = post.seo || {};
   const canonicalUrl = seo.canonicalUrl || `${SITE_URL}/blog/${slug}`;
   const ogImage =
-    seo.ogImage ||
+    (seo.ogImage &&
+    !seo.ogImage.includes('/images/sure-imports-social-card.png')
+      ? seo.ogImage
+      : undefined) ||
     post.image ||
     `${SITE_URL}/images/sure-imports-social-card.png`;
 

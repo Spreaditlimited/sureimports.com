@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -10,7 +11,7 @@ import { companyVideo, companyFilmPage } from '@/lib/website-videos/company';
 import { videoSchema, videoThumbnail } from '@/lib/website-videos/policy';
 import film from '@/config/company-film.json';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata('/about/video', {
   title: { absolute: 'Meet Sure Imports: Our Story on Film | Sure Imports' },
   description: companyVideo.description,
   alternates: { canonical: companyFilmPage },
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
       },
     ],
   },
-};
+});
 
 export default function CompanyFilmPage() {
   return (

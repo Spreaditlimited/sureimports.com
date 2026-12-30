@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -11,7 +12,7 @@ import { JsonLdScript } from '@/components/seo/JsonLd';
 const url = 'https://www.sureimports.com/china-supplier-payment-service-nigeria';
 const paySupplierHref = '/auth/login?next=%2Fdashboard%2Fpay-supplier%2Fcreate';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/china-supplier-payment-service-nigeria", {
   title: { absolute: 'Pay a Chinese Supplier from Nigeria | Sure Imports' },
   description:
     'Have a Chinese supplier and invoice? Submit an RMB Pay Supplier request from Nigeria, with the supplier, order and payment details documented in your account.',
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [{ url: 'https://www.sureimports.com/images/sure-imports-social-card.png', width: 1200, height: 630, alt: 'Sure Imports supplier payment support' }],
   },
-};
+});
 
 const checklist = [
   'The supplier’s company name and verified contact details',

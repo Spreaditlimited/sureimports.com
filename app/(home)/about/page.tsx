@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import * as React from 'react';
 import type { Metadata } from 'next';
 
@@ -11,7 +12,7 @@ import { companyVideo, companyFilmPage } from '@/lib/website-videos/company';
 import { videoSchema, videoThumbnail } from '@/lib/website-videos/policy';
 import { JsonLdScript } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/about", {
   title: { absolute: 'Our Story | About Sure Imports' },
   description:
     'Meet Sure Importers Limited, formerly Spreadit Limited. Our story since 2018, CAC registration, NCC licence, China sourcing, shipping and shops.',
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
       },
     ],
   },
-};
+});
 
 export default function AboutPage() {
   return (

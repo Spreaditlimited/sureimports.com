@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -11,7 +12,7 @@ import { LINESCOUT_BULK_SOURCING_URL, LINESCOUT_MACHINE_SOURCING_URL } from '@/l
 
 const url = 'https://www.sureimports.com/china-sourcing-agent-nigeria';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/china-sourcing-agent-nigeria", {
   title: { absolute: 'China Sourcing Agent for Nigerian Businesses | Sure Imports' },
   description:
     'Need a supplier for wholesale stock, custom products or machinery? See how Sure Imports and LineScout help Nigerian businesses define a brief, compare China suppliers and plan an order.',
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [{ url: 'https://www.sureimports.com/images/sure-imports-social-card.png', width: 1200, height: 630, alt: 'Sure Imports China product sourcing' }],
   },
-};
+});
 
 const stages = [
   {

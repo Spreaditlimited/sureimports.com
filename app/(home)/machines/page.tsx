@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -19,7 +20,7 @@ const description =
   'Source machines and production lines from China to Nigeria. Compare specifications, factory tests, landed costs and setup needs, then explore our machine buying guides.';
 const image =
   'https://res.cloudinary.com/djprcwnsz/image/upload/v1795769117/admin-sureimports/blog/BLOG_GEN_pl-071_b7b65ddc7fbcc16a.png';
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/machines", {
   title: { absolute: title },
   description,
   alternates: { canonical: url },
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     ],
   },
   twitter: { card: 'summary_large_image', title, description, images: [image] },
-};
+});
 export default async function MachinesPage() {
   const [directory, contact] = await Promise.all([
     getMachineGuides()

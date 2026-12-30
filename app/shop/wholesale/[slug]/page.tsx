@@ -1,3 +1,4 @@
+import { productShareImage, shareSummary } from '@/lib/seo/share';
 import { commerceMetadata } from '@/lib/commerce-content/metadata';
 import NccShopTrust from '@/components/shop/NccShopTrust';
 import {
@@ -52,6 +53,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!model) return {};
   const title = `${model.name} Wholesale Cartons for Nigerian Resellers`;
   const description = `Explore ${model.name} wholesale offers. Order 20 of this variant or request a mixed 20-phone carton with other models and colours, subject to supplier availability.`;
+  const socialDescription = shareSummary(
+    `${model.name}. ${model.introduction || description}`,
+  );
+  const images = productShareImage(model.image, model.name);
   const url = `https://www.sureimports.com/shop/wholesale/${slug}`;
   return commerceMetadata('seo.wholesale.' + slug, {
     title,
@@ -60,19 +65,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: slug === 'poco-c95' ? { index: false, follow: true } : undefined,
     openGraph: {
       title: `${title} | Sure Imports`,
-      description,
+      description: socialDescription,
       url,
-      images: model.image
-        ? [new URL(model.image, 'https://www.sureimports.com').href]
-        : undefined,
+      images,
     },
     twitter: {
       card: 'summary_large_image',
       title: `${title} | Sure Imports`,
-      description,
-      images: model.image
-        ? [new URL(model.image, 'https://www.sureimports.com').href]
-        : ['https://www.sureimports.com/images/sure-imports-social-card.png'],
+      description: socialDescription,
+      images,
     },
   });
 }

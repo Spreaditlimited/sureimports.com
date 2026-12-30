@@ -1,7 +1,8 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/tools/carton-optimization", {
   "title": {
     "absolute": "Carton Packing & CBM Optimisation Calculator | Sure Imports"
   },
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     "title": "Carton Packing & CBM Optimisation Calculator | Sure Imports",
     "description": "Compare carton sizes and packing options to estimate shipping volume. Check how packaging choices affect your China import freight calculations."
   }
-};
+});
 
 export default function CalculatorLayout({ children }: { children: ReactNode }) {
   return children;

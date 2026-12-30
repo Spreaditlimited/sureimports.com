@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import ServiceHero from '@/components/home/ServiceHero';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -18,7 +19,7 @@ const title =
 const description =
   'Buy from Chinese websites, source products for your own brand and arrange shipping to the UK. Plan your costs and next steps with Sure Imports and LineScout.';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/import-from-china-to-uk", {
   title,
   description,
   alternates: { canonical: pageUrl },
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     description,
     images: ['https://www.sureimports.com/images/sure-imports-social-card.png'],
   },
-};
+});
 
 const routes = [
   {

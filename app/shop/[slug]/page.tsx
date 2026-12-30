@@ -1,3 +1,4 @@
+import { productShareImage, shareSummary } from '@/lib/seo/share';
 import { commerceData } from '@/lib/commerce-content/server';
 import { applyCommerceSeo } from '@/lib/commerce-content/metadata';
 import { emptyListingContent } from '@/lib/commerce-content/listing';
@@ -43,6 +44,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     'listing.retail.' + product.pidProduct,
     emptyListingContent,
   );
+  const socialDescription = unavailable
+    ? description
+    : shareSummary(
+        `${product.productName || 'Product'}. ${product.productDescription || listing.body || description}`,
+      );
+  const socialImages = productShareImage(
+    image,
+    product.productName || 'Product',
+  );
   return applyCommerceSeo(
     {
       title,
@@ -51,18 +61,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...(unavailable ? { robots: { index: false, follow: true } } : {}),
       openGraph: {
         title,
-        description,
+        description: socialDescription,
         url,
         type: 'website',
-        images: image
-          ? [{ url: image, alt: product.productName || 'Product' }]
-          : [],
+        images: socialImages,
       },
       twitter: {
         card: 'summary_large_image',
         title,
-        description,
-        images: image ? [image] : [],
+        description: socialDescription,
+        images: socialImages,
       },
     },
     unavailable ? emptyListingContent.seo : listing.seo,

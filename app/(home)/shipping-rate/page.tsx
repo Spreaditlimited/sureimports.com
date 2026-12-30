@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import GoogleReviews from '@/components/reviews/GoogleReviews';
 import { getDeviceShippingSettings } from '@/lib/procurement/deviceShippingSettings';
 import ServiceHero from '@/components/home/ServiceHero';
@@ -13,14 +14,14 @@ import ShippingRatesTable, { type ShippingRateRow } from './ShippingRatesTable';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/shipping-rate", {
   title: 'Shipping Rates | Sure Imports',
   description:
     'View estimated Sure Imports shipping rates by country and shipping method, then start a shipping request when you are ready.',
   alternates: {
     canonical: 'https://www.sureimports.com/shipping-rate',
   },
-};
+});
 
 const planLabels: Record<string, string> = {
   NORMAL_SHIPPING: 'Normal Shipping',

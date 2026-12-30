@@ -1,3 +1,4 @@
+import { productShareImage, shareSummary } from '@/lib/seo/share';
 import { literalKey } from '@/lib/commerce-content/policy';
 import { commerceMetadata } from '@/lib/commerce-content/metadata';
 import { commerceData } from '@/lib/commerce-content/server';
@@ -64,20 +65,30 @@ export async function phoneBuyingGuideMetadata(
   if (!guide) notFound();
   const products = guideModelProducts(await getProducts(), guide.model);
   const rawImage = resolveMediaUrl(products[0]?.productImage);
-  const images = rawImage
-    ? [{ url: new URL(rawImage, origin).href, alt: guide.model }]
-    : [];
+  const images = productShareImage(rawImage, guide.model);
   const title = `${guide.model} Price in Nigeria | ${Object.keys(guide.variants)
     .map((n) => `${n}GB`)
     .join(' & ')}`;
   const description = `Buy a pre-owned ${guide.model} from Sure Imports. Fully unlocked for Nigerian networks. See live storage prices, features and included doorstep delivery.`;
+  const socialDescription = shareSummary(guide.intro || description);
   const url = `${origin}/shop/phones/${slug}`;
   return commerceMetadata('seo.guide.' + slug, {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: 'website', images },
-    twitter: { card: 'summary_large_image', title, description, images },
+    openGraph: {
+      title,
+      description: socialDescription,
+      url,
+      type: 'website',
+      images,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: socialDescription,
+      images,
+    },
   });
 }
 export default async function PhoneBuyingGuide({ slug }: { slug: string }) {

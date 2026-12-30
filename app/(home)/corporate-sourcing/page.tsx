@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import ServiceHero from '@/components/home/ServiceHero';
 import pageStyles from '@/components/home/PublicServicePage.module.css';
 import type { Metadata } from 'next';
@@ -39,7 +40,7 @@ import {
 const baseUrl = 'https://www.sureimports.com';
 const pageUrl = `${baseUrl}/corporate-sourcing`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata('/corporate-sourcing', {
   title:
     'Corporate Procurement from China for Nigerian Organisations | Sure Imports',
   description:
@@ -82,7 +83,7 @@ export const metadata: Metadata = {
       'Formal China procurement support for established Nigerian organisations and institutional buyers.',
     images: [`${baseUrl}/images/sure-imports-social-card.png`],
   },
-};
+});
 
 const productCategories = [
   {

@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import * as React from 'react';
 import type { Metadata } from 'next';
 import { JsonLdScript } from '@/components/seo/JsonLd';
@@ -6,7 +7,7 @@ import HomeClient from './HomeClient';
 
 const baseUrl = 'https://www.sureimports.com';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/", {
   title: 'Sure Imports - Import from China with Confidence',
   description:
     'Import quality products from China with confidence. Sure Imports guarantees quality, authenticity, and reliable shipping for all your import needs. Start your import business today.',
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: baseUrl,
   },
-};
+});
 
 const homeBreadcrumb = generateBreadcrumbSchema([{ name: 'Home', url: '/' }]);
 

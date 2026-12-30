@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import {
   CommerceCopy,
   CommerceLiteral,
@@ -15,7 +16,7 @@ import CartonBuilder from './CartonBuilder';
 import WholesaleNavigation from '../WholesaleNavigation';
 import styles from '../WholesaleStorefront.module.css';
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata('/shop/wholesale/build-carton', {
   title: 'Build a Mixed Wholesale Phone Carton',
   description:
     'Choose 20 wholesale phones across Redmi, POCO and Xiaomi models, memory options and colours. See an indicative phone total where public prices are available, then confirm stock and delivery.',
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
       'Choose models, memory options, colours and quantities totalling 20 phones, then send your carton for a confirmed quote.',
     images: ['/images/sure-imports-social-card.png'],
   },
-};
+});
 export default async function BuildCartonPage({
   searchParams,
 }: {

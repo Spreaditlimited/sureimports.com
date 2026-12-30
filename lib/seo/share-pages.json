@@ -1,0 +1,237 @@
+{
+  "/faya": {
+    "title": "Faya",
+    "label": "CHINA IMPORT SERVICES",
+    "description": "Explore Faya by Sure Imports for curated products, clear pricing, and reliable fulfillment."
+  },
+  "/about": {
+    "title": "Our Story | About Sure Imports",
+    "label": "ABOUT SURE IMPORTS",
+    "description": "Meet Sure Importers Limited, formerly Spreadit Limited. Our story since 2018, CAC registration, NCC licence, China sourcing, shipping and shops."
+  },
+  "/book-consultation": {
+    "title": "Book a Paid Import Consultation",
+    "label": "IMPORT CONSULTATIONS",
+    "description": "Pay and book a focused Sure Imports consultation for China sourcing, supplier checks, landed cost, shipping, or import decisions."
+  },
+  "/china-sourcing-agent-nigeria": {
+    "title": "China Sourcing Agent for Nigerian Businesses",
+    "label": "CHINA IMPORT SERVICES",
+    "description": "Need a supplier for wholesale stock, custom products or machinery? See how Sure Imports and LineScout help Nigerian businesses define a brief, compare China suppliers and plan an order."
+  },
+  "/china-supplier-payment-service-nigeria": {
+    "title": "Pay a Chinese Supplier from Nigeria",
+    "label": "CHINA IMPORT SERVICES",
+    "description": "Have a Chinese supplier and invoice? Submit an RMB Pay Supplier request from Nigeria, with the supplier, order and payment details documented in your account."
+  },
+  "/contact-us": {
+    "title": "Contact Us",
+    "label": "OUR TEAM",
+    "description": "Talk to Sure Imports about sourcing, shipping and your orders. Find our contact details and locations in Nigeria, the United Kingdom and China."
+  },
+  "/delete-account": {
+    "title": "Delete your account",
+    "label": "ACCOUNT SUPPORT",
+    "description": "Request deletion of your Sure Imports account. Learn how to submit your request, verify ownership and prepare your account before closing it."
+  },
+  "/import-from-china-to-uk": {
+    "title": "Import From China to the UK: Sourcing, Shipping & White Labelling",
+    "label": "CHINA IMPORT SERVICES",
+    "description": "Buy from Chinese websites, source products for your own brand and arrange shipping to the UK. Plan your costs and next steps with Sure Imports and LineScout."
+  },
+  "/import-hub": {
+    "title": "China Import Hub: Nigeria & UK Guides",
+    "label": "CHINA IMPORT SERVICES",
+    "description": "Choose your destination. Practical China importing guides for Nigeria and the UK, covering sourcing, white labelling, buying, shipping and costs."
+  },
+  "/install": {
+    "title": "Install Sure Imports",
+    "label": "SURE IMPORTS ON YOUR PHONE",
+    "description": "Add Sure Imports to your Home Screen for quick access to your dashboard, orders and support."
+  },
+  "/machines": {
+    "title": "Machine Sourcing from China to Nigeria",
+    "label": "MACHINERY SOURCING",
+    "description": "Source machines and production lines from China to Nigeria. Compare specifications, factory tests, landed costs and setup needs, then explore our machine buying guides."
+  },
+  "/": {
+    "title": "Sure Imports - Import from China with Confidence",
+    "label": "CHINA IMPORT SERVICES",
+    "description": "Import quality products from China with confidence. Sure Imports guarantees quality, authenticity, and reliable shipping for all your import needs. Start your import business today."
+  },
+  "/privacy-policy": {
+    "title": "Privacy Policy",
+    "label": "CUSTOMER INFORMATION",
+    "description": "Read the Sure Imports privacy policy and learn how we collect, use, and protect your information."
+  },
+  "/register": {
+    "title": "Free China Import Training in Nigeria",
+    "label": "LIVE IMPORT TRAINING",
+    "description": "Learn to buy from Alibaba, 1688, Taobao and Pinduoduo and ship to Nigeria. Join Sure Imports\u2019 free live Zoom training on Saturdays, 7\u20138pm WAT."
+  },
+  "/shipping-policy": {
+    "title": "Shipping Policy",
+    "label": "CUSTOMER INFORMATION",
+    "description": "Understand Sure Imports shipping timelines, handling process, and delivery expectations."
+  },
+  "/shipping-rate": {
+    "title": "Shipping Rates",
+    "label": "CHINA IMPORT SERVICES",
+    "description": "View estimated Sure Imports shipping rates by country and shipping method, then start a shipping request when you are ready."
+  },
+  "/start": {
+    "title": "Find your way to buy from China",
+    "label": "FIND YOUR SERVICE",
+    "description": "New to importing or ready to build your brand? Find the right Sure Imports service: buy from Chinese websites and pay in naira, or source with LineScout."
+  },
+  "/supplier-intelligence": {
+    "title": "China Supplier Intelligence for Global Importers",
+    "label": "SUPPLIER RESEARCH",
+    "description": "Access researched China supplier leads from anywhere in the world. Compare manufacturers, contact routes, product fit and buyer risks before payment."
+  },
+  "/supplier-intelligence/reports": {
+    "title": "China Supplier Reports and Free Product Catalogs",
+    "label": "SUPPLIER RESEARCH",
+    "description": "Search paid China supplier reports and browse free catalogs for sourcing wigs, phone cases, chargers and other products from China. Download a PDF and request a quote for your destination."
+  },
+  "/terms-and-conditions": {
+    "title": "Terms and Conditions",
+    "label": "CUSTOMER INFORMATION",
+    "description": "Review the terms and conditions governing Sure Imports services and platform usage."
+  },
+  "/tools/air-vs-sea-calculator": {
+    "title": "Air vs Sea Freight Cost Calculator",
+    "label": "IMPORT TOOLS",
+    "description": "Compare estimated air and sea freight costs using your shipment weight and volume. Plan a suitable shipping method for your China imports."
+  },
+  "/tools/carton-optimization": {
+    "title": "Carton Packing & CBM Optimisation Calculator",
+    "label": "IMPORT TOOLS",
+    "description": "Compare carton sizes and packing options to estimate shipping volume. Check how packaging choices affect your China import freight calculations."
+  },
+  "/tools/cbm-volumetric-weight-calculator": {
+    "title": "CBM Calculator for China to Nigeria Shipping",
+    "label": "IMPORT TOOLS",
+    "description": "Calculate carton CBM for China to Nigeria sea shipping and volumetric weight for air freight. Enter packed dimensions and quantity, then use the result to request a shipment quote."
+  },
+  "/tools/generator-sizing": {
+    "title": "Generator Sizing Calculator for Industrial Machines",
+    "label": "IMPORT TOOLS",
+    "description": "Estimate generator capacity for your machine loads. Plan running power and starting requirements before confirming sizing with a qualified engineer."
+  },
+  "/tools/landed-cost-estimator": {
+    "title": "Import Landed Cost Calculator for Nigeria",
+    "label": "IMPORT TOOLS",
+    "description": "Estimate product, freight and other import costs before buying from China. Calculate an indicative landed cost per unit for your Nigerian business."
+  },
+  "/tools/retail-price-builder": {
+    "title": "Retail Price & Profit Margin Calculator",
+    "label": "IMPORT TOOLS",
+    "description": "Build an indicative selling price from landed cost, expenses and target margin. Compare pricing assumptions for products imported into Nigeria."
+  },
+  "/track": {
+    "title": "Track Your Shipment",
+    "label": "CHINA IMPORT SERVICES",
+    "description": "Track international shipments from China to Nigeria or local deliveries in Nigeria with Fez."
+  },
+  "/warranty-policy": {
+    "title": "Warranty Policy",
+    "label": "CUSTOMER INFORMATION",
+    "description": "Review Sure Imports warranty terms for eligible products and support coverage."
+  },
+  "/buy-from-chinese-websites": {
+    "title": "Buy From Chinese Websites in Nigeria",
+    "label": "CHINA IMPORT SERVICES",
+    "description": "Buy from 1688, Taobao, Alibaba and Pinduoduo through Sure Imports. Submit product links, review your costs, and arrange purchasing and shipping to Nigeria."
+  },
+  "/ship-with-us": {
+    "title": "Ship your goods from China to Nigeria",
+    "label": "CHINA IMPORT SERVICES",
+    "description": "Already have a supplier? Create a shipping-only request with Sure Imports. Send your goods to our China warehouse and track your shipment directly from your dashboard."
+  },
+  "/source-products-from-china": {
+    "title": "Source Products From China",
+    "label": "CHINA IMPORT SERVICES",
+    "description": "Custom product sourcing from China with supplier vetting, negotiation, quality assurance, and end-to-end logistics."
+  },
+  "/buy-phones-from-china": {
+    "title": "Buy Phones From China",
+    "label": "CHINA IMPORT SERVICES",
+    "description": "Shop verified phones and laptops sourced from China with quality checks, transparent pricing, and reliable delivery."
+  },
+  "/blog": {
+    "title": "Import insights, explained.",
+    "label": "GUIDES & RESOURCES",
+    "description": ""
+  },
+  "/shop": {
+    "title": "Import Quality Gadgets from China",
+    "label": "THE SURE IMPORTS SHOP",
+    "description": ""
+  },
+  "/shop/phone-prices": {
+    "title": "Compare current phone prices",
+    "label": "PHONES IN NIGERIA",
+    "description": ""
+  },
+  "/shop/compare-phones": {
+    "title": "Find your next phone",
+    "label": "COMPARE PHONES",
+    "description": ""
+  },
+  "/shop/unavailable-phones": {
+    "title": "Find an available alternative",
+    "label": "PHONE AVAILABILITY",
+    "description": ""
+  },
+  "/shop/wholesale": {
+    "title": "Wholesale phones for your business",
+    "label": "WHOLESALE PHONE SHOP",
+    "description": ""
+  },
+  "/shop/wholesale/build-carton": {
+    "title": "Your models. Your colour mix.",
+    "label": "BUILD A 20-PHONE CARTON",
+    "description": ""
+  },
+  "/shop/category/phones": {
+    "title": "Phones from China to Nigeria",
+    "label": "THE SURE IMPORTS SHOP",
+    "description": "Compare iPhone, Samsung and Pixel phones, storage options and condition."
+  },
+  "/shop/category/laptops": {
+    "title": "Laptops for your next chapter",
+    "label": "THE SURE IMPORTS SHOP",
+    "description": "Compare processors, memory and storage for work, study and business."
+  },
+  "/shop/category/watches": {
+    "title": "Find your next watch",
+    "label": "THE SURE IMPORTS SHOP",
+    "description": "Browse watches, case sizes, condition and phone compatibility."
+  },
+  "/corporate-sourcing": {
+    "title": "China procurement for your organisation",
+    "label": "CHINA IMPORT SERVICES",
+    "description": ""
+  },
+  "/import-from-china-to-nigeria": {
+    "title": "Import from China to Nigeria",
+    "label": "CHINA IMPORT SERVICES",
+    "description": ""
+  },
+  "/supplier-verification": {
+    "title": "Check your supplier before you pay",
+    "label": "CHINA IMPORT SERVICES",
+    "description": ""
+  },
+  "/laptops-for-business": {
+    "title": "Business laptops for your team",
+    "label": "CHINA IMPORT SERVICES",
+    "description": ""
+  },
+  "/about/video": {
+    "title": "Meet Sure Imports",
+    "label": "COMPANY VIDEO",
+    "description": ""
+  }
+}

@@ -1,3 +1,4 @@
+import { completePageShare } from '@/lib/seo/share';
 import type { Metadata } from 'next';
 import { commerceData } from './server';
 export const defaultCommerceSeo = {
@@ -17,14 +18,15 @@ export function applyCommerceSeo(
   fallback: Metadata,
   seo: typeof defaultCommerceSeo,
 ): Metadata {
-  return {
-    ...fallback,
+  const base = completePageShare(fallback);
+  return completePageShare({
+    ...base,
     ...(seo.title ? { title: seo.title } : {}),
     ...(seo.description ? { description: seo.description } : {}),
-    ...(fallback.openGraph
+    ...(base.openGraph
       ? {
           openGraph: {
-            ...fallback.openGraph,
+            ...base.openGraph,
             ...(seo.socialTitle || seo.title
               ? { title: seo.socialTitle || seo.title }
               : {}),
@@ -34,10 +36,10 @@ export function applyCommerceSeo(
           },
         }
       : {}),
-    ...(fallback.twitter
+    ...(base.twitter
       ? {
           twitter: {
-            ...fallback.twitter,
+            ...base.twitter,
             ...(seo.socialTitle || seo.title
               ? { title: seo.socialTitle || seo.title }
               : {}),
@@ -47,5 +49,5 @@ export function applyCommerceSeo(
           },
         }
       : {}),
-  };
+  });
 }

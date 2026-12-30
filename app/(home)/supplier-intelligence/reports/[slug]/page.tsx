@@ -52,13 +52,13 @@ export async function generateMetadata({
       type: 'website',
       url: canonical,
       title: seo?.metaTitle || report.title,
-      description: seo?.metaDescription || report.subtitle || '',
+      description: seo?.metaDescription || report.description || report.subtitle || '',
       images: [{ url: image, alt: report.title }],
     },
     twitter: {
       card: 'summary_large_image',
       title: seo?.metaTitle || report.title,
-      description: seo?.metaDescription || report.subtitle || '',
+      description: seo?.metaDescription || report.description || report.subtitle || '',
       images: [image],
     },
   };

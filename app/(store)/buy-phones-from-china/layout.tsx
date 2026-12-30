@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import NavBar from '@/components/home/NavBar';
 import './globals.css';
 import { ReactNode } from 'react';
@@ -8,14 +9,14 @@ import { BackToTopButton } from '@/app/(home)/components/BackToTopButton';
 import Header from '@/app/(home)/components/Navigation';
 import Footer from '@/app/(home)/components/Footer';
 
-export const metadata = {
+export const metadata = pageShareMetadata("/buy-phones-from-china", {
   title: 'Buy Phones From China',
   description:
     'Shop verified phones and laptops sourced from China with quality checks, transparent pricing, and reliable delivery.',
   alternates: {
     canonical: 'https://www.sureimports.com/buy-phones-from-china',
   },
-};
+});
 
 interface RootLayoutProps {
   children: ReactNode;

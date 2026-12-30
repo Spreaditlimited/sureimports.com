@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import PublicPageLoading from '@/components/PublicPageLoading';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import './globals.css';
@@ -5,14 +6,14 @@ import { ReactNode, Suspense } from 'react';
 import type { Metadata } from 'next';
 import { BackToTopButton } from '@/app/(home)/components/BackToTopButton';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/source-products-from-china", {
   title: 'Source Products From China',
   description:
     'Custom product sourcing from China with supplier vetting, negotiation, quality assurance, and end-to-end logistics.',
   alternates: {
     canonical: 'https://www.sureimports.com/source-products-from-china',
   },
-};
+});
 
 interface RootLayoutProps {
   children: ReactNode;

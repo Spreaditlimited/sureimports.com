@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import pageStyles from '@/components/home/PublicServicePage.module.css';
 import ServiceHero from '@/components/home/ServiceHero';
 import ImportMarkets from '@/components/home/ImportMarkets';
@@ -36,7 +37,7 @@ const pageUrl = `${baseUrl}/import-from-china-to-nigeria`;
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata('/import-from-china-to-nigeria', {
   title: 'Import from China to Nigeria: Buying, Sourcing & Shipping',
   description:
     'Plan a China to Nigeria order from product selection to delivery. Compare buying, supplier sourcing and shipping routes, calculate costs and see what to check before paying.',
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
       },
     ],
   },
-};
+});
 
 const featuredGuides = [
   {

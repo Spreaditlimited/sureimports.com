@@ -1,3 +1,4 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Check, Mail, ShieldCheck } from 'lucide-react';
@@ -8,13 +9,13 @@ import styles from './delete-account.module.css';
 
 const title = 'Delete your account';
 const description = 'Request deletion of your Sure Imports account. Learn how to submit your request, verify ownership and prepare your account before closing it.';
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/delete-account", {
   title,
   description,
   alternates: { canonical: 'https://www.sureimports.com/delete-account' },
   openGraph: { title, description, url: 'https://www.sureimports.com/delete-account' },
   twitter: { title, description },
-};
+});
 
 const requestEmail = `mailto:hello@sureimports.com?subject=${encodeURIComponent('Sure Imports account deletion request')}&body=${encodeURIComponent('Hello Sure Imports,\n\nI would like to request deletion of my Sure Imports account and associated personal data.\n\nRegistered email address: \nAccount name: \nAny open order or shipment references (if applicable): \n\nPlease let me know the next steps to verify ownership and confirm when my request has been completed.\n\nThank you.')}`;
 

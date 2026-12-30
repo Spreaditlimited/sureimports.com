@@ -1,10 +1,11 @@
+import { pageShareMetadata } from '@/lib/seo/share';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import './globals.css';
 import { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { BackToTopButton } from '@/app/(home)/components/BackToTopButton';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata("/buy-from-chinese-websites", {
   title: { absolute: 'Buy From Chinese Websites in Nigeria | Sure Imports' },
   description:
     'Buy from 1688, Taobao, Alibaba and Pinduoduo through Sure Imports. Submit product links, review your costs, and arrange purchasing and shipping to Nigeria.',
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
       'Buy from 1688, Alibaba, Taobao, Pinduoduo and other Chinese websites from Nigeria with Sure Imports.',
     images: ['https://www.sureimports.com/images/sure-imports-social-card.png'],
   },
-};
+});
 
 interface RootLayoutProps {
   children: ReactNode;
