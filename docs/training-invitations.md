@@ -18,7 +18,7 @@ Credit requires an explicit email-confirmation POST using a separate proof deliv
 
 ## Commercial terms
 
-At 10 eligible confirmed invitations, an inviter who has no previous paid procurement order receives a personal single-use WELCOME code. Advertise **33% off our purchasing fee**. The exact rate drops from **15% to 10%**: one-third off the purchasing fee, not a 33% reduction in the overall order price. Goods and shipping remain at normal prices. VAT follows the actual reduced fee under the existing tax rules. No additional expiry or monetary cap has been introduced.
+At 10 eligible confirmed invitations, an inviter who has no previous paid procurement order receives a personal single-use WELCOME code. Advertise **25% off our purchasing fee**. The exact rate drops from **10% to 7.5%**: one-quarter off the purchasing fee, not a 25% reduction in the overall order price. Goods and shipping remain at normal prices. VAT follows the actual reduced fee under the existing tax rules. No additional expiry or monetary cap has been introduced.
 
 The customer applies the code to their own saved Buy from Chinese Websites order. Partner orders are excluded. Server pricing recalculates the fee, displays the fee saving and freezes the discounted rate in the payment snapshot. Previous purchases and pending card checkouts prevent code application.
 

@@ -1,3 +1,5 @@
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import { productShareImage, shareSummary } from '@/lib/seo/share';
 import { literalKey } from '@/lib/commerce-content/policy';
 import { commerceMetadata } from '@/lib/commerce-content/metadata';
@@ -741,14 +743,14 @@ export default async function PhoneBuyingGuide({ slug }: { slug: string }) {
               <div className="mt-5 divide-y divide-slate-200 dark:divide-slate-700">
                 {faqs.map((f) => (
                   <details key={f.question} className="py-4">
-                    <summary className="cursor-pointer font-semibold">
+                    <DisclosureSummary className="cursor-pointer font-semibold">
                       {
                         <CommerceLiteral
                           document="ui.components.shop.PhoneBuyingGuide"
                           value={f.question}
                         />
                       }
-                    </summary>
+                    </DisclosureSummary>
                     <p className={paragraph}>
                       {
                         <CommerceLiteral

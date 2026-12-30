@@ -1,4 +1,6 @@
 'use client';
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
@@ -111,10 +113,9 @@ export default function FaqLibrary({
                     className={styles.question}
                     open={query.trim() ? true : undefined}
                   >
-                    <summary>
+                    <DisclosureSummary>
                       <h3>{item.question}</h3>
-                      <span className={styles.toggle} aria-hidden="true" />
-                    </summary>
+                    </DisclosureSummary>
                     <div className={styles.answer}>
                       {item.answer.split(/\n+/).map((paragraph, index) => (
                         <p key={index}>{paragraph}</p>

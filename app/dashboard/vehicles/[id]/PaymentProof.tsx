@@ -1,4 +1,6 @@
 'use client';
+
+import { DisclosureIndicator } from '@/components/ui/disclosure';
 import { createVehicleRequestKey } from '@/lib/vehicles/requestKey';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -106,7 +108,7 @@ export default function PaymentProof({
             </div>
           )}
           <button className="vehicle-button" onClick={() => setOpen(!open)}>
-            {open ? 'Hide payment form' : 'I have paid — submit proof'}
+            {open ? 'Hide payment form' : 'I have paid — submit proof'} <DisclosureIndicator expanded={open} />
           </button>
           {open && (
             <form onSubmit={submit}>

@@ -1,8 +1,10 @@
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import { pageShareMetadata } from '@/lib/seo/share';
 import ServiceHero from '@/components/home/ServiceHero';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ShoppingCart, PackageCheck, Factory, ChevronDown } from 'lucide-react';
+import { ShoppingCart, PackageCheck, Factory } from 'lucide-react';
 import Navigation from '@/app/(home)/components/Navigation';
 import Footer from '@/app/(home)/components/Footer';
 import ImportMarkets from '@/components/home/ImportMarkets';
@@ -488,10 +490,10 @@ export default function ImportFromChinaToUKPage() {
             <div className={styles.faq}>
               {faqs.map(([question, answer]) => (
                 <details key={question}>
-                  <summary>
+                  <DisclosureSummary>
                     {question}
-                    <ChevronDown aria-hidden="true" />
-                  </summary>
+
+                  </DisclosureSummary>
                   <p>{answer}</p>
                 </details>
               ))}

@@ -1,3 +1,5 @@
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import {
   CommerceCopy,
   CommerceLiteral,
@@ -633,14 +635,14 @@ export default function WholesaleBuyingGuide({
                   ],
                 ].map(([question, answer]) => (
                   <details key={question} className="py-4">
-                    <summary className="cursor-pointer text-sm font-semibold leading-6 text-[var(--si-ink)]">
+                    <DisclosureSummary className="cursor-pointer text-sm font-semibold leading-6 text-[var(--si-ink)]">
                       {
                         <CommerceLiteral
                           document="ui.app.shop.wholesale.WholesaleBuyingGuide"
                           value={question}
                         />
                       }
-                    </summary>
+                    </DisclosureSummary>
                     <p className={paragraph}>
                       {
                         <CommerceLiteral

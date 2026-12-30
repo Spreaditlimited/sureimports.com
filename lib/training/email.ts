@@ -64,7 +64,7 @@ export function trainingEmail(
     zBody1: body,
     zBody2: cancelled
       ? ''
-      : `<p>This registration is for one session. <a href="${escapeHtml(manageUrl)}">Manage your training reminders</a>. This does not change your marketing preferences.</p>${invitationUrl ? `<h3>Bring someone along</h3><p>Copy and send your personal invitation link:<br><a href="${escapeHtml(invitationUrl)}">${escapeHtml(invitationUrl)}</a></p><p>Welcome 10 people who confirm their email and get 33% off our purchasing fee on your first Buy from Chinese Websites order: 10% instead of 15%. Purchasing fee only. See your invitations, badges and terms in <a href="${publicUrl('/dashboard/training')}">My training</a>.</p>` : ''}`,
+      : `<p>This registration is for one session. <a href="${escapeHtml(manageUrl)}">Manage your training reminders</a>. This does not change your marketing preferences.</p>${invitationUrl ? `<h3>Bring someone along</h3><p>Copy and send your personal invitation link:<br><a href="${escapeHtml(invitationUrl)}">${escapeHtml(invitationUrl)}</a></p><p>Welcome 10 people who confirm their email and get 25% off our purchasing fee on your first Buy from Chinese Websites order: 7.5% instead of 10%. Purchasing fee only. See your invitations, badges and terms in <a href="${publicUrl('/dashboard/training')}">My training</a>.</p>` : ''}`,
 
     zButtonTitle: cancelled ? 'Contact our team' : 'View my joining details',
     zButtonLink: cancelled

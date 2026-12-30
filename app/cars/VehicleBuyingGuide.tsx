@@ -1,3 +1,5 @@
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import {
   completeListingFaqs,
   type ListingContent,
@@ -388,12 +390,12 @@ export default async function VehicleBuyingGuide({
       <div className="vehicle-model-faqs">
         {listingFaqs.map((faq, index) => (
           <details key={index}>
-            <summary>{faq.question}</summary>
+            <DisclosureSummary>{faq.question}</DisclosureSummary>
             <p>{faq.answer}</p>
           </details>
         ))}
         <details>
-          <summary>
+          <DisclosureSummary>
             <CommerceCopy
               document="ui.app.cars.VehicleBuyingGuide"
               field="text_bec939a4"
@@ -407,7 +409,7 @@ export default async function VehicleBuyingGuide({
                 ),
               }}
             />
-          </summary>
+          </DisclosureSummary>
           <p>
             <CommerceCopy
               document="ui.app.cars.VehicleBuyingGuide"
@@ -417,7 +419,7 @@ export default async function VehicleBuyingGuide({
           </p>
         </details>
         <details>
-          <summary>
+          <DisclosureSummary>
             <CommerceCopy
               document="ui.app.cars.VehicleBuyingGuide"
               field="text_87cad498"
@@ -431,7 +433,7 @@ export default async function VehicleBuyingGuide({
                 ),
               }}
             />
-          </summary>
+          </DisclosureSummary>
           <p>
             <CommerceCopy
               document="ui.app.cars.VehicleBuyingGuide"
@@ -455,7 +457,7 @@ export default async function VehicleBuyingGuide({
           </p>
         </details>
         <details>
-          <summary>
+          <DisclosureSummary>
             <CommerceCopy
               document="ui.app.cars.VehicleBuyingGuide"
               field="text_baff62c6"
@@ -469,7 +471,7 @@ export default async function VehicleBuyingGuide({
                 ),
               }}
             />
-          </summary>
+          </DisclosureSummary>
           <p>
             <CommerceCopy
               document="ui.app.cars.VehicleBuyingGuide"

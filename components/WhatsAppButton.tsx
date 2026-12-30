@@ -1,5 +1,6 @@
 'use client';
 
+import { DisclosureIndicator } from '@/components/ui/disclosure';
 import React, {
   useEffect,
   useLayoutEffect,
@@ -9,7 +10,7 @@ import React, {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { useSupportEnabled, useWhatsAppOnly } from './support/SupportProvider';
-import { ChevronDown, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 
 import {
@@ -362,10 +363,7 @@ const LegacyWhatsAppButton: React.FC<WhatsAppButtonProps> = ({
         ) : (
           <span className="relative flex items-center">
             <FaWhatsapp size={28} />
-            <ChevronDown
-              size={14}
-              className={`absolute -bottom-2 -right-3 transition-transform ${isOpen ? 'rotate-180' : ''}`}
-            />
+            <DisclosureIndicator expanded={isOpen} className="absolute -bottom-2 -right-3" />
           </span>
         )}
       </button>

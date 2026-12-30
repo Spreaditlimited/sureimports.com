@@ -1,25 +1,13 @@
 'use client';
 
+import { DisclosureIndicator } from '@/components/ui/disclosure';
 import darkHeader from '@/components/dashboard/WorkspaceHeader.module.css';
 
 import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/app/context/AuthContext';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
-import { 
-  Plus, 
-  RefreshCcw, 
-  Building2, 
-  CalendarDays, 
-  Package, 
-  CheckCircle2, 
-  Clock, 
-  MapPin, 
-  ChevronDown,
-  ChevronUp,
-  Info,
-  Layers
-} from 'lucide-react';
+import { Plus, RefreshCcw, Building2, CalendarDays, Package, CheckCircle2, Clock, MapPin, Info, Layers } from 'lucide-react';
 import {
   Select,
   SelectContent,
@@ -658,7 +646,7 @@ export default function CorporateGiftsDashboardPage() {
                       }`}>
                         {request.status}
                       </div>
-                      <button
+                      <button aria-expanded={isExpanded}
                         type="button"
                         onClick={() =>
                           setExpandedRequests((prev) => ({
@@ -669,11 +657,7 @@ export default function CorporateGiftsDashboardPage() {
                         className="rounded-lg bg-slate-100 p-2 text-slate-600 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                         title={isExpanded ? 'Hide details' : 'View details'}
                       >
-                        {isExpanded ? (
-                          <ChevronUp className="h-4 w-4" />
-                        ) : (
-                          <ChevronDown className="h-4 w-4" />
-                        )}
+                        {<DisclosureIndicator expanded={isExpanded} />}
                       </button>
                     </div>
                   </div>

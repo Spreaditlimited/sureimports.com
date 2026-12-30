@@ -1,4 +1,6 @@
 'use client';
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import {
   emptyListingContent,
   type ListingContent,
@@ -731,9 +733,9 @@ export default function ProductDetailsContent({
                         key={index}
                         className="border-t border-slate-200 py-3 dark:border-slate-800"
                       >
-                        <summary className="cursor-pointer font-semibold">
+                        <DisclosureSummary className="cursor-pointer font-semibold">
                           {faq.question}
-                        </summary>
+                        </DisclosureSummary>
                         <p className="mt-3 text-sm leading-relaxed">
                           {faq.answer}
                         </p>

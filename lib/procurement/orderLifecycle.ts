@@ -1,3 +1,4 @@
+import { purchasingFeePercent } from './feePolicy';
 import { procurementTrainingReward } from '@/lib/procurement/trainingReward';
 import { isShippingPlanAllowed } from './shippingEligibility';
 import { getDeviceShippingSettings } from './deviceShippingSettings';
@@ -156,15 +157,12 @@ export async function getProcurementOrderLifecycle(
   const invitationReward = useLatestEstimate
     ? await procurementTrainingReward(pidOrder, order.pidUser)
     : null;
-  const serviceChargePercent =
-    useLatestEstimate && invitationReward?.discounted
-      ? 10
-      : useLatestEstimate
-        ? finiteNumber(financial.service_charge, 15)
-        : finiteNumber(
-            order.serviceCharge,
-            finiteNumber(financial.service_charge, 15),
-          );
+  const serviceChargePercent = purchasingFeePercent({
+    editable: useLatestEstimate,
+    configured: financial.service_charge,
+    snapshot: order.serviceCharge,
+    invitationReward: invitationReward?.discounted,
+  });
   const configuredVat = destinationVatPercent(
     country?.countryName || '',
     financial.vat,

@@ -986,11 +986,11 @@ export default function MoreOrders({
               {trainingRewardApplied && (
                 <div className="rounded-xl bg-primary/10 p-4 text-sm">
                   <p className="font-medium text-primary">
-                    Invitation reward · 33% off our purchasing fee
+                    Invitation reward applied
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    15% reduced to 10%. Purchasing fee saving:{' '}
-                    {formatOrderAmount(serviceChargeValue * 0.5)}. Goods and
+                    Your purchasing fee is {serviceCharge}%. The saved rate on paid orders is preserved. Purchasing fee amount:{' '}
+                    {formatOrderAmount(serviceChargeValue)}. Goods and
                     shipping prices stay the same.
                   </p>
                 </div>

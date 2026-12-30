@@ -1,24 +1,12 @@
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import { pageShareMetadata } from '@/lib/seo/share';
 import pageStyles from '@/components/home/PublicServicePage.module.css';
 import ServiceHero from '@/components/home/ServiceHero';
 import ImportMarkets from '@/components/home/ImportMarkets';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  BookOpen,
-  Calculator,
-  Factory,
-  FileSearch,
-  Globe2,
-  PackageCheck,
-  ShieldCheck,
-  Ship,
-  ShoppingCart,
-  Smartphone,
-  Truck,
-  ChevronDown,
-} from 'lucide-react';
+import { ArrowRight, BookOpen, Calculator, Factory, FileSearch, Globe2, PackageCheck, ShieldCheck, Ship, ShoppingCart, Smartphone, Truck } from 'lucide-react';
 
 import Navigation from '@/app/(home)/components/Navigation';
 import Footer from '@/app/(home)/components/Footer';
@@ -555,12 +543,10 @@ export default async function ImportFromChinaHubPage() {
                 key={faq.question}
                 className="group rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 [&_summary::-webkit-details-marker]:hidden"
               >
-                <summary className="flex cursor-pointer items-center justify-between p-6 text-lg font-medium text-slate-950 outline-none transition hover:text-brand-orange-500 dark:text-white dark:hover:text-brand-orange-400">
+                <DisclosureSummary className="flex cursor-pointer items-center justify-between p-6 text-lg font-medium text-slate-950 outline-none transition hover:text-brand-orange-500 dark:text-white dark:hover:text-brand-orange-400">
                   <span>{faq.question}</span>
-                  <span className="ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-50 transition group-open:rotate-180 dark:bg-slate-800">
-                    <ChevronDown className="h-4 w-4 text-slate-500" />
-                  </span>
-                </summary>
+
+                </DisclosureSummary>
                 <div className="px-6 pb-6 leading-relaxed text-slate-600 dark:text-slate-400">
                   <p>{faq.answer}</p>
                 </div>

@@ -1,3 +1,5 @@
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import { pageShareMetadata } from '@/lib/seo/share';
 import {
   CommerceCopy,
@@ -118,13 +120,13 @@ export default async function BuildCartonPage({
               />
             </p>
             <details className={styles.builderHelp}>
-              <summary>
+              <DisclosureSummary>
                 <CommerceCopy
                   document="ui.app.shop.wholesale.buildcarton.page"
                   field="text_db614ff4"
                   fallback="How to build your carton"
                 />
-              </summary>
+              </DisclosureSummary>
               <ol className="mt-5 list-decimal space-y-2 pl-5 text-sm leading-6 text-[var(--si-muted)]">
                 <li>
                   <CommerceCopy

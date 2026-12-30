@@ -1,3 +1,5 @@
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import ShopComponent from './components/ShopComponent';
 import {
   ShoppingBag,
@@ -61,7 +63,7 @@ export default function ShopPage() {
           <ShopComponent />
         </div>
         <details className="si-workspace-help">
-          <summary>Product condition and warranty</summary>
+          <DisclosureSummary>Product condition and warranty</DisclosureSummary>
 
         <div className="mb-12 grid gap-6 md:grid-cols-2">
 

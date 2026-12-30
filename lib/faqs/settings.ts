@@ -13,7 +13,12 @@ export function resolveFaqFinancialSettings(
   rmbRate?: unknown,
 ): FaqDocument {
   const parsed = Number(purchasingFee);
-  const fee = Number.isFinite(parsed) ? parsed : 15;
+  const fee =
+    purchasingFee != null &&
+    String(purchasingFee).trim() &&
+    Number.isFinite(parsed)
+      ? parsed
+      : 10;
   const rate = Number(rmbRate);
   const rateStatement =
     Number.isFinite(rate) && rate > 0

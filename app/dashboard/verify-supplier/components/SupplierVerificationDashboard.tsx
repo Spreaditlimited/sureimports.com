@@ -1,26 +1,12 @@
 'use client';
 
+import { DisclosureIndicator } from '@/components/ui/disclosure';
 import darkHeader from '@/components/dashboard/WorkspaceHeader.module.css';
 
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Building2,
-  CheckCircle2,
-  ChevronDown,
-  ClipboardCheck,
-  CreditCard,
-  Layers3,
-  Loader2,
-  MapPin,
-  Plus,
-  RefreshCcw,
-  ShieldCheck,
-  Timer,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, Building2, CheckCircle2, ClipboardCheck, CreditCard, Layers3, Loader2, MapPin, Plus, RefreshCcw, ShieldCheck, Timer } from 'lucide-react';
 import { toast } from 'sonner';
 import countries from '@/lib/data/countries';
 
@@ -644,9 +630,7 @@ export default function SupplierVerificationDashboard({
                     <span className="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:block">
                       {statusLabels[item.status || ''] || item.status}
                     </span>
-                    <ChevronDown
-                      className={`h-4 w-4 transition ${expanded ? 'rotate-180' : ''}`}
-                    />
+                    <DisclosureIndicator expanded={expanded} />
                   </button>
                   {expanded ? (
                     <div className="space-y-5 border-t border-slate-200 p-5 dark:border-slate-800">

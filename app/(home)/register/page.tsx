@@ -1,3 +1,5 @@
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import { pageShareMetadata } from '@/lib/seo/share';
 import ThankYouBoard from './ThankYouBoard';
 import type { Metadata } from 'next';
@@ -325,7 +327,7 @@ export default async function RegisterPage({
           <div className={styles.answers}>
             {questions.map((question) => (
               <details key={question.title}>
-                <summary>{question.title}</summary>
+                <DisclosureSummary>{question.title}</DisclosureSummary>
                 <p>{question.text}</p>
               </details>
             ))}

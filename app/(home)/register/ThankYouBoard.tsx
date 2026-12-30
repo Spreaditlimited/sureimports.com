@@ -71,8 +71,8 @@ export default async function ThankYouBoard({
                 10 confirmed invites. A thank you for your first order.
               </strong>
               <p>
-                Get 33% off our purchasing fee on your first Buy from Chinese
-                Websites order: 10% instead of 15%. Purchasing fee only.
+                Get 25% off our purchasing fee on your first Buy from Chinese
+                Websites order: 7.5% instead of 10%. Purchasing fee only.
               </p>
             </div>
           </div>

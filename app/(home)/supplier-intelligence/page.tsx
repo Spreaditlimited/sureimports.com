@@ -1,3 +1,5 @@
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import { pageShareMetadata } from '@/lib/seo/share';
 import { getIntelligenceUsdPricing } from '@/lib/intelligence/usdPricing';
 import { formatIntelligencePrice } from '@/lib/intelligence/formatPrice';
@@ -5,23 +7,7 @@ import ServiceHero from '@/components/home/ServiceHero';
 import pageStyles from '@/components/home/PublicServicePage.module.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  AlertTriangle,
-  ArrowRight,
-  Bell,
-  CheckCircle2,
-  ChevronDown,
-  ClipboardCheck,
-  Database,
-  Factory,
-  FileCheck2,
-  FileSearch,
-  MessageSquareText,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Users,
-} from 'lucide-react';
+import { AlertTriangle, ArrowRight, Bell, CheckCircle2, ClipboardCheck, Database, Factory, FileCheck2, FileSearch, MessageSquareText, Search, ShieldCheck, Sparkles, Users } from 'lucide-react';
 
 import Footer from '@/app/(home)/components/Footer';
 import Navigation from '@/app/(home)/components/Navigation';
@@ -731,10 +717,10 @@ export default async function SupplierIntelligencePage() {
           <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-[var(--si-surface)]">
             {faqs.map((faq) => (
               <details key={faq.question} className="group p-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-slate-950">
+                <DisclosureSummary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-slate-950">
                   {faq.question}
-                  <ChevronDown className="h-5 w-5 shrink-0 text-slate-400 transition group-open:rotate-180" />
-                </summary>
+
+                </DisclosureSummary>
                 <p className="mt-4 text-sm leading-relaxed text-slate-600">
                   {faq.answer}
                 </p>

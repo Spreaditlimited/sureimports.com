@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import './globals.css';
+import "./disclosures.css";
 import './design-system.css';
 import './public-refinements.css';
 import '../design-system/tokens.css';

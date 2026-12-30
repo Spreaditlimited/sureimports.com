@@ -1,3 +1,4 @@
+import { TRAINING_REWARD_FEE } from '@/lib/procurement/feePolicy';
 import { type Prisma, type PrismaClient } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { confirmedCount, invitationsEnabled } from './invitations';
@@ -73,7 +74,10 @@ export async function applyTrainingReward(
       await tx.$executeRaw`UPDATE training_rewards SET pidOrder=${pidOrder},status='RESERVED',appliedAt=NOW(3) WHERE registrationId=${reward.registrationId} AND status='AVAILABLE'`;
       await tx.orders.update({
         where: { pidOrder },
-        data: { serviceCharge: '10', updatedAt: new Date() },
+        data: {
+          serviceCharge: String(TRAINING_REWARD_FEE),
+          updatedAt: new Date(),
+        },
       });
     },
     { timeout: 15000 },

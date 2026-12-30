@@ -1,4 +1,4 @@
-import { type Prisma } from '@prisma/client';
+import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 type Db = Prisma.TransactionClient;
 // One indexed lookup per editable estimate, independent of training page rendering.

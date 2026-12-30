@@ -1,3 +1,5 @@
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import { commerceMetadata } from '@/lib/commerce-content/metadata';
 import {
   CommerceCopy,
@@ -11,7 +13,7 @@ import { Suspense } from 'react';
 import { unstable_cache } from 'next/cache';
 import VehicleStorefront from './VehicleStorefront';
 import styles from './VehicleStorefront.module.css';
-import { ChevronDown } from 'lucide-react';
+
 import type { PublicVehicle } from '@/lib/vehicles/data';
 import {
   vehicleCatalogue,
@@ -126,7 +128,7 @@ export default function CarsPage() {
         <HeroModels modelsPromise={modelsPromise} />
       </Suspense>
       <details className={styles.buyingInformation}>
-        <summary>
+        <DisclosureSummary>
           <span>
             <CommerceCopy
               document="ui.app.cars.page"
@@ -145,8 +147,8 @@ export default function CarsPage() {
               }}
             />
           </span>
-          <ChevronDown size={19} aria-hidden="true" />
-        </summary>
+
+        </DisclosureSummary>
         <section
           className="vehicle-intro"
           aria-labelledby="vehicle-intro-title"

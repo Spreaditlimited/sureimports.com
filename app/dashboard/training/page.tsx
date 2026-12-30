@@ -198,12 +198,12 @@ export default async function MyTraining() {
                 Your 10-invitation thank you
               </p>
               <h2 className="max-w-md text-2xl font-semibold tracking-tight">
-                Get 33% off our purchasing fee.
+                Get 25% off our purchasing fee.
               </h2>
               <p className="mt-3 max-w-lg text-sm leading-7 text-muted-foreground">
                 Invite 10 people who confirm their training registration. On
                 your first Buy from Chinese Websites order, your purchasing fee
-                drops from 15% to 10% — a saving of one-third on the fee.
+                drops from 10% to 7.5% — a saving of one-quarter on the fee.
               </p>
               <p className="mt-3 text-xs leading-6 text-muted-foreground">
                 Use your personal code once, on your first Buy from Chinese

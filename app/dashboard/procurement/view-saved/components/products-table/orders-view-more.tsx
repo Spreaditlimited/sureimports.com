@@ -124,7 +124,7 @@ function MoreOrders({ products }: MoreOrdersProps) {
       </div>
       <div className="flex flex-col gap-4 border-slate-200 p-[25px] dark:border">
         <p>
-          15% Service Charge of{' '}
+          Purchasing fee of{' '}
           <span className="font-semibold text-slate-600 dark:text-slate-500">
             $12.60 USD
           </span>{' '}

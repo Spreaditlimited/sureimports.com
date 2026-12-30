@@ -1,4 +1,6 @@
 'use client';
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { planSchedule, type VehiclePlan } from '@/lib/vehicles/installments';
@@ -121,7 +123,7 @@ export default function VehiclePaymentPlan({
             </>
           )}
           <details>
-            <summary>Agreed payment terms</summary>
+            <DisclosureSummary>Agreed payment terms</DisclosureSummary>
             <p>{terms.termsText}</p>
             {plan.acceptedAt && (
               <p>

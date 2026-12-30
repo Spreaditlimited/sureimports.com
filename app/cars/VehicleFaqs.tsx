@@ -1,4 +1,6 @@
 'use client';
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import { useCommerceData } from '@/components/commerce/CommerceContent';
 import {
   CommerceCopy,
@@ -8,7 +10,7 @@ import {
 } from '@/components/commerce/CommerceContent';
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { vehicleFaqs } from '@/lib/vehicles/faqs';
 import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
 export default function VehicleFaqs() {
@@ -144,7 +146,7 @@ export default function VehicleFaqs() {
                 className="vehicle-faq-item"
                 open={search ? true : undefined}
               >
-                <summary>
+                <DisclosureSummary>
                   <span>
                     {
                       <CommerceLiteral
@@ -153,8 +155,8 @@ export default function VehicleFaqs() {
                       />
                     }
                   </span>
-                  <ChevronDown size={18} aria-hidden="true" />
-                </summary>
+
+                </DisclosureSummary>
                 <div className="vehicle-faq-answer">
                   {(search || category === 'All questions') && (
                     <span className="vehicle-faq-topic">{faq.category}</span>

@@ -18,7 +18,7 @@ export async function POST(request: Request) {
       {
         ok: true,
         message:
-          'Your purchasing fee is now 10% instead of 15%. Your order total has been updated.',
+          'Your purchasing fee is now 7.5% instead of 10%. Your order total has been updated.',
       },
       { headers: { 'Cache-Control': 'no-store' } },
     );

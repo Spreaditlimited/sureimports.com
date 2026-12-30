@@ -1,20 +1,10 @@
 'use client';
 
+import { DisclosureIndicator } from '@/components/ui/disclosure';
 import { shippingOptionLabel } from '@/lib/shippingPresentation';
 import { useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import {
-  ChevronDown,
-  ChevronUp,
-  CheckCircle2,
-  Hash,
-  MapPin,
-  Phone,
-  Scale,
-  Trash2,
-  Truck,
-  Boxes,
-} from 'lucide-react';
+import { CheckCircle2, Hash, MapPin, Phone, Scale, Trash2, Truck, Boxes } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/_lib/utils';
 import { useAuth } from '@/app/context/AuthContext';
@@ -221,17 +211,13 @@ export default function OrderCardShippingOnly({
               <Trash2 className="h-4 w-4" />
             </button>
           )}
-          <button
+          <button aria-expanded={expanded}
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
             className="rounded-lg bg-slate-100 p-2 text-slate-600 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
             title={expanded ? 'Hide details' : 'View details'}
           >
-            {expanded ? (
-              <ChevronUp className="h-4 w-4" />
-            ) : (
-              <ChevronDown className="h-4 w-4" />
-            )}
+            {<DisclosureIndicator expanded={expanded} />}
           </button>
         </div>
       </div>

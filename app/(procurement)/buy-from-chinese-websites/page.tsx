@@ -1,3 +1,5 @@
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import { videoThumbnail } from '@/lib/website-videos/policy';
 import GoogleReviews from '@/components/reviews/GoogleReviews';
 import ServiceHero from '@/components/home/ServiceHero';
@@ -5,7 +7,7 @@ import pageStyles from '@/components/home/PublicServicePage.module.css';
 import styles from './service-content.module.css';
 import Link from 'next/link';
 import { Suspense } from 'react';
-import { ArrowRight, ChevronDown, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import PublicOrderFlow from './components/PublicOrderFlow';
 import Header from '@/app/(home)/components/Navigation';
 import Footer from '@/app/(home)/components/Footer';
@@ -549,10 +551,10 @@ export default async function BuyFromChineseWebsitesPage() {
             <div className={styles.faqList}>
               {faqs.map((faq) => (
                 <details key={faq.question}>
-                  <summary>
+                  <DisclosureSummary>
                     <span>{faq.question}</span>
-                    <ChevronDown size={18} aria-hidden="true" />
-                  </summary>
+
+                  </DisclosureSummary>
                   <div className={styles.faqAnswer}>
                     <p>{renderFaqAnswer(faq.question, faq.answer)}</p>
                   </div>

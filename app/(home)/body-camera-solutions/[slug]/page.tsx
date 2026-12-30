@@ -1,3 +1,5 @@
+
+import { DisclosureSummary } from '@/components/ui/disclosure';
 import { pageShareMetadata } from '@/lib/seo/share';
 import styles from '../Solutions.module.css';
 import HeroPill from '@/components/home/HeroPill';
@@ -5,7 +7,7 @@ import heroLayout from '@/components/home/HeroLayout.module.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, BadgeCheck, Check, ChevronDown } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Check } from 'lucide-react';
 import { JsonLdScript } from '@/components/seo/JsonLd';
 import {
   BODY_CAMERA_LAUNCH_READY,
@@ -427,10 +429,10 @@ export default async function SolutionDetailPage({ params }: PageProps) {
           <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
             {page.faqs.map((faq) => (
               <details key={faq.question} className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-bold [&::-webkit-details-marker]:hidden">
+                <DisclosureSummary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-bold [&::-webkit-details-marker]:hidden">
                   <span>{faq.question}</span>
-                  <ChevronDown className="h-5 w-5 shrink-0 text-blue-700 transition-transform group-open:rotate-180 dark:text-blue-400" />
-                </summary>
+
+                </DisclosureSummary>
                 <p className="max-w-3xl pb-5 text-sm leading-7 text-slate-600 dark:text-slate-300">
                   {faq.answer}
                 </p>
