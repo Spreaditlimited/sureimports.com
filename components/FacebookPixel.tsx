@@ -13,6 +13,8 @@ export const FacebookPixel: React.FC = () => {
   const consent = useOptionalConsent();
 
   useEffect(() => {
+    // Local previews must not populate the live dataset with review visits.
+    if (process.env.NODE_ENV !== 'production') return;
     const pixelId = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID;
     if (!consent) {
       (window as typeof window & { fbq?: (...args: unknown[]) => void }).fbq?.(

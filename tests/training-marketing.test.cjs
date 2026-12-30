@@ -23,7 +23,10 @@ function load(file, modules = {}, env = {}, globals = {}) {
       Date,
       Buffer,
       AbortSignal,
-      console: { warn() {}, error() {} },
+      setTimeout: (fn) => {
+        fn();
+      },
+      console: { warn() {}, error() {}, info() {} },
       process: { env },
       require: (id) => {
         if (!(id in modules)) throw Error(`Unexpected module ${id}`);
@@ -53,7 +56,11 @@ const request = (cookie = 'consent=true') =>
       'x-forwarded-for': '192.0.2.1, 192.0.2.2',
     },
   });
-function marketing(env = production, sender = async () => {}) {
+function marketing(
+  env = production,
+  sender = async () => ({ events_received: 1 }),
+  audit = {},
+) {
   return load(
     'lib/training/marketing.ts',
     {
@@ -61,6 +68,13 @@ function marketing(env = production, sender = async () => {}) {
       '@/lib/marketing/optionalConsent': consent,
       '@/lib/marketing/registrationConversion': attribution,
       '@/lib/facebookCapi': { sendFacebookLeadCapiEvent: sender },
+      './measurement-store': {
+        claimTrainingLead: async () => true,
+        skipTrainingLead: async () => {},
+        trainingLeadAttempt: async () => {},
+        finishTrainingLead: async () => {},
+        ...audit,
+      },
     },
     env,
   );
@@ -81,6 +95,20 @@ test('a newly saved enrolment gets a stable opaque lead ID; repeats and blocked 
     null,
   );
 });
+
+test('server preserves a fresh client click over an old cookie and rejects malformed attribution', () => {
+  const req = request('consent=true; _fbc=fb.1.100.old_click; _fbp=broken');
+  const data = attribution.registrationAttribution(req, {
+    fbc: 'fb.1.200.new_click',
+    fbp: 'fb.1.200.browser',
+  });
+  assert.equal(data.fbc, 'fb.1.200.new_click');
+  assert.equal(data.fbp, 'fb.1.200.browser');
+  assert.equal(
+    attribution.registrationAttribution(req, { fbc: 'private@invalid' }).fbc,
+    'fb.1.100.old_click',
+  );
+});
 test('tracking needs affirmative optional-cookie consent and is disabled locally', async () => {
   const calls = [];
   const row = { id: 'fixture', queued: true };
@@ -90,6 +118,7 @@ test('tracking needs affirmative optional-cookie consent and is disabled locally
       assert.equal(m.trainingLeadEventId(request(cookie), row), null);
       await m.deliverTrainingLead({
         request: request(cookie),
+        registrationId: 'fixture',
         eventId: 'ignored',
         email: 'fixture@example.invalid',
         whatsapp: '+2348000000000',
@@ -99,6 +128,7 @@ test('tracking needs affirmative optional-cookie consent and is disabled locally
       assert.equal(m.trainingLeadEventId(request(), row), null);
       await m.deliverTrainingLead({
         request: request(),
+        registrationId: 'fixture',
         eventId: 'ignored',
         email: 'fixture@example.invalid',
         whatsapp: '+2348000000000',
@@ -127,6 +157,7 @@ test('browser/server ID matches; CAPI hashes contact data and strips private URL
   });
   await m.deliverTrainingLead({
     request: request(),
+    registrationId: 'fixture',
     eventId,
     email: 'fixture@example.invalid',
     whatsapp: '+2348000000000',
@@ -160,6 +191,7 @@ test('browser/server ID matches; CAPI hashes contact data and strips private URL
 test('missing configuration or provider failure does not reject registration processing', async () => {
   const input = {
     request: request(),
+    registrationId: 'fixture',
     eventId: 'fixture',
     email: 'fixture@example.invalid',
     whatsapp: '+2348000000000',
@@ -189,8 +221,11 @@ test('HTTP handler only returns/tracks a conversion after a new registration com
     const route = load(
       'app/api/training/register/route.ts',
       {
-        '@/lib/training/invitation-policy': { INVITE_COOKIE: 'si_training_invite', inviteFromCookie:()=>null },
-        '@/lib/training/invitations': { invitationsEnabled:async()=>false },
+        '@/lib/training/invitation-policy': {
+          INVITE_COOKIE: 'si_training_invite',
+          inviteFromCookie: () => null,
+        },
+        '@/lib/training/invitations': { invitationsEnabled: async () => false },
         'next/server': { after: (fn) => callbacks.push(fn) },
         '@/lib/security/publicFormGuard': { guardPublicForm: async () => null },
         '@/lib/affiliate/attribution': {
@@ -207,6 +242,12 @@ test('HTTP handler only returns/tracks a conversion after a new registration com
           },
         },
         '@/lib/training/delivery': { deliverTrainingEmails: async () => {} },
+        '@/lib/training/acquisition': {
+          trainingMeasurement: (req, raw) => ({
+            consent: 'ACCEPTED',
+            source: raw,
+          }),
+        },
         '@/lib/training/tokens': { trainingToken: () => 'fixture' },
         '@/lib/training/marketing': m,
       },
@@ -235,4 +276,119 @@ test('HTTP handler only returns/tracks a conversion after a new registration com
       if (result.queued) assert.equal(calls[0].eventId, body.leadEventId);
     }
   }
+});
+
+test('Meta acknowledgment is persisted with matching flags and a safe provider receipt', async () => {
+  const writes = [];
+  const m = marketing(
+    production,
+    async () => ({ events_received: 1, fbtrace_id: 'safe_trace' }),
+    {
+      claimTrainingLead: async (data) => {
+        writes.push(data);
+        return true;
+      },
+      finishTrainingLead: async (id, result) => writes.push({ id, ...result }),
+    },
+  );
+  await m.deliverTrainingLead({
+    request: request(),
+    registrationId: 'fixture',
+    eventId: 'training_fixture',
+    email: 'fixture@example.invalid',
+    whatsapp: '+2348000000000',
+    attribution: { fbc: 'fb.1.123456.test_click' },
+  });
+  assert.equal(writes[0].hasFbc, true);
+  assert.equal(writes[0].hasFbp, false);
+  assert.equal(writes[1].received, 1);
+  assert.equal(writes[1].trace, 'safe_trace');
+  assert.equal(
+    JSON.stringify(writes).includes('fixture@example.invalid'),
+    false,
+  );
+  assert.equal(JSON.stringify(writes).includes('test_click'), false);
+});
+
+test('transient errors retry the same event ID and time; permanent errors stop immediately', async () => {
+  for (const status of [429, 503, 400]) {
+    const sends = [],
+      writes = [];
+    const m = marketing(
+      production,
+      async (data) => {
+        sends.push(data);
+        throw Object.assign(Error('Provider echoes secret'), {
+          status,
+          providerCode: 100,
+        });
+      },
+      { finishTrainingLead: async (_id, result) => writes.push(result) },
+    );
+    await m.deliverTrainingLead({
+      request: request(),
+      registrationId: 'fixture',
+      eventId: 'training_fixture',
+      email: 'fixture@example.invalid',
+      whatsapp: '+2348000000000',
+    });
+    assert.equal(sends.length, status === 400 ? 1 : 3);
+    assert.equal(new Set(sends.map((x) => x.eventId)).size, 1);
+    assert.equal(new Set(sends.map((x) => x.eventTime)).size, 1);
+    assert.match(writes[0].error, new RegExp(`HTTP_${status}_META_100`));
+    assert.equal(JSON.stringify(writes).includes('secret'), false);
+  }
+});
+
+test('an acknowledged event is never resent when its receipt write fails', async () => {
+  let sends = 0;
+  const m = marketing(
+    production,
+    async () => {
+      sends++;
+      return { events_received: 1 };
+    },
+    {
+      finishTrainingLead: async () => {
+        throw Error('DB unavailable');
+      },
+    },
+  );
+  await assert.doesNotReject(
+    m.deliverTrainingLead({
+      request: request(),
+      registrationId: 'fixture',
+      eventId: 'training_fixture',
+      email: 'fixture@example.invalid',
+      whatsapp: '+2348000000000',
+    }),
+  );
+  assert.equal(sends, 1);
+});
+
+test('a duplicate delivery claim cannot send; missing configuration and local runs record skip reasons', async () => {
+  let sends = 0;
+  const skipped = [];
+  const data = {
+    request: request(),
+    registrationId: 'fixture',
+    eventId: 'training_fixture',
+    email: 'fixture@example.invalid',
+    whatsapp: '+2348000000000',
+  };
+  await marketing(
+    production,
+    async () => {
+      sends++;
+    },
+    { claimTrainingLead: async () => false },
+  ).deliverTrainingLead(data);
+  await marketing({ NODE_ENV: 'production' }, undefined, {
+    skipTrainingLead: async (_id, reason) => skipped.push(reason),
+  }).deliverTrainingLead(data);
+  await marketing({ ...production, NODE_ENV: 'development' }, undefined, {
+    skipTrainingLead: async (_id, reason) => skipped.push(reason),
+  }).deliverTrainingLead(data);
+  assert.equal(sends, 0);
+  assert.deepEqual(skipped, ['NOT_CONFIGURED', 'NON_PRODUCTION']);
 });

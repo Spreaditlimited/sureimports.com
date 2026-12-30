@@ -39,8 +39,9 @@ export function registrationAttribution(
   };
   return {
     pageUrl,
-    fbp: validCookie(cookie(request, '_fbp') || data.fbp),
-    fbc: validCookie(cookie(request, '_fbc') || data.fbc),
+    fbp: validCookie(cookie(request, '_fbp')) || validCookie(data.fbp),
+    // The client can have captured a fresh click before the SDK updates _fbc.
+    fbc: validCookie(data.fbc) || validCookie(cookie(request, '_fbc')),
   };
 }
 

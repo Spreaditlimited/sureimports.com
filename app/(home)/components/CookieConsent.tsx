@@ -58,15 +58,16 @@ export default function CookieConsent({
   if (!isVisible) return null;
 
   return (
-    <div className="si-menu fixed bottom-6 left-6 right-6 z-[60] mx-auto max-w-4xl rounded-3xl border border-slate-800 bg-slate-950/90 p-6 shadow-2xl sm:flex sm:items-center sm:justify-between sm:gap-6">
+    <div className="si-menu fixed bottom-6 left-6 right-6 z-[60] mx-auto grid max-w-4xl grid-cols-[minmax(0,1fr)_2rem] gap-x-4 gap-y-5 rounded-3xl border border-slate-800 bg-slate-950/90 p-5 shadow-2xl md:grid-cols-[minmax(0,1fr)_auto_2rem] md:items-center md:gap-x-5 md:p-6">
       <button
+        type="button"
         aria-label="Close cookie notice"
         onClick={() => setIsVisible(false)}
-        className="absolute right-4 top-4 text-slate-500 hover:text-white"
+        className="col-start-2 row-start-1 flex h-8 w-8 items-center justify-center self-start text-slate-500 hover:text-white md:col-start-3"
       >
         <X className="h-5 w-5" />
       </button>
-      <div className="mb-6 flex items-start gap-4 sm:mb-0">
+      <div className="col-start-1 row-start-1 flex min-w-0 items-start gap-4">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-orange-500/20 text-brand-orange-500">
           <Cookie className="h-5 w-5" />
         </div>
@@ -74,8 +75,8 @@ export default function CookieConsent({
           <h3 className="text-sm font-bold text-white">We use cookies</h3>
           <p className="mt-1 text-xs text-slate-400">
             Optional cookies help us measure website use and advertising,
-            including completed signups from ChatGPT ads. Choose whether to
-            allow them.{' '}
+            including registrations from our ads. You can register whether you
+            accept or decline.{' '}
             {onNavigateToPrivacyPolicy ? (
               <button
                 onClick={onNavigateToPrivacyPolicy}
@@ -95,7 +96,7 @@ export default function CookieConsent({
           </p>
         </div>
       </div>
-      <div className="flex shrink-0 gap-3">
+      <div className="col-span-2 row-start-2 flex flex-wrap gap-3 md:col-span-1 md:col-start-2 md:row-start-1">
         <Button
           onClick={handleDecline}
           variant="ghost"

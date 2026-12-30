@@ -89,6 +89,16 @@ export async function sendFacebookLeadCapiEvent(input: CapiLeadEventInput) {
       `Facebook CAPI request failed (${response.status})`,
     );
     Object.assign(error, { status: response.status });
+    try {
+      const detail = (await response.json()).error;
+      // Never log or persist provider messages, which may echo submitted data.
+      if (Number.isSafeInteger(detail?.code))
+        Object.assign(error, { providerCode: detail.code });
+      if (Number.isSafeInteger(detail?.error_subcode))
+        Object.assign(error, { providerSubcode: detail.error_subcode });
+    } catch {
+      /* HTTP status remains available. */
+    }
     throw error;
   }
 

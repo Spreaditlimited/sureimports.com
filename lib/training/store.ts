@@ -7,6 +7,7 @@ import randomGenerator from '@/lib/helpers/randomGenerator';
 import { nextSaturday, PROGRAMME, reminderSchedule, SETUP_KEY } from './policy';
 import { attachInvitation, invitationProfile } from './invitations';
 import { validTrainingZoomUrl } from './zoom-policy';
+import type { trainingMeasurement } from './acquisition';
 
 export type Programme = {
   id: string;
@@ -80,6 +81,7 @@ export async function enrol(
     whatsapp: string;
     affiliateRef?: string;
     inviteCode?: string;
+    measurement?: ReturnType<typeof trainingMeasurement>;
   },
   db: PrismaClient = prisma,
   at?: Date,
@@ -139,6 +141,16 @@ export async function enrol(
       await tx.$executeRaw`INSERT IGNORE INTO training_sessions(startsAt) VALUES(${startsAt})`;
       const id = randomUUID();
       await tx.$executeRaw`INSERT INTO training_registrations(id,programmeId,pidUser,email,fullName,whatsapp,startsAt,setupAccount,consentVersion,consentAt) VALUES(${id},${PROGRAMME},${user.pidUser},${input.email},${input.name},${input.whatsapp},${startsAt},${setupAccount},'training-reminders-v1',${now})`;
+      const measurement = input.measurement || {
+        consent: 'UNSET',
+        source: null,
+      };
+      const track = measurement.consent === 'ACCEPTED';
+      const reason = track ? null : `CONSENT_${measurement.consent}`;
+      const source = measurement.source
+        ? JSON.stringify(measurement.source)
+        : null;
+      await tx.$executeRaw`INSERT INTO training_measurement(registrationId,consent,source,status,reason) VALUES(${id},${measurement.consent},${source},${track ? 'PENDING' : 'SKIPPED'},${reason})`;
       await tx.$executeRaw`UPDATE training_registrations SET emailIdentityKey=${createHash('sha256').update(emailIdentity(input.email)).digest('hex')} WHERE id=${id}`;
       await invitationProfile(id, tx);
       await attachInvitation(id, input.inviteCode, tx);

@@ -126,15 +126,20 @@ test('browser queue survives navigation, waits for Pixel and deduplicates replay
   };
   const calls = [];
   const window = {};
-  const document = { cookie: '' };
+  const document = { cookie: 'consent=true' };
   const globals = { window, document, sessionStorage };
-  let browser = load('lib/marketing/facebookEvents.ts', {}, globals);
+  const queueDeps = {
+    './openaiEvents': { trackOpenAIRegistration() {} },
+    './googleAdsSignup': { trackGoogleSignupConversion() {} },
+    './optionalConsent': { hasOptionalCookieConsent: () => document.cookie === 'consent=true' },
+  };
+  let browser = load('lib/marketing/facebookEvents.ts', queueDeps, globals);
   browser.trackRegistrationConversion({
     eventId: 'registration1',
     method: 'apple',
   });
   assert.equal(calls.length, 0);
-  browser = load('lib/marketing/facebookEvents.ts', {}, globals);
+  browser = load('lib/marketing/facebookEvents.ts', queueDeps, globals);
   window.fbq = (...args) => calls.push(args);
   window.__siPixelReady = true;
   browser.flushFacebookEvents();
@@ -186,6 +191,8 @@ test('email signup emits only after successful account creation, never for inval
   for (const scenario of ['success', 'captcha', 'duplicate', 'mismatch', 'database']) {
     const conversions = [], sequence = [];
     const route = load('app/api/auth/register/route.ts', {
+      '@/lib/security/publicFormGuard': { guardPublicForm: async () => scenario === 'captcha' ? { successx: false } : null },
+      '@/lib/webinar/server': { queueAccountWelcome() {} },
       'next/server': { after: () => {}, NextResponse: { json: (body) => body } },
       '@/lib/prisma': { prisma: { users: {
         findFirst: async () => scenario === 'duplicate' ? { pidUser: 'existing' } : null,
@@ -222,6 +229,7 @@ test('newsletter Lead respects opt-out and skips already confirmed SES subscribe
   ]) {
     const calls = [];
     const api = load('app/api/subscribe/route.ts', {
+      '@/lib/security/publicFormGuard': { guardPublicForm: async () => null },
       'next/server': { NextResponse: { json: (data, init) => Response.json(data, init) } },
       '@prisma/client': { Prisma: { sql: () => ({}) } },
       '@/lib/facebookCapi': { sendFacebookLeadCapiEvent: async (data) => calls.push(data) },

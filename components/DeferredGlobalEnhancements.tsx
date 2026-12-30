@@ -4,6 +4,7 @@ import { captureFacebookAttribution } from '@/lib/marketing/facebookLeadMeta';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useOptionalConsent } from '@/lib/marketing/useOptionalConsent';
 
 const LeadCapturePopup = dynamic(
   () => import('@/components/lead-capture/LeadCapturePopup'),
@@ -27,10 +28,10 @@ export default function DeferredGlobalEnhancements({
   supportEnabled?: boolean;
 }) {
   const pathname = usePathname();
+  const consent = useOptionalConsent();
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    captureFacebookAttribution();
     if ('requestIdleCallback' in window) {
       const idleId = window.requestIdleCallback(() => setIsReady(true), {
         timeout: 2_000,
@@ -41,6 +42,10 @@ export default function DeferredGlobalEnhancements({
     const timeoutId = globalThis.setTimeout(() => setIsReady(true), 1_000);
     return () => globalThis.clearTimeout(timeoutId);
   }, []);
+
+  useEffect(() => {
+    captureFacebookAttribution();
+  }, [pathname, consent]);
 
   if (!isReady || pathname === '/support/embed') return null;
 

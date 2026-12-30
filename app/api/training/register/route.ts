@@ -13,10 +13,13 @@ import { CAPTCHA_ACTION, registrationInput } from '@/lib/training/policy';
 import { enrol } from '@/lib/training/store';
 import { deliverTrainingEmails } from '@/lib/training/delivery';
 import { trainingToken } from '@/lib/training/tokens';
+import { trainingMeasurement } from '@/lib/training/acquisition';
 import {
   deliverTrainingLead,
   trainingLeadEventId,
 } from '@/lib/training/marketing';
+
+export const maxDuration = 60;
 
 export async function POST(request: NextRequest) {
   const securityFailure = await guardPublicForm(request, {
@@ -30,10 +33,12 @@ export async function POST(request: NextRequest) {
   const headers = { 'Cache-Control': 'no-store' };
   let input;
   let attribution: unknown;
+  let measurement;
   try {
     const body = await request.json();
     input = registrationInput(body);
     attribution = body.facebookAttribution;
+    measurement = trainingMeasurement(request, body.registrationSource);
   } catch (error) {
     return Response.json(
       { error: (error as Error).message },
@@ -49,10 +54,20 @@ export async function POST(request: NextRequest) {
     // An account created concurrently through another entry point is safely reused.
     let registration;
     try {
-      registration = await enrol({ ...input, affiliateRef, inviteCode });
+      registration = await enrol({
+        ...input,
+        affiliateRef,
+        inviteCode,
+        measurement,
+      });
     } catch (error) {
       if ((error as { code?: string }).code !== 'P2002') throw error;
-      registration = await enrol({ ...input, affiliateRef, inviteCode });
+      registration = await enrol({
+        ...input,
+        affiliateRef,
+        inviteCode,
+        measurement,
+      });
     }
     const leadEventId = trainingLeadEventId(request, registration);
     after(async () => {
@@ -60,6 +75,7 @@ export async function POST(request: NextRequest) {
         deliverTrainingEmails(),
         deliverTrainingLead({
           request,
+          registrationId: registration.queued ? registration.id : null,
           eventId: leadEventId,
           email: input.email,
           whatsapp: input.whatsapp,

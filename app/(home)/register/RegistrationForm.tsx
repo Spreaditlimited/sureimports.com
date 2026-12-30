@@ -1,6 +1,8 @@
 'use client';
 
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useOptionalConsent } from '@/lib/marketing/useOptionalConsent';
+import { captureTrainingSource } from '@/lib/training/acquisition';
 import Link from 'next/link';
 import { ArrowRight, CalendarDays, Clock3, Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -26,6 +28,10 @@ export default function RegistrationForm({
   preview: boolean;
 }) {
   const [inviteUrl, setInviteUrl] = useState<string>();
+  const optionalConsent = useOptionalConsent();
+  useEffect(() => {
+    captureTrainingSource();
+  }, [optionalConsent]);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -54,6 +60,7 @@ export default function RegistrationForm({
         body: JSON.stringify({
           recaptchaToken,
           facebookAttribution,
+          registrationSource: captureTrainingSource(),
           name: data.get('name'),
           email: data.get('email'),
           whatsapp: data.get('whatsapp'),
@@ -221,6 +228,15 @@ export default function RegistrationForm({
               Terms of Service
             </a>{' '}
             apply.
+          </p>
+          <p className={styles.legal}>
+            <button
+              type="button"
+              className="underline underline-offset-2"
+              onClick={() => window.dispatchEvent(new Event('si:open-consent'))}
+            >
+              Cookie preferences
+            </button>
           </p>
           <p className={styles.legal}>
             New to Sure Imports? We’ll create your account and email a secure

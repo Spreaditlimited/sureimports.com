@@ -1,4 +1,5 @@
 import { queueFacebookEvent } from './facebookEvents';
+import { hasOptionalCookieConsent } from './optionalConsent';
 export type FacebookLeadMeta = {
   fbEventId: string;
   fbp: string | null;
@@ -16,7 +17,11 @@ function getCookie(name: string): string | null {
 
 function getFbcFromFbclid(): string | null {
   if (typeof window === 'undefined') return null;
-  const fbclid = new URLSearchParams(window.location.search).get('fbclid');
+  const rawClickId = new URLSearchParams(window.location.search).get('fbclid');
+  const fbclid =
+    rawClickId && /^[a-zA-Z0-9_.-]{1,450}$/.test(rawClickId)
+      ? rawClickId
+      : null;
   try {
     const saved = JSON.parse(
       sessionStorage.getItem('si:meta:attribution') || 'null',
@@ -47,8 +52,16 @@ function generateEventId(): string {
 }
 
 export function buildFacebookLeadMeta(): FacebookLeadMeta {
+  if (typeof window === 'undefined' || !hasOptionalCookieConsent())
+    return {
+      fbEventId: generateEventId(),
+      fbp: null,
+      fbc: null,
+      pageUrl: null,
+    };
   const fbp = getCookie('_fbp');
-  const fbc = getCookie('_fbc') || getFbcFromFbclid();
+  // A new ad click must win over the previous click's cookie.
+  const fbc = getFbcFromFbclid() || getCookie('_fbc');
 
   return {
     fbEventId: generateEventId(),
@@ -83,5 +96,12 @@ export function trackBrowserLeadEvent(input: BrowserLeadEventInput) {
 }
 
 export function captureFacebookAttribution() {
-  getFbcFromFbclid();
+  if (hasOptionalCookieConsent()) getFbcFromFbclid();
+  else {
+    try {
+      sessionStorage.removeItem('si:meta:attribution');
+    } catch {
+      /* Storage may be disabled. */
+    }
+  }
 }

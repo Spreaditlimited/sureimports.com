@@ -53,6 +53,7 @@ function load(file) {
   return m.exports;
 }
 const store = load('lib/training/store.ts'),
+  measurement = load('lib/training/measurement-store.ts'),
   policy = load('lib/training/policy.ts'),
   tokens = load('lib/training/tokens.ts'),
   delivery = load('lib/training/delivery.ts');
@@ -98,7 +99,17 @@ async function run() {
   const baseline = await commerceCounts();
   try {
     await db.$executeRaw`UPDATE training_programmes SET enabled=TRUE,zoomMeetingId='00000000000',zoomJoinUrl='https://zoom.us/j/00000000000',zoomVerifiedAt=NOW(3),zoomProvisionStatus='READY' WHERE id='china-import-training'`;
-    const repeated = input('concurrency');
+    const repeated = {
+      ...input('concurrency'),
+      measurement: {
+        consent: 'ACCEPTED',
+        source: {
+          utm_source: 'whatsapp',
+          utm_medium: 'conversation',
+          utm_campaign: 'china_import_training_2027',
+        },
+      },
+    };
     const concurrent = await Promise.all([
       enrol(repeated),
       enrol(repeated),
@@ -108,6 +119,34 @@ async function run() {
     const [count] =
       await db.$queryRaw`SELECT COUNT(*) AS total FROM training_outbox WHERE registrationId=${concurrent[0].id}`;
     assert.equal(Number(count.total), 4);
+    const id = concurrent[0].id;
+    const [initialMeasurement] =
+      await db.$queryRaw`SELECT * FROM training_measurement WHERE registrationId=${id}`;
+    assert.equal(initialMeasurement.status, 'PENDING');
+    assert.equal(initialMeasurement.consent, 'ACCEPTED');
+    assert.equal(initialMeasurement.source.utm_source, 'whatsapp');
+    const claim = {
+      id,
+      eventId: 'training_fixture',
+      hasFbp: true,
+      hasFbc: false,
+    };
+    assert.equal(await measurement.claimTrainingLead(claim), true);
+    assert.equal(await measurement.claimTrainingLead(claim), false);
+    await measurement.trainingLeadAttempt(id);
+    await measurement.finishTrainingLead(id, {
+      received: 1,
+      trace: 'fixture_trace',
+    });
+    const [receipt] =
+      await db.$queryRaw`SELECT * FROM training_measurement WHERE registrationId=${id}`;
+    assert.equal(receipt.status, 'SENT');
+    assert.equal(receipt.eventsReceived, 1);
+    assert.equal(receipt.attempts, 1);
+    assert.equal(receipt.providerTrace, 'fixture_trace');
+    report.push(
+      'Source saved atomically; one measurement per enrolment; duplicate sender claims denied; acknowledgment persisted. No Meta calls.',
+    );
     report.push(
       'Concurrent retries create exactly one account, registration and four messages.',
     );
