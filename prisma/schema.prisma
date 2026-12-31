@@ -3134,3 +3134,11 @@ model website_faq_content {
   createdAt DateTime @default(now()) @db.DateTime(3)
   updatedAt DateTime @default(now()) @db.DateTime(3)
 }
+
+model procurement_buying_settings {
+  id Int @id
+  maxActiveOrders Int @default(5)
+  revision Int @default(0)
+  updatedBy String? @db.VarChar(191)
+  updatedAt DateTime @default(now()) @db.DateTime(3)
+}
