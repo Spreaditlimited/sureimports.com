@@ -1623,6 +1623,18 @@
   grid-template-columns: 1fr 1fr;
   gap: 18px;
 }
+.supportCampaign {
+  display: grid;
+}
+.supportButton {
+  display: contents;
+}
+.supportButtons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .dealFacts dt {
   font-size: 12px;
   color: hsl(var(--muted-foreground));

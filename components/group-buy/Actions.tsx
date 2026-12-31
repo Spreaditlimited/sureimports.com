@@ -145,10 +145,12 @@ export function SupportIdea({
   id,
   value,
   signedIn,
+  invite,
 }: {
   id: string;
   value: number;
   signedIn: boolean;
+  invite?: { title: string; path: string };
 }) {
   const [q, setQ] = useState(value || RESELLER_LOT_SIZE),
     [busy, setBusy] = useState(false),
@@ -170,7 +172,7 @@ export function SupportIdea({
   return (
     <div>
       <form
-        className={styles.support}
+        className={`${styles.support} ${invite ? styles.supportCampaign : ''}`}
         onSubmit={async (e) => {
           e.preventDefault();
           setBusy(true);
@@ -198,14 +200,17 @@ export function SupportIdea({
             onChange={(e) => setQ(Number(e.target.value))}
           />
         </label>
-        <Button
-          disabled={busy}
-          variant={value ? 'secondary' : 'outline'}
-          type="submit"
-        >
-          <ThumbsUp size={16} />
-          {value ? 'Update interest' : 'I’m interested'}
-        </Button>
+        <div className={invite ? styles.supportButtons : styles.supportButton}>
+          <Button
+            disabled={busy}
+            variant={value ? 'secondary' : 'outline'}
+            type="submit"
+          >
+            <ThumbsUp size={16} />
+            {value ? 'Update interest' : 'I’m interested'}
+          </Button>
+          {invite && <ShareGroup title={invite.title} path={invite.path} />}
+        </div>
       </form>
       {value > 0 && (
         <Button
@@ -605,6 +610,7 @@ export function ShareGroup({ title, path }: { title: string; path?: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <Button
+      type="button"
       variant="outline"
       onClick={async () => {
         try {

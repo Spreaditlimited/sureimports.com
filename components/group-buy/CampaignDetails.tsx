@@ -206,6 +206,7 @@ function PreparingCampaign({
                   id={c.suggestionId}
                   value={Number(c.myInterest || 0)}
                   signedIn
+                  invite={{ title: c.title, path: '/group-buy/' + c.slug }}
                 />
               ) : (
                 <div className={styles.actions}>
@@ -221,6 +222,7 @@ function PreparingCampaign({
                       Create an account
                     </Link>
                   </Button>
+                  <ShareGroup title={c.title} path={'/group-buy/' + c.slug} />
                 </div>
               ))}
             <small>
@@ -229,7 +231,6 @@ function PreparingCampaign({
               confirmed before orders open.
             </small>
           </div>
-          <ShareGroup title={c.title} path={'/group-buy/' + c.slug} />
         </section>
       </div>
       <div className={styles.details}>
