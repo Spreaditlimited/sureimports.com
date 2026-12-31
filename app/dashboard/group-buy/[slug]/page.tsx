@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import { currentUser } from '@/lib/auth/current-user';
 import {
   campaign,
+  campaignInterest,
   settings,
   publicCampaign,
   jsonSafe,
@@ -36,7 +37,10 @@ export default async function GroupBuyDetail({
         ← Explore Group Buys
       </Link>
       <CampaignDetails
-        campaign={jsonSafe(publicCampaign(raw))}
+        campaign={{
+          ...jsonSafe(publicCampaign(raw)),
+          myInterest: await campaignInterest(raw, user.pidUser),
+        }}
         internal
         signedIn
         enabled={!!config?.enabled}

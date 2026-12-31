@@ -1593,3 +1593,57 @@
     font-size: 27px;
   }
 }
+
+.dealPrice {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 650;
+  color: hsl(var(--primary));
+  margin: 12px 0 6px;
+}
+.preparingBox {
+  margin: 24px 0;
+  padding: 22px;
+  border-radius: 20px;
+  background: hsl(var(--muted) / 0.45);
+  display: grid;
+  gap: 16px;
+}
+.preparingBox p {
+  line-height: 1.7;
+  margin: 0;
+}
+.preparingBox small {
+  display: block;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.6;
+}
+.dealFacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.dealFacts dt {
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+.dealFacts dd {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  .preparingBox {
+    padding: 18px;
+  }
+  .dealFacts {
+    grid-template-columns: 1fr;
+  }
+}
+
+.heroProduct img {
+  mix-blend-mode: multiply;
+}
+:global(.dark) .heroProduct img {
+  mix-blend-mode: normal;
+}

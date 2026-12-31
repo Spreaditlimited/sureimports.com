@@ -40,7 +40,7 @@ export default async function GroupBuyPage() {
   try {
     const results = await Promise.all([campaigns(), board(null), settings()]);
     list = results[0].map(publicCampaign);
-    ideas = results[1];
+    ideas = results[1].filter((idea: any) => !idea.campaignSlug);
     enabled = !!results[2]?.enabled;
   } catch {
     available = false;
@@ -55,7 +55,8 @@ export default async function GroupBuyPage() {
       ) ||
       (c.status === 'OPEN' && new Date(c.closesAt) <= new Date()),
   );
-  const featured = open[0];
+  const sourcing = list.filter((c) => c.status === 'SOURCING');
+  const featured = open[0] || sourcing[0];
   return (
     <>
       <Navbar />
@@ -78,7 +79,11 @@ export default async function GroupBuyPage() {
               </p>
               <div className={styles.heroActions}>
                 <Button asChild>
-                  <a href="#ongoing">
+                  <a
+                    href={
+                      open.length || !sourcing.length ? '#ongoing' : '#deals'
+                    }
+                  >
                     Explore Group Buys
                     <ArrowRight size={17} />
                   </a>
@@ -107,7 +112,11 @@ export default async function GroupBuyPage() {
                 href={'/group-buy/' + featured.slug}
               >
                 <div className={styles.featuredTop}>
-                  <span>OPEN FOR GROUP BUY</span>
+                  <span>
+                    {featured.status === 'SOURCING'
+                      ? 'WORKING OUT BEST DEALS'
+                      : 'OPEN FOR GROUP BUY'}
+                  </span>
                   <ArrowUpRight size={20} />
                 </div>
                 <img
@@ -118,11 +127,21 @@ export default async function GroupBuyPage() {
                 <div className={styles.featuredBottom}>
                   <div>
                     <h2>{featured.title}</h2>
-                    <span>Shipping & clearing to Lagos included</span>
+                    <span>
+                      {featured.status === 'SOURCING'
+                        ? 'Register interest · no payment yet'
+                        : 'Shipping & clearing to Lagos included'}
+                    </span>
                   </div>
                   <strong>
-                    {money(featured.unitPriceMinor)}
-                    <small>/ unit</small>
+                    {featured.status === 'SOURCING' ? (
+                      'First look'
+                    ) : (
+                      <>
+                        {money(featured.unitPriceMinor)}
+                        <small>/ unit</small>
+                      </>
+                    )}
                   </strong>
                 </div>
               </Link>
@@ -156,9 +175,16 @@ export default async function GroupBuyPage() {
             </span>
           </div>
           <nav className={styles.browseNav} aria-label="Browse Group Buy">
-            <a href="#ongoing">
-              Open Group Buys <span>{open.length}</span>
-            </a>
+            {(open.length > 0 || !sourcing.length) && (
+              <a href="#ongoing">
+                Open Group Buys <span>{open.length}</span>
+              </a>
+            )}
+            {sourcing.length > 0 && (
+              <a href="#deals">
+                Deals taking shape <span>{sourcing.length}</span>
+              </a>
+            )}
             <a href="#ideas">
               Suggested products <span>{ideas.length}</span>
             </a>
@@ -182,31 +208,54 @@ export default async function GroupBuyPage() {
             </div>
           ) : (
             <>
-              <section id="ongoing" className={styles.marketSection}>
-                <div className={styles.toolbar}>
-                  <div>
-                    <span className={styles.sectionLabel}>
-                      PICK YOUR QUANTITY. JOIN THE GROUP.
+              {(open.length > 0 || !sourcing.length) && (
+                <section id="ongoing" className={styles.marketSection}>
+                  <div className={styles.toolbar}>
+                    <div>
+                      <span className={styles.sectionLabel}>
+                        PICK YOUR QUANTITY. JOIN THE GROUP.
+                      </span>
+                      <h2>Open Group Buys</h2>
+                      <p>
+                        Every product has a paid target and a closing date. Your
+                        payment helps the group get there.
+                      </p>
+                    </div>
+                    <span className={styles.sectionTag}>
+                      <Users size={15} />
+                      For resellers · 50-unit lots
                     </span>
-                    <h2>Open Group Buys</h2>
-                    <p>
-                      Every product has a paid target and a closing date. Your
-                      payment helps the group get there.
-                    </p>
                   </div>
-                  <span className={styles.sectionTag}>
-                    <Users size={15} />
-                    For resellers · 50-unit lots
-                  </span>
-                </div>
-                {!enabled && (
-                  <div className={styles.note}>
-                    You can browse products now. Payments are paused until Sure
-                    Imports opens purchases.
+                  {!enabled && (
+                    <div className={styles.note}>
+                      You can browse products now. Payments are paused until
+                      Sure Imports opens purchases.
+                    </div>
+                  )}
+                  <CampaignGrid items={open} />
+                </section>
+              )}
+              {sourcing.length > 0 && (
+                <section id="deals" className={styles.marketSection}>
+                  <div className={styles.toolbar}>
+                    <div>
+                      <span className={styles.sectionLabel}>
+                        SOMETHING WORTH STOCKING
+                      </span>
+                      <h2>Deals taking shape</h2>
+                      <p>
+                        Explore the products, register your interest and help
+                        shape the batch. We’ll confirm the full Lagos price
+                        before orders open.
+                      </p>
+                    </div>
+                    <span className={styles.sectionTag}>
+                      For resellers · 50-unit lots
+                    </span>
                   </div>
-                )}
-                <CampaignGrid items={open} />
-              </section>
+                  <CampaignGrid items={sourcing} />
+                </section>
+              )}
               <section id="ideas" className={styles.marketSection}>
                 <IdeasHeading signedIn={!!user} />
                 <IdeaGrid items={ideas} signedIn={!!user} />

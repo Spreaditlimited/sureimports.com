@@ -22,15 +22,15 @@ export type Campaign = {
   title: string;
   status: string;
   revision: number;
-  unitPriceMinor: bigint;
+  unitPriceMinor: bigint | null;
   minimumQuantity: number;
   maximumQuantity: number;
   minimumPerOrder: number;
   quantityStep: number;
   maximumParticipants: number | null;
   variants: any;
-  closesAt: Date;
-  quoteValidUntil: Date;
+  closesAt: Date | null;
+  quoteValidUntil: Date | null;
   warehouseQuantity: number | null;
   issueNote: string | null;
   [key: string]: any;
@@ -79,12 +79,12 @@ export async function settings(db: Db = prisma) {
 }
 export async function campaigns(admin = false, db: Db = prisma) {
   return db.$queryRaw<Campaign[]>(
-    Prisma.sql`SELECT c.*,COALESCE(p.paidQuantity,0) paidQuantity,COALESCE(p.participants,0) participants FROM group_buy_campaigns c LEFT JOIN (SELECT campaignId,SUM(quantity) paidQuantity,COUNT(DISTINCT pidUser) participants FROM group_buy_purchases WHERE status IN ('PAID','READY','COLLECTED','DELIVERED') GROUP BY campaignId) p ON p.campaignId=c.id ${admin ? Prisma.empty : Prisma.sql`WHERE c.visibility='PUBLIC' AND c.publishedAt IS NOT NULL`} ORDER BY c.createdAt DESC LIMIT 100`,
+    Prisma.sql`SELECT c.*,(SELECT COUNT(*) FROM group_buy_support interest WHERE interest.suggestionId=c.suggestionId) supporters,COALESCE((SELECT SUM(interest.quantity) FROM group_buy_support interest WHERE interest.suggestionId=c.suggestionId),0) interestedQuantity,COALESCE(p.paidQuantity,0) paidQuantity,COALESCE(p.participants,0) participants FROM group_buy_campaigns c LEFT JOIN (SELECT campaignId,SUM(quantity) paidQuantity,COUNT(DISTINCT pidUser) participants FROM group_buy_purchases WHERE status IN ('PAID','READY','COLLECTED','DELIVERED') GROUP BY campaignId) p ON p.campaignId=c.id ${admin ? Prisma.empty : Prisma.sql`WHERE c.visibility='PUBLIC' AND c.publishedAt IS NOT NULL AND c.status<>'DRAFT'`} ORDER BY c.createdAt DESC LIMIT 100`,
   );
 }
 export async function campaign(slug: string, admin = false, db: Db = prisma) {
   const rows = await db.$queryRaw<Campaign[]>(
-    Prisma.sql`SELECT c.*,(SELECT COUNT(*) FROM group_buy_purchases WHERE campaignId=c.id) totalOrders,COALESCE((SELECT SUM(quantity) FROM group_buy_purchases WHERE campaignId=c.id AND status IN ('PAID','READY','COLLECTED','DELIVERED')),0) paidQuantity,(SELECT COUNT(DISTINCT pidUser) FROM group_buy_purchases WHERE campaignId=c.id AND status IN ('PAID','READY','COLLECTED','DELIVERED')) participants FROM group_buy_campaigns c WHERE (c.slug=${slug} OR c.id=${slug}) ${admin ? Prisma.empty : Prisma.sql`AND c.publishedAt IS NOT NULL`} LIMIT 1`,
+    Prisma.sql`SELECT c.*,(SELECT COUNT(*) FROM group_buy_support interest WHERE interest.suggestionId=c.suggestionId) supporters,COALESCE((SELECT SUM(interest.quantity) FROM group_buy_support interest WHERE interest.suggestionId=c.suggestionId),0) interestedQuantity,(SELECT COUNT(*) FROM group_buy_purchases WHERE campaignId=c.id) totalOrders,COALESCE((SELECT SUM(quantity) FROM group_buy_purchases WHERE campaignId=c.id AND status IN ('PAID','READY','COLLECTED','DELIVERED')),0) paidQuantity,(SELECT COUNT(DISTINCT pidUser) FROM group_buy_purchases WHERE campaignId=c.id AND status IN ('PAID','READY','COLLECTED','DELIVERED')) participants FROM group_buy_campaigns c WHERE (c.slug=${slug} OR c.id=${slug}) ${admin ? Prisma.empty : Prisma.sql`AND c.publishedAt IS NOT NULL AND c.status<>'DRAFT'`} LIMIT 1`,
   );
   return rows[0];
 }
@@ -144,23 +144,53 @@ export async function saveCampaign(
   db: Db = prisma,
 ) {
   const v = campaignInput.parse(input);
-  if (new Date(v.closesAt) <= new Date())
+  if (!v.preparing && new Date(v.closesAt!) <= new Date())
     throw new GroupBuyError('Choose a future closing date.');
   return db.$transaction(async (tx) => {
+    let existingSuggestion: string | null = null;
     if (id) {
       const [old] = await tx.$queryRaw<
         Campaign[]
       >`SELECT * FROM group_buy_campaigns WHERE id=${id} FOR UPDATE`;
-      if (!old || old.status !== 'DRAFT' || old.revision !== revision)
+      if (
+        !old ||
+        !['DRAFT', 'SOURCING'].includes(old.status) ||
+        old.revision !== revision
+      )
         throw new GroupBuyError(
           'This draft changed or has already been published. Refresh it.',
         );
+      existingSuggestion = old.suggestionId || null;
+      if (
+        old.status === 'SOURCING' &&
+        v.suggestionId &&
+        v.suggestionId !== existingSuggestion
+      )
+        throw new GroupBuyError(
+          'Keep this campaign’s existing interest record.',
+        );
     }
     const next = id || randomUUID();
+    let suggestionId = v.suggestionId || existingSuggestion;
+    if (v.preparing && !suggestionId) {
+      // Keep the same community-interest record when a sourcing campaign is edited.
+      const [existing] = id
+        ? await tx.$queryRaw<
+            Array<{ suggestionId: string | null }>
+          >`SELECT suggestionId FROM group_buy_campaigns WHERE id=${id}`
+        : [];
+      suggestionId = existing?.suggestionId || randomUUID();
+      if (!existing?.suggestionId)
+        await tx.$executeRaw`INSERT INTO group_buy_suggestions(id,pidUser,title,productUrl,description,imageUrl,status) VALUES(${suggestionId},${actor},${v.title},${v.supplierUrl},${v.summary},${v.imageUrl},'PENDING')`;
+    }
+    const closesAt = v.closesAt ? new Date(v.closesAt) : null;
+    const quoteValidUntil = v.quoteValidUntil
+      ? new Date(v.quoteValidUntil)
+      : null;
     if (!id)
-      await tx.$executeRaw`INSERT INTO group_buy_campaigns(id,slug,title,summary,description,imageUrl,specifications,variants,unitPriceMinor,minimumQuantity,maximumQuantity,minimumPerOrder,quantityStep,maximumParticipants,closesAt,quoteValidUntil,arrivalFrom,arrivalTo,shippingMethod,visibility,supplierUrl,costingNotes,suggestionId,createdBy) VALUES(${next},${v.slug},${v.title},${v.summary},${v.description},${v.imageUrl},${v.specifications},${JSON.stringify(v.variants)},${v.unitPriceMinor},${v.minimumQuantity},${v.maximumQuantity},${v.minimumPerOrder},${v.quantityStep},${v.maximumParticipants},${new Date(v.closesAt)},${new Date(v.quoteValidUntil)},${v.arrivalFrom},${v.arrivalTo},${v.shippingMethod},${v.visibility},${v.supplierUrl},${v.costingNotes},${v.suggestionId || null},${actor})`;
+      await tx.$executeRaw`INSERT INTO group_buy_campaigns(id,slug,title,summary,description,imageUrl,specifications,variants,unitPriceMinor,minimumQuantity,maximumQuantity,minimumPerOrder,quantityStep,maximumParticipants,closesAt,quoteValidUntil,arrivalFrom,arrivalTo,shippingMethod,visibility,supplierUrl,costingNotes,suggestionId,createdBy) VALUES(${next},${v.slug},${v.title},${v.summary},${v.description},${v.imageUrl},${v.specifications},${JSON.stringify(v.variants)},${v.unitPriceMinor},${v.minimumQuantity},${v.maximumQuantity},${v.minimumPerOrder},${v.quantityStep},${v.maximumParticipants},${closesAt},${quoteValidUntil},${v.arrivalFrom},${v.arrivalTo},${v.shippingMethod},${v.visibility},${v.supplierUrl},${v.costingNotes},${suggestionId},${actor})`;
     else
-      await tx.$executeRaw`UPDATE group_buy_campaigns SET slug=${v.slug},title=${v.title},summary=${v.summary},description=${v.description},imageUrl=${v.imageUrl},specifications=${v.specifications},variants=${JSON.stringify(v.variants)},unitPriceMinor=${v.unitPriceMinor},minimumQuantity=${v.minimumQuantity},maximumQuantity=${v.maximumQuantity},minimumPerOrder=${v.minimumPerOrder},quantityStep=${v.quantityStep},maximumParticipants=${v.maximumParticipants},closesAt=${new Date(v.closesAt)},quoteValidUntil=${new Date(v.quoteValidUntil)},arrivalFrom=${v.arrivalFrom},arrivalTo=${v.arrivalTo},shippingMethod=${v.shippingMethod},visibility=${v.visibility},supplierUrl=${v.supplierUrl},costingNotes=${v.costingNotes},suggestionId=${v.suggestionId || null},revision=revision+1,updatedAt=NOW(3) WHERE id=${id}`;
+      await tx.$executeRaw`UPDATE group_buy_campaigns SET slug=${v.slug},title=${v.title},summary=${v.summary},description=${v.description},imageUrl=${v.imageUrl},specifications=${v.specifications},variants=${JSON.stringify(v.variants)},unitPriceMinor=${v.unitPriceMinor},minimumQuantity=${v.minimumQuantity},maximumQuantity=${v.maximumQuantity},minimumPerOrder=${v.minimumPerOrder},quantityStep=${v.quantityStep},maximumParticipants=${v.maximumParticipants},closesAt=${closesAt},quoteValidUntil=${quoteValidUntil},arrivalFrom=${v.arrivalFrom},arrivalTo=${v.arrivalTo},shippingMethod=${v.shippingMethod},visibility=${v.visibility},supplierUrl=${v.supplierUrl},costingNotes=${v.costingNotes},suggestionId=${suggestionId},revision=revision+1,updatedAt=NOW(3) WHERE id=${id}`;
     await event(tx, next, actor, id ? 'DRAFT_UPDATED' : 'DRAFT_CREATED', {
       priceMinor: v.unitPriceMinor,
     });
@@ -237,7 +267,7 @@ export async function reserve(
         reference = 'GB_' + id,
         amount = Number(c.unitPriceMinor) * v.quantity;
       const expires = new Date(
-        Math.min(now.getTime() + 15 * 60000, new Date(c.closesAt).getTime()),
+        Math.min(now.getTime() + 15 * 60000, new Date(c.closesAt!).getTime()),
       );
       await tx.$executeRaw`INSERT INTO group_buy_purchases(id,campaignId,pidUser,reference,requestKey,quantity,variant,unitPriceMinor,amountMinor,expiresAt) VALUES(${id},${c.id},${pidUser},${reference},${v.requestKey},${v.quantity},${v.variant},${c.unitPriceMinor},${amount},${expires})`;
       await event(tx, c.id, pidUser, 'RESERVED', { quantity: v.quantity }, id);
@@ -276,7 +306,7 @@ export async function settle(
         c.status === 'OPEN' &&
         now <= new Date(p.expiresAt) &&
         paidAt <= new Date(p.expiresAt) &&
-        paidAt <= new Date(c.closesAt) &&
+        paidAt <= new Date(c.closesAt!) &&
         Number.isFinite(paidAt.getTime());
       const user = await tx.users.findUnique({
         where: { pidUser: p.pidUser },
@@ -348,7 +378,7 @@ export async function cancelPurchase(
       Purchase[]
     >`SELECT * FROM group_buy_purchases WHERE id=${id} AND pidUser=${pidUser} FOR UPDATE`;
     if (p.status === 'REFUND_AVAILABLE' || p.status === 'CANCELLED') return;
-    if (c.status !== 'OPEN' || new Date(c.closesAt) <= new Date())
+    if (c.status !== 'OPEN' || new Date(c.closesAt!) <= new Date())
       throw new GroupBuyError(
         'Purchasing is now locked. Contact support about this order.',
       );
@@ -388,7 +418,7 @@ export async function closeCampaign(
       if (
         !c ||
         c.status !== 'OPEN' ||
-        new Date(c.closesAt).getTime() + 15 * 60000 > now.getTime()
+        new Date(c.closesAt!).getTime() + 15 * 60000 > now.getTime()
       )
         return null;
       const [total] = await tx.$queryRaw<
@@ -429,6 +459,32 @@ export async function adminAction(
         );
       let status = c.status;
       if (action === 'publish') {
+        if (c.unitPriceMinor == null) {
+          if (!['DRAFT', 'SOURCING'].includes(c.status))
+            throw new GroupBuyError('This campaign cannot collect interest.');
+          if (input.confirmed !== true)
+            throw new GroupBuyError(
+              'Confirm the product details before collecting interest.',
+            );
+          if (!c.suggestionId)
+            throw new GroupBuyError(
+              'Save this campaign with its interest record first.',
+            );
+          await tx.$executeRaw`UPDATE group_buy_campaigns SET status='SOURCING',publishedAt=COALESCE(publishedAt,NOW(3)),revision=revision+1,updatedAt=NOW(3) WHERE id=${id}`;
+          await tx.$executeRaw`UPDATE group_buy_suggestions SET status='VISIBLE',updatedAt=NOW(3) WHERE id=${c.suggestionId}`;
+          await event(tx, id, actor, 'INTEREST_OPENED', {});
+          return { id, status: 'SOURCING' };
+        }
+        if (
+          !c.closesAt ||
+          !c.quoteValidUntil ||
+          !c.arrivalFrom ||
+          !c.arrivalTo ||
+          !c.shippingMethod
+        )
+          throw new GroupBuyError(
+            'Complete the confirmed quote and delivery plan before opening orders.',
+          );
         if (
           c.minimumPerOrder !== RESELLER_LOT_SIZE ||
           c.quantityStep !== RESELLER_LOT_SIZE
@@ -437,9 +493,9 @@ export async function adminAction(
             'Update this draft to 50-unit reseller lots before publishing.',
           );
         if (
-          c.status !== 'DRAFT' ||
-          new Date(c.closesAt) <= new Date() ||
-          new Date(c.quoteValidUntil) < new Date(c.closesAt)
+          !['DRAFT', 'SOURCING'].includes(c.status) ||
+          new Date(c.closesAt!) <= new Date() ||
+          new Date(c.quoteValidUntil!) < new Date(c.closesAt!)
         )
           throw new GroupBuyError(
             'Check the draft, closing date and supplier quote before publishing.',
@@ -453,7 +509,7 @@ export async function adminAction(
         if (c.suggestionId)
           await tx.$executeRaw`UPDATE group_buy_suggestions SET status='SELECTED',updatedAt=NOW(3) WHERE id=${c.suggestionId}`;
       } else if (action === 'cancel') {
-        if (!['DRAFT', 'OPEN', 'LOCKED'].includes(c.status))
+        if (!['DRAFT', 'SOURCING', 'OPEN', 'LOCKED'].includes(c.status))
           throw new GroupBuyError(
             'This batch has entered purchasing. Resolve it with the finance team.',
           );
@@ -575,6 +631,17 @@ export async function myPurchases(pidUser: string, db: Db = prisma) {
   return db.$queryRaw<
     any[]
   >`SELECT p.*,c.title,c.slug,c.imageUrl,c.status campaignStatus,c.closesAt,c.arrivalFrom,c.arrivalTo,c.minimumQuantity,r.refundStatus,COALESCE((SELECT SUM(quantity) FROM group_buy_purchases g WHERE g.campaignId=c.id AND g.status IN ('PAID','READY','COLLECTED','DELIVERED')),0) paidQuantity FROM group_buy_purchases p JOIN group_buy_campaigns c ON c.id=p.campaignId LEFT JOIN refund_records r ON r.pidRefund=p.refundId WHERE p.pidUser=${pidUser} ORDER BY p.createdAt DESC LIMIT 100`;
+}
+export async function campaignInterest(
+  c: Campaign,
+  pidUser: string | null,
+  db: Db = prisma,
+) {
+  if (!pidUser || !c.suggestionId) return 0;
+  const [row] = await db.$queryRaw<
+    Array<{ quantity: number }>
+  >`SELECT quantity FROM group_buy_support WHERE suggestionId=${c.suggestionId} AND pidUser=${pidUser}`;
+  return row?.quantity || 0;
 }
 export { publicCampaign, jsonSafe };
 

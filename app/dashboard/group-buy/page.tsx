@@ -69,10 +69,13 @@ export default async function GroupBuyWorkspace({
       ) ||
       (c.status === 'OPEN' && new Date(c.closesAt) <= new Date()),
   );
+  const sourcing = list.filter((c) => c.status === 'SOURCING');
+  const unlinkedIdeas = ideas.filter((idea) => !idea.campaignSlug);
   const fullyEmpty =
     ready &&
     tab === 'explore' &&
     !open.length &&
+    !sourcing.length &&
     !underway.length &&
     !ideas.length;
   return (
@@ -144,20 +147,38 @@ export default async function GroupBuyWorkspace({
         </>
       ) : (
         <>
-          <div className={styles.toolbar}>
-            <div>
-              <h2>Open Group Buys</h2>
-              <p>
-                Choose your quantity. The price includes shipping and clearing
-                to our Lagos office.
-              </p>
-            </div>
-          </div>
-          <CampaignGrid items={open} internal />
+          {(open.length > 0 || !sourcing.length) && (
+            <>
+              <div className={styles.toolbar}>
+                <div>
+                  <h2>Open Group Buys</h2>
+                  <p>
+                    Choose your quantity. The price includes shipping and
+                    clearing to our Lagos office.
+                  </p>
+                </div>
+              </div>
+              <CampaignGrid items={open} internal />
+            </>
+          )}
+          {sourcing.length > 0 && (
+            <section className={styles.marketSection}>
+              <div className={styles.toolbar}>
+                <div>
+                  <h2>Deals taking shape</h2>
+                  <p>
+                    Tell us what you would stock. We’re confirming the best deal
+                    and full price to Lagos before taking payments.
+                  </p>
+                </div>
+              </div>
+              <CampaignGrid items={sourcing} internal />
+            </section>
+          )}
           <section className={styles.marketSection}>
             <IdeasHeading internal signedIn />
-            <IdeaGrid items={ideas.slice(0, 4)} internal signedIn />
-            {ideas.length > 4 && (
+            <IdeaGrid items={unlinkedIdeas.slice(0, 4)} internal signedIn />
+            {unlinkedIdeas.length > 4 && (
               <Link
                 href="/dashboard/group-buy?tab=board"
                 className={styles.moreLink}

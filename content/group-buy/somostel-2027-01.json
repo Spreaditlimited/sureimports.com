@@ -1,0 +1,126 @@
+{
+  "brand": "Somostel",
+  "stage": "Working out best deals",
+  "products": [
+    {
+      "model": "SMS-Q82",
+      "key": "sms-q82",
+      "title": "Somostel Q82 · 20W dual-port fast charger",
+      "summary": "A compact charger for everyday phone customers, with USB-C and USB-A connections. We’re working on a Somostel-branded batch for accessory retailers.",
+      "description": "A charger is an easy companion sale when a customer buys a phone or replaces a lost adapter. The Q82 gives retailers one compact product to discuss with customers using different cable types: USB-C for PD charging and USB-A for compatible QC charging.\n\nWe chose it as the everyday option in this first batch, rather than asking every customer to pay for a high-power laptop charger. Charging speed depends on the phone, cable and connection used. The exact plug and retail pack will be agreed before orders open; no universal fit or fixed charging time is promised. These are Somostel-branded products, without custom Sure Imports branding.",
+      "specifications": "Model: Somostel SMS-Q82. Manufacturer-listed maximum: 20W. Connections: USB-C and USB-A. Listed protocols: PD and QC3.0. Colour shown: white. The catalogue lists US and EU plugs; the plug offered to our group and any suitable UK-plug alternative need supplier confirmation. Cable inclusion and shared-output behaviour will be confirmed in the quote.",
+      "options": [
+        "White · plug to be confirmed"
+      ],
+      "questions": "Confirm the plug supplied for Nigeria and whether a UK-plug version exists; quote US/EU separately if not. Confirm individual-port and combined outputs, cable inclusion, retail packaging and available safety test documents.",
+      "slug": "somostel-sms-q82",
+      "supplierUrl": "https://www.somostel.hk/product/sms-q82/",
+      "imageUrl": "https://res.cloudinary.com/djprcwnsz/image/upload/f_auto,q_auto,c_limit,w_1200/v1798728593/sureimports/group-buy/somostel/sms-q82-20261231.webp",
+      "imageSource": "https://www.somostel.hk/wp-content/uploads/2025/06/SOMOSTEL-SMS-Q82-20W-PDQC3.0-Fast-Charger-Adapter-5.webp",
+      "proposedMoq": 1000,
+      "minimumPerOrder": 50,
+      "quantityStep": 50,
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "model": "SMS-Q152",
+      "key": "sms-q152",
+      "title": "Somostel Q152 · 65W charger with retractable cable",
+      "summary": "A tidier charging setup for customers using USB-C phones, tablets and compatible laptops. Built-in cable storage gives this charger a clear point of difference on the shelf.",
+      "description": "For the customer who carries a charger and a loose cable everywhere, the Q152 brings the two together. Its retractable cable pulls out when needed and stores back inside the charger, while a separate USB-C connection offers another way to connect a device.\n\nThis is our higher-power choice for retailers serving office workers, students and travellers. It gives you a different proposition from a basic phone adapter: fewer loose accessories and a neater bag or desk. Compatibility still matters. A laptop must support USB-C PD charging within the charger’s supported output; connecting two devices does not mean both receive the advertised maximum. We will confirm the plug, power sharing and included retail pack before opening the group order.",
+      "specifications": "Model: Somostel SMS-Q152. Manufacturer-listed maximum: 65W. GaN charger with a built-in retractable USB-C cable, listed at 80cm, and an additional USB-C port. Listed colour: black. The manufacturer lists output profiles up to 20V/3.25A. Simultaneous-use output, plug options and exact device compatibility remain subject to the supplier’s datasheet.",
+      "options": [
+        "Black · plug to be confirmed"
+      ],
+      "questions": "Confirm UK-plug availability, exact SKU and cable length. Provide individual and shared output profiles, PD/PPS details, retracting-mechanism warranty, packaging, and applicable test reports.",
+      "slug": "somostel-sms-q152",
+      "supplierUrl": "https://www.somostel.hk/product/sms-q152/",
+      "imageUrl": "https://res.cloudinary.com/djprcwnsz/image/upload/f_auto,q_auto,c_limit,w_1200/v1798728596/sureimports/group-buy/somostel/sms-q152-20261231.webp",
+      "imageSource": "https://www.somostel.hk/wp-content/uploads/2025/12/Somostel-SMS-Q152-65W-GaN-Charger-With-Built-in-Retractable-Cable_3.webp",
+      "proposedMoq": 1000,
+      "minimumPerOrder": 50,
+      "quantityStep": 50,
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "model": "SMS-BW51",
+      "key": "sms-bw51",
+      "title": "Somostel BW51 · braided USB-C charging cable",
+      "summary": "A practical cable range for replacement sales and charger bundles. We’re requesting a clearly specified USB-C-to-USB-C version, with its exact power rating confirmed before payment.",
+      "description": "Cables sell for straightforward reasons: one has broken, one has gone missing, or a customer needs a second cable for work. A braided USB-C cable can serve those repeat needs without asking a retailer to build a complicated new product category.\n\nThe BW51 family is offered in different charging configurations. For this campaign we are requesting the USB-C-to-USB-C option shown in the product photograph, rather than treating every connector and wattage as interchangeable. That distinction matters when you explain compatibility to a customer or pair the cable with a charger. We will publish the exact rated version before orders open. No promise of video output, laptop charging or a particular charging speed applies until that version is confirmed.",
+      "specifications": "Product family: Somostel SMS-BW51. Manufacturer-listed construction: nylon braided cable; colour: black; length: 1 metre. The catalogue advertises separate PD27W, PD60W and PD240W options and data transfer up to 480Mbps. These are family options, not three power ratings guaranteed for one cable. Exact USB-C-to-USB-C rating and SKU are awaiting confirmation.",
+      "options": [
+        "USB-C to USB-C · rating to be confirmed"
+      ],
+      "questions": "Quote the 1m black USB-C-to-USB-C 60W version first, and the 240W version separately. Confirm model suffix, e-marker where applicable, USB data standard, individual packaging and the photos for the exact quoted SKU.",
+      "slug": "somostel-sms-bw51",
+      "supplierUrl": "https://www.somostel.hk/product/sms-bw51/",
+      "imageUrl": "https://res.cloudinary.com/djprcwnsz/image/upload/f_auto,q_auto,c_limit,w_1200/v1798728595/sureimports/group-buy/somostel/sms-bw51-20261231.webp",
+      "imageSource": "https://www.somostel.hk/wp-content/uploads/2025/07/SOMOSTEL-SMS-BW51-PD-Fast-Charging-Cable-Support-PD27W-PD60W-PD240W-2.webp",
+      "proposedMoq": 1000,
+      "minimumPerOrder": 50,
+      "quantityStep": 50,
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "model": "DY30",
+      "key": "dy30",
+      "title": "Somostel DY30 · mini 10,000mAh power bank",
+      "summary": "A compact power-bank option with built-in charging cables and a digital battery display. A distinct choice for retailers whose customers prioritise everyday portability.",
+      "description": "Not every customer wants the largest power bank in the shop. Some want a smaller backup they can carry with a phone, keys and a wallet. The DY30 is the portability-led option in this group: a compact body, built-in cables and a display that shows the remaining battery level.\n\nFor an accessory seller, the built-in connectors are useful to demonstrate in person and easy to explain in a product video. We selected it alongside a 20,000mAh option so you can choose the stock that fits your customers. The stated capacity is the internal battery rating; usable energy delivered to a phone is lower after conversion losses. We are confirming rated output capacity, genuine packed weight and battery transport paperwork before calculating its landed price.",
+      "specifications": "Model: Somostel DY30. Manufacturer-listed battery capacity: 10,000mAh; maximum advertised charging output: 22.5W. Built-in USB-C and Lightning-type charging cables, USB ports and a digital battery indicator. Listed colours include black, pink, mint green and cream beige. Catalogue dimensions: 60 × 27.3 × 75.1mm. Exact colour mix, usable output capacity and port-by-port specifications will be confirmed.",
+      "options": [
+        "Colour mix to be confirmed"
+      ],
+      "questions": "Confirm 10,000mAh cell rating, rated output capacity at 5V, Wh and exact net/gross weights. The website’s 885g net-weight entry appears inconsistent with the stated dimensions: provide a verified datasheet. Supply UN38.3 test summary and SDS, cable compatibility, carton dimensions, colour ratios and warranty terms.",
+      "slug": "somostel-dy30",
+      "supplierUrl": "https://www.somostel.hk/product/dy30/",
+      "imageUrl": "https://res.cloudinary.com/djprcwnsz/image/upload/f_auto,q_auto,c_limit,w_1200/v1798728595/sureimports/group-buy/somostel/dy30-20261231.webp",
+      "imageSource": "https://www.somostel.hk/wp-content/uploads/2026/11/SOMOSTEL-DY30-Mini-10000mAh-22.5W-Power-Bank-with-Dual-Built‑in-Cables-3.webp",
+      "proposedMoq": 1000,
+      "minimumPerOrder": 50,
+      "quantityStep": 50,
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "model": "DY31A",
+      "key": "dy31a",
+      "title": "Somostel DY31A · 20,000mAh dual-cable power bank",
+      "summary": "A larger-capacity alternative for customers who spend longer away from a socket. Built-in cables and a battery display give retailers useful features to demonstrate.",
+      "description": "This is the larger-capacity choice in our opening shortlist. It suits a retailer whose customers ask for more reserve power for commuting, travel or a long day away from a convenient charging point. Built-in USB-C and Lightning-type charging cables help make the product easy to demonstrate without searching for a separate cable.\n\nThe DY31A belongs beside the mini DY30 as a different stocking decision, rather than a duplicate listing. One leads with compactness; this one leads with its larger stated battery capacity. We will confirm usable output capacity and charging behaviour before orders open. The advertised maximum is not a promise of that power from every connector or to several phones at once. Somostel branding and the agreed retail pack will be retained.",
+      "specifications": "Model: Somostel DY31A. Manufacturer-listed battery capacity: 20,000mAh; maximum advertised charging output: 22.5W. Built-in USB-C and Lightning-type cables, USB-C and USB-A ports, and an LED battery display. Listed colours: black and beige; housing: ABS + PC. The catalogue separately lists total output at 5V/3A, so simultaneous-output limits need written confirmation.",
+      "options": [
+        "Black / beige mix to be confirmed"
+      ],
+      "questions": "Confirm rated capacity at 5V, Wh, port-by-port and combined output limits, recharge time, verified net/gross weights and carton measurements. Supply UN38.3 test summary and SDS, approved colour mix, retail packaging and warranty terms.",
+      "slug": "somostel-dy31a",
+      "supplierUrl": "https://www.somostel.hk/product/dy31a/",
+      "imageUrl": "https://res.cloudinary.com/djprcwnsz/image/upload/f_auto,q_auto,c_limit,w_1200/v1798728594/sureimports/group-buy/somostel/dy31a-20261231.webp",
+      "imageSource": "https://www.somostel.hk/wp-content/uploads/2026/11/SOMOSTEL-DY31A-20000mAh-Built‑in-Dual-Cable-22.5W-Fast-Charging-Power-Bank-1.webp",
+      "proposedMoq": 1000,
+      "minimumPerOrder": 50,
+      "quantityStep": 50,
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "model": "SMS-J87",
+      "key": "sms-j87",
+      "title": "Somostel J87 · wireless earphones with battery display",
+      "summary": "A wireless-audio option for retailers who want more than charging accessories. The display case gives customers a visible way to check battery status.",
+      "description": "Earphones give an accessory retailer another way to serve phone customers who are not shopping for a charger. The J87 pairs in-ear earbuds with a charging case that displays battery status, a feature you can show quickly at a counter or in a short product demonstration.\n\nWe picked this model for its clear everyday proposition: wireless listening, touch controls and a case with visible battery information. Fit, call quality and real listening time matter more than broad claims about “no lag” or premium sound, so those will be checked through the supplier’s specification and a sample where available. We are not promising active noise cancellation, water resistance or a fixed battery life without supporting details. These will be supplied as Somostel-branded earphones.",
+      "specifications": "Model: Somostel SMS-J87. Manufacturer lists 13mm drivers, in-ear earbuds, touch controls, automatic connection when the case is opened and an LED battery display. Listed colours: black and white. The page advertises “Wireless 6.0” and over 16 hours total playtime; the actual Bluetooth version and battery-test conditions are awaiting written confirmation.",
+      "options": [
+        "Black / white mix to be confirmed"
+      ],
+      "questions": "Confirm the actual Bluetooth chipset/version, codec support, per-charge and case-assisted battery life with test conditions, microphone specification, any substantiated water-resistance rating, included cable/accessories, wireless compliance documents, packaging and warranty. Quote black and white mix.",
+      "slug": "somostel-sms-j87",
+      "supplierUrl": "https://www.somostel.hk/product/sms-j87/",
+      "imageUrl": "https://res.cloudinary.com/djprcwnsz/image/upload/f_auto,q_auto,c_limit,w_1200/v1798728593/sureimports/group-buy/somostel/sms-j87-20261231.webp",
+      "imageSource": "https://www.somostel.hk/wp-content/uploads/2025/10/SOMOSTEL-SMS-J87-LED-Display-Wireless-Earphones_2.webp",
+      "proposedMoq": 1000,
+      "minimumPerOrder": 50,
+      "quantityStep": 50,
+      "verifiedAt": "2026-12-31"
+    }
+  ]
+}

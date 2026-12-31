@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ShieldCheck, MapPin, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { stageLabels, money } from '@/lib/group-buy/policy';
-import { JoinCampaign, ShareGroup } from './Actions';
+import { JoinCampaign, ShareGroup, SupportIdea } from './Actions';
 import styles from './group-buy.module.css';
 export default function CampaignDetails({
   campaign: c,
@@ -16,6 +16,8 @@ export default function CampaignDetails({
   enabled?: boolean;
 }) {
   const internalPath = '/dashboard/group-buy/' + c.slug;
+  if (c.status === 'SOURCING' || c.unitPriceMinor == null)
+    return <PreparingCampaign campaign={c} signedIn={signedIn} />;
   return (
     <>
       <div className={styles.detail}>
@@ -144,6 +146,120 @@ export default function CampaignDetails({
               international shipping or clearing balance. If the paid target is
               missed, a full refund becomes available. You can cancel before
               closing; after that, purchasing is locked.
+            </span>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}
+
+function PreparingCampaign({
+  campaign: c,
+  signedIn,
+}: {
+  campaign: any;
+  signedIn: boolean;
+}) {
+  const next = '/dashboard/group-buy/' + c.slug;
+  return (
+    <>
+      <div className={styles.detail}>
+        <div className={styles.productImage}>
+          <img src={c.imageUrl} alt={c.title} />
+        </div>
+        <section>
+          <span className={styles.badge}>
+            <Users size={14} />
+            {stageLabels[c.status]}
+          </span>
+          <h1>{c.title}</h1>
+          <p>{c.summary}</p>
+          <div className={styles.preparingBox}>
+            <strong className={styles.dealPrice}>Working out best deals</strong>
+            <p>
+              We’re confirming the manufacturer’s branded stock, packaging and
+              the complete unit cost to Lagos. Register the quantity you would
+              stock; there is nothing to pay at this stage.
+            </p>
+            <dl className={styles.dealFacts}>
+              <div>
+                <dt>Proposed supplier MOQ</dt>
+                <dd>{Number(c.minimumQuantity).toLocaleString()} units</dd>
+              </div>
+              <div>
+                <dt>Your reseller lot</dt>
+                <dd>50 units, then multiples of 50</dd>
+              </div>
+            </dl>
+            <div className={styles.interestCount}>
+              <Users size={16} />
+              <strong>{Number(c.supporters || 0)}</strong> interested{' '}
+              <span>
+                · {Number(c.interestedQuantity || 0).toLocaleString()} potential
+                units
+              </span>
+            </div>
+            {c.status === 'SOURCING' &&
+              (signedIn ? (
+                <SupportIdea
+                  id={c.suggestionId}
+                  value={Number(c.myInterest || 0)}
+                  signedIn
+                />
+              ) : (
+                <div className={styles.actions}>
+                  <Button asChild>
+                    <Link href={'/auth/login?next=' + encodeURIComponent(next)}>
+                      Sign in to register interest
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline">
+                    <Link
+                      href={'/auth/signup?next=' + encodeURIComponent(next)}
+                    >
+                      Create an account
+                    </Link>
+                  </Button>
+                </div>
+              ))}
+            <small>
+              Interest is not an order, a stock reservation or a commitment to
+              pay. Final price, available options and delivery dates will be
+              confirmed before orders open.
+            </small>
+          </div>
+          <ShareGroup title={c.title} path={'/group-buy/' + c.slug} />
+        </section>
+      </div>
+      <div className={styles.details}>
+        <section>
+          <h2>Why stock this product?</h2>
+          <p>{c.description}</p>
+          <h2 className="mt-7">Product details</h2>
+          <p>{c.specifications}</p>
+        </section>
+        <section>
+          <h2>What happens next?</h2>
+          <p>
+            Sure Imports will confirm the supplier quote, carton quantities,
+            available options and shipping costs. We will then publish one unit
+            price covering the product, international shipping and clearing to
+            our Lagos office. You can decide whether to place an order when
+            those details are ready.
+          </p>
+          <div className={styles.note}>
+            <MapPin size={20} />
+            <span>
+              All shipments arrive at Sure Imports’ Lagos office. Pick up there,
+              or pay separately for onward delivery.
+            </span>
+          </div>
+          <div className={styles.note}>
+            <ShieldCheck size={20} />
+            <span>
+              The product, available options and proposed supplier MOQ will be
+              reconfirmed in the fresh quote. No payment is being collected.
             </span>
           </div>
         </section>

@@ -4,7 +4,12 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CampaignDetails from '@/components/group-buy/CampaignDetails';
 import { currentUser } from '@/lib/auth/current-user';
-import { campaign, publicCampaign, jsonSafe } from '@/lib/group-buy/store';
+import {
+  campaign,
+  campaignInterest,
+  publicCampaign,
+  jsonSafe,
+} from '@/lib/group-buy/store';
 import styles from '@/components/group-buy/group-buy.module.css';
 export const dynamic = 'force-dynamic';
 export async function generateMetadata({
@@ -39,6 +44,7 @@ export default async function CampaignPage({
   ]);
   if (!raw) notFound();
   const c: any = jsonSafe(publicCampaign(raw));
+  c.myInterest = await campaignInterest(raw, user?.pidUser || null);
   return (
     <>
       <Navbar />

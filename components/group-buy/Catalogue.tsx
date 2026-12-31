@@ -34,6 +34,50 @@ export function CampaignGrid({
   return (
     <div className={styles.catalogueGrid}>
       {items.map((c) => {
+        if (c.status === 'SOURCING' || c.unitPriceMinor == null)
+          return (
+            <article className={styles.shopCard} key={c.id}>
+              <Link href={base + c.slug} className={styles.shopImage}>
+                <img src={c.imageUrl} alt={c.title} loading="lazy" />
+                <span className={styles.imageBadge}>
+                  {stageLabels[c.status]}
+                </span>
+              </Link>
+              <div className={styles.shopBody}>
+                <h3>
+                  <Link href={base + c.slug}>{c.title}</Link>
+                </h3>
+                <p className={styles.cardSummary}>{c.summary}</p>
+                <strong className={styles.dealPrice}>
+                  Working out best deals
+                </strong>
+                <p className={styles.inclusive}>
+                  Price to Lagos and order dates coming after supplier
+                  confirmation.
+                </p>
+                <div className={styles.interestCount}>
+                  <Users size={16} />
+                  <strong>{Number(c.supporters || 0)}</strong> interested{' '}
+                  <span>
+                    · {Number(c.interestedQuantity || 0).toLocaleString()}{' '}
+                    potential units
+                  </span>
+                </div>
+                <p className={styles.inclusive}>
+                  Proposed supplier MOQ: {c.minimumQuantity.toLocaleString()}{' '}
+                  units · reseller lots of 50
+                </p>
+                <div className={styles.cardFoot}>
+                  <span>No payment yet</span>
+                  <Button asChild size="sm">
+                    <Link href={base + c.slug}>
+                      Explore this deal <ArrowUpRight size={14} />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </article>
+          );
         const open = c.status === 'OPEN' && new Date(c.closesAt) > new Date();
         const remaining = Math.max(
           0,

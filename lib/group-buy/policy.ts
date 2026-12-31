@@ -53,17 +53,28 @@ export const campaignInput = z
         (v) => new Set(v).size === v.length,
         'Variant names must be different.',
       ),
-    unitPriceMinor: z.number().int().min(100).max(1_000_000_000),
+    preparing: z.boolean().default(false),
+    unitPriceMinor: z
+      .number()
+      .int()
+      .min(100)
+      .max(1_000_000_000)
+      .nullable()
+      .default(null),
     minimumQuantity: quantity,
     maximumQuantity: quantity,
     minimumPerOrder: z.literal(RESELLER_LOT_SIZE),
     quantityStep: z.literal(RESELLER_LOT_SIZE),
     maximumParticipants: z.number().int().min(1).max(100000).nullable(),
-    closesAt: z.string().datetime({ offset: true }),
-    quoteValidUntil: z.string().datetime({ offset: true }),
-    arrivalFrom: z.string().date(),
-    arrivalTo: z.string().date(),
-    shippingMethod: z.enum(['AIR', 'SEA']),
+    closesAt: z.string().datetime({ offset: true }).nullable().default(null),
+    quoteValidUntil: z
+      .string()
+      .datetime({ offset: true })
+      .nullable()
+      .default(null),
+    arrivalFrom: z.string().date().nullable().default(null),
+    arrivalTo: z.string().date().nullable().default(null),
+    shippingMethod: z.enum(['AIR', 'SEA']).nullable().default(null),
     visibility: z.enum(['PUBLIC', 'UNLISTED']),
     supplierUrl: safeUrl,
     costingNotes: text(8000),
@@ -81,13 +92,34 @@ export const campaignInput = z
       bad('Minimum order must fit stock and the quantity increment.');
     if (v.maximumQuantity % v.quantityStep)
       bad('Maximum stock must be a multiple of the quantity increment.');
-    if (v.arrivalFrom < new Date(v.closesAt).toISOString().slice(0, 10))
+    const quoteFields = [
+      'unitPriceMinor',
+      'closesAt',
+      'quoteValidUntil',
+      'arrivalFrom',
+      'arrivalTo',
+      'shippingMethod',
+    ] as const;
+    if (v.preparing) {
+      if (quoteFields.some((key) => v[key] !== null))
+        bad(
+          'Unquoted campaigns must leave prices, dates and freight unconfirmed.',
+        );
+      return;
+    }
+    if (quoteFields.some((key) => v[key] === null)) {
+      bad(
+        'Complete the confirmed price, quote and delivery plan before opening orders.',
+      );
+      return;
+    }
+    if (v.arrivalFrom! < new Date(v.closesAt!).toISOString().slice(0, 10))
       bad('Estimated arrival must be after campaign closing.');
-    if (v.arrivalFrom > v.arrivalTo)
+    if (v.arrivalFrom! > v.arrivalTo!)
       bad('Arrival end date must follow its start date.');
-    if (new Date(v.quoteValidUntil) < new Date(v.closesAt))
+    if (new Date(v.quoteValidUntil!) < new Date(v.closesAt!))
       bad('The supplier quote must remain valid through campaign closing.');
-    if (v.unitPriceMinor * v.maximumQuantity > Number.MAX_SAFE_INTEGER)
+    if (v.unitPriceMinor! * v.maximumQuantity > Number.MAX_SAFE_INTEGER)
       bad('Campaign value exceeds the supported limit.');
   });
 export const purchaseInput = z.object({
@@ -112,6 +144,7 @@ export const campaignStages = [
 ] as const;
 export const stageLabels: Record<string, string> = {
   DRAFT: 'Draft',
+  SOURCING: 'Working out best deals',
   OPEN: 'Open for orders',
   LOCKED: 'Ready to purchase',
   PURCHASING: 'Purchasing',
@@ -131,7 +164,7 @@ export const money = (minor: number | string | bigint) =>
 export function validateJoin(
   c: {
     status: string;
-    closesAt: Date;
+    closesAt: Date | null;
     minimumPerOrder: number;
     quantityStep: number;
     variants: unknown;
@@ -140,7 +173,7 @@ export function validateJoin(
   variant: string,
   now = new Date(),
 ) {
-  if (c.status !== 'OPEN' || new Date(c.closesAt) <= now)
+  if (c.status !== 'OPEN' || new Date(c.closesAt!) <= now)
     throw new GroupBuyError('This campaign is no longer accepting orders.');
   if (
     !Number.isInteger(q) ||
@@ -181,9 +214,22 @@ export function validatePayment(
     );
 }
 export function publicCampaign(row: any) {
+  // A prepared quote remains private until an admin explicitly opens orders.
+  if (row.status === 'SOURCING')
+    row = {
+      ...row,
+      unitPriceMinor: null,
+      closesAt: null,
+      arrivalFrom: null,
+      arrivalTo: null,
+      shippingMethod: null,
+    };
   return Object.fromEntries(
     [
       'id',
+      'suggestionId',
+      'supporters',
+      'interestedQuantity',
       'slug',
       'title',
       'summary',

@@ -133,6 +133,92 @@ const check = async (name, fn) => {
   });
   await db.$executeRaw`UPDATE group_buy_settings SET enabled=TRUE WHERE id=1`;
   await check(
+    'Unquoted campaigns collect interest without fabricated prices or payment; approved quote opens orders',
+    async () => {
+      const draft = await store.saveCampaign(
+        admin,
+        offer({
+          preparing: true,
+          unitPriceMinor: null,
+          closesAt: null,
+          quoteValidUntil: null,
+          arrivalFrom: null,
+          arrivalTo: null,
+          shippingMethod: null,
+        }),
+        null,
+        0,
+        db,
+      );
+      campaigns.push(draft.id);
+      const raw = await store.campaign(draft.id, true, db);
+      ideas.push(raw.suggestionId);
+      assert.equal(await store.campaign(draft.id, false, db), undefined);
+      assert.equal(
+        (await store.board(null, false, db)).some(
+          (s) => s.id === raw.suggestionId,
+        ),
+        false,
+      );
+      await store.adminAction(
+        admin,
+        draft.id,
+        'publish',
+        { revision: 0, confirmed: true },
+        db,
+      );
+      const visible = await store.campaign(draft.id, false, db);
+      assert.equal(visible.status, 'SOURCING');
+      assert.equal(visible.unitPriceMinor, null);
+      assert.equal(visible.closesAt, null);
+      await store.support(users[0], raw.suggestionId, 100, db);
+      await store.support(users[0], raw.suggestionId, 150, db);
+      assert.equal(await store.campaignInterest(visible, users[0], db), 150);
+      const counted = await store.campaign(draft.id, false, db);
+      assert.equal(Number(counted.supporters), 1);
+      assert.equal(Number(counted.interestedQuantity), 150);
+      await assert.rejects(
+        store.reserve(
+          users[0],
+          {
+            campaignId: draft.id,
+            quantity: 50,
+            variant: 'Black',
+            requestKey: randomUUID(),
+          },
+          db,
+        ),
+        /no longer accepting/,
+      );
+      await store.saveCampaign(
+        admin,
+        offer({ slug: raw.slug }),
+        draft.id,
+        1,
+        db,
+      );
+      const stillSourcing = await store.campaign(draft.id, false, db);
+      assert.equal(policy.publicCampaign(stillSourcing).unitPriceMinor, null);
+      await store.adminAction(
+        admin,
+        draft.id,
+        'publish',
+        { revision: 2, confirmed: true },
+        db,
+      );
+      const opened = await store.campaign(draft.id, false, db);
+      assert.equal(opened.status, 'OPEN');
+      assert.equal(
+        Number(policy.publicCampaign(opened).unitPriceMinor),
+        1200000,
+      );
+      await assert.rejects(
+        store.support(users[0], raw.suggestionId, 200, db),
+        /not accepting interest/,
+      );
+    },
+  );
+  await check(
     'Suggestion moderation, unique interest, no paid purchase from support',
     async () => {
       const s = await store.suggest(
