@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
+import TrainingOverflow from '@/components/training/TrainingOverflow';
+import { trainingBroadcastUrl } from '@/lib/training/broadcast';
 import { validTrainingEmailProof, registrationId } from '@/lib/training/tokens';
 import { findRegistration } from '@/lib/training/store';
 import { sessionLabel } from '@/lib/training/policy';
@@ -40,6 +42,8 @@ export default async function TrainingBooking({
     registration.sessionStatus !== 'OPEN' ||
     registration.status === 'CANCELLED';
   const ended = Date.now() >= registration.startsAt.getTime() + 3600000;
+  const broadcastUrl =
+    !cancelled && !ended ? trainingBroadcastUrl(registration.startsAt) : null;
   const joinOpen =
     !cancelled &&
     !ended &&
@@ -113,6 +117,11 @@ export default async function TrainingBooking({
                 <p className={styles.bookingHint}>
                   The joining button opens at 6:45pm WAT on your training day.
                 </p>
+              )}
+              {broadcastUrl && (
+                <div className="mt-5">
+                  <TrainingOverflow url={broadcastUrl} />
+                </div>
               )}
               <a
                 className={styles.calendarLink}

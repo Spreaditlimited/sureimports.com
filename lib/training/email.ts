@@ -8,6 +8,7 @@ import {
 } from './policy';
 import { publicUrl, trainingEmailProof, trainingToken } from './tokens';
 import type { Registration } from './store';
+import { trainingBroadcastUrl } from './broadcast';
 
 export function trainingEmail(
   registration: Registration,
@@ -27,6 +28,15 @@ export function trainingEmail(
   const startsAt = new Date(registration.startsAt);
   const date = sessionLabel(startsAt);
   const cancelled = kind === 'CANCELLED';
+  const broadcastUrl =
+    !cancelled &&
+    registration.status === 'REGISTERED' &&
+    registration.sessionStatus === 'OPEN'
+      ? trainingBroadcastUrl(startsAt)
+      : null;
+  const overflow = broadcastUrl
+    ? `<h3>If Zoom is full</h3><p>Watch the same class on YouTube and ask questions in the live chat. There is a short broadcast delay. The stream starts when the host goes live.</p><p><a href="${escapeHtml(broadcastUrl)}">Watch the training on YouTube</a></p>`
+    : '';
   const subjects: Record<NoticeKind, string> = {
     CONFIRMATION: `Your free Sure Imports training: ${date}`,
     DAY_BEFORE: 'Tomorrow at 7pm WAT: your China import training',
@@ -64,7 +74,7 @@ export function trainingEmail(
     zBody1: body,
     zBody2: cancelled
       ? ''
-      : `<p>This registration is for one session. <a href="${escapeHtml(manageUrl)}">Manage your training reminders</a>. This does not change your marketing preferences.</p>${invitationUrl ? `<h3>Bring someone along</h3><p>Copy and send your personal invitation link:<br><a href="${escapeHtml(invitationUrl)}">${escapeHtml(invitationUrl)}</a></p><p>Welcome 10 people who confirm their email and get 25% off our purchasing fee on your first Buy from Chinese Websites order: 7.5% instead of 10%. Purchasing fee only. See your invitations, badges and terms in <a href="${publicUrl('/dashboard/training')}">My training</a>.</p>` : ''}`,
+      : `${overflow}<p>This registration is for one session. <a href="${escapeHtml(manageUrl)}">Manage your training reminders</a>. This does not change your marketing preferences.</p>${invitationUrl ? `<h3>Bring someone along</h3><p>Copy and send your personal invitation link:<br><a href="${escapeHtml(invitationUrl)}">${escapeHtml(invitationUrl)}</a></p><p>Welcome 10 people who confirm their email and get 25% off our purchasing fee on your first Buy from Chinese Websites order: 7.5% instead of 10%. Purchasing fee only. See your invitations, badges and terms in <a href="${publicUrl('/dashboard/training')}">My training</a>.</p>` : ''}`,
 
     zButtonTitle: cancelled ? 'Contact our team' : 'View my joining details',
     zButtonLink: cancelled

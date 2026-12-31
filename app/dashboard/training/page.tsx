@@ -1,4 +1,7 @@
 import TrainingPromotion from '@/components/training/TrainingPromotion';
+import TrainingOverflow from '@/components/training/TrainingOverflow';
+import TrainingZoomJoin from '@/components/training/TrainingZoomJoin';
+import { trainingBroadcastUrl } from '@/lib/training/broadcast';
 import { trainingPromotionFor } from '@/lib/training/promotion';
 import MilestoneJourney from './MilestoneJourney';
 import styles from './training.module.css';
@@ -43,9 +46,12 @@ export default async function MyTraining() {
     );
   }
   const stats = row ? await invitationStats(row.id) : null;
-  const ended = !!row && row.startsAt.getTime() + 3600000 < Date.now();
+  const now = Date.now();
+  const ended = row.startsAt.getTime() + 3600000 <= now;
   const cancelled =
     row?.sessionStatus !== 'OPEN' || row?.status === 'CANCELLED';
+  const broadcastUrl =
+    !cancelled && !ended ? trainingBroadcastUrl(row.startsAt) : null;
   const next = MILESTONES.find((m) => m.count > (stats?.confirmed || 0));
   const panel = 'rounded-2xl bg-card p-6 shadow-sm sm:p-8';
   const sessionCard = (
@@ -85,21 +91,14 @@ export default async function MyTraining() {
           </p>
         </div>
       </div>
-      {row ? (
-        Date.now() <= row.startsAt.getTime() + 7 * 86400000 && (
-          <Button asChild variant="outline">
-            <Link
-              href={`/register/booking?token=${encodeURIComponent(trainingToken(row.id))}`}
-            >
-              View joining details
-            </Link>
-          </Button>
-        )
-      ) : (
-        <Button asChild>
-          <Link href="/register">Register for free</Link>
-        </Button>
+      {!cancelled && !ended && (
+        <TrainingZoomJoin
+          token={trainingToken(row.id)}
+          startsAt={row.startsAt.getTime()}
+          initialNow={now}
+        />
       )}
+      {broadcastUrl && <TrainingOverflow url={broadcastUrl} />}
     </section>
   );
 

@@ -65,7 +65,9 @@ export async function deliverTrainingEmails(
       !isBrevoRelayConfigured())
   )
     return { disabled: true, checked: 0, sent: 0 };
-  const limit = Math.min(20, Math.max(1, options.limit || 10));
+  // A large class must not outgrow the 15-minute reminder window. Keep the
+  // batch bounded and use at most five concurrent claims/provider requests.
+  const limit = Math.min(200, Math.max(1, options.limit || 200));
   await db.$executeRaw`UPDATE training_outbox SET status='REVIEW',lastError='EMAIL_OUTCOME_UNCONFIRMED',leaseToken=NULL,leaseUntil=NULL,updatedAt=NOW(3) WHERE status='SENDING' AND leaseUntil<NOW(3)`;
   await db.$executeRaw`UPDATE training_outbox n JOIN training_registrations r ON r.id=n.registrationId SET n.status='EXPIRED',n.updatedAt=NOW(3) WHERE n.status='PENDING' AND n.kind<>'CANCELLED' AND r.startsAt<=NOW(3)`;
   const rows = await db.$queryRaw<
@@ -73,8 +75,7 @@ export async function deliverTrainingEmails(
   >`SELECT n.id,n.registrationId,n.kind FROM training_outbox n WHERE n.status='PENDING' AND n.channel='EMAIL' AND n.dueAt<=NOW(3) AND (n.kind IN ('CONFIRMATION','CANCELLED') OR EXISTS(SELECT 1 FROM training_outbox c WHERE c.registrationId=n.registrationId AND c.kind='CONFIRMATION' AND c.status='SENT')) ORDER BY n.dueAt,n.createdAt LIMIT ${limit}`;
   let sent = 0;
   const deadline = Date.now() + 45000;
-  for (const row of rows) {
-    if (Date.now() >= deadline) break;
+  async function deliverRow(row: (typeof rows)[number]) {
     const lease = randomUUID();
     const claimed = await db.$transaction(async (tx) => {
       await programme(tx, true);
@@ -120,7 +121,7 @@ export async function deliverTrainingEmails(
         await tx.$executeRaw`UPDATE training_outbox SET status='SENDING',attempts=attempts+1,leaseToken=${lease},leaseUntil=DATE_ADD(NOW(3),INTERVAL 2 MINUTE),updatedAt=NOW(3) WHERE id=${row.id} AND status='PENDING' AND dueAt<=NOW(3)`;
       return count === 1 ? { registration, user } : null;
     });
-    if (!claimed) continue;
+    if (!claimed) return;
     try {
       const providerId = await (options.send || sendTrainingEmail)(
         trainingEmail(
@@ -158,5 +159,18 @@ export async function deliverTrainingEmails(
       await db.$executeRaw`UPDATE training_outbox SET status=IF(${Boolean(retryable)} AND attempts<5,'PENDING',${knownRejection ? 'FAILED' : 'REVIEW'}),lastError=${knownRejection ? 'EMAIL_REJECTED' : 'EMAIL_OUTCOME_UNCONFIRMED'},dueAt=DATE_ADD(NOW(3),INTERVAL 5 MINUTE),leaseToken=NULL,leaseUntil=NULL,updatedAt=NOW(3) WHERE id=${row.id} AND status='SENDING' AND leaseToken=${lease}`;
     }
   }
+  let cursor = 0;
+  const workers = await Promise.allSettled(
+    Array.from({ length: Math.min(5, rows.length) }, async () => {
+      while (cursor < rows.length && Date.now() < deadline) {
+        const row = rows[cursor++];
+        await deliverRow(row);
+      }
+    }),
+  );
+  // Finish all in-flight work before surfacing a database failure. Claimed
+  // messages retain the existing lease/review rules on uncertain outcomes.
+  const failure = workers.find((result) => result.status === 'rejected');
+  if (failure?.status === 'rejected') throw failure.reason;
   return { disabled: false, checked: rows.length, sent };
 }
