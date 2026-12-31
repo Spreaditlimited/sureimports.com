@@ -1,3 +1,5 @@
+import { Suspense } from 'react';
+import RegistrationCount from './RegistrationCount';
 
 import { DisclosureSummary } from '@/components/ui/disclosure';
 import { pageShareMetadata } from '@/lib/seo/share';
@@ -102,11 +104,13 @@ const questions = [
 export default async function RegisterPage({
   searchParams,
 }: {
-  searchParams: Promise<{ previewInvitations?: string }>;
+  searchParams: Promise<{ previewInvitations?: string; previewRegistrations?: string }>;
 }) {
+  const params = await searchParams;
+  const previewTotal = process.env.NODE_ENV === 'development' && params.previewRegistrations === '430' ? 430 : undefined;
   const previewInvitations =
     process.env.NODE_ENV === 'development' &&
-    (await searchParams).previewInvitations === '1';
+    params.previewInvitations === '1';
   const [{ open, start: session }, signedIn] = await Promise.all([
     trainingAvailability(),
     currentUser(),
@@ -224,6 +228,9 @@ export default async function RegisterPage({
                 <Check size={15} /> No payment to register
               </span>
             </div>
+            <Suspense fallback={null}>
+              <RegistrationCount previewTotal={previewTotal} />
+            </Suspense>
             <Button asChild className={styles.mobileShortcut}>
               <a href="#reserve-place">
                 Join the free class <ArrowRight size={17} />
