@@ -24,13 +24,13 @@ import {
   IdeasHeading,
 } from '@/components/group-buy/Catalogue';
 import styles from '@/components/group-buy/group-buy.module.css';
+import {
+  groupBuyMetadata,
+  groupBuySchema,
+  schemaJson,
+} from '@/lib/group-buy/seo';
 export const dynamic = 'force-dynamic';
-export const metadata = {
-  title: 'Group Buy | Buy together with Sure Imports',
-  description:
-    'Bulk buying from China for resellers. Meet supplier MOQs together, order in 50-unit lots and pay an inclusive unit landed price to Sure Imports’ Lagos office.',
-  alternates: { canonical: 'https://www.sureimports.com/group-buy' },
-};
+export const metadata = groupBuyMetadata;
 export default async function GroupBuyPage() {
   const user = await currentUser();
   let list: any[] = [],
@@ -60,6 +60,14 @@ export default async function GroupBuyPage() {
   return (
     <>
       <Navbar />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: schemaJson(
+            groupBuySchema([...open, ...sourcing, ...underway]),
+          ),
+        }}
+      />
       <main className={styles.page}>
         <div className={styles.container}>
           <header className={styles.marketHero}>
@@ -68,14 +76,14 @@ export default async function GroupBuyPage() {
                 <Users size={16} /> SURE IMPORTS GROUP BUY
               </span>
               <h1>
-                Stock up.
+                Group Buy.
                 <br />
-                Buy together.
+                China to Nigeria.
               </h1>
               <p>
-                Join other resellers to meet a supplier’s MOQ. Order in lots of
-                50, with one inclusive unit price for products, shipping and
-                clearing to Lagos.
+                Join other Nigerian resellers to buy from China and meet a
+                supplier’s MOQ. Order in lots of 50, with one inclusive unit
+                price for products, shipping and clearing to Lagos.
               </p>
               <div className={styles.heroActions}>
                 <Button asChild>

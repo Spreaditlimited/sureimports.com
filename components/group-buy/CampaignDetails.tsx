@@ -212,14 +212,7 @@ function PreparingCampaign({
                 <div className={styles.actions}>
                   <Button asChild>
                     <Link href={'/auth/login?next=' + encodeURIComponent(next)}>
-                      Sign in to register interest
-                    </Link>
-                  </Button>
-                  <Button asChild variant="outline">
-                    <Link
-                      href={'/auth/signup?next=' + encodeURIComponent(next)}
-                    >
-                      Create an account
+                      Register interest
                     </Link>
                   </Button>
                   <ShareGroup title={c.title} path={'/group-buy/' + c.slug} />

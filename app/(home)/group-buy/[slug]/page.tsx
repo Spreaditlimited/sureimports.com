@@ -11,6 +11,11 @@ import {
   jsonSafe,
 } from '@/lib/group-buy/store';
 import styles from '@/components/group-buy/group-buy.module.css';
+import {
+  campaignMetadata,
+  breadcrumbSchema,
+  schemaJson,
+} from '@/lib/group-buy/seo';
 export const dynamic = 'force-dynamic';
 export async function generateMetadata({
   params,
@@ -19,19 +24,13 @@ export async function generateMetadata({
 }) {
   const c = await campaign((await params).slug);
   if (!c) return { title: 'Group Buy not found', robots: { index: false } };
-  return {
-    title: c.title + ' | Sure Imports Group Buy',
-    description: c.summary,
-    alternates: {
-      canonical: 'https://www.sureimports.com/group-buy/' + c.slug,
-    },
-    robots: { index: c.visibility === 'PUBLIC' },
-    openGraph: {
-      title: c.title,
-      description: c.summary,
-      images: [{ url: c.imageUrl, alt: c.title }],
-    },
-  };
+  return campaignMetadata({
+    slug: c.slug,
+    title: c.title,
+    summary: c.summary,
+    imageUrl: c.imageUrl,
+    visibility: c.visibility,
+  });
 }
 export default async function CampaignPage({
   params,
@@ -48,6 +47,10 @@ export default async function CampaignPage({
   return (
     <>
       <Navbar />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: schemaJson(breadcrumbSchema(c)) }}
+      />
       <main className={styles.page}>
         <div className={styles.container}>
           <Link
