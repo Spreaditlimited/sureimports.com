@@ -1,3 +1,4 @@
+import WorkspaceEmpty from '@/components/group-buy/WorkspaceEmpty';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import {
@@ -25,9 +26,9 @@ export const metadata = {
 export default async function GroupBuyWorkspace({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string; reference?: string }>;
+  searchParams: Promise<{ tab?: string; reference?: string; preview?: string }>;
 }) {
-  const { tab: selected, reference } = await searchParams;
+  const { tab: selected, reference, preview } = await searchParams;
   const tab =
     reference || selected === 'purchases'
       ? 'purchases'
@@ -54,6 +55,10 @@ export default async function GroupBuyWorkspace({
   } catch {
     ready = false;
   }
+  if (process.env.NODE_ENV === 'development' && preview === 'empty') {
+    list = [];
+    ideas = [];
+  }
   const open = list.filter(
     (c) => c.status === 'OPEN' && new Date(c.closesAt) > new Date(),
   );
@@ -64,9 +69,17 @@ export default async function GroupBuyWorkspace({
       ) ||
       (c.status === 'OPEN' && new Date(c.closesAt) <= new Date()),
   );
+  const fullyEmpty =
+    ready &&
+    tab === 'explore' &&
+    !open.length &&
+    !underway.length &&
+    !ideas.length;
   return (
     <main className={styles.workspace}>
-      <header className={styles.workspaceHero}>
+      <header
+        className={`${styles.workspaceHero} ${fullyEmpty ? styles.workspaceHeroCompact : ''}`}
+      >
         <div>
           <span className={styles.eyebrow}>
             <Users size={15} /> BUY BETTER, TOGETHER
@@ -117,6 +130,8 @@ export default async function GroupBuyWorkspace({
             account.
           </p>
         </div>
+      ) : fullyEmpty ? (
+        <WorkspaceEmpty />
       ) : tab === 'board' ? (
         <>
           <IdeasHeading internal signedIn />

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Link2, Play } from 'lucide-react';
+import { ArrowUpRight, Link2, CalendarDays } from 'lucide-react';
 import SupportWhatsApp from '@/components/support/SupportWhatsApp';
 import styles from './LinksPage.module.css';
 
@@ -67,7 +67,9 @@ export default function LinksPage() {
 
       <div className={styles.shell}>
         <header className={styles.intro}>
-          <span className={styles.iconTile} aria-hidden="true"><Link2 size={29} strokeWidth={1.9} /></span>
+          <span className={styles.iconTile} aria-hidden="true">
+            <Link2 size={29} strokeWidth={1.9} />
+          </span>
           <p className={styles.kicker}>SURE IMPORTS LINKS</p>
           <h1>Explore Sure Imports</h1>
           <p>Go straight to the shop, service or guide you need.</p>
@@ -75,21 +77,31 @@ export default function LinksPage() {
 
         <nav className={styles.mainNav} aria-label="Shop and services">
           <div className={styles.directory}>
-            <Link href="/buy-from-chinese-websites/video" className={styles.primaryAction}>
-              <Play size={17} aria-hidden="true" />
-              Watch the 1688 guide
+            <Link
+              href="/register?utm_source=sureimports_links&utm_medium=owned&utm_campaign=free_import_training"
+              className={styles.primaryAction}
+            >
+              <CalendarDays size={17} aria-hidden="true" />
+              Join our free live import training
             </Link>
-            <p className={styles.primaryHint}>See how to order from 1688 and other Chinese websites.</p>
+            <p className={styles.primaryHint}>
+              Learn to buy and ship from China to Nigeria. Saturdays, 7–8pm WAT
+              · live on Zoom.
+            </p>
             <div className={styles.routeList}>
-            {destinations.map(({ href, title, detail }) => (
-              <Link key={href} href={href} className={styles.route}>
-                <span className={styles.routeCopy}>
-                  <strong>{title}</strong>
-                  <span>{detail}</span>
-                </span>
-                <ArrowUpRight className={styles.routeArrow} size={19} aria-hidden="true" />
-              </Link>
-            ))}
+              {destinations.map(({ href, title, detail }) => (
+                <Link key={href} href={href} className={styles.route}>
+                  <span className={styles.routeCopy}>
+                    <strong>{title}</strong>
+                    <span>{detail}</span>
+                  </span>
+                  <ArrowUpRight
+                    className={styles.routeArrow}
+                    size={19}
+                    aria-hidden="true"
+                  />
+                </Link>
+              ))}
             </div>
           </div>
         </nav>
@@ -108,7 +120,9 @@ export default function LinksPage() {
 
         <footer className={styles.footer}>
           <span>Need a hand with your next step?</span>
-          <div className={styles.supportAction}><SupportWhatsApp /></div>
+          <div className={styles.supportAction}>
+            <SupportWhatsApp />
+          </div>
         </footer>
       </div>
     </main>

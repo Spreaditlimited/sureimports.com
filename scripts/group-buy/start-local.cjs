@@ -19,6 +19,12 @@ const child = spawn(
     env: {
       ...process.env,
       DATABASE_URL: url,
+      ...(target === 'website'
+        ? {
+            NEXT_PUBLIC_SITE_URL: 'http://localhost:3034',
+            ROOT_URL: 'http://localhost:3034',
+          }
+        : {}),
       GROUP_BUY_LOCAL_PREVIEW: '1',
       GROUP_BUY_LOCAL_SIMULATION: '1',
       GROUP_BUY_EMAILS_ENABLED: '0',
