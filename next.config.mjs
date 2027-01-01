@@ -62,6 +62,8 @@ const nextConfig = {
     experimental: {
       // Reduce peak Webpack memory on the standard Git build container.
       webpackMemoryOptimizations: true,
+      // Keep compilation isolated when overriding Webpack's production cache.
+      webpackBuildWorker: true,
       // Avoid merging unrelated route styles into every public page.
       cssChunking: false,
       // Shared styles belong in cacheable CSS assets. Inlining duplicates the
@@ -70,6 +72,12 @@ const nextConfig = {
       serverActions: {
         bodySizeLimit: '55mb',
       },
+    },
+    webpack(config, { dev }) {
+      // The restored Webpack cache can exceed the standard build container's
+      // memory during compilation. Compile production assets without that cache.
+      if (!dev) config.cache = false;
+      return config;
     },
     images: {
         qualities: [75, 100],
