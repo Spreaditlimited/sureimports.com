@@ -182,16 +182,134 @@ export function faqCount(doc: FaqDocument) {
     0,
   );
 }
+/** Search only published answer text supplied to the page; no network or DB call. */
+const searchAliases = [
+  ['rmb', 'yuan', 'cny'],
+  ['naira', 'ngn'],
+  ['usd', 'dollar', 'dollars'],
+  ['shipping', 'shipment', 'shipments', 'freight'],
+  [
+    'fee',
+    'fees',
+    'charge',
+    'charges',
+    'cost',
+    'costs',
+    'price',
+    'prices',
+    'pricing',
+    'rate',
+    'rates',
+  ],
+  ['kg', 'kilogram', 'kilograms', 'kilo', 'kilos'],
+  ['cbm', 'm3'],
+  ['quantity', 'quantities', 'volume'],
+  ['consolidation', 'consolidate', 'consolidating', 'combine', 'combining'],
+  ['battery', 'batteries'],
+  ['phone', 'phones', 'smartphone', 'smartphones'],
+  ['laptop', 'laptops'],
+  ['refund', 'refunds'],
+  ['track', 'tracking'],
+  ['register', 'registration', 'signup'],
+  ['payment', 'payments', 'pay', 'paying'],
+  ['postcode', 'postal', 'zip'],
+];
+const searchStopWords = new Set(
+  'a an the i me my we our you your it its is are was be been do does did can could would should will may have has to of for from in on at with and or please how what whats which when where much about'.split(
+    ' ',
+  ),
+);
+function searchText(value: string) {
+  return value
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/₦/g, ' ngn ')
+    .replace(/\$/g, ' usd ')
+    .replace(/cubic\s+(?:metres?|meters?)/g, ' cbm ')
+    .replace(/sign[ -]?up/g, ' signup ')
+    .replace(/[^a-z0-9.]+/g, ' ')
+    .replace(/\.(?![0-9])/g, ' ')
+    .trim();
+}
+function searchTokens(value: string) {
+  return searchText(value).split(/\s+/).filter(Boolean);
+}
+/** One typo for longer words only; never fuzzy-match amounts, units or model numbers. */
+function oneTypo(a: string, b: string) {
+  if (
+    a.length < 5 ||
+    b.length < 5 ||
+    /[0-9]/.test(a + b) ||
+    Math.abs(a.length - b.length) > 1
+  )
+    return false;
+  if (a.length === b.length) {
+    const positions = [...a].flatMap((c, i) => (c === b[i] ? [] : [i]));
+    return (
+      positions.length === 1 ||
+      (positions.length === 2 &&
+        positions[1] === positions[0] + 1 &&
+        a[positions[0]] === b[positions[1]] &&
+        a[positions[1]] === b[positions[0]])
+    );
+  }
+  const shorter = a.length < b.length ? a : b,
+    longer = a.length < b.length ? b : a;
+  let i = 0,
+    j = 0,
+    skipped = false;
+  while (i < shorter.length && j < longer.length) {
+    if (shorter[i] === longer[j]) {
+      i++;
+      j++;
+    } else {
+      if (skipped) return false;
+      skipped = true;
+      j++;
+    }
+  }
+  return true;
+}
+export function faqSearchScore(item: FaqItem, query: string, group = '') {
+  if (!item.enabled) return -1;
+  const raw = searchTokens(query.slice(0, 500));
+  if (!raw.length) return 0;
+  const terms = [...new Set(raw.filter((word) => !searchStopWords.has(word)))];
+  if (!terms.length) return -1;
+  const question = searchTokens(item.question),
+    answer = searchTokens(item.answer),
+    context = searchTokens(
+      [group, ...item.links.map((link) => link.label)].join(' '),
+    );
+  let score = 0;
+  for (const term of terms) {
+    const aliases = searchAliases.find((set) => set.includes(term)) || [term];
+    const match = (words: string[]) =>
+      words.some((word) => word === term)
+        ? 8
+        : words.some((word) => aliases.includes(word))
+          ? 6
+          : words.some(
+                (word) =>
+                  term.length >= 4 &&
+                  !/[0-9]/.test(term) &&
+                  word.startsWith(term),
+              )
+            ? 3
+            : words.some((word) => oneTypo(term, word))
+              ? 1
+              : 0;
+    const q = match(question),
+      a = match(answer),
+      c = match(context);
+    if (!q && !a && !c) return -1;
+    score += q * 4 + a * 2 + c;
+  }
+  if (searchText(item.question).includes(searchText(query))) score += 50;
+  return score;
+}
 export function matchesFaq(item: FaqItem, query: string, group = '') {
-  const normalize = (value: string) =>
-    value
-      .normalize('NFKD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase();
-  const haystack = normalize([item.question, item.answer, group].join(' '));
-  return normalize(query)
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((word) => haystack.includes(word));
+  return faqSearchScore(item, query, group) >= 0;
 }

@@ -1,4 +1,8 @@
 {
+  "seo": {
+    "title": "Importing from China to Nigeria FAQs | Sure Imports",
+    "description": "Answers about 1688 orders, our Guangzhou warehouse, free consolidation, shipping to Nigeria, batteries, naira payments, gadgets and business sourcing."
+  },
   "title": "Clear answers before your next import.",
   "intro": "Importing from China to Nigeria? Find clear answers about 1688 purchases, our Guangzhou warehouse, shipping, payments and buying from Sure Imports.",
   "sections": [
@@ -64,8 +68,8 @@
         },
         {
           "id": "total-budget",
-          "question": "How do I work out the full cost before buying?",
-          "answer": "For products you have already found on Chinese websites, use Buy from Chinese Websites to build your order and review the estimated costs before payment. Your order summary includes the products, our purchasing fee, applicable VAT and estimated shipping. Shipping is reconciled once the goods are measured; any separately charged services or onward delivery should also form part of your budget. If you need a product or supplier sourced, start a project in LineScout for a quote.",
+          "question": "Which costs are included in my estimated landed total?",
+          "answer": "Your Buy from Chinese Websites order breakdown shows the product cost, purchasing fee, applicable VAT and estimated shipping. Shipping may include separate lines for supplier delivery within China and international freight. Add each component once: a total-shipping subtotal already combines its shipping lines. Budget separately for any agreed extra services and onward delivery from Lagos. The initial shipping amount is reconciled against the confirmed shipment measurements.",
           "enabled": true,
           "links": [
             {
@@ -233,6 +237,22 @@
           "links": []
         },
         {
+          "id": "separate-consolidation-agent",
+          "question": "Can I use a separate consolidation agent in China before shipping with you?",
+          "answer": "Yes. You can have another agent receive and combine your parcels before forwarding them to our China warehouse. Create a Ship With Us request first and follow the receiving and shipment-marking instructions. You can also have your suppliers send directly to us: we handle both consolidation and shipping, and standard consolidation has no separate fee.",
+          "links": [
+            {
+              "label": "Create a shipping request",
+              "href": "/ship-with-us"
+            },
+            {
+              "label": "Standard consolidation",
+              "href": "/faqs#faq-consolidation-free"
+            }
+          ],
+          "enabled": true
+        },
+        {
           "id": "identify-packages",
           "question": "How will you know which supplier packages belong to me?",
           "answer": "Create your shipping request and follow the shipment marking or label instructions provided. Share the supplier’s tracking numbers and tell us how many deliveries to expect. A supplier’s order number alone may not identify your shipment to our warehouse team.",
@@ -309,6 +329,18 @@
           ]
         },
         {
+          "id": "minimum-shipment",
+          "question": "What is your minimum shipment weight or volume?",
+          "answer": "For sea shipping to Nigeria, the minimum shipment volume is 0.1 CBM. We encourage you to build your shipment up to at least 0.2 CBM where practical, but 0.1 CBM is accepted. There is no minimum weight for air shipments charged per kilogram. These shipping minimums are separate from the minimum order total for our Buy from Chinese Websites service.",
+          "links": [
+            {
+              "label": "Create a Ship With Us request",
+              "href": "/ship-with-us"
+            }
+          ],
+          "enabled": true
+        },
+        {
           "id": "clearance-included",
           "question": "Do your shipping charges include customs clearance and duties?",
           "answer": "Our published shipping rates cover freight, customs clearance and taxes for the applicable service. This does not mean every other service or local delivery is included. Confirm the treatment of your specific goods and read your itemised quote, especially where special handling or a different delivery arrangement is involved.",
@@ -329,15 +361,20 @@
         },
         {
           "id": "weight-volume",
-          "question": "Will I pay by actual weight or by the space my goods occupy?",
-          "answer": "The applicable service determines whether charges use weight or volume. Where volumetric weight applies, a large lightweight package can cost more than its scale weight suggests. Packaging and consolidation can change the final measurement. Ask us to confirm the billing method for your goods before comparing quotes.",
+          "question": "Do you charge for actual weight and volume, or a minimum billable amount?",
+          "answer": "For our China-to-Nigeria cargo services, air shipments are charged by their actual packed weight in kilograms (kg), and sea shipments by their actual packed volume in cubic metres (CBM). We use the confirmed shipment measurements rather than rounding them up to a higher minimum chargeable weight or volume. Our 0.1 CBM sea minimum is the smallest shipment we accept; the recommended 0.2 CBM is not a minimum billing amount. Phone and laptop services quoted per device use their displayed per-device rates instead.",
           "enabled": true,
-          "links": []
+          "links": [
+            {
+              "label": "Current shipping rates",
+              "href": "/shipping-rate"
+            }
+          ]
         },
         {
           "id": "weight-concern",
           "question": "What if I think my Nigeria shipment has been weighed incorrectly?",
-          "answer": "Raise the concern with our team. You may verify the shipment’s weight at our Lagos office before paying the shipping charges and collecting the goods. If the bill is based on volumetric weight, the package dimensions also need to be considered. Raising a weight concern does not automatically put the shipment on hold.",
+          "answer": "If you think the recorded measurement is incorrect, raise it with our team using your shipment reference. You can verify a Nigeria-bound shipment’s weight at our Lagos office before paying the shipping charges and collecting the goods. For a sea shipment, ask us to review the packed dimensions and CBM calculation. Raising a measurement concern does not automatically place the shipment on hold.",
           "enabled": true,
           "links": []
         }
@@ -383,13 +420,21 @@
         },
         {
           "id": "track-warehouse",
-          "question": "Can I track my goods from your Chinese warehouse to Nigeria?",
-          "answer": "You can follow available shipment updates through your Sure Imports account and our team. Your supplier’s China tracking number covers the supplier-to-warehouse leg; international tracking follows the reference supplied for the onward shipment. Not every cargo route provides continuous parcel-style location scans, so contact us for the latest operational update when no scan is available.",
+          "question": "Do you provide tracking from your China warehouse to Nigeria?",
+          "answer": "Yes. Create a Ship With Us request before sending your goods to us. This records the shipment in your account and generates a Sure Imports shipment reference that you can use in the International tracking section at sureimports.com/track. You can also follow status updates in your dashboard. Your supplier’s courier tracking number covers delivery to our China warehouse and is separate from your Sure Imports reference. Our international tracking shows shipment stages rather than a continuous live location.",
           "enabled": true,
           "links": [
             {
-              "label": "Track a shipment",
+              "label": "Create a Ship With Us request",
+              "href": "/ship-with-us"
+            },
+            {
+              "label": "Track your shipment",
               "href": "/track"
+            },
+            {
+              "label": "My shipping requests",
+              "href": "/dashboard/shipping-only"
             }
           ]
         },
@@ -408,9 +453,25 @@
         {
           "id": "shipping-payment-timing",
           "question": "When do I pay shipping charges for Nigeria-bound goods?",
-          "answer": "For Buy from Chinese Websites orders, you pay estimated shipping together with the product payment upfront. The estimate uses the weight or volume in cubic metres (CBM) entered during order creation. We reconcile it against the confirmed shipment measurements, and you either pay the balance or receive a refund for any overpayment. If you have already bought the goods yourself and are using Ship With Us, follow the payment instructions for your shipping request. Any refund is available in your dashboard, where you can choose to move it to your Sure Imports wallet or request payment directly to your bank account.",
+          "answer": "For Buy from Chinese Websites orders, you pay estimated shipping together with the product payment before purchasing begins. We reconcile the estimate against the confirmed shipment measurements and show any balance or refund in your account. If you bought the goods yourself and are using Ship With Us, follow the payment instructions for that shipping request; Nigeria-bound shipping-only charges are typically paid after arrival, before collection or onward delivery.",
           "enabled": true,
           "links": []
+        },
+        {
+          "id": "shipment-protection",
+          "question": "What protection do you provide if goods are lost, damaged or delayed?",
+          "answer": "We provide comprehensive protection for the goods we ship. If your shipment is lost, damaged or delayed, contact our support team with your Sure Imports shipment reference and a description of the issue. For damage or missing items, keep the packaging and include clear photos and your purchase records to help us investigate. We will review the shipment, explain the resolution and confirm any applicable compensation. Shipping times are estimates; a delay does not by itself establish that a shipment is lost.",
+          "links": [
+            {
+              "label": "Contact support about a shipment",
+              "href": "/contact-us#contact-options"
+            },
+            {
+              "label": "Shipping policy",
+              "href": "/shipping-policy"
+            }
+          ],
+          "enabled": true
         }
       ]
     },
@@ -748,12 +809,24 @@
               "href": "/contact-us#contact-options"
             }
           ]
+        },
+        {
+          "id": "customer-portal",
+          "question": "Do you have a customer portal for tracking shipments and contacting support?",
+          "answer": "Yes. Sign in to your Sure Imports account to view your shipping requests, shipment references and status updates. You can also open Support from the dashboard when you need help. The website works on phones and desktop browsers, so you can use your account without downloading an app. For a shipping question, include the shipment reference so we can find the right record.",
+          "links": [
+            {
+              "label": "Open my shipping dashboard",
+              "href": "/dashboard/shipping-only"
+            },
+            {
+              "label": "Track without signing in",
+              "href": "/track"
+            }
+          ],
+          "enabled": true
         }
       ]
     }
-  ],
-  "seo": {
-    "title": "Importing from China to Nigeria FAQs | Sure Imports",
-    "description": "Answers about 1688 orders, our Guangzhou warehouse, free consolidation, shipping to Nigeria, batteries, naira payments, gadgets and business sourcing."
-  }
+  ]
 }

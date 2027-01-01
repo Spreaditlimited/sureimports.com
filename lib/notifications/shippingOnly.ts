@@ -38,8 +38,8 @@ export async function notifyNewShippingOnlyRequest(
   <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Shipment Name</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${input.shippingName}</td></tr>
   <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Destination</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${shippingToName}</td></tr>
   <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Shipping Plan</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${shippingPlanName}</td></tr>
-  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Gross Weight</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${input.grossWeight}</td></tr>
-  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Tracking Number</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${input.trackingNumber || '-'}</td></tr>
+  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Shipment measurement</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${input.grossWeight}</td></tr>
+  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Supplier tracking number</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${input.trackingNumber || '-'}</td></tr>
   <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Expected Shipments</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${input.expectedShipments || '-'}</td></tr>
 </table>
 <p style="margin-top:10px;"><b>Description</b><br />${input.description}</p>`;

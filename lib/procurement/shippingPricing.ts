@@ -56,6 +56,7 @@ export async function resolveNewProcurementShippingPricing(
         select: {
           shippingPlanName: true,
           shippingPlanRate: true,
+          shippingPlanUnit: true,
         },
         take: 1,
       },
@@ -104,7 +105,8 @@ export async function resolveNewProcurementShippingPricing(
   return {
     ...deviceSnapshot,
     version: PROCUREMENT_SHIPPING_PRICING_VERSION,
-    measurementUnit: 'KG',
+    measurementUnit:
+      plan.shippingPlanUnit?.toUpperCase() === 'CBM' ? 'CBM' : 'KG',
     rate: positiveNumber(plan.shippingPlanRate, 'Shipping-plan rate'),
     rateCurrency: 'USD',
     countryName: country.countryName,

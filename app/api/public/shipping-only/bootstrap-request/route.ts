@@ -1,3 +1,4 @@
+import { resolveShippingOnlyMeasurement } from '@/lib/shipping/optionsServer';
 import { after, NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { verifyToken } from '@/lib/jwt';
@@ -61,7 +62,7 @@ export async function POST(request: NextRequest) {
     const whatsappNumber = normalize(body.request.whatsappNumber);
     const shippingName = normalize(body.request.shippingName);
     const shippingTo = normalize(body.request.shippingTo);
-    const grossWeight = normalize(body.request.grossWeight);
+    let grossWeight = normalize(body.request.grossWeight);
     const trackingNumber = normalize(body.request.trackingNumber);
     const shippingPlan = normalize(body.request.shippingPlan);
     const expectedShipments = normalize(body.request.expectedShipments);
@@ -72,7 +73,7 @@ export async function POST(request: NextRequest) {
         {
           statusx: 'FAILED_VALIDATION',
           message:
-            'Please complete shipping name, destination country, shipping plan, gross weight, and expected shipment notes.',
+            'Please complete shipping name, destination country, shipping plan, shipment measurement, and expected shipment notes.',
         },
         { status: 400 },
       );
@@ -115,6 +116,12 @@ export async function POST(request: NextRequest) {
         },
         { status: 401 },
       );
+    }
+
+    try {
+      grossWeight=(await resolveShippingOnlyMeasurement(shippingTo,shippingPlan,grossWeight)).grossWeight;
+    } catch(error) {
+      return NextResponse.json({statusx:'FAILED_VALIDATION',message:(error as Error).message},{status:400});
     }
 
     const owner = await websiteShippingOwner(user.pidUser);

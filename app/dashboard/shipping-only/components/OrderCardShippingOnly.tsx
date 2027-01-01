@@ -197,7 +197,7 @@ export default function OrderCardShippingOnly({
             </div>
             <div>
               <p className="text-[10px] font-bold uppercase text-slate-400">
-                Gross Weight
+                Shipment measurement
               </p>
               <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 {grossWeight}

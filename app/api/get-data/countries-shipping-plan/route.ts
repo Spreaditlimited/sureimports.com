@@ -1,4 +1,7 @@
-import { shippingMethodLabel, shippingTimeline } from '@/lib/shippingPresentation';
+import {
+  shippingMethodLabel,
+  shippingTimeline,
+} from '@/lib/shippingPresentation';
 import { getDeviceShippingSettings } from '@/lib/procurement/deviceShippingSettings';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
@@ -30,7 +33,10 @@ export async function GET() {
     const nigeriaSeaRate = Number(financial?.quotationSeaRateNgnPerCbm);
     const response = countries.map((country) => ({
       ...country,
-      deviceRates: country.countryName?.trim().toLowerCase() === 'nigeria' ? deviceRates : null,
+      deviceRates:
+        country.countryName?.trim().toLowerCase() === 'nigeria'
+          ? deviceRates
+          : null,
       shippingPlans: country.shippingPlans.map((plan) => {
         const isNigeriaSea =
           country.countryName?.trim().toLowerCase() === 'nigeria' &&
@@ -38,12 +44,18 @@ export async function GET() {
         return {
           ...plan,
           shippingPlanDisplayName: shippingMethodLabel(plan.shippingPlanName),
-          estimatedShippingTimeline: shippingTimeline(country.countryName, plan.shippingPlanName),
+          estimatedShippingTimeline: shippingTimeline(
+            country.countryName,
+            plan.shippingPlanName,
+          ),
           shippingPlanRate:
             isNigeriaSea && Number.isFinite(nigeriaSeaRate)
               ? nigeriaSeaRate
               : plan.shippingPlanRate,
-          shippingPlanUnit: isNigeriaSea ? 'CBM' : 'KG',
+          shippingPlanUnit:
+            isNigeriaSea || plan.shippingPlanUnit?.toUpperCase() === 'CBM'
+              ? 'CBM'
+              : 'KG',
           shippingPlanCurrency: isNigeriaSea ? 'NGN' : 'USD',
         };
       }),

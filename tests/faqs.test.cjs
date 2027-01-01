@@ -28,7 +28,7 @@ const settings = load('lib/faqs/settings.ts', {
 test('all seeded answers validate, are grouped, and include the confirmed customer answers', () => {
   const doc = policy.validateFaqDocument(seed);
   assert.equal(doc.sections.length, 10);
-  assert.equal(policy.faqCount(doc), 64);
+  assert.equal(policy.faqCount(doc), 68);
   const items = new Map(
     doc.sections.flatMap((s) => s.items).map((i) => [i.id, i]),
   );
@@ -80,7 +80,7 @@ test('hidden answers and empty groups are removed without modifying the saved dr
   const pub = policy.publicFaqDocument(doc);
   assert.equal(pub.sections.length, 9);
   assert.equal(doc.sections.length, 10);
-  assert.equal(policy.faqCount(pub), 58);
+  assert.equal(policy.faqCount(pub), 62);
 });
 test('search is local, accent-insensitive and finds terms across question and answer', () => {
   const item = {
@@ -187,7 +187,7 @@ test('public reader selects only published content and cannot fall through to a 
   assert.doesNotMatch(queries[0], /draftJson/);
   published = JSON.stringify(seed);
   const result = await reader.getPublicFaqs();
-  assert.equal(policy.faqCount(result.document), 64);
+  assert.equal(policy.faqCount(result.document), 68);
   assert.match(
     result.document.sections[0].items.find((i) => i.id === 'small-first-order')
       .answer,
@@ -333,4 +333,64 @@ test('rate board reads phone and laptop shipping from saved settings in the same
   );
   assert.equal(calls.length, 1);
   assert.match(calls[0], /nigeria_device_shipping_settings/);
+});
+
+test('FAQ search understands buyer wording, currency aliases, punctuation and a single long-word typo', () => {
+  const items = seed.sections.flatMap((section) =>
+    section.items.map((item) => ({ item, group: section.title })),
+  );
+  const checks = [
+    ['what is your yuan rate?', 'rmb-yuan-rate'],
+    ["What's your sea shipping rate?", 'sea-rates'],
+    ['What is the minimum sea shipping quantity?', 'minimum-shipment'],
+    ['how much is sea freight?', 'sea-rates'],
+    ['minimum cubic metres', 'minimum-shipment'],
+    ['warehouse post-code', 'warehouse-postcode'],
+    ['consolidaion', 'consolidation-free'],
+    ['batteries', 'built-in-batteries'],
+    ['₦ payment', 'pay-naira'],
+    ['how can I track my shipment?', 'track-warehouse'],
+  ];
+  for (const [query, id] of checks) {
+    const row = items.find((row) => row.item.id === id);
+    assert.ok(
+      policy.matchesFaq(row.item, query, row.group),
+      `${query} should find ${id}`,
+    );
+  }
+});
+test('search excludes disabled items and unrelated words; numeric amounts must match exactly', () => {
+  const item = {
+    id: 'x',
+    enabled: true,
+    question: 'Minimum sea shipment',
+    answer: 'The minimum is 0.1 CBM.',
+    links: [],
+  };
+  assert.equal(policy.matchesFaq(item, '0.1 cbm'), true);
+  assert.equal(policy.matchesFaq(item, '0.2 cbm'), false);
+  assert.equal(policy.matchesFaq(item, 'airplanes'), false);
+  assert.equal(policy.matchesFaq({ ...item, enabled: false }, ''), false);
+  assert.equal(policy.matchesFaq(item, 'how do I'), false);
+  assert.equal(policy.matchesFaq(item, '?!'), true);
+  assert.equal(policy.matchesFaq(item, 'minimum warranty'), false);
+});
+test('question matches rank ahead of answer mentions, clearing search restores document order', () => {
+  const base = { id: 'x', enabled: true, links: [] };
+  const direct = {
+    ...base,
+    question: 'What is your sea shipping rate?',
+    answer: 'Check the rate board.',
+  };
+  const mention = {
+    ...base,
+    question: 'How do I pay?',
+    answer: 'Your sea shipping rate appears on the invoice.',
+  };
+  assert.ok(
+    policy.faqSearchScore(direct, 'sea shipping rate') >
+      policy.faqSearchScore(mention, 'sea shipping rate'),
+  );
+  assert.equal(policy.faqSearchScore(direct, ''), 0);
+  assert.equal(policy.faqSearchScore(mention, ''), 0);
 });

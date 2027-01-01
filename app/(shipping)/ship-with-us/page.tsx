@@ -63,7 +63,7 @@ export const metadata: Metadata = pageShareMetadata('/ship-with-us', {
 const workflow = [
   {
     title: 'Create your shipment request',
-    text: 'Tell us the destination, estimated weight, shipment label name, tracking details and what your supplier is sending.',
+    text: 'Tell us the destination, estimated weight or CBM, shipment label name, tracking details and what your supplier is sending.',
     icon: ClipboardCheck,
   },
   {
@@ -100,7 +100,7 @@ const bestFor = [
 const checks = [
   'Supplier tracking number or expected dispatch date',
   'Correct shipment label/name for warehouse matching',
-  'Estimated gross weight in kilograms',
+  'Estimated packed weight or volume for the selected shipping route',
   'Product category, quantity and any restricted-item details',
   'Whether goods contain batteries, liquids, powders or fragile items',
   'Destination country, delivery address and preferred shipping plan',
@@ -162,7 +162,7 @@ const faqs = [
   {
     question: 'What details do I need before submitting a shipment request?',
     answer:
-      'You should provide contact details, destination, shipment name, estimated gross weight, supplier tracking number if available, shipping plan and clear notes about what is inside the shipment.',
+      'You should provide contact details, destination, shipment name, estimated weight or CBM for the selected route, supplier tracking number if available, shipping plan and clear notes about what is inside the shipment.',
   },
 ];
 
@@ -437,7 +437,7 @@ export default function ShipWithUsPage() {
                 </h2>
                 <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">
                   Add your contact details, shipment name, destination,
-                  estimated weight and shipment notes. If you already have
+                  estimated weight or CBM and shipment notes. If you already have
                   supplier tracking, include it now.
                 </p>
               </div>

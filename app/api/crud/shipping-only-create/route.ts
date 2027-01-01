@@ -1,170 +1,123 @@
-// app/api/upload/route.ts
-import { createPrismaClient } from '@/lib/prisma';
-import { random } from 'lodash';
-import getFileExt from '@/app/utils/fileExt';
-import fileFilter from '@/utils/fileFilter';
-import randomGenerator from '@/lib/helpers/randomGenerator';
-import { NextResponse } from 'next/server';
-import { generateSlug } from '@/utils/slugGenerator';
+import { NextRequest, NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
+import { verifyToken } from '@/lib/jwt';
+import { createShippingRequest } from '@/lib/shipping/createShippingRequest';
+import { resolveShippingOnlyMeasurement } from '@/lib/shipping/optionsServer';
 import { notifyNewShippingOnlyRequest } from '@/lib/notifications/shippingOnly';
 
-const prisma = createPrismaClient();
-
-export async function POST(request: Request) {
-  //GET FORM JSON DATA
-
-  console.log('JESUS IS GOD');
-
-  const {
-    pidUser,
-    email,
-    pidShippingOnly,
-    whatsappNumber,
-    shippingName,
-    shippingTo,
-    grossWeight,
-    trackingNumber,
-    shippingPlan,
-    expectedShipments,
-    wantProductVerification,
-    wantConsolidation,
-    multipleSuppliers,
-    description,
-  } = await request.json();
-
-  console.log('JESUS IS KING');
-
+export async function POST(request: NextRequest) {
+  const reply = (status: string, message: string, httpStatus = 400) =>
+    NextResponse.json(
+      {
+        responsex: { status, message },
+        successx: status === 'SUCCESS',
+        userx: null,
+      },
+      { status: httpStatus },
+    );
   if (
-    whatsappNumber === undefined ||
-    whatsappNumber === '' ||
-    whatsappNumber === null ||
-    shippingName === undefined ||
-    shippingName === '' ||
-    shippingName === null ||
-    grossWeight === undefined ||
-    grossWeight === '' ||
-    grossWeight === null ||
-    trackingNumber === undefined ||
-    // trackingNumber === '' ||
-    // trackingNumber === null ||
-    shippingTo === undefined ||
-    shippingTo === '' ||
-    shippingTo === null ||
-    wantProductVerification === undefined ||
-    wantProductVerification === '' ||
-    wantProductVerification === null ||
-    wantConsolidation === undefined ||
-    wantConsolidation === '' ||
-    wantConsolidation === null ||
-    shippingPlan === undefined ||
-    shippingPlan === '' ||
-    shippingPlan === null ||
-    description === undefined ||
-    description === '' ||
-    description === null
-  ) {
-    const responsex = {
-      message: 'Fields cannot be submitted empty!',
-      status: 'EMPTY_FIELD',
-    };
-    return NextResponse.json(
-      { responsex, successx: true, userx: null },
-      { status: 200 },
+    request.headers.get('sec-fetch-site') === 'cross-site' ||
+    (request.headers.get('origin') &&
+      request.headers.get('origin') !== new URL(request.url).origin)
+  )
+    return reply(
+      'FAILED',
+      'Submit your shipping request from your dashboard.',
+      403,
+    );
+  let pidUser: string;
+  try {
+    const payload = verifyToken(request.cookies.get('token')?.value || '');
+    if (
+      !payload ||
+      typeof payload !== 'object' ||
+      !('pidUser' in payload) ||
+      typeof payload.pidUser !== 'string'
+    )
+      throw new Error();
+    pidUser = payload.pidUser;
+  } catch {
+    return reply(
+      'AUTH_REQUIRED',
+      'Please sign in to create a shipping request.',
+      401,
     );
   }
-
-  //CHECK IF USER PID AND CID EXISTS
-  const user = await prisma.users.findUnique({
-    where: {
-      pidUser: pidUser,
-      userEmail: email,
-    },
-  });
-
-  if (user) {
-    /////////////// RETURN RESPONSE ///////////////
-    //CREATE REQUEST
-
-    const createx = await prisma.shipping_only.create({
-      data: {
-        pidShippingOnly: pidShippingOnly,
-        pidUser: pidUser,
-        whatsappNumber: whatsappNumber,
-        shippingName: shippingName,
-        shippingTo: shippingTo,
-        grossWeight: grossWeight,
-        trackingNumber: trackingNumber,
-        shippingPlan: shippingPlan,
-        expectedShipments: expectedShipments,
-        wantProductVerification: wantProductVerification,
-        wantConsolidation: wantConsolidation,
-        multipleSuppliers: multipleSuppliers,
-        description: description,
-        status: 'request-received',
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      },
+  try {
+    const body = await request.json();
+    if (body.pidUser && body.pidUser !== pidUser)
+      return reply(
+        'FAILED',
+        'This request does not belong to your account.',
+        403,
+      );
+    const user = await prisma.users.findUnique({
+      where: { pidUser },
+      select: { userFirstname: true, userLastname: true, userEmail: true },
     });
-
-    // CONFIRM THAT PROFILE DATA HAS BEEN UPDATED THEN UPLOAD IMAGE
-    if (createx) {
-      try {
-        try {
-          await notifyNewShippingOnlyRequest({
-            pidShippingOnly,
-            customerName:
-              `${user.userFirstname || ''} ${user.userLastname || ''}`.trim() ||
-              shippingName ||
-              'Customer',
-            customerEmail: user.userEmail || email || '',
-            whatsappNumber,
-            shippingName,
-            shippingTo,
-            shippingPlan,
-            grossWeight,
-            trackingNumber,
-            expectedShipments,
-            description,
-          });
-        } catch (emailError) {
-          console.error(
-            'shipping-only create email notification failed:',
-            emailError,
-          );
-        }
-
-        //GET FILE PAYLOAD
-        const responsex = {
-          message: 'Your request has been successfuly submitted!',
-          status: 'SUCCESS',
-        };
-        return NextResponse.json(
-          { responsex, successx: true, userx: null },
-          { status: 200 },
-        );
-      } catch (error) {
-        //GET RESPONSE MESSAGE FOR THE FORM FEEDBACK
-        const responsex = {
-          message: 'Failed saving record! Please contact the admin.',
-          status: 'FAILED',
-        };
-        return NextResponse.json(
-          { responsex, successx: true, userx: null },
-          { status: 401 },
-        );
-      }
-    } else {
-      //GET RESPONSE MESSAGE FOR THE FORM FEEDBACK
-      const responsex = {
-        message: 'Failed saving record! Please contact the admin.',
-        status: 'FAILED',
-      };
-      return NextResponse.json(
-        { responsex, successx: true, userx: null },
-        { status: 401 },
+    if (!user) return reply('AUTH_REQUIRED', 'Please sign in again.', 401);
+    const read = (key: string, max = 2000) =>
+      typeof body[key] === 'string' ? body[key].trim().slice(0, max) : '';
+    const shippingName = read('shippingName', 191),
+      shippingTo = read('shippingTo', 100),
+      shippingPlan = read('shippingPlan', 100),
+      whatsappNumber = read('whatsappNumber', 32),
+      description = read('description');
+    if (
+      !shippingName ||
+      !shippingTo ||
+      !shippingPlan ||
+      !whatsappNumber ||
+      !description
+    )
+      return reply('EMPTY_FIELD', 'Complete the required shipment fields.');
+    let grossWeight: string;
+    try {
+      grossWeight = (
+        await resolveShippingOnlyMeasurement(
+          shippingTo,
+          shippingPlan,
+          body.grossWeight,
+        )
+      ).grossWeight;
+    } catch (error) {
+      return reply('FAILED', (error as Error).message);
+    }
+    const details = {
+      pidUser,
+      shippingName,
+      shippingTo,
+      shippingPlan,
+      whatsappNumber,
+      grossWeight,
+      trackingNumber: read('trackingNumber', 191),
+      expectedShipments: read('expectedShipments'),
+      description,
+      wantProductVerification: body.wantProductVerification === true,
+      wantConsolidation: body.wantConsolidation === true,
+      multipleSuppliers: body.multipleSuppliers === true,
+    };
+    const created = await createShippingRequest(details);
+    try {
+      await notifyNewShippingOnlyRequest({
+        ...details,
+        pidShippingOnly: created.shippingRequest.pidShippingOnly,
+        customerEmail: user.userEmail,
+        customerName:
+          [user.userFirstname, user.userLastname].filter(Boolean).join(' ') ||
+          shippingName,
+      });
+    } catch {
+      console.error(
+        'Shipping request saved; confirmation email could not be sent.',
       );
     }
+    return reply('SUCCESS', 'Your shipping request has been submitted.', 200);
+  } catch {
+    return reply(
+      'FAILED',
+      'Could not save your shipping request. Please retry.',
+      500,
+    );
   }
-
-  //END
 }

@@ -1,6 +1,9 @@
 'use client';
 
-import { shippingOptionLabel } from '@/lib/shippingPresentation';
+import {
+  shippingOptionLabel,
+  shippingMethodLabel,
+} from '@/lib/shippingPresentation';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Form,
@@ -14,18 +17,18 @@ import { Button } from '@/components/ui/button';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { 
-  Check, 
-  ChevronDown, 
-  Phone, 
-  User, 
-  Globe2, 
-  Scale, 
-  Hash, 
-  Truck, 
+import {
+  Check,
+  ChevronDown,
+  Phone,
+  User,
+  Globe2,
+  Scale,
+  Hash,
+  Truck,
   FileText,
   Boxes,
-  Send
+  Send,
 } from 'lucide-react';
 import { cn } from '@/_lib/utils';
 import {
@@ -48,17 +51,13 @@ import { useAuth } from '@/app/context/AuthContext';
 import { useNavigationWithAlert } from '@/hooks/useNavigationWithAlert';
 import { Input } from '@/components/ui/input-with-dark-mode';
 
-type ShippingPlanOption = {
-  pidShippingPlan: string;
-  shippingPlanName: string;
-  shippingPlanRate: number;
-};
-
-type CountryOption = {
-  pidCountry: string;
-  countryName: string;
-  shippingPlans: ShippingPlanOption[];
-};
+import DestinationSelect from '@/components/shipping/DestinationSelect';
+import {
+  shipmentMeasurement,
+  shippingOnlyRateLabel,
+  validateShipmentMeasurement,
+  type ShippingOnlyCountry,
+} from '@/lib/shipping/options';
 
 const formSchema = z.object({
   pidUser: z.string(),
@@ -67,8 +66,8 @@ const formSchema = z.object({
   shippingName: z.string().min(1, {
     message: 'Name is required',
   }),
-  shippingTo: z.string().min(1, 'select the country you are shipping from'),
-  grossWeight: z.string().min(1, 'select the gross weight of the product'),
+  shippingTo: z.string().min(1, 'Select your destination country'),
+  grossWeight: z.string().min(1, 'Enter the shipment measurement'),
   trackingNumber: z.string().optional(),
   shippingPlan: z.string().min(1, 'select the shipping plan'),
   expectedShipments: z.string().optional(),
@@ -92,12 +91,11 @@ function ShippingOnlyForm() {
   const productID = 'SL' + new Date().getTime().toString();
   const navigateWithAlert = useNavigationWithAlert();
   const { user } = useAuth();
-  
+
   const pidUser = user?.pidUser || '';
   const [pidShippingOnly] = useState(productID);
   const [email] = useState(user?.userEmail || '');
-  const [countries, setCountries] = useState<CountryOption[]>([]);
-  const [isCountryOpen, setIsCountryOpen] = useState(false);
+  const [countries, setCountries] = useState<ShippingOnlyCountry[]>([]);
   const [isShippingPlanOpen, setIsShippingPlanOpen] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -125,17 +123,24 @@ function ShippingOnlyForm() {
     [countries, shippingTo],
   );
   const shippingPlans = selectedCountry?.shippingPlans ?? [];
+  const selectedPlan = shippingPlans.find(
+    (p) => p.pidShippingPlan === form.watch('shippingPlan'),
+  );
+  const measure = shipmentMeasurement(
+    selectedPlan,
+    selectedCountry?.countryName,
+  );
 
   useEffect(() => {
     const fetchCountries = async () => {
       try {
-        const res = await fetch('/api/get-data/countries-shipping-plan', {
+        const res = await fetch('/api/shipping/options', {
           cache: 'no-store',
         });
         if (!res.ok) {
           throw new Error('Unable to fetch countries');
         }
-        const data = (await res.json()) as CountryOption[];
+        const data = (await res.json()) as ShippingOnlyCountry[];
         setCountries(Array.isArray(data) ? data : []);
       } catch (error) {
         toast.error('Unable to load destination countries and shipping plans.');
@@ -177,6 +182,18 @@ function ShippingOnlyForm() {
   }, [form, user]);
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    try {
+      if (!selectedPlan || !selectedCountry)
+        throw new Error('Choose an available shipping plan.');
+      validateShipmentMeasurement(
+        values.grossWeight,
+        selectedPlan,
+        selectedCountry.countryName,
+      );
+    } catch (error) {
+      form.setError('grossWeight', { message: (error as Error).message });
+      return;
+    }
     toast.info('Processing request...');
 
     try {
@@ -192,9 +209,12 @@ function ShippingOnlyForm() {
         navigateWithAlert(
           '/dashboard/shipping-only/request-received',
           'success',
-          'Your request has been submitted!'
+          'Your request has been submitted!',
         );
-      } else if (data.responsex?.status === 'EMPTY_FIELD' || data.responsex?.status === 'FAILED') {
+      } else if (
+        data.responsex?.status === 'EMPTY_FIELD' ||
+        data.responsex?.status === 'FAILED'
+      ) {
         toast.warning(data.responsex.message);
       } else {
         toast.error('An unexpected error occurred. Please try again.');
@@ -205,9 +225,11 @@ function ShippingOnlyForm() {
   };
 
   return (
-    <div className="rounded-[24px] border border-slate-200 bg-white shadow-sm transition-all dark:border-slate-700 dark:bg-[#161629]">
+    <div className="w-full min-w-0 rounded-[24px] border border-slate-200 bg-white shadow-sm transition-all dark:border-slate-700 dark:bg-[#161629]">
       <div className="border-b border-slate-100 p-6 dark:border-slate-700">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">Submit Shipment Details</h2>
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          Submit Shipment Details
+        </h2>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           Complete this form to alert our warehouse about your incoming goods.
         </p>
@@ -216,9 +238,8 @@ function ShippingOnlyForm() {
       <div className="p-6">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            
             {/* Group 1: Basic Info */}
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 [&>*]:min-w-0">
               <FormField
                 control={form.control}
                 name="whatsappNumber"
@@ -226,7 +247,7 @@ function ShippingOnlyForm() {
                   <FormItem>
                     <FormControl>
                       <div className="relative">
-                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                        <Phone className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                         <Input
                           placeholder="WhatsApp Number"
                           className="w-full rounded-xl border border-slate-200 bg-slate-50 py-6 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:border-slate-700 dark:bg-[#0f1020] dark:text-white dark:placeholder:text-slate-600"
@@ -245,7 +266,7 @@ function ShippingOnlyForm() {
                   <FormItem>
                     <FormControl>
                       <div className="relative">
-                        <User className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                        <User className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                         <Input
                           placeholder="Name on Shipment"
                           className="w-full rounded-xl border border-slate-200 bg-slate-50 py-6 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:border-slate-700 dark:bg-[#0f1020] dark:text-white dark:placeholder:text-slate-600"
@@ -260,64 +281,24 @@ function ShippingOnlyForm() {
             </div>
 
             {/* Group 2: Logistics */}
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 [&>*]:min-w-0">
               <FormField
                 control={form.control}
                 name="shippingTo"
                 render={({ field }) => (
                   <FormItem>
-                    <Popover open={isCountryOpen} onOpenChange={setIsCountryOpen}>
-                      <PopoverTrigger asChild>
-                        <FormControl>
-                          <Button
-                            variant="outline"
-                            className={cn(
-                              'w-full justify-between rounded-xl border border-slate-200 bg-slate-50 py-6 pl-4 pr-4 text-sm text-slate-900 hover:bg-slate-100 focus:ring-2 focus:ring-blue-500/50 dark:border-slate-700 dark:bg-[#0f1020] dark:text-white dark:hover:bg-[#1d1f36]',
-                              !field.value && 'text-slate-400 dark:text-slate-600'
-                            )}
-                          >
-                            <div className="flex items-center gap-3 overflow-hidden">
-                              <Globe2 className="h-4 w-4 shrink-0 text-slate-400" />
-                              <span className="truncate">
-                                {field.value
-                                  ? countries.find((country) => country.pidCountry === field.value)?.countryName
-                                  : 'Destination Country'}
-                              </span>
-                            </div>
-                            <ChevronDown className="h-4 w-4 shrink-0 opacity-50" />
-                          </Button>
-                        </FormControl>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-[calc(100vw-2rem)] max-w-[300px] p-0 border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900 shadow-xl">
-                        <Command className="bg-transparent">
-                          <CommandInput placeholder="Search country..." className="border-none focus:ring-0 dark:text-white" />
-                          <CommandEmpty className="py-3 text-center text-sm text-slate-500">No country found.</CommandEmpty>
-                          <CommandGroup className="max-h-64 overflow-y-auto custom-scrollbar">
-                            {countries.map((country) => (
-                              <CommandList key={country.pidCountry}>
-                                <CommandItem
-                                  value={country.countryName}
-                                  onSelect={() => {
-                                    form.setValue('shippingTo', country.pidCountry);
-                                    form.setValue('shippingPlan', '');
-                                    setIsCountryOpen(false);
-                                  }}
-                                  className="cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
-                                >
-                                  <Check
-                                    className={cn(
-                                      'mr-2 h-4 w-4',
-                                      country.pidCountry === field.value ? 'opacity-100 text-blue-500' : 'opacity-0'
-                                    )}
-                                  />
-                                  {country.countryName}
-                                </CommandItem>
-                              </CommandList>
-                            ))}
-                          </CommandGroup>
-                        </Command>
-                      </PopoverContent>
-                    </Popover>
+                    <FormLabel>Destination country</FormLabel>
+                    <DestinationSelect
+                      id="dashboard-shipping-country"
+                      countries={countries}
+                      value={field.value}
+                      onChange={(value) => {
+                        field.onChange(value);
+                        form.setValue('shippingPlan', '');
+                        form.setValue('grossWeight', '');
+                        form.clearErrors('grossWeight');
+                      }}
+                    />
                     <FormMessage />
                   </FormItem>
                 )}
@@ -328,6 +309,7 @@ function ShippingOnlyForm() {
                 name="shippingPlan"
                 render={({ field }) => (
                   <FormItem>
+                    <FormLabel>Shipping plan</FormLabel>
                     <Popover
                       open={isShippingPlanOpen}
                       onOpenChange={setIsShippingPlanOpen}
@@ -337,15 +319,21 @@ function ShippingOnlyForm() {
                           <Button
                             variant="outline"
                             className={cn(
-                              'w-full justify-between rounded-xl border border-slate-200 bg-slate-50 py-6 pl-4 pr-4 text-sm text-slate-900 hover:bg-slate-100 focus:ring-2 focus:ring-blue-500/50 dark:border-slate-700 dark:bg-[#0f1020] dark:text-white dark:hover:bg-[#1d1f36]',
-                              !field.value && 'text-slate-400 dark:text-slate-600'
+                              'w-full min-w-0 max-w-full justify-between rounded-xl border border-slate-200 bg-slate-50 py-6 pl-4 pr-4 text-sm text-slate-900 hover:bg-slate-100 focus:ring-2 focus:ring-blue-500/50 dark:border-slate-700 dark:bg-[#0f1020] dark:text-white dark:hover:bg-[#1d1f36]',
+                              !field.value &&
+                                'text-slate-400 dark:text-slate-600',
                             )}
                           >
-                            <div className="flex items-center gap-3 overflow-hidden">
+                            <div className="flex min-w-0 items-center gap-3 overflow-hidden">
                               <Truck className="h-4 w-4 shrink-0 text-slate-400" />
                               <span className="truncate">
                                 {field.value
-                                  ? shippingOptionLabel(shippingPlans.find((plan) => plan.pidShippingPlan === field.value)?.shippingPlanName, selectedCountry?.countryName)
+                                  ? shippingMethodLabel(
+                                      shippingPlans.find(
+                                        (plan) =>
+                                          plan.pidShippingPlan === field.value,
+                                      )?.shippingPlanName,
+                                    )
                                   : 'Shipping Plan'}
                               </span>
                             </div>
@@ -353,36 +341,54 @@ function ShippingOnlyForm() {
                           </Button>
                         </FormControl>
                       </PopoverTrigger>
-                      <PopoverContent className="w-[calc(100vw-2rem)] max-w-[300px] p-0 border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900 shadow-xl">
+                      <PopoverContent className="w-[calc(100vw-2rem)] max-w-[300px] border-slate-200 bg-white p-0 shadow-xl dark:border-slate-700 dark:bg-slate-900">
                         <Command className="bg-transparent">
-                          <CommandGroup>
-                            {shippingPlans.map((plan) => (
-                              <CommandList key={plan.pidShippingPlan}>
-                                <CommandItem
-                                  value={shippingOptionLabel(plan.shippingPlanName, selectedCountry?.countryName)}
-                                  onSelect={() =>
-                                    {
-                                      form.setValue('shippingPlan', plan.pidShippingPlan);
+                          <CommandList>
+                            <CommandGroup>
+                              {shippingPlans.map((plan) => (
+                                <React.Fragment key={plan.pidShippingPlan}>
+                                  <CommandItem
+                                    value={shippingOptionLabel(
+                                      plan.shippingPlanName,
+                                      selectedCountry?.countryName,
+                                    )}
+                                    onSelect={() => {
+                                      form.setValue(
+                                        'shippingPlan',
+                                        plan.pidShippingPlan,
+                                      );
+                                      form.setValue('grossWeight', '');
+                                      form.clearErrors('grossWeight');
                                       setIsShippingPlanOpen(false);
                                     }}
-                                  className="cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
-                                >
-                                  <Check
-                                    className={cn(
-                                      'mr-2 h-4 w-4',
-                                      plan.pidShippingPlan === field.value
-                                        ? 'opacity-100 text-blue-500'
-                                        : 'opacity-0'
-                                    )}
-                                  />
-                                  {shippingOptionLabel(plan.shippingPlanName, selectedCountry?.countryName)}
-                                </CommandItem>
-                              </CommandList>
-                            ))}
-                          </CommandGroup>
+                                    className="cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
+                                  >
+                                    <Check
+                                      className={cn(
+                                        'mr-2 h-4 w-4',
+                                        plan.pidShippingPlan === field.value
+                                          ? 'text-blue-500 opacity-100'
+                                          : 'opacity-0',
+                                      )}
+                                    />
+                                    {shippingOptionLabel(
+                                      plan.shippingPlanName,
+                                      selectedCountry?.countryName,
+                                    )}{' '}
+                                    — {shippingOnlyRateLabel(plan)}
+                                  </CommandItem>
+                                </React.Fragment>
+                              ))}
+                            </CommandGroup>
+                          </CommandList>
                         </Command>
                       </PopoverContent>
                     </Popover>
+                    {selectedPlan && (
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {shippingOnlyRateLabel(selectedPlan)}
+                      </p>
+                    )}
                     <FormMessage />
                   </FormItem>
                 )}
@@ -393,16 +399,26 @@ function ShippingOnlyForm() {
                 name="grossWeight"
                 render={({ field }) => (
                   <FormItem>
+                    <FormLabel>{measure.label}</FormLabel>
                     <FormControl>
                       <div className="relative">
-                        <Scale className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                        <Scale className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                         <Input
-                          placeholder="Est. Weight (kg) or CBM"
+                          placeholder={measure.placeholder}
+                          disabled={!selectedPlan}
+                          inputMode="decimal"
+                          aria-describedby="dashboard-measure-help"
                           className="w-full rounded-xl border border-slate-200 bg-slate-50 py-6 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:border-slate-700 dark:bg-[#0f1020] dark:text-white dark:placeholder:text-slate-600"
                           {...field}
                         />
                       </div>
                     </FormControl>
+                    <p
+                      id="dashboard-measure-help"
+                      className="text-xs leading-5 text-slate-500 dark:text-slate-400"
+                    >
+                      {measure.helper}
+                    </p>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -415,7 +431,7 @@ function ShippingOnlyForm() {
                   <FormItem>
                     <FormControl>
                       <div className="relative">
-                        <Hash className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                        <Hash className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                         <Input
                           placeholder="Tracking No (Optional)"
                           className="w-full rounded-xl border border-slate-200 bg-slate-50 py-6 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:border-slate-700 dark:bg-[#0f1020] dark:text-white dark:placeholder:text-slate-600"
@@ -434,7 +450,7 @@ function ShippingOnlyForm() {
               <h3 className="mb-2 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
                 Additional Services
               </h3>
-              
+
               <FormField
                 control={form.control}
                 name="wantProductVerification"
@@ -448,11 +464,11 @@ function ShippingOnlyForm() {
                       />
                     </FormControl>
                     <div className="space-y-1 leading-none">
-                      <FormLabel className="text-sm font-medium text-slate-900 dark:text-slate-200 cursor-pointer">
+                      <FormLabel className="cursor-pointer text-sm font-medium text-slate-900 dark:text-slate-200">
                         Want product verification?
                       </FormLabel>
                       {field.value && (
-                        <p className="text-xs text-blue-600 dark:text-blue-400 font-medium">
+                        <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
                           You will be charged 0 RMB per kg.
                         </p>
                       )}
@@ -474,11 +490,11 @@ function ShippingOnlyForm() {
                       />
                     </FormControl>
                     <div className="space-y-1 leading-none">
-                      <FormLabel className="text-sm font-medium text-slate-900 dark:text-slate-200 cursor-pointer">
+                      <FormLabel className="cursor-pointer text-sm font-medium text-slate-900 dark:text-slate-200">
                         Want consolidation?
                       </FormLabel>
                       {field.value && (
-                        <p className="text-xs text-blue-600 dark:text-blue-400 font-medium">
+                        <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
                           You will be charged 0 RMB per kg.
                         </p>
                       )}
@@ -500,7 +516,7 @@ function ShippingOnlyForm() {
                       />
                     </FormControl>
                     <div className="space-y-1 leading-none">
-                      <FormLabel className="text-sm font-medium text-slate-900 dark:text-slate-200 cursor-pointer">
+                      <FormLabel className="cursor-pointer text-sm font-medium text-slate-900 dark:text-slate-200">
                         Are you sending products from multiple suppliers?
                       </FormLabel>
                     </div>
@@ -509,7 +525,7 @@ function ShippingOnlyForm() {
               />
 
               {form.watch('multipleSuppliers') && (
-                <div className="pt-2 pl-7">
+                <div className="pl-7 pt-2">
                   <FormField
                     control={form.control}
                     name="expectedShipments"
@@ -517,7 +533,7 @@ function ShippingOnlyForm() {
                       <FormItem>
                         <FormControl>
                           <div className="relative">
-                            <Boxes className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                            <Boxes className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                             <Input
                               {...field}
                               type="number"
@@ -556,15 +572,14 @@ function ShippingOnlyForm() {
             />
 
             {/* Submit */}
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-700">
-              <Button 
-                type="submit" 
+            <div className="border-t border-slate-100 pt-4 dark:border-slate-700">
+              <Button
+                type="submit"
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-6 text-base font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:bg-blue-500 active:scale-[0.98] dark:shadow-blue-900/40 sm:w-auto sm:px-10"
               >
                 <Send className="h-4 w-4" /> Submit Shipment
               </Button>
             </div>
-            
           </form>
         </Form>
       </div>

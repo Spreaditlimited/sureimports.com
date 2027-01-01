@@ -6,7 +6,7 @@ import Link from 'next/link';
 import CatalogueSearch from '@/components/catalogue/CatalogueSearch';
 import { Search, ArrowUpRight, MessageCircle } from 'lucide-react';
 import type { FaqDocument } from '@/lib/faqs/policy';
-import { matchesFaq } from '@/lib/faqs/policy';
+import { faqSearchScore } from '@/lib/faqs/policy';
 import styles from './faqs.module.css';
 export default function FaqLibrary({
   document,
@@ -21,9 +21,15 @@ export default function FaqLibrary({
       document.sections
         .map((section) => ({
           ...section,
-          items: section.items.filter((item) =>
-            matchesFaq(item, query, section.title),
-          ),
+          items: section.items
+            .map((item, index) => ({
+              item,
+              index,
+              score: faqSearchScore(item, query, section.title),
+            }))
+            .filter(({ score }) => score >= 0)
+            .sort((a, b) => b.score - a.score || a.index - b.index)
+            .map(({ item }) => item),
         }))
         .filter((section) => section.items.length),
     [document, query],
@@ -50,7 +56,9 @@ export default function FaqLibrary({
           }
         />
         <span className="sr-only" role="status" aria-live="polite">
-          {query.trim() ? `${count} answers found` : ''}
+          {query.trim()
+            ? `${count} ${count === 1 ? 'answer' : 'answers'} found`
+            : ''}
         </span>
       </div>
       {liveRates}
