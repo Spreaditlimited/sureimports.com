@@ -1,4 +1,5 @@
 'use client';
+import ShippingPreferenceFields from '@/components/warehouse/ShippingPreferenceFields';
 
 import { shippingOptionLabel } from '@/lib/shippingPresentation';
 import { normalizeAccountCountry } from '@/lib/features/country';
@@ -73,6 +74,8 @@ const orderCategoryArray = [
 ] as const;
 
 const formSchema = z.object({
+  shippingPreference: z.enum(['SELECTED', 'MIXED', 'EXTERNAL']).optional(),
+  shippingPreferenceNotes: z.string().max(2000).optional(),
   orderName: z.string().min(1, 'Order name is required'),
   destinationCountry: z.string().min(1, 'Destination country is required'),
   currencyType: z.string().min(1, 'Currency type is required'),
@@ -616,8 +619,11 @@ const CreateOrderForm: React.FC<ReportFormProps> = ({ setIsOpen, partner }) => {
                           key={plan.pidShippingPlan}
                           value={plan.pidShippingPlan}
                         >
-                          {shippingOptionLabel(plan.shippingPlanName, selectedCountry?.countryName)} -{' '}
-                          {plan.shippingPlanCurrency === 'NGN' ? '₦' : '$'}
+                          {shippingOptionLabel(
+                            plan.shippingPlanName,
+                            selectedCountry?.countryName,
+                          )}{' '}
+                          - {plan.shippingPlanCurrency === 'NGN' ? '₦' : '$'}
                           {Number(plan.shippingPlanRate).toLocaleString()}/
                           {plan.shippingPlanUnit === 'CBM' ? 'CBM' : 'kg'}
                         </SelectItem>
@@ -659,9 +665,9 @@ const CreateOrderForm: React.FC<ReportFormProps> = ({ setIsOpen, partner }) => {
                   <p className="mt-1 text-xs leading-relaxed text-amber-700 dark:text-amber-400/90">
                     {usesCbm ? (
                       <>
-                        For this Nigeria sea-shipping order, each product must
-                        include its estimated <strong>CBM per item</strong>. You
-                        will see a worked example when adding each product.
+                        For this sea-shipping route, each product must include
+                        its estimated <strong>CBM per item</strong>. You will
+                        see a worked example when adding each product.
                       </>
                     ) : (
                       <>
@@ -678,6 +684,23 @@ const CreateOrderForm: React.FC<ReportFormProps> = ({ setIsOpen, partner }) => {
             </div>
           )}
 
+          {!partner && (
+            <div className="md:col-span-2">
+              <ShippingPreferenceFields
+                value={watch('shippingPreference')}
+                note={watch('shippingPreferenceNotes')}
+                onChange={(value) =>
+                  setValue(
+                    'shippingPreference',
+                    value as 'SELECTED' | 'MIXED' | 'EXTERNAL',
+                  )
+                }
+                onNoteChange={(value) =>
+                  setValue('shippingPreferenceNotes', value)
+                }
+              />
+            </div>
+          )}
           {/* Shipping Address */}
           <div className="space-y-3 md:col-span-2">
             <label

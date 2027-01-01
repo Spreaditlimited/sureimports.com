@@ -2,6 +2,7 @@
 
 import { shippingOptionLabel } from '@/lib/shippingPresentation';
 import { useState } from 'react';
+import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   ChevronDown,
@@ -99,20 +100,24 @@ export default function OrderCardShippingOnly({
 
   const lowerStatus = String(status || '').toLowerCase();
   const statusClass =
-    lowerStatus === 'product-delivered'
+    lowerStatus === 'product-delivered' || lowerStatus === 'handed-to-shipper'
       ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-950/40 dark:text-emerald-300'
       : lowerStatus === 'request-cancelled'
         ? 'bg-rose-50 text-rose-700 ring-rose-600/20 dark:bg-rose-950/40 dark:text-rose-300'
         : 'bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-950/40 dark:text-blue-300';
 
   const labelFromStatus =
-    lowerStatus === 'product-delivered'
-      ? 'Completed'
-      : String(status || '')
-          .replace(/-/g, ' ')
-          .replace(/\b\w/g, (char) => char.toUpperCase());
+    lowerStatus === 'handed-to-shipper'
+      ? 'Handed to your shipper'
+      : lowerStatus === 'product-delivered'
+        ? 'Completed'
+        : String(status || '')
+            .replace(/-/g, ' ')
+            .replace(/\b\w/g, (char) => char.toUpperCase());
   const normalizedStep = STATUS_TO_STEP[lowerStatus];
-  const activeIndex = normalizedStep ? STATUS_STEPS.indexOf(normalizedStep) : -1;
+  const activeIndex = normalizedStep
+    ? STATUS_STEPS.indexOf(normalizedStep)
+    : -1;
 
   const boolLabel = (value: string) =>
     String(value).toLowerCase() === 'true' ? 'Yes' : 'No';
@@ -125,6 +130,7 @@ export default function OrderCardShippingOnly({
     try {
       const res = await fetch(
         `/api/crud/shipping-only-delete/${user.pidUser}/${pidShippingOnly}`,
+        { method: 'DELETE' },
       );
       const data = await res.json();
       if (data?.responsex?.status === 'SUCCESS') {
@@ -162,7 +168,7 @@ export default function OrderCardShippingOnly({
           </p>
         </div>
 
-        <div className="grid flex-1 grid-cols-2 gap-4 border-slate-100 py-1 lg:grid-cols-3 lg:border-l lg:border-r lg:px-8 dark:border-slate-800">
+        <div className="grid flex-1 grid-cols-2 gap-4 border-slate-100 py-1 dark:border-slate-800 lg:grid-cols-3 lg:border-l lg:border-r lg:px-8">
           <div className="flex items-center gap-3">
             <div className="rounded-lg bg-slate-50 p-2 dark:bg-slate-800">
               <MapPin className="h-4 w-4 text-slate-500" />
@@ -207,7 +213,12 @@ export default function OrderCardShippingOnly({
         </div>
 
         <div className="flex items-center justify-between gap-3 lg:w-56 lg:justify-end">
-          <div className={cn('rounded-full px-3 py-1 text-xs font-bold ring-1 ring-inset', statusClass)}>
+          <div
+            className={cn(
+              'rounded-full px-3 py-1 text-xs font-bold ring-1 ring-inset',
+              statusClass,
+            )}
+          >
             {labelFromStatus}
           </div>
           {canDelete && (
@@ -238,49 +249,61 @@ export default function OrderCardShippingOnly({
 
       {expanded && (
         <div className="border-t border-slate-100 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-[#0f1020]">
-          {lowerStatus !== 'request-cancelled' && lowerStatus !== 'cancelled-request' && (
-            <div className="mb-4 rounded-lg border border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-[#161629]">
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-                {STATUS_STEPS.map((step, idx) => {
-                  const isPast = idx < activeIndex;
-                  const isCurrent = idx === activeIndex;
-                  return (
-                    <div
-                      key={step}
-                      className="flex min-w-0 flex-1 basis-0 items-center gap-2"
-                    >
+          {lowerStatus !== 'request-cancelled' &&
+            lowerStatus !== 'cancelled-request' &&
+            lowerStatus !== 'handed-to-shipper' && (
+              <div className="mb-4 rounded-lg border border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-[#161629]">
+                <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
+                  {STATUS_STEPS.map((step, idx) => {
+                    const isPast = idx < activeIndex;
+                    const isCurrent = idx === activeIndex;
+                    return (
                       <div
-                        className={cn(
-                          'relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold transition-colors',
-                          isPast
-                            ? 'bg-blue-600 text-white'
-                            : isCurrent
-                              ? 'bg-blue-100 text-blue-600 ring-2 ring-blue-600 dark:bg-blue-900 dark:text-blue-200'
-                              : 'bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-300',
-                        )}
+                        key={step}
+                        className="flex min-w-0 flex-1 basis-0 items-center gap-2"
                       >
-                        {isPast ? <CheckCircle2 className="h-4 w-4" /> : idx + 1}
+                        <div
+                          className={cn(
+                            'relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold transition-colors',
+                            isPast
+                              ? 'bg-blue-600 text-white'
+                              : isCurrent
+                                ? 'bg-blue-100 text-blue-600 ring-2 ring-blue-600 dark:bg-blue-900 dark:text-blue-200'
+                                : 'bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-300',
+                          )}
+                        >
+                          {isPast ? (
+                            <CheckCircle2 className="h-4 w-4" />
+                          ) : (
+                            idx + 1
+                          )}
+                        </div>
+                        <span
+                          className={cn(
+                            'truncate text-[10px] font-bold uppercase tracking-tight',
+                            isCurrent
+                              ? 'text-blue-600 dark:text-blue-300'
+                              : 'text-slate-400 dark:text-slate-500',
+                          )}
+                        >
+                          {step}
+                        </span>
+                        {idx !== STATUS_STEPS.length - 1 ? (
+                          <div className="mx-1 h-[1px] flex-1 bg-slate-200 dark:bg-slate-800" />
+                        ) : null}
                       </div>
-                      <span
-                        className={cn(
-                          'truncate text-[10px] font-bold uppercase tracking-tight',
-                          isCurrent
-                            ? 'text-blue-600 dark:text-blue-300'
-                            : 'text-slate-400 dark:text-slate-500',
-                        )}
-                      >
-                        {step}
-                      </span>
-                      {idx !== STATUS_STEPS.length - 1 ? (
-                        <div className="mx-1 h-[1px] flex-1 bg-slate-200 dark:bg-slate-800" />
-                      ) : null}
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
+          <Link
+            className="si-button si-button-outline mb-4 inline-flex items-center gap-2 px-4 py-2.5"
+            href={`/dashboard/warehouse?originKind=SHIPPING_ONLY&originId=${encodeURIComponent(pidShippingOnly)}`}
+          >
+            Warehouse photos and updates
+          </Link>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-[#161629]">
               <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
@@ -359,16 +382,22 @@ export default function OrderCardShippingOnly({
                   const invoiceLink = invoice.accessToken
                     ? `/invoice/${encodeURIComponent(String(invoice.accessToken))}`
                     : null;
-                  const invoiceStatus = String(invoice.payment_status || 'PENDING').toUpperCase();
+                  const invoiceStatus = String(
+                    invoice.payment_status || 'PENDING',
+                  ).toUpperCase();
                   return (
                     <div
                       key={`${invoice.pidPayment}-${invoice.pidInvoice || ''}`}
                       className="rounded-lg border border-slate-200 p-3 dark:border-slate-700"
                     >
                       <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                        {invoice.invoiceNumber || invoice.pidPayment} • {invoice.currency_type || 'NGN'} {invoice.amount || '0.00'}
+                        {invoice.invoiceNumber || invoice.pidPayment} •{' '}
+                        {invoice.currency_type || 'NGN'}{' '}
+                        {invoice.amount || '0.00'}
                       </p>
-                      <p className="mt-1 text-[11px] text-slate-500">{invoiceStatus}</p>
+                      <p className="mt-1 text-[11px] text-slate-500">
+                        {invoiceStatus}
+                      </p>
                       <div className="mt-2 flex flex-wrap gap-2">
                         {invoiceLink && (
                           <a

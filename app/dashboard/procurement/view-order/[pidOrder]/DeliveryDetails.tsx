@@ -25,9 +25,11 @@ type Details = {
 export default function DeliveryDetails({
   pidOrder,
   onReady,
+  onStatus,
 }: {
   pidOrder: string;
   onReady: (ready: boolean) => void;
+  onStatus?: (status: string) => void;
 }) {
   const [details, setDetails] = useState<Details | null>(null);
   const [message, setMessage] = useState('');
@@ -44,6 +46,7 @@ export default function DeliveryDetails({
       })
       .then((data) => {
         if (!cancelled) {
+          onStatus?.(data.status);
           setDetails({ ...data, shippingAddress: data.shippingAddress || '' });
           onReady(
             Boolean(data.shippingAddress?.trim()) ||
@@ -58,7 +61,7 @@ export default function DeliveryDetails({
     return () => {
       cancelled = true;
     };
-  }, [pidOrder, onReady]);
+  }, [pidOrder, onReady, onStatus]);
   async function save() {
     setBusy(true);
     setMessage('');
@@ -86,22 +89,25 @@ export default function DeliveryDetails({
   const needsShippingAddress =
     details.status === 'pay-for-shipping' && !details.shippingAddress.trim();
   return (
-    <section id="order-details" className="scroll-mt-24 space-y-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+    <section
+      id="order-details"
+      className="scroll-mt-24 space-y-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900"
+    >
       <h1 className="text-xl font-bold">
         {details.usesDefaultPickup
           ? 'Pickup at our Lagos office'
           : needsShippingAddress
-          ? 'Add your delivery address to pay the shipping balance'
-          : details.shippingAddress
-            ? 'Order and delivery details'
-            : 'Your order is saved. Where should we deliver it?'}
+            ? 'Add your delivery address to pay the shipping balance'
+            : details.shippingAddress
+              ? 'Order and delivery details'
+              : 'Your order is saved. Where should we deliver it?'}
       </h1>
       <p className="text-sm text-slate-500">
         {details.usesDefaultPickup
           ? 'No delivery address was supplied, so your order defaults to pickup at the Sure Imports Lagos office. You can pay now or enter another address before payment. Local forwarding may cost extra.'
           : details.status === 'pay-for-shipping'
-          ? 'Confirm the exact delivery address before paying the outstanding shipping balance. Your paid product details and shipping rate stay locked.'
-          : 'Edit the order name, delivery address, goods category and compatible shipping plan before payment.'}
+            ? 'Confirm the exact delivery address before paying the outstanding shipping balance. Your paid product details and shipping rate stay locked.'
+            : 'Edit the order name, delivery address, goods category and compatible shipping plan before payment.'}
       </p>
       <label className="block">
         Order name
@@ -193,7 +199,10 @@ export default function DeliveryDetails({
                 )
                 .map((p) => (
                   <option key={p.pidShippingPlan} value={p.pidShippingPlan}>
-                    {shippingOptionLabel(p.shippingPlanName, details.destinationCountryName)}
+                    {shippingOptionLabel(
+                      p.shippingPlanName,
+                      details.destinationCountryName,
+                    )}
                   </option>
                 ))}
             </select>

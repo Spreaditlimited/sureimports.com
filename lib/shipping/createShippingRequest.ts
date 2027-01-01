@@ -1,3 +1,7 @@
+import {
+  parseShippingIntake,
+  saveShippingIntake,
+} from '@/lib/warehouse/intake';
 import 'server-only';
 
 import { randomBytes } from 'node:crypto';
@@ -5,6 +9,8 @@ import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 
 export type ShippingRequestData = {
+  shippingPreference?: unknown;
+  shippingPreferenceNotes?: unknown;
   pidUser: string;
   whatsappNumber: string;
   shippingName: string;
@@ -34,6 +40,10 @@ export async function createShippingRequestInTransaction(
   tx: Prisma.TransactionClient,
   data: ShippingRequestData,
 ) {
+  const intake = parseShippingIntake(
+    data.shippingPreference,
+    data.shippingPreferenceNotes,
+  );
   const pidShippingOnly = newShippingRequestId();
   const shippingRequest = await tx.shipping_only.create({
     data: {
@@ -55,6 +65,7 @@ export async function createShippingRequestInTransaction(
       updatedAt: new Date(),
     },
   });
+  await saveShippingIntake(tx, 'SHIPPING_ONLY', pidShippingOnly, intake);
   const attribution = data.owner
     ? await tx.shipping_request_attributions.create({
         data: {

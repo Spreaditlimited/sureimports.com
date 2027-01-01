@@ -1,4 +1,5 @@
 'use client';
+import ShippingPreferenceFields from '@/components/warehouse/ShippingPreferenceFields';
 
 import {
   shippingOptionLabel,
@@ -60,6 +61,8 @@ import {
 } from '@/lib/shipping/options';
 
 const formSchema = z.object({
+  shippingPreference: z.enum(['SELECTED', 'MIXED', 'EXTERNAL']).optional(),
+  shippingPreferenceNotes: z.string().max(2000).optional(),
   pidUser: z.string(),
   pidShippingOnly: z.string(),
   email: z.string(),
@@ -571,6 +574,19 @@ function ShippingOnlyForm() {
               )}
             />
 
+            <ShippingPreferenceFields
+              value={form.watch('shippingPreference')}
+              note={form.watch('shippingPreferenceNotes')}
+              onChange={(value) =>
+                form.setValue(
+                  'shippingPreference',
+                  value as 'SELECTED' | 'MIXED' | 'EXTERNAL',
+                )
+              }
+              onNoteChange={(value) =>
+                form.setValue('shippingPreferenceNotes', value)
+              }
+            />
             {/* Submit */}
             <div className="border-t border-slate-100 pt-4 dark:border-slate-700">
               <Button

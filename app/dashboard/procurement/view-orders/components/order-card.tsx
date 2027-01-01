@@ -33,7 +33,13 @@ import { getSavedOrderCountdown } from '@/lib/procurement/savedOrderExpiry';
 import dynamic from 'next/dynamic';
 import styles from './Orders.module.css';
 
-const MoreOrders = dynamic(() => import('./products-table/orders-view-more'), { loading: () => <p className="p-6 text-sm" role="status">Loading order details…</p> });
+const MoreOrders = dynamic(() => import('./products-table/orders-view-more'), {
+  loading: () => (
+    <p className="p-6 text-sm" role="status">
+      Loading order details…
+    </p>
+  ),
+});
 
 interface Order {
   id: any;
@@ -48,10 +54,19 @@ interface OrderCardProps {
   id: number;
   order: Order;
   onDelete: (id: string) => void; // Expect string to match pidOrder
-  partner?: { content: React.ReactNode; onExpand: () => void; onAddProduct?: () => void };
+  partner?: {
+    content: React.ReactNode;
+    onExpand: () => void;
+    onAddProduct?: () => void;
+  };
 }
 
-export default function OrderCard({ id, order, onDelete, partner }: OrderCardProps) {
+export default function OrderCard({
+  id,
+  order,
+  onDelete,
+  partner,
+}: OrderCardProps) {
   const router = useRouter();
   const { user } = useAuth();
 
@@ -65,13 +80,17 @@ export default function OrderCard({ id, order, onDelete, partner }: OrderCardPro
   const [countdownNow, setCountdownNow] = useState<number | null>(null);
 
   useEffect(() => {
-    if (partner || !expanded || productData || !pidUser || !order.pidOrder) return;
+    if (partner || !expanded || productData || !pidUser || !order.pidOrder)
+      return;
     const controller = new AbortController();
     setLoading(true);
     setError(false);
     async function fetchProducts() {
       try {
-        const res = await fetch(`/api/get-data/procurement-order-products/${pidUser}/${order.pidOrder}`, { signal: controller.signal });
+        const res = await fetch(
+          `/api/get-data/procurement-order-products/${pidUser}/${order.pidOrder}`,
+          { signal: controller.signal },
+        );
         if (!res.ok) throw new Error('Failed to fetch products');
         const data = await res.json();
         if (!controller.signal.aborted) setProductData(data);
@@ -115,14 +134,24 @@ export default function OrderCard({ id, order, onDelete, partner }: OrderCardPro
 
   const handleAddProduct = (e: React.MouseEvent) => {
     e.stopPropagation(); // Prevent accordion from toggling
-    if (partner) { partner.onAddProduct?.(); return; }
+    if (partner) {
+      partner.onAddProduct?.();
+      return;
+    }
     router.push(`/dashboard/procurement/add-product/${order.pidOrder}`);
   };
 
-
   return (
     <div className={styles.card}>
-      <Accordion type="single" collapsible className="w-full border-none" onValueChange={value => { setExpanded(Boolean(value)); if (value) partner?.onExpand(); }}>
+      <Accordion
+        type="single"
+        collapsible
+        className="w-full border-none"
+        onValueChange={(value) => {
+          setExpanded(Boolean(value));
+          if (value) partner?.onExpand();
+        }}
+      >
         <AccordionItem value={`item-${order.pidOrder}`} className="border-none">
           {/* Card Header (Always Visible) */}
           <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -157,9 +186,19 @@ export default function OrderCard({ id, order, onDelete, partner }: OrderCardPro
 
             {/* Right Action Section */}
             <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
-              {!partner && order.status === 'saved' && <Link href={`/dashboard/procurement/view-order/${encodeURIComponent(order.pidOrder)}?statusx=saved#order-details`} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-4 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200"><Pencil className="h-4 w-4" aria-hidden="true" />Edit order</Link>}
+              {!partner && order.status === 'saved' && (
+                <Link
+                  href={`/dashboard/procurement/view-order/${encodeURIComponent(order.pidOrder)}?statusx=saved#order-details`}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-4 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200"
+                >
+                  <Pencil className="h-4 w-4" aria-hidden="true" />
+                  Edit order
+                </Link>
+              )}
               {/* Add Product Button */}
-              {(partner ? Boolean(partner.onAddProduct) : order.status === 'saved' || order.status === 'on-hold') && (
+              {(partner
+                ? Boolean(partner.onAddProduct)
+                : order.status === 'saved' || order.status === 'on-hold') && (
                 <button
                   onClick={handleAddProduct}
                   className="flex h-10 items-center gap-2 rounded-xl bg-indigo-600 px-5 text-xs font-bold text-white shadow-md shadow-indigo-600/20 transition hover:bg-indigo-500 active:scale-95"
@@ -220,7 +259,10 @@ export default function OrderCard({ id, order, onDelete, partner }: OrderCardPro
               )}
 
               {/* Custom Accordion Trigger */}
-              <AccordionTrigger aria-label={`View order ${order.orderName}`} className="flex h-10 w-10 !flex-none items-center !justify-center rounded-xl bg-slate-50 p-0 !py-0 text-slate-400 transition hover:bg-slate-100 hover:text-slate-900 dark:bg-slate-800/50 dark:hover:bg-slate-800 dark:hover:text-white [&>svg:last-child]:hidden [&[data-state=open]>svg:first-child]:rotate-180">
+              <AccordionTrigger
+                aria-label={`View order ${order.orderName}`}
+                className="flex h-10 w-10 !flex-none items-center !justify-center rounded-xl bg-slate-50 p-0 !py-0 text-slate-400 transition hover:bg-slate-100 hover:text-slate-900 dark:bg-slate-800/50 dark:hover:bg-slate-800 dark:hover:text-white [&>svg:last-child]:hidden [&[data-state=open]>svg:first-child]:rotate-180"
+              >
                 <ChevronDown className="h-5 w-5 transition-transform duration-200" />
               </AccordionTrigger>
             </div>
@@ -228,7 +270,29 @@ export default function OrderCard({ id, order, onDelete, partner }: OrderCardPro
 
           {/* Expandable Content (Products Table) */}
           <AccordionContent className="border-t border-slate-100 bg-slate-50/50 p-0 dark:border-slate-800 dark:bg-slate-900/30">
-            {partner ? partner.content : expanded && (error ? <div className="p-6 text-sm" role="alert">Unable to load products. <button className="underline" onClick={() => setRetry(value => value + 1)}>Try again</button></div> : loading || !productData ? <p className="p-6 text-sm" role="status">Loading products…</p> : <MoreOrders products={productData as any} />)}
+            {partner
+              ? partner.content
+              : expanded &&
+                (error ? (
+                  <div className="p-6 text-sm" role="alert">
+                    Unable to load products.{' '}
+                    <button
+                      className="underline"
+                      onClick={() => setRetry((value) => value + 1)}
+                    >
+                      Try again
+                    </button>
+                  </div>
+                ) : loading || !productData ? (
+                  <p className="p-6 text-sm" role="status">
+                    Loading products…
+                  </p>
+                ) : (
+                  <MoreOrders
+                    products={productData as any}
+                    statusOverride={order.status}
+                  />
+                ))}
           </AccordionContent>
         </AccordionItem>
       </Accordion>

@@ -1,3 +1,5 @@
+import { assertLegacyWarehouseGate } from '../warehouse/legacy-gates';
+import { WarehouseError } from '../warehouse/policy';
 import type { PrismaClient } from '@prisma/client';
 import { isDeepStrictEqual } from 'node:util';
 import { randomUUID } from 'node:crypto';
@@ -48,6 +50,20 @@ async function completeDeliveredOrder(tx: DeliveryDb, j: ShopFezJob) {
           'fez-shop-worker',
           'DELIVERY_REVIEW',
           'Fez confirmed delivery, but the linked order changed or needs review. Its order status was not changed.',
+        );
+      return 'FEZ_DELIVERED_ORDER_REVIEW_REQUIRED';
+    }
+    try {
+      await assertLegacyWarehouseGate(tx, s.type, s.id, 'COMPLETE', true);
+    } catch (error) {
+      if (!(error instanceof WarehouseError)) throw error;
+      if (j.lastError !== 'FEZ_DELIVERED_ORDER_REVIEW_REQUIRED')
+        await deliveryEvent(
+          tx,
+          j.id,
+          'fez-shop-worker',
+          'DELIVERY_REVIEW',
+          'Fez confirmed this delivery. The whole order remains open because its warehouse receipts, balances or other consignments need review.',
         );
       return 'FEZ_DELIVERED_ORDER_REVIEW_REQUIRED';
     }

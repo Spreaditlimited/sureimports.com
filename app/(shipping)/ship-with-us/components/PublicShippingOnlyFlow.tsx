@@ -34,6 +34,7 @@ import {
   SHIPPING_ONLY_RESUME_PATH,
 } from '@/lib/auth/loginRedirect';
 
+import ShippingPreferenceFields from '@/components/warehouse/ShippingPreferenceFields';
 import DestinationSelect from '@/components/shipping/DestinationSelect';
 import {
   shipmentMeasurement,
@@ -63,6 +64,8 @@ export default function PublicShippingOnlyFlow() {
     grossWeight: '',
     trackingNumber: '',
     shippingPlan: '',
+    shippingPreference: 'SELECTED',
+    shippingPreferenceNotes: '',
     expectedShipments: '',
     wantProductVerification: false,
     wantConsolidation: false,
@@ -532,6 +535,21 @@ export default function PublicShippingOnlyFlow() {
                     }))
                   }
                   className="min-h-[140px] rounded-2xl dark:bg-slate-800/50"
+                />
+              </div>
+              <div className="mt-5">
+                <ShippingPreferenceFields
+                  value={request.shippingPreference}
+                  note={request.shippingPreferenceNotes}
+                  onChange={(value) =>
+                    setRequest((p) => ({ ...p, shippingPreference: value }))
+                  }
+                  onNoteChange={(value) =>
+                    setRequest((p) => ({
+                      ...p,
+                      shippingPreferenceNotes: value,
+                    }))
+                  }
                 />
               </div>
             </div>

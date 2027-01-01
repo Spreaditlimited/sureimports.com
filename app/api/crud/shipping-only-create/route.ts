@@ -1,3 +1,4 @@
+import {WarehouseError} from '@/lib/warehouse/policy';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { verifyToken } from '@/lib/jwt';
@@ -85,6 +86,8 @@ export async function POST(request: NextRequest) {
     }
     const details = {
       pidUser,
+      shippingPreference: body.shippingPreference,
+      shippingPreferenceNotes: body.shippingPreferenceNotes,
       shippingName,
       shippingTo,
       shippingPlan,
@@ -113,7 +116,8 @@ export async function POST(request: NextRequest) {
       );
     }
     return reply('SUCCESS', 'Your shipping request has been submitted.', 200);
-  } catch {
+  } catch (error) {
+    if(error instanceof WarehouseError)return reply('FAILED',error.message,error.status);
     return reply(
       'FAILED',
       'Could not save your shipping request. Please retry.',

@@ -1,3 +1,4 @@
+import {WarehouseError} from '@/lib/warehouse/policy';
 import { resolveShippingOnlyMeasurement } from '@/lib/shipping/optionsServer';
 import { after, NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
@@ -16,6 +17,8 @@ type Payload = {
     phone?: string;
   };
   request: {
+    shippingPreference?: string;
+    shippingPreferenceNotes?: string;
     whatsappNumber?: string;
     shippingName?: string;
     shippingTo?: string;
@@ -126,6 +129,7 @@ export async function POST(request: NextRequest) {
 
     const owner = await websiteShippingOwner(user.pidUser);
     const created = await createShippingRequest({
+      shippingPreference:body.request.shippingPreference, shippingPreferenceNotes:body.request.shippingPreferenceNotes,
       pidUser: user.pidUser, whatsappNumber, shippingName, shippingTo, grossWeight,
       trackingNumber, shippingPlan, expectedShipments, description: notes,
       wantProductVerification: body.request.wantProductVerification,
@@ -208,6 +212,7 @@ export async function POST(request: NextRequest) {
       { status: 200 },
     );
   } catch (error) {
+    if(error instanceof WarehouseError)return NextResponse.json({statusx:'FAILED_VALIDATION',message:error.message},{status:error.status});
     console.error('shipping-only bootstrap error:', error);
     return NextResponse.json(
       { statusx: 'FAILED', message: 'Unable to create request at this time.' },

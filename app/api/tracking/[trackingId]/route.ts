@@ -30,7 +30,9 @@ const LEGACY_STATUSES: Record<string, string> = {
 };
 
 function normalizeStatus(value: unknown) {
-  const normalized = String(value || '').trim().toLowerCase();
+  const normalized = String(value || '')
+    .trim()
+    .toLowerCase();
   return LEGACY_STATUSES[normalized] || normalized;
 }
 
@@ -85,12 +87,45 @@ export async function GET(
     return NextResponse.json(
       {
         statusx: 'NOT_FOUND',
-        message: 'Public tracking is currently available for China to Nigeria shipments only',
+        message:
+          'Public tracking is currently available for China to Nigeria shipments only',
       },
       { status: 404 },
     );
   }
 
+  if (shipment.status === 'handed-to-shipper')
+    return NextResponse.json({
+      statusx: 'SUCCESS',
+      data: {
+        pidShippingOnly: shipment.pidShippingOnly,
+        shippingName: shipment.shippingName,
+        originCountry: 'China',
+        destinationCountry,
+        currentStatus: 'handed-to-shipper',
+        currentStatusLabel: 'Handed to your nominated shipper',
+        cancelled: false,
+        stages: [
+          {
+            key: 'request-received',
+            label: 'Request received',
+            state: 'completed',
+          },
+          {
+            key: 'warehouse-checked',
+            label: 'Goods checked in China',
+            state: 'completed',
+          },
+          {
+            key: 'handed-to-shipper',
+            label: 'Handed to your nominated shipper',
+            state: 'current',
+          },
+        ],
+        createdAt: shipment.createdAt,
+        updatedAt: shipment.updatedAt,
+      },
+    });
   const currentStatus = normalizeStatus(shipment.status);
   const cancelled = currentStatus === 'request-cancelled';
   const currentIndex = NIGERIA_STAGES.findIndex(

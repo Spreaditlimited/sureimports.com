@@ -41,21 +41,24 @@ export const PROCUREMENT_STATUS_ITEMS: ProcurementStatusItem[] = [
   },
   {
     title: 'Shipping payment due',
-    description: 'Review your confirmed shipping charges and pay any balance due.',
+    description:
+      'Review your confirmed shipping charges and pay any balance due.',
     value: 'pay-for-shipping',
     href: '/dashboard/procurement/view-orders/pay-for-shipping',
     countKey: 'payForShippingOrderCount',
   },
   {
     title: 'In transit',
-    description: 'Shipping payment is confirmed. Open your order for available tracking updates.',
+    description:
+      'Shipping payment is confirmed. Open your order for available tracking updates.',
     value: 'in-transit',
     href: '/dashboard/procurement/view-orders/in-transit',
     countKey: 'inTransitOrderCount',
   },
   {
     title: 'Ready for collection',
-    description: 'Your order is ready for collection. Check the collection instructions.',
+    description:
+      'Your order is ready for collection. Check the collection instructions.',
     value: 'ready-for-pickup',
     href: '/dashboard/procurement/view-orders/ready-for-pickup',
     countKey: 'readyForPickupOrderCount',
@@ -69,7 +72,8 @@ export const PROCUREMENT_STATUS_ITEMS: ProcurementStatusItem[] = [
   },
   {
     title: 'On hold',
-    description: 'Your order is paused. Open it to review the message and next steps.',
+    description:
+      'Your order is paused. Open it to review the message and next steps.',
     value: 'on-hold',
     href: '/dashboard/procurement/view-orders/on-hold',
     countKey: 'onHoldOrdersCount',
@@ -90,7 +94,8 @@ export const PROCUREMENT_STATUS_ITEMS: ProcurementStatusItem[] = [
   },
   {
     title: 'Cancelled',
-    description: 'Your order has been cancelled. Open it to review any refund details.',
+    description:
+      'Your order has been cancelled. Open it to review any refund details.',
     value: 'cancelled',
     href: '/dashboard/procurement/view-orders/cancelled',
     countKey: 'cancelledOrdersCount',
@@ -98,5 +103,9 @@ export const PROCUREMENT_STATUS_ITEMS: ProcurementStatusItem[] = [
 ];
 
 export function procurementStatusLabel(status: string) {
-  return PROCUREMENT_STATUS_ITEMS.find(item => item.value === status)?.title || (status === 'merged' ? 'Merged' : status.replaceAll('-', ' '));
+  if (status === 'warehouse-balance-due') return 'Shipping balance available';
+  return (
+    PROCUREMENT_STATUS_ITEMS.find((item) => item.value === status)?.title ||
+    (status === 'merged' ? 'Merged' : status.replaceAll('-', ' '))
+  );
 }

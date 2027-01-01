@@ -1,36 +1,30 @@
-import { getShippingPresentation } from '@/lib/shippingPresentationServer';
-// app/api/upload/route.ts
-import { createPrismaClient } from '@/lib/prisma';
-import { random } from 'lodash';
-import getFileExt from '@/app/utils/fileExt';
-import fileFilter from '@/utils/fileFilter';
-import randomGenerator from '@/lib/helpers/randomGenerator';
 import { NextRequest, NextResponse } from 'next/server';
-import { generateSlug } from '@/utils/slugGenerator';
-
-const prisma = createPrismaClient();
-
+import { prisma } from '@/lib/prisma';
+import { shippingCustomerId } from '@/lib/shipping/customer';
+import { getShippingPresentation } from '@/lib/shippingPresentationServer';
+import { getShippingOnlyStatusVariantsForFilter } from '@/lib/shippingOnlyStatus';
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ pidUser: string; statusx: string }> },
+  ctx: { params: Promise<{ pidUser: string; statusx: string }> },
 ) {
+  const owner = shippingCustomerId(request);
+  if (!owner)
+    return NextResponse.json({ error: 'Please sign in.' }, { status: 401 });
+  const { pidUser, statusx } = await ctx.params;
+  if (pidUser !== owner)
+    return NextResponse.json({ error: 'Access denied.' }, { status: 403 });
   try {
-    const { pidUser, statusx } = await params;
-    const whereFilter =
-      statusx === 'all'
-        ? { pidUser: pidUser }
-        : statusx === 'product-shipped'
-          ? {
-              pidUser: pidUser,
-              status: { in: ['product-shipped', 'ready-to-ship'] },
-            }
-          : {
-              pidUser: pidUser,
-              status: statusx,
-            };
-
+    const variants = getShippingOnlyStatusVariantsForFilter(statusx);
+    if (statusx !== 'all' && !variants.length)
+      return NextResponse.json(
+        { error: 'Unknown shipment stage.' },
+        { status: 400 },
+      );
     const orders = await prisma.shipping_only.findMany({
-      where: whereFilter,
+      where: {
+        pidUser: owner,
+        ...(statusx === 'all' ? {} : { status: { in: variants } }),
+      },
       select: {
         id: true,
         pidShippingOnly: true,
@@ -41,6 +35,7 @@ export async function GET(
         grossWeight: true,
         trackingNumber: true,
         shippingPlan: true,
+        expectedShipments: true,
         wantProductVerification: true,
         wantConsolidation: true,
         multipleSuppliers: true,
@@ -48,32 +43,27 @@ export async function GET(
         status: true,
         createdAt: true,
       },
-      orderBy: [
-        { id: 'desc' },
-        //{ createdAt: 'asc' },
-      ],
+      orderBy: { id: 'desc' },
     });
-
-    if (!orders) {
-      return NextResponse.json({ error: 'User not found' }, { status: 404 });
-    }
-
     const presentation = await getShippingPresentation();
-    const ordersWithDisplayPlan = orders.map(order => ({
-      ...order,
-      status: order.status === 'ready-to-ship' ? 'product-shipped' : order.status,
-      shippingTo: presentation.country(order.shippingTo),
-      shippingPlan: presentation.method(order.shippingPlan),
-      shippingTimeline: presentation.timeline(order.shippingTo, order.shippingPlan),
-    }));
-
-    return NextResponse.json(ordersWithDisplayPlan);
-  } catch (error) {
     return NextResponse.json(
-      { error: 'Failed to fetch user' },
-      { status: 500 },
+      orders.map((order) => ({
+        ...order,
+        status:
+          order.status === 'ready-to-ship' ? 'product-shipped' : order.status,
+        shippingTo: presentation.country(order.shippingTo),
+        shippingPlan: presentation.method(order.shippingPlan),
+        shippingTimeline: presentation.timeline(
+          order.shippingTo,
+          order.shippingPlan,
+        ),
+      })),
+      { headers: { 'Cache-Control': 'private, no-store' } },
     );
-  } finally {
-    await prisma.$disconnect();
+  } catch {
+    return NextResponse.json(
+      { error: 'Unable to load shipping requests.' },
+      { status: 503 },
+    );
   }
 }

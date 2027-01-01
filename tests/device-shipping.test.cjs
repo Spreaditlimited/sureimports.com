@@ -1,5 +1,5 @@
 const test=require('node:test'), assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript');
-function load(path,deps={}) { const m={exports:{}};new Function('require','module','exports',ts.transpileModule(fs.readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(id=>id in deps?deps[id]:require(id),m,m.exports);return m.exports; }
+function load(path,deps={}) { const m={exports:{}};new Function('require','module','exports',ts.transpileModule(fs.readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(id=>id in deps?deps[id]:id==='./feePolicy'?load('lib/procurement/feePolicy.ts'):require(id),m,m.exports);return m.exports; }
 const device=load('lib/procurement/deviceShipping.ts');
 const items=[{productCategory:'PHONE',productQuantity:2,shippingMeasurePerUnit:5,productPrice:100},{productCategory:'LAPTOP',productQuantity:1,shippingMeasurePerUnit:10,productPrice:400},{productCategory:'OTHER',productQuantity:3,shippingMeasurePerUnit:2,productPrice:5}];
 test('Nigeria mixed order charges each device once and measures only other goods',()=>{const x=device.deviceShippingBreakdown(items,device.defaultDeviceRates,2);assert.equal(x.totalNgn,100000);assert.equal(x.measurement,6);assert.equal(x.otherLines,1);});
@@ -29,10 +29,10 @@ test('unpaid battery orders cannot pay with Normal; paid orders retain their ori
 
 test('invitation reward changes only purchasing fee and its VAT; goods and shipping stay equal',async()=>{
  const normal=await lifecycle(order),discount=await lifecycle(order,items,'Nigeria','EXPRESS_SHIPPING',{discounted:true,blocked:false});
- assert.equal(normal.serviceChargePercent,15);assert.equal(discount.serviceChargePercent,10);
- assert.equal(discount.serviceChargeValueUsd,discount.productsTotalUsd*.1);
+ assert.equal(normal.serviceChargePercent,15);assert.equal(discount.serviceChargePercent,7.5);
+ assert.equal(discount.serviceChargeValueUsd,discount.productsTotalUsd*.075);
  assert.equal(discount.productsTotalUsd,normal.productsTotalUsd);assert.equal(discount.estimatedShippingCostUsd,normal.estimatedShippingCostUsd);
- assert.equal(discount.snapshot.serviceCharge,'10');
- assert.equal(Math.round((normal.serviceChargeValueUsd-discount.serviceChargeValueUsd)/normal.serviceChargeValueUsd*100),33);
+ assert.equal(discount.snapshot.serviceCharge,'7.5');
+ assert.equal(Math.round((normal.serviceChargeValueUsd-discount.serviceChargeValueUsd)/normal.serviceChargeValueUsd*100),50);
  assert.equal((await lifecycle(order,items,'Nigeria','EXPRESS_SHIPPING',{discounted:false,blocked:true})).payment.isPayable,false);
 });

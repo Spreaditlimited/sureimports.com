@@ -1,24 +1,24 @@
-// app/api/upload/route.ts
-import { createPrismaClient } from '@/lib/prisma';
-import { random } from 'lodash';
-import getFileExt from '@/app/utils/fileExt';
-import fileFilter from '@/utils/fileFilter';
-import randomGenerator from '@/lib/helpers/randomGenerator';
+import { requireProcurementUser } from '@/lib/procurement/assistance';
+import { prisma } from '@/lib/prisma';
 import { NextRequest, NextResponse } from 'next/server';
-import { generateSlug } from '@/utils/slugGenerator';
-
-const prisma = createPrismaClient();
-
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ pidUser: string; statusx: string }> },
 ) {
   try {
     const { pidUser, statusx } = await params;
+    const actor = await requireProcurementUser();
+    if (!actor)
+      return NextResponse.json({ error: 'Please sign in.' }, { status: 401 });
+    if (actor.pidUser !== pidUser)
+      return NextResponse.json({ error: 'Access denied.' }, { status: 403 });
     const orders = await prisma.orders.findMany({
       where: {
         pidUser: pidUser,
-        status: statusx,
+        status:
+          statusx === 'pay-for-shipping'
+            ? { in: ['pay-for-shipping', 'warehouse-balance-due'] }
+            : statusx,
       },
       select: {
         id: true,
@@ -67,8 +67,7 @@ export async function GET(
       planRecords.map((plan) => [plan.pidShippingPlan, plan.shippingPlanName]),
     );
 
-    const formatPlanLabel = (value: string) =>
-      value.replace(/_/g, ' ').trim();
+    const formatPlanLabel = (value: string) => value.replace(/_/g, ' ').trim();
 
     const normalizedOrders = orders.map((order) => {
       const planName = planNameById.get(order.shippingPlan || '') || '';
@@ -84,7 +83,5 @@ export async function GET(
       { error: 'Failed to fetch user' },
       { status: 500 },
     );
-  } finally {
-    await prisma.$disconnect();
   }
 }

@@ -1,3 +1,8 @@
+import { WarehouseError } from '@/lib/warehouse/policy';
+import {
+  parseShippingIntake,
+  saveShippingIntake,
+} from '@/lib/warehouse/intake';
 // app/api/upload/route.ts
 import { NextResponse } from 'next/server';
 import { resolveNewProcurementShippingPricing } from '@/lib/procurement/shippingPricing';
@@ -16,19 +21,44 @@ async function createOrder(request: Request) {
     orderCategory,
     shippingAddress,
     allowSeparateOrder,
+    shippingPreference,
+    shippingPreferenceNotes,
   } = await request.json();
   const user = await requireProcurementUser();
-  if (!user) return NextResponse.json({ responsex: { status: 'UNAUTHORIZED', message: 'Please sign in again.' }, successx: false }, { status: 401 });
+  if (!user)
+    return NextResponse.json(
+      {
+        responsex: { status: 'UNAUTHORIZED', message: 'Please sign in again.' },
+        successx: false,
+      },
+      { status: 401 },
+    );
   const existingDrafts = await prisma.orders.findMany({
     where: { pidUser: user.pidUser, status: 'saved', mergedIntoOrderId: null },
     orderBy: { updatedAt: 'desc' },
-    select: { pidOrder: true, orderName: true, updatedAt: true, _count: { select: { products: true } } },
+    select: {
+      pidOrder: true,
+      orderName: true,
+      updatedAt: true,
+      _count: { select: { products: true } },
+    },
   });
   if (existingDrafts.length && allowSeparateOrder !== true) {
-    return NextResponse.json({
-      responsex: { status: 'EXISTING_SAVED_ORDERS', message: 'Continue your saved order, or explicitly choose a separate shipment.', drafts: existingDrafts.map(({ _count, ...draft }) => ({ ...draft, productCount: _count.products })) },
-      successx: false,
-    }, { status: 409 });
+    return NextResponse.json(
+      {
+        responsex: {
+          status: 'EXISTING_SAVED_ORDERS',
+          message:
+            'Continue your saved order, or explicitly choose a separate shipment.',
+          drafts: existingDrafts.map(({ _count, ...draft }) => ({
+            ...draft,
+            productCount: _count.products,
+          })),
+        },
+        successx: false,
+      },
+      { status: 409 },
+    );
   }
 
   if (user) {
@@ -45,7 +75,9 @@ async function createOrder(request: Request) {
     } catch (error) {
       const responsex = {
         message:
-          error instanceof Error ? error.message : 'Invalid shipping selection.',
+          error instanceof Error
+            ? error.message
+            : 'Invalid shipping selection.',
         status: 'INVALID_SHIPPING_SELECTION',
       };
       return NextResponse.json(
@@ -54,26 +86,34 @@ async function createOrder(request: Request) {
       );
     }
 
-    const createx = await prisma.orders.create({
-      data: {
-        pidOrder,
-        pidUser: user.pidUser,
-        orderName,
-        destinationCountry,
-        currencyType,
-        shippingPlan,
-        orderCategory,
-        shippingAddress,
-        devicePhoneRateNgn: shippingPricing.devicePhoneRateNgn,
-        deviceLaptopRateNgn: shippingPricing.deviceLaptopRateNgn,
-        shippingPricingVersion: shippingPricing.version,
-        shippingMeasurementUnit: shippingPricing.measurementUnit,
-        shippingRateSnapshot: shippingPricing.rate,
-        shippingRateCurrency: shippingPricing.rateCurrency,
-        status: 'saved',
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      },
+    const intake = parseShippingIntake(
+      shippingPreference,
+      shippingPreferenceNotes,
+    );
+    const createx = await prisma.$transaction(async (tx) => {
+      const created = await tx.orders.create({
+        data: {
+          pidOrder,
+          pidUser: user.pidUser,
+          orderName,
+          destinationCountry,
+          currencyType,
+          shippingPlan,
+          orderCategory,
+          shippingAddress,
+          devicePhoneRateNgn: shippingPricing.devicePhoneRateNgn,
+          deviceLaptopRateNgn: shippingPricing.deviceLaptopRateNgn,
+          shippingPricingVersion: shippingPricing.version,
+          shippingMeasurementUnit: shippingPricing.measurementUnit,
+          shippingRateSnapshot: shippingPricing.rate,
+          shippingRateCurrency: shippingPricing.rateCurrency,
+          status: 'saved',
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        },
+      });
+      await saveShippingIntake(tx, 'PROCUREMENT', created.pidOrder, intake);
+      return created;
     });
 
     // CONFIRM THAT PROFILE DATA HAS BEEN UPDATED THEN UPLOAD IMAGE
@@ -120,10 +160,34 @@ export async function POST(request: Request) {
   try {
     return await createOrder(request);
   } catch (error) {
+    if (error instanceof WarehouseError)
+      return NextResponse.json(
+        {
+          responsex: {
+            status: 'INVALID_SHIPPING_PREFERENCE',
+            message: error.message,
+          },
+          successx: false,
+        },
+        { status: error.status },
+      );
     console.error('Procurement order creation failed', {
       name: error instanceof Error ? error.name : 'UnknownError',
-      code: typeof error === 'object' && error && 'code' in error ? error.code : undefined,
+      code:
+        typeof error === 'object' && error && 'code' in error
+          ? error.code
+          : undefined,
     });
-    return NextResponse.json({ responsex: { status: 'FAILED', message: 'We could not save your order. Your form details are still here. Please try again shortly.' }, successx: false }, { status: 500 });
+    return NextResponse.json(
+      {
+        responsex: {
+          status: 'FAILED',
+          message:
+            'We could not save your order. Your form details are still here. Please try again shortly.',
+        },
+        successx: false,
+      },
+      { status: 500 },
+    );
   }
 }

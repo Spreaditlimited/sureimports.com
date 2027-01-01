@@ -1,0 +1,38 @@
+import WarehouseWorkspace from '@/components/warehouse/WarehouseWorkspace';
+import { resolveWarehouseCustomer } from '@/lib/warehouse/customer';
+import { warehouseAccess } from '@/lib/warehouse/store';
+import { prisma } from '@/lib/prisma';
+import { redirect, notFound } from 'next/navigation';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
+export const dynamic = 'force-dynamic';
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  let actor;
+  try {
+    actor = await resolveWarehouseCustomer();
+  } catch {
+    redirect('/auth/login?callbackUrl=%2Fdashboard%2Fwarehouse');
+  }
+  const { id } = await params;
+  try {
+    await warehouseAccess(prisma, actor, id);
+  } catch {
+    notFound();
+  }
+  return (
+    <div className="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 sm:px-6">
+      <Link
+        href="/dashboard/shipping-only"
+        className="inline-flex items-center gap-2 text-sm font-medium text-primary"
+      >
+        <ArrowLeft size={16} />
+        Ship With Us
+      </Link>
+      <WarehouseWorkspace id={id} />
+    </div>
+  );
+}

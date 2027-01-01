@@ -637,6 +637,23 @@ export default function MoreOrders({
         </div>
       )}
 
+      {status === 'warehouse-balance-due' && (
+        <section className="mb-5 rounded-2xl bg-indigo-50 p-5 dark:bg-indigo-950/30">
+          <h3 className="font-semibold">Your shipping balance is available</h3>
+          <p className="mt-2 text-sm leading-relaxed">
+            Review the agreed shipping plans and invoices in your warehouse
+            updates. You can pay now or after arrival. Your shipment can keep
+            moving; settle any balance before collection or onward delivery.
+          </p>
+          <Button asChild className="mt-4">
+            <Link
+              href={`/dashboard/warehouse?originKind=PROCUREMENT&originId=${encodeURIComponent(pidOrder)}`}
+            >
+              Review shipping plans and invoices
+            </Link>
+          </Button>
+        </section>
+      )}
       {/* Top Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-base font-semibold text-slate-900 dark:text-white">
@@ -989,9 +1006,10 @@ export default function MoreOrders({
                     Invitation reward applied
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Your purchasing fee is {serviceCharge}%. The saved rate on paid orders is preserved. Purchasing fee amount:{' '}
-                    {formatOrderAmount(serviceChargeValue)}. Goods and
-                    shipping prices stay the same.
+                    Your purchasing fee is {serviceCharge}%. The saved rate on
+                    paid orders is preserved. Purchasing fee amount:{' '}
+                    {formatOrderAmount(serviceChargeValue)}. Goods and shipping
+                    prices stay the same.
                   </p>
                 </div>
               )}
