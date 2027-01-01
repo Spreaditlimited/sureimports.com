@@ -69,17 +69,18 @@ test('unset external shipper fees do not silently become free', () => {
         revision: 1,
         consolidationRmb: null,
         checkingRmb: '0',
-        forwardingRmb: '10',
       }),
     /not configured/,
   );
   assert.equal(
-    p.feeLines({
-      revision: 2,
-      consolidationRmb: '0',
-      checkingRmb: '0',
-      forwardingRmb: '10',
-    })[0].unitRmb,
+    p.feeLines(
+      {
+        revision: 2,
+        consolidationRmb: '0',
+        checkingRmb: '0',
+      },
+      '10',
+    )[0].unitRmb,
     '0',
   );
 });
@@ -215,4 +216,19 @@ test('dispatch form quantities exclude every reserved plan and release only canc
     '5',
   );
   assert.equal(p.availableWarehouseQuantity([], 'r1', 'l1', '0.125'), '0.125');
+});
+
+test('forwarding is an order-specific actual; retired global defaults cannot fill it', () => {
+  const settings = {
+    revision: 1,
+    consolidationRmb: '5',
+    checkingRmb: '3',
+    forwardingRmb: '999',
+  };
+  assert.throws(() => p.feeLines(settings), /warehouse manager/);
+  assert.throws(() => p.feeLines(settings, null), /warehouse manager/);
+  assert.equal(p.feeLines(settings, '12')[2].unitRmb, '12');
+  assert.equal(p.feeLines(settings, '25')[2].unitRmb, '25');
+  assert.equal(p.feeLines(settings, '0')[2].unitRmb, '0');
+  assert.equal(settings.forwardingRmb, '999');
 });

@@ -84,6 +84,40 @@ const warehouse = {
 const store = warehouseStore(db);
 let workspaceId;
 async function act(actor, action, payload = {}) {
+  if (action === 'save_receipt' && payload.receipt?.lines?.length) {
+    const r = await warehouseAccess(db, actor, workspaceId),
+      receipt = payload.receipt;
+    if (!r.document.expectedProducts?.length) {
+      const customer = { id: r.pidUser, kind: 'CUSTOMER' };
+      const products = receipt.lines.map((l) => ({
+        name: l.name,
+        quantity: l.received,
+        info: '',
+      }));
+      if (products.some((p) => p.name === 'White cables'))
+        products.push({ name: 'New chargers', quantity: '5', info: '' });
+      await act(customer, 'save_expected_products', { products });
+      const expected = (await warehouseAccess(db, actor, workspaceId)).document
+        .expectedProducts;
+      await act(customer, 'supplier_dispatch', {
+        parcel: {
+          supplier: receipt.supplier,
+          courier: 'Synthetic courier',
+          tracking: receipt.tracking,
+          items: expected.map((p) => ({
+            productId: p.id,
+            quantity: p.quantity,
+          })),
+        },
+      });
+    }
+    const doc = (await warehouseAccess(db, actor, workspaceId)).document;
+    receipt.sourceId ||= doc.supplierParcels[0].id;
+    for (const line of receipt.lines)
+      line.productId ||= doc.expectedProducts.find(
+        (p) => p.name === line.name,
+      )?.id;
+  }
   const row = await warehouseAccess(db, actor, workspaceId);
   return store.mutate(actor, workspaceId, {
     revision: row.revision,
@@ -181,18 +215,83 @@ async function read() {
     },
   });
   let dispatch = (await read()).document.dispatches[0];
-  await act(reviewer, 'quote_dispatch', {
-    dispatchId: dispatch.id,
-    lines: [
-      {
-        label:
-          'Consolidation, checks and forwarding — synthetic explicit quote',
-        quantity: '1',
-        unitRmb: '20',
-      },
-    ],
-    eligibilityConfirmed: true,
+  const initialFees = await readWarehouseFees(db);
+  const savedFees = await saveWarehouseFees(db, owner, {
+    ...initialFees,
+    consolidationRmb: '5',
+    checkingRmb: '3',
   });
+  try {
+    await assert.rejects(
+      () =>
+        act(reviewer, 'quote_dispatch', {
+          dispatchId: dispatch.id,
+          lines: [],
+          feeSettingsRevision: savedFees.revision,
+          eligibilityConfirmed: true,
+        }),
+      /warehouse manager/,
+    );
+    await assert.rejects(
+      () =>
+        act(reviewer, 'set_forwarding_cost', {
+          dispatchId: dispatch.id,
+          forwardingRmb: '12',
+        }),
+      /role/,
+    );
+    await assert.rejects(
+      () =>
+        act(customer, 'set_forwarding_cost', {
+          dispatchId: dispatch.id,
+          forwardingRmb: '12',
+        }),
+      /role/,
+    );
+    await act(warehouse, 'set_forwarding_cost', {
+      dispatchId: dispatch.id,
+      forwardingRmb: '12',
+    });
+    assert.equal((await read()).document.dispatches[0].forwardingRmb, '12');
+    await assert.rejects(
+      () =>
+        act(reviewer, 'quote_dispatch', {
+          dispatchId: dispatch.id,
+          lines: [],
+          feeSettingsRevision: initialFees.revision,
+          eligibilityConfirmed: true,
+        }),
+      /settings changed/,
+    );
+    await act(warehouse, 'issue_dispatch', {
+      dispatchId: dispatch.id,
+    });
+    const quote = (await read()).document.dispatches[0].quote;
+    assert.equal(quote.totalRmb, '20.00');
+    assert.deepEqual(
+      quote.lines.map((line) => line.unitRmb),
+      ['5.0000', '3.0000', '12'],
+    );
+    await assert.rejects(
+      () =>
+        act(warehouse, 'set_forwarding_cost', {
+          dispatchId: dispatch.id,
+          forwardingRmb: '25',
+        }),
+      /draft/,
+    );
+  } finally {
+    const current = await readWarehouseFees(db);
+    await saveWarehouseFees(db, owner, {
+      ...initialFees,
+      revision: current.revision,
+    });
+  }
+  assert.equal(
+    (await read()).document.dispatches[0].quote.totalRmb,
+    '20.00',
+    'Later settings changes must not rewrite issued quotes',
+  );
   dispatch = (await read()).document.dispatches[0];
   await act(customer, 'accept_dispatch', {
     dispatchId: dispatch.id,

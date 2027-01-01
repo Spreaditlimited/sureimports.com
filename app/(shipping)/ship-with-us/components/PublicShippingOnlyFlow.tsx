@@ -1,10 +1,13 @@
 'use client';
+import { useWarehouseConfirmation } from '@/components/warehouse/useWarehouseConfirmation';
+import { warehouseConfirmationCopy } from '@/lib/warehouse/confirmation';
 
 import {
   shippingOptionLabel,
   shippingMethodLabel,
 } from '@/lib/shippingPresentation';
-import { useEffect, useMemo, useState } from 'react';
+import { useRef, useEffect, useMemo, useState } from 'react';
+import { executePublicCaptcha } from '@/lib/security/useRecaptchaV3';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import {
@@ -20,6 +23,7 @@ import {
   PackageCheck,
   ChevronRight,
 } from 'lucide-react';
+import residenceCountries from '@/lib/data/countries';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
@@ -34,6 +38,9 @@ import {
   SHIPPING_ONLY_RESUME_PATH,
 } from '@/lib/auth/loginRedirect';
 
+import ExpectedProductsFields, {
+  type ExpectedProductInput,
+} from '@/components/warehouse/ExpectedProductsFields';
 import ShippingPreferenceFields from '@/components/warehouse/ShippingPreferenceFields';
 import DestinationSelect from '@/components/shipping/DestinationSelect';
 import {
@@ -44,17 +51,21 @@ import {
 } from '@/lib/shipping/options';
 
 export default function PublicShippingOnlyFlow() {
+  const { confirm, confirmationDialog } = useWarehouseConfirmation();
   const router = useRouter();
 
   const [countries, setCountries] = useState<ShippingOnlyCountry[]>([]);
   const [countriesLoading, setCountriesLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
+  const [requestKey, setRequestKey] = useState(() => crypto.randomUUID());
+  const sending = useRef(false);
   const [account, setAccount] = useState({
     firstName: '',
     lastName: '',
     email: '',
     phone: '',
+    country: '',
   });
 
   const [request, setRequest] = useState({
@@ -63,6 +74,9 @@ export default function PublicShippingOnlyFlow() {
     shippingTo: '',
     grossWeight: '',
     trackingNumber: '',
+    expectedProducts: [
+      { name: '', quantity: '', info: '' },
+    ] as ExpectedProductInput[],
     shippingPlan: '',
     shippingPreference: 'SELECTED',
     shippingPreferenceNotes: '',
@@ -108,19 +122,70 @@ export default function PublicShippingOnlyFlow() {
     selectedCountry?.countryName,
   );
 
+  useEffect(() => {
+    let active = true;
+    try {
+      const raw = localStorage.getItem(PENDING_SHIPPING_ONLY_CHECKOUT_KEY);
+      if (raw) {
+        const pending = JSON.parse(raw);
+        if (pending?.request && pending?.account) {
+          setAccount((current) => ({ ...current, ...pending.account }));
+          setRequest((current) => ({
+            ...current,
+            ...pending.request,
+            expectedProducts: Array.isArray(pending.request.expectedProducts)
+              ? pending.request.expectedProducts
+              : current.expectedProducts,
+          }));
+          if (typeof pending.requestKey === 'string')
+            setRequestKey(pending.requestKey);
+        }
+      }
+    } catch {
+      /* Keep the editable form when an older saved draft cannot be restored. */
+    }
+    fetch('/api/auth/me', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!active || !data?.user) return;
+        const user = data.user;
+        setAccount((current) => ({
+          ...current,
+          firstName: current.firstName || user.userFirstname || '',
+          lastName: current.lastName || user.userLastname || '',
+          email: user.userEmail || current.email,
+          phone: current.phone || user.userPhone || user.phone || '',
+          country: user.country || current.country,
+        }));
+        setRequest((current) => ({
+          ...current,
+          whatsappNumber:
+            current.whatsappNumber || user.userPhone || user.phone || '',
+        }));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   const submitRequest = async () => {
+    if (sending.current) return;
     if (
       !request.shippingName.trim() ||
       !request.shippingTo ||
       !request.shippingPlan ||
-      !request.grossWeight.trim() ||
-      !request.expectedShipments.trim()
+      !request.grossWeight.trim()
     ) {
       toast.error('Please complete all required shipment fields.');
       return;
     }
-    if (!account.email.trim()) {
-      toast.error('Email is required.');
+    if (
+      !account.firstName.trim() ||
+      !account.email.trim() ||
+      !request.whatsappNumber.trim() ||
+      !account.country
+    ) {
+      toast.error('Enter your contact details and country of residence.');
       return;
     }
 
@@ -137,35 +202,34 @@ export default function PublicShippingOnlyFlow() {
       return;
     }
 
+    if (
+      !(await confirm({
+        ...warehouseConfirmationCopy.create_request,
+        details: [
+          { label: 'Shipment', value: request.shippingName },
+          { label: 'Destination', value: selectedCountry?.countryName || '' },
+          { label: 'Service', value: selectedPlan?.shippingPlanName || '' },
+          { label: 'Estimated measurement', value: request.grossWeight },
+        ],
+      }))
+    )
+      return;
     const leadMeta = buildFacebookLeadMeta();
-    const payload = { account, request, ...leadMeta };
+    const payload = { requestKey, account, request, ...leadMeta };
+    sending.current = true;
     setSubmitting(true);
     try {
-      const authResponse = await fetch('/api/auth/me', { cache: 'no-store' });
-      if (!authResponse.ok) {
-        if (typeof window !== 'undefined') {
-          window.localStorage.setItem(
-            PENDING_SHIPPING_ONLY_CHECKOUT_KEY,
-            JSON.stringify(payload),
-          );
-          window.localStorage.setItem(
-            POST_AUTH_REDIRECT_KEY,
-            SHIPPING_ONLY_RESUME_PATH,
-          );
-        }
-        toast.info('Please sign in or create an account to continue.');
-        router.push(
-          `/auth/login?next=${encodeURIComponent(SHIPPING_ONLY_RESUME_PATH)}`,
-        );
-        return;
-      }
-
+      window.localStorage.setItem(
+        PENDING_SHIPPING_ONLY_CHECKOUT_KEY,
+        JSON.stringify(payload),
+      );
+      const recaptchaToken = await executePublicCaptcha('shipping_request');
       const response = await fetch(
         '/api/public/shipping-only/bootstrap-request',
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ ...payload, recaptchaToken }),
         },
       );
 
@@ -200,23 +264,32 @@ export default function PublicShippingOnlyFlow() {
             SHIPPING_ONLY_RESUME_PATH,
           );
         }
-        toast.info('Please sign in or create an account to continue.');
+        toast.info(
+          'Sign in to your existing account to continue. Your shipment details are saved.',
+        );
         router.push(
-          `/auth/login?next=${encodeURIComponent(SHIPPING_ONLY_RESUME_PATH)}`,
+          data.loginPath ||
+            `/auth/login?next=${encodeURIComponent(SHIPPING_ONLY_RESUME_PATH)}&email=${encodeURIComponent(account.email)}`,
         );
         return;
       }
 
       toast.error(data?.message || 'Submission failed.');
-    } catch {
-      toast.error('Network error. Please try again.');
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : 'Network error. Please try again.',
+      );
     } finally {
+      sending.current = false;
       setSubmitting(false);
     }
   };
 
   return (
     <div className="si-public-form bg-transparent">
+      {confirmationDialog}
       {/* Main Grid */}
       <section className="w-full">
         <div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(340px,380px)] xl:items-start 2xl:grid-cols-[minmax(0,1fr)_400px]">
@@ -233,7 +306,8 @@ export default function PublicShippingOnlyFlow() {
                     1. Contact Information
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-slate-400">
-                    Personal details for tracking and alerts.
+                    New to Sure Imports? We’ll create your account and send a
+                    secure password-setup link when you submit your request.
                   </p>
                 </div>
               </div>
@@ -309,6 +383,38 @@ export default function PublicShippingOnlyFlow() {
                     }}
                     className="h-12 rounded-xl dark:bg-slate-800/50"
                   />
+                </div>
+                <div className="space-y-1.5 sm:col-span-2">
+                  <label
+                    htmlFor="shipping-residence"
+                    className="text-[11px] font-bold uppercase tracking-widest text-slate-500"
+                  >
+                    Country of residence
+                  </label>
+                  <select
+                    id="shipping-residence"
+                    value={account.country}
+                    onChange={(e) =>
+                      setAccount((p) => ({ ...p, country: e.target.value }))
+                    }
+                    className="flex h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-800/50"
+                  >
+                    <option value="">Select your country</option>
+                    <option value="Nigeria">Nigeria</option>
+                    {residenceCountries
+                      .filter(
+                        (c) => c.optionValue && c.optionValue !== 'Nigeria',
+                      )
+                      .map((c) => (
+                        <option key={c.optionValue} value={c.optionValue}>
+                          {c.optionName}
+                        </option>
+                      ))}
+                  </select>
+                  <p className="text-xs leading-5 text-slate-500">
+                    Where you live. Choose the shipment’s destination separately
+                    below.
+                  </p>
                 </div>
               </div>
             </div>
@@ -450,26 +556,11 @@ export default function PublicShippingOnlyFlow() {
                     {measure.helper}
                   </p>
                 </div>
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="shipping-field-9"
-                    className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest text-slate-500"
-                  >
-                    <Hash className="h-3 w-3" /> Tracking ID (Optional)
-                  </label>
-                  <Input
-                    id="shipping-field-9"
-                    placeholder="Supplier's tracking number"
-                    value={request.trackingNumber}
-                    onChange={(e) =>
-                      setRequest((p) => ({
-                        ...p,
-                        trackingNumber: e.target.value,
-                      }))
-                    }
-                    className="h-12 rounded-xl dark:bg-slate-800/50"
-                  />
-                </div>
+                <p className="text-sm leading-6 text-muted-foreground">
+                  No supplier tracking number needed yet. After your supplier
+                  ships, record the parcel and its tracking number in your
+                  dashboard.
+                </p>
               </div>
 
               {/* Service Selection Tiles - Corrected to Brand Indigo */}
@@ -516,17 +607,25 @@ export default function PublicShippingOnlyFlow() {
                 ))}
               </div>
 
+              <div className="mt-8">
+                <ExpectedProductsFields
+                  value={request.expectedProducts}
+                  onChange={(expectedProducts) =>
+                    setRequest((p) => ({ ...p, expectedProducts }))
+                  }
+                />
+              </div>
               <div className="mt-8 space-y-1.5">
                 <label
                   htmlFor="shipping-field-10"
                   className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest text-slate-500"
                 >
-                  <MessageSquare className="h-3 w-3" /> Expected Shipment
-                  (Notes)
+                  <MessageSquare className="h-3 w-3" /> Handling notes
+                  (optional)
                 </label>
                 <Textarea
                   id="shipping-field-10"
-                  placeholder="What's inside? Batteries, liquids, powders? Please be detailed."
+                  placeholder="Mention batteries, liquids, fragile goods or other handling instructions."
                   value={request.expectedShipments}
                   onChange={(e) =>
                     setRequest((p) => ({
@@ -620,8 +719,10 @@ export default function PublicShippingOnlyFlow() {
                     </>
                   )}
                 </Button>
-                <p className="text-center text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                  Secured by Sure Imports Cloud
+                <p className="text-center text-sm leading-6 text-slate-600 dark:text-slate-300">
+                  After submitting, you’ll see our China warehouse address and
+                  receiving contact in your dashboard, ready to share with your
+                  supplier.
                 </p>
               </div>
             </div>

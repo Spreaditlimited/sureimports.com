@@ -27,18 +27,6 @@ export const NavItems: NavItem[] = [
     color: 'text-white',
   },
   {
-    title: 'Group Buy',
-    icon: ShoppingBag,
-    href: '/dashboard/group-buy',
-    color: 'text-white',
-  },
-  {
-    title: 'My training',
-    icon: Video,
-    href: '/dashboard/training',
-    color: 'text-white',
-  },
-  {
     title: 'Videos',
     icon: Video,
     href: '/',
@@ -63,9 +51,69 @@ export const NavItems: NavItem[] = [
     ],
   },
   {
+    title: 'My Training',
+    icon: Video,
+    href: '/dashboard/training',
+    color: 'text-white',
+  },
+  {
+    title: 'Buy From Chinese Websites',
+    icon: Globe,
+    href: '/dashboard/procurement',
+    color: 'text-white',
+  },
+  {
+    title: 'Ship With Us',
+    icon: Package2,
+    href: '/dashboard/shipping-only',
+    color: 'text-white',
+  },
+  {
+    title: 'Group Buy',
+    icon: ShoppingBag,
+    href: '/dashboard/group-buy',
+    color: 'text-white',
+  },
+  {
+    title: 'Pay Supplier',
+    icon: Landmark,
+    href: '/dashboard/pay-supplier/saved',
+    color: 'text-white',
+  },
+  {
+    title: 'Verify Supplier',
+    icon: ShieldCheck,
+    href: '/dashboard/verify-supplier',
+    color: 'text-white',
+  },
+  {
     title: 'Shop',
     icon: ShoppingBag,
     href: '/dashboard/shop',
+    color: 'text-white',
+  },
+  {
+    title: 'My Orders',
+    icon: Package,
+    href: '/dashboard/orders',
+    color: 'text-white',
+  },
+  {
+    title: 'My Invoices',
+    icon: ReceiptText,
+    href: '/dashboard/my-invoices',
+    color: 'text-white',
+  },
+  {
+    title: 'Wallet',
+    icon: Wallet,
+    href: '/dashboard/wallet',
+    color: 'text-white',
+  },
+  {
+    title: 'Refunds',
+    icon: HandCoins,
+    href: '/dashboard/refunds',
     color: 'text-white',
   },
   ...(process.env.NEXT_PUBLIC_WARRANTY_ENABLED === '1'
@@ -78,12 +126,6 @@ export const NavItems: NavItem[] = [
         },
       ]
     : []),
-  {
-    title: 'Buy From Chinese Websites',
-    icon: Globe,
-    href: '/dashboard/procurement',
-    color: 'text-white',
-  },
   {
     title: 'My Vehicle Orders',
     icon: Package,
@@ -106,55 +148,6 @@ export const NavItems: NavItem[] = [
     title: 'My Supplier Reports',
     icon: FileText,
     href: '/dashboard/my-reports',
-    color: 'text-white',
-  },
-  {
-    title: 'Verify a Supplier',
-    icon: ShieldCheck,
-    href: '/dashboard/verify-supplier',
-    color: 'text-white',
-  },
-  {
-    title: 'Ship with us',
-    icon: Package2,
-    href: '/dashboard/shipping-only',
-    color: 'text-white',
-  },
-  {
-    title: 'Pay Supplier',
-    icon: Landmark,
-    href: '/dashboard/pay-supplier/saved',
-    color: 'text-white',
-  },
-  // {
-  //   title: 'Special Sourcing',
-  //   icon: Search,
-  //   href: '/dashboard/special-sourcing/pending',
-  //   color: 'text-white',
-  // },
-
-  {
-    title: 'Refunds',
-    icon: HandCoins,
-    href: '/dashboard/refunds',
-    color: 'text-white',
-  },
-  {
-    title: 'Wallet',
-    icon: Wallet,
-    href: '/dashboard/wallet',
-    color: 'text-white',
-  },
-  {
-    title: 'My Orders',
-    icon: Package,
-    href: '/dashboard/orders',
-    color: 'text-white',
-  },
-  {
-    title: 'My Invoices',
-    icon: ReceiptText,
-    href: '/dashboard/my-invoices',
     color: 'text-white',
   },
   {

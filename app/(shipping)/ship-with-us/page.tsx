@@ -1,4 +1,3 @@
-
 import { DisclosureSummary } from '@/components/ui/disclosure';
 import { pageShareMetadata } from '@/lib/seo/share';
 import ServiceHero from '@/components/home/ServiceHero';
@@ -6,7 +5,23 @@ import pageStyles from '@/components/home/PublicServicePage.module.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
-import { BadgeCheck, CheckCircle2, ClipboardCheck, CreditCard, FileSearch, PackageCheck, Route, ShieldCheck, Ship, ShoppingCart, Truck, Warehouse, Weight, Lock, Link as LinkIcon } from 'lucide-react';
+import {
+  BadgeCheck,
+  CheckCircle2,
+  ClipboardCheck,
+  CreditCard,
+  FileSearch,
+  PackageCheck,
+  Route,
+  ShieldCheck,
+  Ship,
+  ShoppingCart,
+  Truck,
+  Warehouse,
+  Weight,
+  Lock,
+  Link as LinkIcon,
+} from 'lucide-react';
 
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -63,7 +78,7 @@ export const metadata: Metadata = pageShareMetadata('/ship-with-us', {
 const workflow = [
   {
     title: 'Create your shipment request',
-    text: 'Tell us the destination, estimated weight or CBM, shipment label name, tracking details and what your supplier is sending.',
+    text: 'Tell us the destination, estimated weight or CBM, shipment label name and the products and quantities you expect. Add supplier tracking in your dashboard after each parcel is dispatched.',
     icon: ClipboardCheck,
   },
   {
@@ -162,7 +177,7 @@ const faqs = [
   {
     question: 'What details do I need before submitting a shipment request?',
     answer:
-      'You should provide contact details, destination, shipment name, estimated weight or CBM for the selected route, supplier tracking number if available, shipping plan and clear notes about what is inside the shipment.',
+      'You should provide contact details, destination, shipment name, estimated weight or CBM for the selected route, shipping plan, expected products and quantities, and clear notes about what is inside the shipment.',
   },
 ];
 
@@ -437,8 +452,8 @@ export default function ShipWithUsPage() {
                 </h2>
                 <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">
                   Add your contact details, shipment name, destination,
-                  estimated weight or CBM and shipment notes. If you already have
-                  supplier tracking, include it now.
+                  estimated weight or CBM and shipment notes. Record supplier
+                  tracking in your dashboard once each parcel is dispatched.
                 </p>
               </div>
 
@@ -552,7 +567,6 @@ export default function ShipWithUsPage() {
                 >
                   <DisclosureSummary className="flex cursor-pointer items-center justify-between p-6 text-lg font-medium text-slate-950 outline-none transition hover:text-brand-orange-500 dark:text-white dark:hover:text-brand-orange-400">
                     <span>{faq.question}</span>
-
                   </DisclosureSummary>
                   <div className="px-6 pb-6 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>{faq.answer}</p>

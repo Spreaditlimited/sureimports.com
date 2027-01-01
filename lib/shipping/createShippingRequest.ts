@@ -1,3 +1,6 @@
+import { cleanExpectedProducts } from '@/lib/warehouse/parcels';
+import { emptyWarehouseDocument } from '@/lib/warehouse/policy';
+import { randomUUID } from 'node:crypto';
 import {
   parseShippingIntake,
   saveShippingIntake,
@@ -9,6 +12,7 @@ import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 
 export type ShippingRequestData = {
+  reference?: string;
   shippingPreference?: unknown;
   shippingPreferenceNotes?: unknown;
   pidUser: string;
@@ -18,6 +22,7 @@ export type ShippingRequestData = {
   grossWeight: string;
   trackingNumber?: string | null;
   shippingPlan: string;
+  expectedProducts?: unknown;
   expectedShipments: string;
   description: string;
   wantProductVerification?: boolean;
@@ -44,7 +49,7 @@ export async function createShippingRequestInTransaction(
     data.shippingPreference,
     data.shippingPreferenceNotes,
   );
-  const pidShippingOnly = newShippingRequestId();
+  const pidShippingOnly = data.reference || newShippingRequestId();
   const shippingRequest = await tx.shipping_only.create({
     data: {
       pidShippingOnly,
@@ -66,6 +71,16 @@ export async function createShippingRequestInTransaction(
     },
   });
   await saveShippingIntake(tx, 'SHIPPING_ONLY', pidShippingOnly, intake);
+  if (data.expectedProducts !== undefined) {
+    const doc = emptyWarehouseDocument();
+    doc.expectedProducts = cleanExpectedProducts(
+      data.expectedProducts,
+      randomUUID,
+    );
+    doc.supplierParcels = [];
+    if (intake) doc.intake = intake;
+    await tx.$executeRaw`INSERT INTO warehouse_workspaces(id,originKind,originId,pidUser,data) VALUES(${randomUUID()},'SHIPPING_ONLY',${pidShippingOnly},${data.pidUser},${JSON.stringify(doc)})`;
+  }
   const attribution = data.owner
     ? await tx.shipping_request_attributions.create({
         data: {

@@ -10,6 +10,7 @@ type Options = {
   signup?: boolean;
   ipMax?: number;
   identityMax?: number;
+  maxBodyBytes?: number;
 };
 
 function reject(message: string, status: number): Response {
@@ -81,7 +82,7 @@ export async function guardPublicForm(
       const { done, value } = await reader.read();
       if (done) break;
       size += value.length;
-      if (size > 16384) {
+      if (size > (options.maxBodyBytes ?? 16384)) {
         void reader.cancel();
         return reject('Request is too large.', 413);
       }
@@ -104,7 +105,15 @@ export async function guardPublicForm(
     )
       .trim()
       .slice(0, 64);
-    const identity = String(body.email ?? body.userEmail ?? body.login ?? '')
+    const identity = String(
+      body.email ??
+        body.userEmail ??
+        body.login ??
+        (body.account && typeof body.account === 'object'
+          ? (body.account as Record<string, unknown>).email
+          : '') ??
+        '',
+    )
       .trim()
       .toLowerCase()
       .slice(0, 254);

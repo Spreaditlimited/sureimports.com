@@ -1,4 +1,5 @@
 import { getShippingPresentation } from '@/lib/shippingPresentationServer';
+import { escapeEmailText as esc } from '@/lib/email/temp/mailTemplate2';
 import xMail from '@/lib/email/xMail';
 
 type NotifyNewShippingOnlyRequestInput = {
@@ -25,24 +26,36 @@ const dashboardLink = 'https://sureimports.com/dashboard/shipping-only';
 export async function notifyNewShippingOnlyRequest(
   input: NotifyNewShippingOnlyRequestInput,
 ) {
+  if (
+    process.env.NODE_ENV !== 'production' &&
+    process.env.SHIPPING_ONLY_EMAILS_ENABLED !== 'true'
+  ) {
+    return {
+      disabled: true,
+      customerEmailTriggered: false,
+      adminEmailTriggered: false,
+      customerEmailError: null,
+      adminEmailError: null,
+    };
+  }
   const presentation = await getShippingPresentation();
   const shippingToName = presentation.country(input.shippingTo);
   const shippingPlanName = presentation.method(input.shippingPlan);
 
   const detailsTable = `
 <table style="width:100%;border-collapse:collapse;margin-top:6px;border:1px solid #e5e7eb;">
-  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Request ID</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${input.pidShippingOnly}</td></tr>
-  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Customer Name</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${input.customerName}</td></tr>
-  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Customer Email</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${input.customerEmail}</td></tr>
-  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>WhatsApp Number</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${input.whatsappNumber || '-'}</td></tr>
-  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Shipment Name</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${input.shippingName}</td></tr>
-  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Destination</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${shippingToName}</td></tr>
-  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Shipping Plan</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${shippingPlanName}</td></tr>
-  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Shipment measurement</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${input.grossWeight}</td></tr>
-  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Supplier tracking number</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${input.trackingNumber || '-'}</td></tr>
-  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Expected Shipments</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${input.expectedShipments || '-'}</td></tr>
+  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Request ID</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${esc(String(input.pidShippingOnly))}</td></tr>
+  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Customer Name</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${esc(String(input.customerName))}</td></tr>
+  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Customer Email</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${esc(String(input.customerEmail))}</td></tr>
+  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>WhatsApp Number</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${esc(String(input.whatsappNumber || '-'))}</td></tr>
+  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Shipment Name</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${esc(String(input.shippingName))}</td></tr>
+  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Destination</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${esc(String(shippingToName))}</td></tr>
+  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Shipping Plan</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${esc(String(shippingPlanName))}</td></tr>
+  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Shipment measurement</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${esc(String(input.grossWeight))}</td></tr>
+  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Supplier tracking number</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${esc(String(input.trackingNumber || '-'))}</td></tr>
+  <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><b>Expected Shipments</b></td><td style="padding:8px;border:1px solid #e5e7eb;">${esc(String(input.expectedShipments || '-'))}</td></tr>
 </table>
-<p style="margin-top:10px;"><b>Description</b><br />${input.description}</p>`;
+<p style="margin-top:10px;"><b>Description</b><br />${esc(String(input.description))}</p>`;
 
   const adminEmail = resolveAdminEmail();
 
@@ -50,7 +63,7 @@ export async function notifyNewShippingOnlyRequest(
     xEmail: input.customerEmail,
     xTitle: `Shipping Request Received - ${input.pidShippingOnly}`,
     xBodyTitle: 'Shipping Request Confirmation',
-    xBody1: `Hello ${input.customerName || 'Customer'},<br />Your shipping-only request has been received successfully.`,
+    xBody1: `Hello ${esc(input.customerName || 'Customer')},<br />Your shipping-only request has been received successfully.`,
     xBody2: `${detailsTable}<br /><br />You can track updates from your dashboard.`,
     xButtonTitle: 'Open Shipping Dashboard',
     xButtonLink: dashboardLink,

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { executePublicCaptcha } from '@/lib/security/useRecaptchaV3';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Loader2 } from 'lucide-react';
@@ -29,13 +30,22 @@ export default function ResumeShippingOnlyPage() {
         return;
       }
 
-      let pendingPayload: unknown;
+      let pendingPayload: Record<string, unknown>;
       try {
         pendingPayload = JSON.parse(pendingRaw);
+        if (!pendingPayload.requestKey) {
+          pendingPayload.requestKey = crypto.randomUUID();
+          window.localStorage.setItem(
+            PENDING_SHIPPING_ONLY_CHECKOUT_KEY,
+            JSON.stringify(pendingPayload),
+          );
+        }
       } catch {
         window.localStorage.removeItem(PENDING_SHIPPING_ONLY_CHECKOUT_KEY);
         window.localStorage.removeItem(POST_AUTH_REDIRECT_KEY);
-        setError('Your saved shipment draft could not be read. Please recreate it.');
+        setError(
+          'Your saved shipment draft could not be read. Please recreate it.',
+        );
         return;
       }
 
@@ -52,12 +62,13 @@ export default function ResumeShippingOnlyPage() {
           return;
         }
 
+        const recaptchaToken = await executePublicCaptcha('shipping_request');
         const response = await fetch(
           '/api/public/shipping-only/bootstrap-request',
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(pendingPayload),
+            body: JSON.stringify({ ...pendingPayload, recaptchaToken }),
           },
         );
         const data = (await response.json().catch(() => null)) as {
@@ -110,7 +121,9 @@ export default function ResumeShippingOnlyPage() {
         ) : (
           <>
             <Loader2 className="mx-auto h-9 w-9 animate-spin text-brand-orange-500" />
-            <h1 className="mt-5 text-xl font-bold">Saving your shipment request</h1>
+            <h1 className="mt-5 text-xl font-bold">
+              Saving your shipment request
+            </h1>
             <p className="mt-2 text-sm text-slate-300">
               We’re securely moving your shipment into the dashboard.
             </p>

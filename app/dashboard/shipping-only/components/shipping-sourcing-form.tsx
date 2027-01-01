@@ -1,4 +1,9 @@
 'use client';
+import { useWarehouseConfirmation } from '@/components/warehouse/useWarehouseConfirmation';
+import { warehouseConfirmationCopy } from '@/lib/warehouse/confirmation';
+import ExpectedProductsFields, {
+  type ExpectedProductInput,
+} from '@/components/warehouse/ExpectedProductsFields';
 import ShippingPreferenceFields from '@/components/warehouse/ShippingPreferenceFields';
 
 import {
@@ -91,6 +96,10 @@ interface ApiResponse {
 }
 
 function ShippingOnlyForm() {
+  const { confirm, confirmationDialog } = useWarehouseConfirmation();
+  const [expectedProducts, setExpectedProducts] = useState<
+    ExpectedProductInput[]
+  >([{ name: '', quantity: '', info: '' }]);
   const productID = 'SL' + new Date().getTime().toString();
   const navigateWithAlert = useNavigationWithAlert();
   const { user } = useAuth();
@@ -197,13 +206,25 @@ function ShippingOnlyForm() {
       form.setError('grossWeight', { message: (error as Error).message });
       return;
     }
+    if (
+      !(await confirm({
+        ...warehouseConfirmationCopy.create_request,
+        details: [
+          { label: 'Shipment', value: values.shippingName },
+          { label: 'Destination', value: selectedCountry?.countryName || '' },
+          { label: 'Service', value: selectedPlan?.shippingPlanName || '' },
+          { label: 'Estimated measurement', value: values.grossWeight },
+        ],
+      }))
+    )
+      return;
     toast.info('Processing request...');
 
     try {
       const res = await fetch('/api/crud/shipping-only-create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, expectedProducts }),
       });
 
       const data: ApiResponse = await res.json();
@@ -229,6 +250,7 @@ function ShippingOnlyForm() {
 
   return (
     <div className="w-full min-w-0 rounded-[24px] border border-slate-200 bg-white shadow-sm transition-all dark:border-slate-700 dark:bg-[#161629]">
+      {confirmationDialog}
       <div className="border-b border-slate-100 p-6 dark:border-slate-700">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white">
           Submit Shipment Details
@@ -427,27 +449,16 @@ function ShippingOnlyForm() {
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="trackingNumber"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormControl>
-                      <div className="relative">
-                        <Hash className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                        <Input
-                          placeholder="Tracking No (Optional)"
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50 py-6 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:border-slate-700 dark:bg-[#0f1020] dark:text-white dark:placeholder:text-slate-600"
-                          {...field}
-                        />
-                      </div>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <p className="text-sm leading-6 text-muted-foreground">
+                Add supplier tracking later in your dashboard, when your
+                supplier ships.
+              </p>
             </div>
 
+            <ExpectedProductsFields
+              value={expectedProducts}
+              onChange={setExpectedProducts}
+            />
             {/* Group 3: Options */}
             <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-[#0f1020]">
               <h3 className="mb-2 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">

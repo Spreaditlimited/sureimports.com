@@ -1,5 +1,8 @@
 'use client';
+import { useWarehouseConfirmation } from '@/components/warehouse/useWarehouseConfirmation';
+import { warehouseConfirmationCopy } from '@/lib/warehouse/confirmation';
 
+import ShipmentTrackingReference from '@/components/warehouse/ShipmentTrackingReference';
 import { shippingOptionLabel } from '@/lib/shippingPresentation';
 import { useState } from 'react';
 import Link from 'next/link';
@@ -94,6 +97,7 @@ export default function OrderCardShippingOnly({
 }: ShippingOnlyOrderCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const { confirm, confirmationDialog } = useWarehouseConfirmation();
   const { user } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
@@ -126,6 +130,13 @@ export default function OrderCardShippingOnly({
 
   const handleDelete = async () => {
     if (!user?.pidUser) return;
+    if (
+      !(await confirm({
+        ...warehouseConfirmationCopy.delete_request,
+        details: [{ label: 'Shipment', value: pidShippingOnly }],
+      }))
+    )
+      return;
     setDeleting(true);
     try {
       const res = await fetch(
@@ -149,11 +160,12 @@ export default function OrderCardShippingOnly({
 
   return (
     <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:shadow-md dark:border-slate-700 dark:bg-[#161629]">
+      {confirmationDialog}
       <div className="flex flex-col gap-6 p-6 lg:flex-row lg:items-center">
         <div className="lg:w-1/4">
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-black uppercase tracking-widest text-blue-600">
-              {pidShippingOnly}
+              Shipping request
             </span>
             <span className="h-1 w-1 rounded-full bg-slate-300" />
             <span className="text-[10px] font-medium text-slate-400">
@@ -247,6 +259,12 @@ export default function OrderCardShippingOnly({
         </div>
       </div>
 
+      <div className="px-6 pb-5">
+        <ShipmentTrackingReference
+          reference={pidShippingOnly}
+          publicTracking={shippingTo.trim().toLowerCase() === 'nigeria'}
+        />
+      </div>
       {expanded && (
         <div className="border-t border-slate-100 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-[#0f1020]">
           {lowerStatus !== 'request-cancelled' &&
@@ -302,7 +320,7 @@ export default function OrderCardShippingOnly({
             className="si-button si-button-outline mb-4 inline-flex items-center gap-2 px-4 py-2.5"
             href={`/dashboard/warehouse?originKind=SHIPPING_ONLY&originId=${encodeURIComponent(pidShippingOnly)}`}
           >
-            Warehouse photos and updates
+            Supplier dispatches, photos and updates
           </Link>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-[#161629]">
@@ -315,15 +333,17 @@ export default function OrderCardShippingOnly({
               </p>
             </div>
 
-            <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-[#161629]">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                Tracking Number
-              </p>
-              <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-                <Hash className="h-4 w-4 text-slate-400" />
-                {trackingNumber || 'Not provided'}
-              </p>
-            </div>
+            {trackingNumber && (
+              <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-[#161629]">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                  Supplier tracking number
+                </p>
+                <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  <Hash className="h-4 w-4 text-slate-400" />
+                  {trackingNumber || 'Not provided'}
+                </p>
+              </div>
+            )}
 
             <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-[#161629]">
               <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">

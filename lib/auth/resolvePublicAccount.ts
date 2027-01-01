@@ -24,6 +24,8 @@ type ResolvePublicAccountInput = {
   attributionRequest?: NextRequest;
   defaultFirstName?: string;
   accountSetupKey?: string;
+  accountClient?: Pick<Prisma.TransactionClient, 'users'>;
+  deferAccountEffects?: boolean;
 };
 
 type PublicUser = NonNullable<
@@ -93,8 +95,9 @@ export async function requestPublicAccountMarketingOptIn(input: {
 export async function resolvePublicAccount(
   input: ResolvePublicAccountInput,
 ): Promise<PublicAccountResolution> {
+  const accounts = input.accountClient || prisma;
   if (input.authenticatedPidUser) {
-    const authenticatedUser = await prisma.users.findUnique({
+    const authenticatedUser = await accounts.users.findUnique({
       where: { pidUser: input.authenticatedPidUser },
     });
     if (authenticatedUser) {
@@ -107,7 +110,7 @@ export async function resolvePublicAccount(
   }
 
   const email = input.email.trim().toLowerCase();
-  const existingUser = await prisma.users.findUnique({
+  const existingUser = await accounts.users.findUnique({
     where: { userEmail: email },
   });
   if (existingUser) return { status: 'login_required' };
@@ -150,24 +153,18 @@ export async function resolvePublicAccount(
 
   for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
-      const user = await prisma.users.create({
+      const user = await accounts.users.create({
         data: {
           ...baseData,
           pidUser: attempt ? `CUS${randomGenerator(10)}` : baseData.pidUser,
           userAffiliateCode: randomGenerator(6),
         },
       });
-      if (input.attributionRequest) {
-        await claimAffiliateAttribution(
-          input.attributionRequest,
-          user.pidUser,
-          email,
-        );
-      }
-      queueAccountWelcome(input.attributionRequest, user.userEmail, user.pidUser);
+      if (!input.deferAccountEffects)
+        await completePublicAccountCreation(user, input.attributionRequest);
       return { status: 'ready', user, createdNewAccount: true };
     } catch (error) {
-      const concurrentUser = await prisma.users.findUnique({
+      const concurrentUser = await accounts.users.findUnique({
         where: { userEmail: email },
       });
       if (concurrentUser) return { status: 'login_required' };
@@ -181,4 +178,14 @@ export async function resolvePublicAccount(
   }
 
   throw new Error('Unable to create a unique Sure Imports account.');
+}
+
+/** Run after the owning service transaction commits, so rollback never sends onboarding. */
+export async function completePublicAccountCreation(
+  user: PublicUser,
+  request?: NextRequest,
+) {
+  if (request)
+    await claimAffiliateAttribution(request, user.pidUser, user.userEmail);
+  queueAccountWelcome(request, user.userEmail, user.pidUser);
 }

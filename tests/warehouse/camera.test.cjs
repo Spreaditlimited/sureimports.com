@@ -4,7 +4,11 @@ const { test } = require('node:test'),
   ts = require('typescript');
 const jsx = require('react/jsx-runtime');
 const flush = () => new Promise((resolve) => setImmediate(resolve));
-function harness(getUserMedia, onCapture = async () => true) {
+function harness(
+  getUserMedia,
+  onCapture = async () => true,
+  deferUpload = false,
+) {
   const state = [],
     refs = [],
     effects = [];
@@ -89,7 +93,7 @@ function harness(getUserMedia, onCapture = async () => true) {
   };
   function render() {
     cursor = refCursor = effectCursor = 0;
-    tree = exports.default({ disabled: false, onCapture });
+    tree = exports.default({ disabled: false, onCapture, deferUpload });
     walk(tree, (n) => {
       if (n.type === 'dialog') n.props.ref.current = dialog;
       if (n.type === 'video') n.props.ref.current = video;
@@ -250,5 +254,34 @@ test('failed upload keeps the captured photo for retry', async () => {
     text(find(h.tree, (n) => n.props?.role === 'alert')),
     /not uploaded/,
   );
+  h.unmount();
+});
+
+test('arrival capture stages a photo with Use this photo rather than an immediate upload', async () => {
+  let selected = 0;
+  const h = harness(
+    async () => ({ getTracks: () => [{ stop() {} }] }),
+    async (file) => {
+      assert.equal(file.type, 'image/jpeg');
+      selected++;
+      return true;
+    },
+    true,
+  );
+  h.render();
+  await button(h.tree, 'Take a photo').props.onClick();
+  await flush();
+  h.render();
+  find(h.tree, (node) => node.type === 'video').props.onLoadedData();
+  h.render();
+  await button(h.tree, 'Capture photo').props.onClick();
+  await flush();
+  h.render();
+  assert.equal(selected, 0);
+  await button(h.tree, 'Use this photo').props.onClick();
+  await flush();
+  h.render();
+  assert.equal(selected, 1);
+  assert.equal(h.dialog.open, false);
   h.unmount();
 });

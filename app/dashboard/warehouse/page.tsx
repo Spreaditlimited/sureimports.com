@@ -1,6 +1,6 @@
 import WarehouseBoard from '@/components/warehouse/WarehouseBoard';
 import { resolveWarehouseCustomer } from '@/lib/warehouse/customer';
-import { warehouseOrigin } from '@/lib/warehouse/store';
+import { warehouseOrigin, initializeWarehouse } from '@/lib/warehouse/store';
 import { prisma } from '@/lib/prisma';
 import { redirect } from 'next/navigation';
 import type { WarehouseKind } from '@/lib/warehouse/policy';
@@ -24,6 +24,15 @@ export default async function Page({
     const [row] = await prisma.$queryRaw<
       Array<{ id: string }>
     >`SELECT id FROM warehouse_workspaces WHERE originKind=${kind} AND originId=${params.originId} AND pidUser=${actor.id}`;
+    if (!row && kind === 'SHIPPING_ONLY') {
+      const created = await initializeWarehouse(
+        prisma,
+        actor,
+        kind,
+        params.originId,
+      );
+      redirect('/dashboard/warehouse/' + encodeURIComponent(created.id));
+    }
     if (row) redirect('/dashboard/warehouse/' + encodeURIComponent(row.id));
   }
   return (

@@ -84,6 +84,40 @@ const warehouse = {
 const store = warehouseStore(db);
 let workspaceId;
 async function act(actor, action, payload = {}) {
+  if (action === 'save_receipt' && payload.receipt?.lines?.length) {
+    const r = await warehouseAccess(db, actor, workspaceId),
+      receipt = payload.receipt;
+    if (!r.document.expectedProducts?.length) {
+      const customer = { id: r.pidUser, kind: 'CUSTOMER' };
+      const products = receipt.lines.map((l) => ({
+        name: l.name,
+        quantity: l.received,
+        info: '',
+      }));
+      if (products.some((p) => p.name === 'White cables'))
+        products.push({ name: 'New chargers', quantity: '5', info: '' });
+      await act(customer, 'save_expected_products', { products });
+      const expected = (await warehouseAccess(db, actor, workspaceId)).document
+        .expectedProducts;
+      await act(customer, 'supplier_dispatch', {
+        parcel: {
+          supplier: receipt.supplier,
+          courier: 'Synthetic courier',
+          tracking: receipt.tracking,
+          items: expected.map((p) => ({
+            productId: p.id,
+            quantity: p.quantity,
+          })),
+        },
+      });
+    }
+    const doc = (await warehouseAccess(db, actor, workspaceId)).document;
+    receipt.sourceId ||= doc.supplierParcels[0].id;
+    for (const line of receipt.lines)
+      line.productId ||= doc.expectedProducts.find(
+        (p) => p.name === line.name,
+      )?.id;
+  }
   const row = await warehouseAccess(db, actor, workspaceId);
   return store.mutate(actor, workspaceId, {
     revision: row.revision,
@@ -140,6 +174,22 @@ async function read() {
     reference,
   );
   workspaceId = initial.id;
+  let requested = (await read()).requestedShipping;
+  assert.equal(requested.planId, air.pidShippingPlan);
+  assert.equal(requested.country, 'Nigeria');
+  assert.equal(requested.unit, 'KG');
+  assert.equal(requested.destination, 'Sure Imports Lagos office');
+  await db.shipping_only.update({
+    where: { pidShippingOnly: reference },
+    data: { shippingPlan: sea.pidShippingPlan },
+  });
+  requested = (await read()).requestedShipping;
+  assert.equal(requested.planId, sea.pidShippingPlan);
+  assert.equal(requested.unit, 'CBM');
+  await db.shipping_only.update({
+    where: { pidShippingOnly: reference },
+    data: { shippingPlan: air.pidShippingPlan },
+  });
   await assert.rejects(
     () =>
       warehouseAccess(
@@ -172,12 +222,6 @@ async function read() {
           received: '100',
           accepted: '100',
           note: 'Colour and quantity match the order.',
-        },
-        {
-          name: 'Phone stand',
-          received: '50',
-          accepted: '50',
-          note: 'Checked against ordered specification.',
         },
       ],
     },
@@ -249,7 +293,7 @@ async function read() {
     agreement: 'Synthetic customer agreement via dashboard, local test only.',
   });
   await act(warehouse, 'confirm_all_received', {
-    note: 'Both expected product lines are here, checked and confirmed.',
+    note: 'All expected quantities are here, checked and confirmed.',
   });
   const allocations = receipt.lines.map((l) => ({
     receiptId: receipt.id,
@@ -267,7 +311,47 @@ async function read() {
     tracking: '',
     note: 'Local split air allocation',
   };
-  await act(warehouse, 'save_dispatch', { dispatch: draft });
+  await require('./direct-quote.cjs')({
+    db,
+    initializeWarehouse,
+    warehouseStore,
+    sourceId: workspaceId,
+    warehouse,
+    reviewer,
+    customer,
+    draft,
+    air,
+    sea,
+    country,
+  });
+  await assert.rejects(
+    () =>
+      act(warehouse, 'save_dispatch', {
+        dispatch: {
+          ...draft,
+          arrangement: 'REQUESTED',
+          method: 'SEA',
+          planId: sea.pidShippingPlan,
+          unit: 'CBM',
+        },
+      }),
+    /original shipping method/,
+  );
+  await assert.rejects(
+    () =>
+      act(warehouse, 'save_dispatch', {
+        dispatch: {
+          ...draft,
+          arrangement: 'EXTERNAL',
+          method: 'EXTERNAL',
+          planId: null,
+        },
+      }),
+    /customer’s requested shipping change/,
+  );
+  await act(warehouse, 'save_dispatch', {
+    dispatch: { ...draft, arrangement: 'REQUESTED' },
+  });
   let dispatch = (await read()).document.dispatches[0];
   await assert.rejects(
     () =>
@@ -290,6 +374,11 @@ async function read() {
     eligibilityConfirmed: true,
   });
   dispatch = (await read()).document.dispatches[0];
+  assert.equal(
+    dispatch.quote.totalRmb,
+    '0.00',
+    'Sure Imports shipping must not acquire outside-agent consolidation or checking fees',
+  );
   await act(customer, 'accept_dispatch', {
     dispatchId: dispatch.id,
     quoteId: dispatch.quote.id,
@@ -303,7 +392,7 @@ async function read() {
         dispatchId: dispatch.id,
         tracking: 'QA-AIR',
       }),
-    /change request/,
+    /change request|open parcel issues/,
   );
   const request = (await read()).document.requests[0];
   await act(reviewer, 'resolve_request', {
@@ -330,20 +419,36 @@ async function read() {
       unit: 'CBM',
       measurement: '0.15',
       shipper: 'Synthetic nominated shipper',
+      forwardingRmb: '12',
     },
   });
   let seaDispatch = (await read()).document.dispatches[1];
-  await act(reviewer, 'quote_dispatch', {
-    dispatchId: seaDispatch.id,
-    lines: [
-      {
-        label: 'Additional packing, synthetic charge',
-        quantity: '1',
-        unitRmb: '10',
-      },
-    ],
-    eligibilityConfirmed: true,
+  const outsideFeesBefore = await readWarehouseFees(db);
+  const configuredFees = await saveWarehouseFees(db, owner, {
+    ...outsideFeesBefore,
+    consolidationRmb: '5',
+    checkingRmb: '3',
   });
+  try {
+    await act(reviewer, 'quote_dispatch', {
+      dispatchId: seaDispatch.id,
+      feeSettingsRevision: configuredFees.revision,
+      lines: [
+        {
+          label: 'Additional packing, synthetic charge',
+          quantity: '1',
+          unitRmb: '10',
+        },
+      ],
+      eligibilityConfirmed: true,
+    });
+  } finally {
+    const latest = await readWarehouseFees(db);
+    await saveWarehouseFees(db, owner, {
+      ...outsideFeesBefore,
+      revision: latest.revision,
+    });
+  }
   seaDispatch = (await read()).document.dispatches[1];
   await act(customer, 'accept_dispatch', {
     dispatchId: seaDispatch.id,
@@ -553,6 +658,7 @@ async function read() {
     /already dispatched|closed/,
   );
 
+  const feesBeforeDeniedSave = await readWarehouseFees(db);
   await assert.rejects(
     () =>
       saveWarehouseFees(db, reviewer, {
@@ -564,10 +670,10 @@ async function read() {
     /Super Admin/,
   );
   const fees = await readWarehouseFees(db);
-  assert.equal(
-    fees.consolidationRmb,
-    null,
-    'Local setup must leave owner fees unset',
+  assert.deepEqual(
+    fees,
+    feesBeforeDeniedSave,
+    'A reviewer cannot change the owner’s configured fees',
   );
   const events =
     await db.$queryRaw`SELECT action,actorKind FROM warehouse_events WHERE workspaceId=${workspaceId} ORDER BY revision`;

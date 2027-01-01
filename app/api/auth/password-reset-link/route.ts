@@ -13,14 +13,39 @@ import { NextResponse } from 'next/server';
 export async function POST(request: Request) {
   // Read form data off req body
   let body;
-  try { body = await request.json(); }
-  catch { return NextResponse.json({ responsex: { message: 'Invalid request.', status: 'INVALID_RESET' } }, { status: 400 }); }
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { responsex: { message: 'Invalid request.', status: 'INVALID_RESET' } },
+      { status: 400 },
+    );
+  }
 
   //GET FORM DATA
   const { password, confirmPassword, pidUser, resetCode } = body;
   // Missing token properties must never become omitted Prisma filters.
-  if (typeof pidUser !== 'string' || !pidUser || pidUser.length > 191 || typeof resetCode !== 'string' || !resetCode || resetCode.length > 256 || typeof password !== 'string' || password.length < 8 || password.length > 128) {
-    return NextResponse.json({ responsex: { message: 'Enter a valid secure link and a password between 8 and 128 characters.', status: 'INVALID_RESET' } }, { status: 400 });
+  if (
+    typeof pidUser !== 'string' ||
+    !pidUser ||
+    pidUser.length > 191 ||
+    typeof resetCode !== 'string' ||
+    !resetCode ||
+    resetCode.length > 256 ||
+    typeof password !== 'string' ||
+    password.length < 8 ||
+    password.length > 128
+  ) {
+    return NextResponse.json(
+      {
+        responsex: {
+          message:
+            'Enter a valid secure link and a password between 8 and 128 characters.',
+          status: 'INVALID_RESET',
+        },
+      },
+      { status: 400 },
+    );
   }
 
   // Validate same password
@@ -59,8 +84,27 @@ export async function POST(request: Request) {
     },
   });
   const trainingSetup = user?.loginKey === 'training_account_setup';
-  if (trainingSetup && (typeof password !== 'string' || password.length < 8 || password.length > 128 || user.userStatus !== 'AL1')) {
-    return NextResponse.json({ responsex: { message: 'Use a password between 8 and 128 characters, or request a fresh setup link.', status: 'INVALID_RESET' } }, { status: 400 });
+  const shippingSetup = String(user?.loginKey || '').startsWith(
+    'shipping_only:',
+  );
+  const secureSetup = trainingSetup || shippingSetup;
+  if (
+    secureSetup &&
+    (typeof password !== 'string' ||
+      password.length < 8 ||
+      password.length > 128 ||
+      user?.userStatus !== 'AL1')
+  ) {
+    return NextResponse.json(
+      {
+        responsex: {
+          message:
+            'Use a password between 8 and 128 characters, or request a fresh setup link.',
+          status: 'INVALID_RESET',
+        },
+      },
+      { status: 400 },
+    );
   }
 
   if (!user) {
@@ -77,7 +121,8 @@ export async function POST(request: Request) {
   }
 
   if (
-    (trainingSetup || String(user.loginKey || '') === 'password_reset' ||
+    (secureSetup ||
+      String(user.loginKey || '') === 'password_reset' ||
       String(user.loginKey || '') === 'report_account_setup' ||
       String(user.loginKey || '').startsWith('supplier_intelligence_report:') ||
       String(user.loginKey || '').startsWith(
@@ -108,7 +153,16 @@ export async function POST(request: Request) {
     console.log('User exists.');
     //UPDATE THE CID TO VALIDATE USER
     const updatex = await prisma.users.updateMany({
-      where: { pidUser: pidUser, cidStatus: resetCode, ...(trainingSetup ? { loginKey: 'training_account_setup', loginStamp: { gt: new Date().toISOString() } } : {}) },
+      where: {
+        pidUser: pidUser,
+        cidStatus: resetCode,
+        ...(secureSetup
+          ? {
+              loginKey: user.loginKey,
+              loginStamp: { gt: new Date().toISOString() },
+            }
+          : {}),
+      },
       data: {
         userPassword: passwordHash,
         loginStatus: 'RESET',
@@ -123,26 +177,33 @@ export async function POST(request: Request) {
       ////////////////////// SEND REGISTRATION EMAIL BLOCK STARTS //////////////////////
       //import { xMail } from '@/lib/email/xMail';
       const xEmail = userEmail as string;
-      const xTitle = trainingSetup ? 'Your Sure Imports account is ready' : `Password Reset Successful!`;
+      const xTitle = secureSetup
+        ? 'Your Sure Imports account is ready'
+        : `Password Reset Successful!`;
       const xBodyTitle = xTitle;
-      const xBody1 = trainingSetup ? 'Your password is set. You can now sign in to your Sure Imports account.' : `Your password has been successfully reset.`;
+      const xBody1 = secureSetup
+        ? 'Your password is set. You can now sign in to your Sure Imports account.'
+        : `Your password has been successfully reset.`;
       const xBody2 = `You can now login with the new password.`;
       const xButtonTitle = `Login`;
       const xButtonLink = process.env.ROOT_URL + `/auth/login`;
-      if (!trainingSetup) await xMail({
-        xEmail,
-        xTitle,
-        xBodyTitle,
-        xBody1,
-        xBody2,
-        xButtonTitle,
-        xButtonLink,
-      });
+      if (!trainingSetup)
+        await xMail({
+          xEmail,
+          xTitle,
+          xBodyTitle,
+          xBody1,
+          xBody2,
+          xButtonTitle,
+          xButtonLink,
+        });
       ////////////////////// SEND REGISTRATION EMAIL BLOCK STOPS  //////////////////////
 
       /////////////// RETURN RESPONSE ///////////////
       const responsex = {
-        message: trainingSetup ? 'Your account is ready. You can now sign in.' : 'Password has been successfully reset!',
+        message: secureSetup
+          ? 'Your account is ready. You can now sign in.'
+          : 'Password has been successfully reset!',
         status: 'PASSWORD_RESET_SUCCESSFUL',
       };
       return NextResponse.json(
@@ -150,7 +211,16 @@ export async function POST(request: Request) {
         { status: 200 },
       );
     }
-    return NextResponse.json({ responsex: { message: 'This secure link has already been used. Please request a fresh link.', status: 'INVALID_RESET' } }, { status: 400 });
+    return NextResponse.json(
+      {
+        responsex: {
+          message:
+            'This secure link has already been used. Please request a fresh link.',
+          status: 'INVALID_RESET',
+        },
+      },
+      { status: 400 },
+    );
   }
 
   //END

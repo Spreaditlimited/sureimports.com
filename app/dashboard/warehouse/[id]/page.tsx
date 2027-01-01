@@ -8,8 +8,10 @@ import { ArrowLeft } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 export default async function Page({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ account?: string }>;
 }) {
   let actor;
   try {
@@ -18,6 +20,7 @@ export default async function Page({
     redirect('/auth/login?callbackUrl=%2Fdashboard%2Fwarehouse');
   }
   const { id } = await params;
+  const query = await searchParams;
   try {
     await warehouseAccess(prisma, actor, id);
   } catch {
@@ -32,7 +35,10 @@ export default async function Page({
         <ArrowLeft size={16} />
         Ship With Us
       </Link>
-      <WarehouseWorkspace id={id} />
+      <WarehouseWorkspace
+        id={id}
+        accountCreated={query.account === 'created'}
+      />
     </div>
   );
 }
