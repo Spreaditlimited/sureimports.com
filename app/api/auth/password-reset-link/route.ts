@@ -121,7 +121,7 @@ export async function POST(request: Request) {
   }
 
   if (
-    (secureSetup ||
+    (shippingSetup ||
       String(user.loginKey || '') === 'password_reset' ||
       String(user.loginKey || '') === 'report_account_setup' ||
       String(user.loginKey || '').startsWith('supplier_intelligence_report:') ||
@@ -151,7 +151,8 @@ export async function POST(request: Request) {
   //UPDATE RESET CODE
   if (user) {
     console.log('User exists.');
-    //UPDATE THE CID TO VALIDATE USER
+    // Match the setup purpose as well as the token. Training setup has no time
+    // limit, including previously issued links; consuming it clears the token.
     const updatex = await prisma.users.updateMany({
       where: {
         pidUser: pidUser,
@@ -159,7 +160,10 @@ export async function POST(request: Request) {
         ...(secureSetup
           ? {
               loginKey: user.loginKey,
-              loginStamp: { gt: new Date().toISOString() },
+              userStatus: 'AL1',
+              ...(trainingSetup
+                ? {}
+                : { loginStamp: { gt: new Date().toISOString() } }),
             }
           : {}),
       },

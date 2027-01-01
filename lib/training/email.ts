@@ -50,16 +50,13 @@ export function trainingEmail(
     registration.setupAccount &&
     user?.loginKey === SETUP_KEY
   ) {
-    const valid =
-      user.cidStatus &&
-      user.loginStamp &&
-      new Date(user.loginStamp).getTime() > Date.now();
+    const valid = Boolean(user.cidStatus);
     const link = valid
       ? publicUrl(
           `/auth/password-reset-link?pidUser=${encodeURIComponent(registration.pidUser)}&resetCode=${encodeURIComponent(user.cidStatus!)}`,
         )
       : publicUrl('/auth/forgot-password');
-    setup = `<h3>Your Sure Imports account</h3><p>We created an account for you. ${valid ? 'Choose a password using the secure link below. It expires 48 hours after registration and can be used once.' : 'Your original setup link has expired. Use Forgot password to request a fresh secure link.'} You can attend the class without setting a password first.</p><p><a href="${escapeHtml(link)}">${valid ? 'Set up my account' : 'Request a new setup link'}</a></p>`;
+    setup = `<h3>Your Sure Imports account</h3><p>We created an account for you. ${valid ? 'Choose a password using the secure link below. It stays active until you use it and can be used only once.' : 'Use Forgot password to request a fresh secure link.'} You can attend the class without setting a password first.</p><p><a href="${escapeHtml(link)}">${valid ? 'Set up my account' : 'Request a new setup link'}</a></p>`;
   }
   const body = cancelled
     ? `<p>Hello ${escapeHtml(registration.fullName)},</p><p>We’re sorry, the training scheduled for <strong>${escapeHtml(date)}, 7–8pm WAT</strong> has been cancelled. Your reminders have stopped. We have not moved you to another date automatically.</p><p>Please <a href="${publicUrl('/contact-us#contact-options')}">contact our team</a> if you need help.</p>`

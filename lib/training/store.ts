@@ -123,7 +123,8 @@ export async function enrol(
             cidStatus: randomBytes(32).toString('base64url'),
             loginStatus: 'RESET',
             loginKey: SETUP_KEY,
-            loginStamp: new Date(now.getTime() + 48 * 3600000).toISOString(),
+            // Initial training account setup remains valid until consumed.
+            loginStamp: null,
             userStatus: 'AL1',
             userAffiliateCode: randomGenerator(6),
             userAffiliateRef: input.affiliateRef || 'NO_REF',
