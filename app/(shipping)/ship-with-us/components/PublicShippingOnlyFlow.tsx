@@ -724,6 +724,10 @@ export default function PublicShippingOnlyFlow() {
                   receiving contact in your dashboard, ready to share with your
                   supplier.
                 </p>
+                <p className="text-center text-xs leading-5 text-slate-500 dark:text-slate-400">
+                  Unused requests with no supplier dispatch or warehouse arrival
+                  are automatically closed after 14 days.
+                </p>
               </div>
             </div>
           </div>
