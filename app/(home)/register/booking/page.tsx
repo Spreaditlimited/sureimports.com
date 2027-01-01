@@ -15,6 +15,7 @@ import {
 import ShareInvitation from '@/app/dashboard/training/ShareInvitation';
 import { confirmEmail, stopTrainingReminders } from './actions';
 import styles from '../register.module.css';
+import WhatsAppJoiningView from '@/components/training/WhatsAppJoiningView';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -25,11 +26,14 @@ export const metadata: Metadata = {
 export default async function TrainingBooking({
   searchParams,
 }: {
-  searchParams: Promise<{ token?: string; emailProof?: string }>;
+  searchParams: Promise<{ token?: string; emailProof?: string; wa?: string }>;
 }) {
   const params = await searchParams;
   const token = params.token || '';
   const emailProof = params.emailProof || '';
+  const whatsappNotice = /^[a-f0-9-]{36}$/i.test(params.wa || '')
+    ? params.wa!
+    : '';
   const id = registrationId(token);
   const registration = id ? await findRegistration(id) : null;
   if (
@@ -55,6 +59,9 @@ export default async function TrainingBooking({
   return (
     <>
       <Navbar />
+      {whatsappNotice && (
+        <WhatsAppJoiningView token={token} noticeId={whatsappNotice} />
+      )}
       <main className={styles.bookingPage}>
         <p className={styles.kicker}>Your free live training</p>
         <h1>
@@ -109,6 +116,9 @@ export default async function TrainingBooking({
               </p>
               <form action="/api/training/join" method="post">
                 <input type="hidden" name="token" value={token} />
+                {whatsappNotice && (
+                  <input type="hidden" name="wa" value={whatsappNotice} />
+                )}
                 <Button type="submit" disabled={!joinOpen}>
                   Join on Zoom
                 </Button>

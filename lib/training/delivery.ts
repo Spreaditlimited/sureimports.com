@@ -68,8 +68,8 @@ export async function deliverTrainingEmails(
   // A large class must not outgrow the 15-minute reminder window. Keep the
   // batch bounded and use at most five concurrent claims/provider requests.
   const limit = Math.min(200, Math.max(1, options.limit || 200));
-  await db.$executeRaw`UPDATE training_outbox SET status='REVIEW',lastError='EMAIL_OUTCOME_UNCONFIRMED',leaseToken=NULL,leaseUntil=NULL,updatedAt=NOW(3) WHERE status='SENDING' AND leaseUntil<NOW(3)`;
-  await db.$executeRaw`UPDATE training_outbox n JOIN training_registrations r ON r.id=n.registrationId SET n.status='EXPIRED',n.updatedAt=NOW(3) WHERE n.status='PENDING' AND n.kind<>'CANCELLED' AND r.startsAt<=NOW(3)`;
+  await db.$executeRaw`UPDATE training_outbox SET status='REVIEW',lastError='EMAIL_OUTCOME_UNCONFIRMED',leaseToken=NULL,leaseUntil=NULL,updatedAt=NOW(3) WHERE channel='EMAIL' AND status='SENDING' AND leaseUntil<NOW(3)`;
+  await db.$executeRaw`UPDATE training_outbox n JOIN training_registrations r ON r.id=n.registrationId SET n.status='EXPIRED',n.updatedAt=NOW(3) WHERE n.channel='EMAIL' AND n.status='PENDING' AND n.kind<>'CANCELLED' AND r.startsAt<=NOW(3)`;
   const rows = await db.$queryRaw<
     Array<{ id: string; registrationId: string; kind: NoticeKind }>
   >`SELECT n.id,n.registrationId,n.kind FROM training_outbox n WHERE n.status='PENDING' AND n.channel='EMAIL' AND n.dueAt<=NOW(3) AND (n.kind IN ('CONFIRMATION','CANCELLED') OR EXISTS(SELECT 1 FROM training_outbox c WHERE c.registrationId=n.registrationId AND c.kind='CONFIRMATION' AND c.status='SENT')) ORDER BY n.dueAt,n.createdAt LIMIT ${limit}`;

@@ -1,0 +1,22 @@
+{
+  "name": "sureimports_training_reminder",
+  "language": "en_GB",
+  "category": "UTILITY",
+  "parameter_format": "POSITIONAL",
+  "components": [
+    {
+      "type": "BODY",
+      "text": "Hello {{1}}, this is a reminder for the Sure Imports training you registered for.\n\nYour class is on {{2}}, 7–8pm WAT (Nigeria time), starting {{3}}.\n\nView your joining details: {{4}}\n\nPlease join a few minutes early. You can stop these training reminders from your joining-details page.",
+      "example": {
+        "body_text": [
+          [
+            "Ada",
+            "Saturday, 2 January 2027",
+            "in one hour",
+            "https://www.sureimports.com/register/booking?token=example-registration-link"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -100,6 +100,13 @@ test('server still denies early, ended and cancelled joins even if a client enab
         }),
       },
       '@/lib/training/zoom-policy': { validTrainingZoomUrl: () => true },
+      '@/lib/training/whatsapp-events': {
+        recordTrainingWhatsAppInteraction: async () => {
+          throw Error(
+            'A normal dashboard join has no WhatsApp notice to attribute.',
+          );
+        },
+      },
       '@/lib/prisma': {
         prisma: {
           $executeRaw: async () => {

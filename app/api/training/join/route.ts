@@ -3,6 +3,7 @@ import { registrationId } from '@/lib/training/tokens';
 import { findRegistration, programme } from '@/lib/training/store';
 import { validTrainingZoomUrl } from '@/lib/training/zoom-policy';
 import { prisma } from '@/lib/prisma';
+import { recordTrainingWhatsAppInteraction } from '@/lib/training/whatsapp-events';
 export async function POST(request: Request) {
   const headers = {
     'Cache-Control': 'no-store',
@@ -20,7 +21,9 @@ export async function POST(request: Request) {
   const raw = await request.text();
   if (raw.length > 2000)
     return new Response('Invalid request.', { status: 400, headers });
-  const id = registrationId(new URLSearchParams(raw).get('token') || '');
+  const form = new URLSearchParams(raw);
+  const token = form.get('token') || '';
+  const id = registrationId(token);
   const row = id ? await findRegistration(id) : null;
   const settings = await programme();
   if (
@@ -47,6 +50,20 @@ export async function POST(request: Request) {
     );
   // A join click is recorded separately from attendance, never as proof of attendance.
   await prisma.$executeRaw`UPDATE training_registrations SET joinedAt=COALESCE(joinedAt,NOW(3)),updatedAt=NOW(3) WHERE id=${row.id}`;
+  if (form.get('wa')) {
+    try {
+      await recordTrainingWhatsAppInteraction(
+        prisma,
+        token,
+        form.get('wa')!,
+        'ZOOM_CLICK',
+      );
+    } catch {
+      console.error(
+        'Training WhatsApp join interaction could not be recorded.',
+      );
+    }
+  }
   return new Response(null, {
     status: 303,
     headers: { ...headers, Location: settings.zoomJoinUrl! },
