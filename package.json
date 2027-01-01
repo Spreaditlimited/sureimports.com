@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "vercel-build": "prisma generate && next build --webpack",
+    "vercel-build": "prisma generate && NODE_OPTIONS=--max-old-space-size=4096 next build --webpack",
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
