@@ -60,6 +60,8 @@ const nextConfig = {
     },
   
     experimental: {
+      // Reduce peak Webpack memory on the standard Git build container.
+      webpackMemoryOptimizations: true,
       // Avoid merging unrelated route styles into every public page.
       cssChunking: false,
       // Shared styles belong in cacheable CSS assets. Inlining duplicates the
