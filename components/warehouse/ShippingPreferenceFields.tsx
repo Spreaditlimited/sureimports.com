@@ -1,4 +1,5 @@
 'use client';
+import { useId } from 'react';
 export default function ShippingPreferenceFields({
   value = 'SELECTED',
   note = '',
@@ -10,11 +11,15 @@ export default function ShippingPreferenceFields({
   onChange: (value: string) => void;
   onNoteChange: (value: string) => void;
 }) {
+  const fieldId = useId();
   return (
     <div className="space-y-4 rounded-xl bg-muted/40 p-4 sm:p-5">
-      <label className="grid gap-2 text-sm font-medium">
-        Shipping preference
+      <div className="grid gap-2">
+        <label htmlFor={fieldId} className="block text-sm font-medium">
+          Shipping preference
+        </label>
         <select
+          id={fieldId}
           className="w-full rounded-xl border border-input bg-background px-3.5 py-3"
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -25,14 +30,20 @@ export default function ShippingPreferenceFields({
           </option>
           <option value="EXTERNAL">I would like to use another shipper</option>
         </select>
-      </label>
+      </div>
       {value !== 'SELECTED' && (
         <>
-          <label className="grid gap-2 text-sm font-medium">
-            {value === 'MIXED'
-              ? 'Which goods would you like sent by each route?'
-              : 'Nominated shipper and handover details'}
+          <div className="grid gap-2">
+            <label
+              htmlFor={`${fieldId}-note`}
+              className="block text-sm font-medium"
+            >
+              {value === 'MIXED'
+                ? 'Which goods would you like sent by each route?'
+                : 'Nominated shipper and handover details'}
+            </label>
             <textarea
+              id={`${fieldId}-note`}
               required
               className="w-full rounded-xl border border-input bg-background px-3.5 py-3"
               value={note}
@@ -40,7 +51,7 @@ export default function ShippingPreferenceFields({
               maxLength={2000}
               rows={3}
             />
-          </label>
+          </div>
           <p className="text-xs leading-relaxed text-muted-foreground">
             {value === 'MIXED'
               ? 'Your selected method remains the basis of the initial estimate. We confirm the split, final measurements and any balance or refund with you before dispatch.'
