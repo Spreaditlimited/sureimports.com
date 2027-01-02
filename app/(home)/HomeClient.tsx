@@ -141,18 +141,15 @@ export default function HomeClient() {
               sourcing, purchasing and shipping, all in one place.
             </p>
             <div className={styles.actions}>
-              <Link href="/register" className={styles.primary}>
-                Join Live Training <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-              <a href="#services-section" className={styles.textLink}>
-                Find the right service{' '}
-                <ArrowRight size={16} aria-hidden="true" />
-              </a>
+              <div className={styles.trainingAction}>
+                <Link href="/register" className={styles.primary}>
+                  Join Live Training <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+                <p className={styles.heroNote}>
+                  Free live training · Saturdays, 7–8pm WAT.
+                </p>
+              </div>
             </div>
-            <p className={styles.heroNote}>
-              <Check size={15} aria-hidden="true" /> Free live training ·
-              Saturdays, 7–8pm WAT.
-            </p>
           </div>
           <figure
             className={styles.heroVisual}
