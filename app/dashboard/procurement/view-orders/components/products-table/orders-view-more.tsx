@@ -1,6 +1,7 @@
 'use client';
 import type { CustomerShippingCosts } from '@/lib/procurement/customerShippingCosts';
 import RewardCode from '@/app/dashboard/training/RewardCode';
+import { unitLandedEstimates } from '@/lib/procurement/unitLandedEstimate';
 
 import { shippingOptionLabel } from '@/lib/shippingPresentation';
 import { procurementStatusLabel } from '@/app/dashboard/procurement/constants/order-statuses';
@@ -185,6 +186,16 @@ export default function MoreOrders({
     isWalletEligibleForOrder
       ? `₦${formatCurrency(usd * exNairaToDollar)}`
       : `$${formatCurrency(usd)}`;
+  const unitEstimates = unitLandedEstimates({
+    products: getAllProducts,
+    productsTotalUsd: productsTotalPrice,
+    grandTotalUsd: grandTotalCost,
+    domesticShippingUsd: domesticShippingCost,
+    estimatedShippingUsd: estimatedTotalShippingCost,
+    usesMeasurementPricing,
+    deviceShipping,
+    ngnPerUsd: exNairaToDollar,
+  });
   const isSavedNigeriaOrderBelowMinimum =
     status === 'saved' &&
     normalizedDestination.includes('nigeria') &&
@@ -750,7 +761,15 @@ export default function MoreOrders({
               your order’s reconciliation.
             </p>
           )}
-          <table className="w-full min-w-[960px] text-left text-sm [&_td]:px-3 [&_th]:px-3">
+          <p className="mb-4 max-w-3xl text-xs leading-5 text-slate-500 dark:text-slate-400">
+            Estimated landed cost per unit includes the product, purchasing fee,
+            VAT and estimated shipping. Shared shipping is allocated by
+            estimated weight or volume; eligible phones and laptops use their
+            per-device rates. Supplier delivery charges still to be confirmed
+            are excluded. Final costs may change after warehouse measurements
+            and reconciliation.
+          </p>
+          <table className="w-full min-w-[1120px] text-left text-sm [&_td]:px-3 [&_th]:px-3">
             <thead>
               <tr className="border-b border-slate-200 text-[10px] font-black uppercase tracking-widest text-slate-400 dark:border-slate-800">
                 <th className="pb-3 pl-2">Item</th>
@@ -766,6 +785,10 @@ export default function MoreOrders({
                     : 'Weight per item'}
                 </th>
                 <th className="pb-3">Total</th>
+                <th className="pb-3">
+                  Est. landed / unit ({isWalletEligibleForOrder ? 'NGN' : 'USD'}
+                  )
+                </th>
                 {['saved', 'on-hold'].includes(status) && (
                   <th className="pb-3 pr-2 text-right">Actions</th>
                 )}
@@ -822,6 +845,11 @@ export default function MoreOrders({
                       {formatCurrency(
                         datax.productPrice * datax.productQuantity,
                       )}
+                    </td>
+                    <td className="py-4 font-semibold text-indigo-700 dark:text-indigo-300">
+                      {unitEstimates[datax.pidProduct] == null
+                        ? 'Unavailable'
+                        : formatOrderAmount(unitEstimates[datax.pidProduct])}
                     </td>
 
                     {['saved', 'on-hold'].includes(status) && (

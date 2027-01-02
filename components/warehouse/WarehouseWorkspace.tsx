@@ -756,7 +756,7 @@ export default function WarehouseWorkspace({
       )}
       {data.originKind === 'SHIPPING_ONLY' &&
         (customer && !!data.document.supplierParcels?.length ? (
-          <details className={`group ${panel}`}>
+          <details open className={`group ${panel}`}>
             <WarehouseDisclosure>
               Supplier parcels{' '}
               <span className="ml-2 text-sm font-normal text-muted-foreground">

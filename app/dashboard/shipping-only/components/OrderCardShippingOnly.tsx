@@ -259,11 +259,23 @@ export default function OrderCardShippingOnly({
         </div>
       </div>
 
-      <div className="px-6 pb-5">
+      <div className="space-y-4 px-6 pb-5">
         <ShipmentTrackingReference
           reference={pidShippingOnly}
           publicTracking={shippingTo.trim().toLowerCase() === 'nigeria'}
         />
+        <Link
+          prefetch={false}
+          className="si-button si-button-outline inline-flex items-center gap-2 px-4 py-2.5"
+          href={`/dashboard/warehouse?originKind=SHIPPING_ONLY&originId=${encodeURIComponent(pidShippingOnly)}`}
+        >
+          <Truck className="h-4 w-4" aria-hidden="true" />
+          Supplier dispatches & warehouse updates
+        </Link>
+        <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
+          Record each parcel your supplier sends, add its courier and tracking
+          number, and review warehouse photos here.
+        </p>
       </div>
       {expanded && (
         <div className="border-t border-slate-100 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-[#0f1020]">
@@ -316,12 +328,6 @@ export default function OrderCardShippingOnly({
               </div>
             )}
 
-          <Link
-            className="si-button si-button-outline mb-4 inline-flex items-center gap-2 px-4 py-2.5"
-            href={`/dashboard/warehouse?originKind=SHIPPING_ONLY&originId=${encodeURIComponent(pidShippingOnly)}`}
-          >
-            Supplier dispatches, photos and updates
-          </Link>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-[#161629]">
               <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">

@@ -13,13 +13,15 @@ export default async function Page({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ account?: string }>;
 }) {
+  const { id } = await params;
   let actor;
   try {
     actor = await resolveWarehouseCustomer();
   } catch {
-    redirect('/auth/login?callbackUrl=%2Fdashboard%2Fwarehouse');
+    redirect(
+      `/auth/login?next=${encodeURIComponent('/dashboard/warehouse/' + encodeURIComponent(id))}`,
+    );
   }
-  const { id } = await params;
   const query = await searchParams;
   try {
     await warehouseAccess(prisma, actor, id);

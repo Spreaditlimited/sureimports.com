@@ -10,13 +10,17 @@ export default async function Page({
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
 }) {
+  const params = await searchParams;
+  const query = new URLSearchParams();
+  if (params.originKind) query.set('originKind', params.originKind);
+  if (params.originId) query.set('originId', params.originId);
+  const returnTo = '/dashboard/warehouse' + (query.size ? `?${query}` : '');
   let actor;
   try {
     actor = await resolveWarehouseCustomer();
   } catch {
-    redirect('/auth/login?callbackUrl=%2Fdashboard%2Fwarehouse');
+    redirect(`/auth/login?next=${encodeURIComponent(returnTo)}`);
   }
-  const params = await searchParams;
   if (params.originId && params.originKind) {
     const kind = params.originKind as WarehouseKind;
     const origin = await warehouseOrigin(prisma, kind, params.originId);
