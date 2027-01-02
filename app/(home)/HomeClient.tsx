@@ -141,8 +141,8 @@ export default function HomeClient() {
               sourcing, purchasing and shipping, all in one place.
             </p>
             <div className={styles.actions}>
-              <Link href="/start" className={styles.primary}>
-                Start your order <ArrowRight size={17} aria-hidden="true" />
+              <Link href="/register" className={styles.primary}>
+                Join Live Training <ArrowRight size={17} aria-hidden="true" />
               </Link>
               <a href="#services-section" className={styles.textLink}>
                 Find the right service{' '}
@@ -150,8 +150,8 @@ export default function HomeClient() {
               </a>
             </div>
             <p className={styles.heroNote}>
-              <Check size={15} aria-hidden="true" /> Start with product links.
-              Save as you go.
+              <Check size={15} aria-hidden="true" /> Free live training ·
+              Saturdays, 7–8pm WAT.
             </p>
           </div>
           <figure
