@@ -37,7 +37,7 @@ export default function TrainingZoomJoin({
       action="/api/training/join"
       method="post"
       target="_blank"
-      rel="noopener noreferrer"
+      rel="noopener"
     >
       <input type="hidden" name="token" value={token} />
       <Button type="submit" disabled={!joinOpen}>

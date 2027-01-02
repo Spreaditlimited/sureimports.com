@@ -51,7 +51,10 @@ test('dashboard Zoom form posts directly to the protected join endpoint in a new
   assert(html.includes('action="/api/training/join"'));
   assert(html.includes('method="post"'));
   assert(html.includes('target="_blank"'));
-  assert(html.includes('rel="noopener noreferrer"'));
+  assert(html.includes('rel="noopener"'));
+  assert(!html.includes('noreferrer'));
+  const booking = fs.readFileSync('app/(home)/register/booking/page.tsx', 'utf8');
+  assert(booking.includes("referrer: 'strict-origin-when-cross-origin'"));
   assert(html.includes('name="token" value="fixture"'));
   assert(!html.includes('disabled'));
   assert(!html.includes('/register/booking'));
