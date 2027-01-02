@@ -19,6 +19,8 @@ export type Programme = {
 };
 export type Registration = {
   id: string;
+  bookingKey?: string;
+  originalStartsAt?: Date;
   pidUser: string;
   email: string;
   fullName: string;
@@ -166,9 +168,20 @@ export async function enrol(
     { timeout: 10000, maxWait: 10000 },
   );
 }
-export async function findRegistration(id: string, db: Db = prisma) {
+export async function findRegistration(
+  id: string,
+  db: Db = prisma,
+  bookingKey?: string,
+) {
   const rows = await db.$queryRaw<
     Registration[]
-  >`SELECT r.*,s.status AS sessionStatus FROM training_registrations r JOIN training_sessions s ON s.startsAt=r.startsAt WHERE r.id=${id} LIMIT 1`;
+  >(Prisma.sql`SELECT r.id,r.pidUser,r.email,r.fullName,r.whatsapp,r.setupAccount,r.confirmedAt,
+    r.startsAt originalStartsAt,COALESCE(b.id,'') bookingKey,COALESCE(b.startsAt,r.startsAt) startsAt,
+    COALESCE(b.status,r.status) status,CASE WHEN b.id IS NULL THEN r.remindersStoppedAt ELSE b.remindersStoppedAt END remindersStoppedAt,
+    CASE WHEN b.id IS NULL THEN r.joinedAt ELSE b.joinedAt END joinedAt,s.status sessionStatus
+    FROM training_registrations r
+    LEFT JOIN training_rebookings b ON b.registrationId=r.id AND ${bookingKey === undefined ? Prisma.sql`b.id=(SELECT lastBooking.id FROM training_rebookings lastBooking WHERE lastBooking.registrationId=r.id ORDER BY lastBooking.startsAt DESC LIMIT 1)` : Prisma.sql`b.id=${bookingKey}`}
+    JOIN training_sessions s ON s.startsAt=COALESCE(b.startsAt,r.startsAt)
+    WHERE r.id=${id} ${bookingKey ? Prisma.sql`AND b.id IS NOT NULL` : Prisma.empty} LIMIT 1`);
   return rows[0] || null;
 }

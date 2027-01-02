@@ -167,7 +167,7 @@ export const warehouseConfirmationCopy: Record<
   create_request: {
     title: 'Submit this shipping request?',
     description:
-      'Create your Ship With Us request using these details. You can record each supplier parcel and its tracking number in your dashboard after the supplier ships it.',
+      'Check your shipment details. Your dashboard will show our China warehouse address and let you record supplier parcels when they ship.',
     confirmLabel: 'Submit request',
   },
   delete_request: {

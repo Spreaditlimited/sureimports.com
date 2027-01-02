@@ -49,7 +49,10 @@ export async function POST(request: Request) {
       { status: 503, headers },
     );
   // A join click is recorded separately from attendance, never as proof of attendance.
-  await prisma.$executeRaw`UPDATE training_registrations SET joinedAt=COALESCE(joinedAt,NOW(3)),updatedAt=NOW(3) WHERE id=${row.id}`;
+  if (row.bookingKey)
+    await prisma.$executeRaw`UPDATE training_rebookings SET joinedAt=COALESCE(joinedAt,NOW(3)),updatedAt=NOW(3) WHERE id=${row.bookingKey} AND registrationId=${row.id}`;
+  else
+    await prisma.$executeRaw`UPDATE training_registrations SET joinedAt=COALESCE(joinedAt,NOW(3)),updatedAt=NOW(3) WHERE id=${row.id}`;
   if (form.get('wa')) {
     try {
       await recordTrainingWhatsAppInteraction(

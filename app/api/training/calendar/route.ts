@@ -14,7 +14,7 @@ export async function GET(request: Request) {
     return new Response('Registration unavailable.', { status: 404 });
   return new Response(
     calendarInvite(
-      row.id,
+      row.bookingKey ? `${row.id}-${row.bookingKey}` : row.id,
       row.startsAt,
       publicUrl(`/register/booking?token=${encodeURIComponent(token)}`),
     ),

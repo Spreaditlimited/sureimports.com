@@ -95,22 +95,28 @@ export async function deliverTrainingWhatsApp(
   await db.$executeRaw`UPDATE training_outbox SET status='REVIEW',lastError='WHATSAPP_OUTCOME_UNCONFIRMED',leaseToken=NULL,leaseUntil=NULL,updatedAt=NOW(3) WHERE channel='WHATSAPP' AND status='SENDING' AND leaseUntil<${now} ${scope ? Prisma.sql`AND registrationId=${scope}` : Prisma.empty}`;
   // Reuse the registration's existing scheduled notices, not a second schedule.
   // Include future notices and only a short grace period for a delayed tick.
-  await db.$executeRaw`INSERT IGNORE INTO training_outbox(id,registrationId,kind,channel,dueAt)
-    SELECT UUID(),e.registrationId,e.kind,'WHATSAPP',e.dueAt FROM training_outbox e
-    JOIN training_registrations r ON r.id=e.registrationId JOIN training_sessions s ON s.startsAt=r.startsAt
+  await db.$executeRaw`INSERT IGNORE INTO training_outbox(id,registrationId,bookingKey,kind,channel,dueAt)
+    SELECT UUID(),e.registrationId,e.bookingKey,e.kind,'WHATSAPP',e.dueAt FROM training_outbox e
+    JOIN training_registrations r ON r.id=e.registrationId LEFT JOIN training_rebookings b ON b.id=e.bookingKey AND b.registrationId=r.id JOIN training_sessions s ON s.startsAt=COALESCE(b.startsAt,r.startsAt)
     JOIN users u ON u.pidUser=r.pidUser
     WHERE e.channel='EMAIL' AND e.kind IN ('DAY_BEFORE','ONE_HOUR','FIFTEEN_MINUTES')
-      AND (e.dueAt>=DATE_SUB(${now},INTERVAL 10 MINUTE) OR (e.kind='DAY_BEFORE' AND e.dueAt>=DATE_SUB(${now},INTERVAL 3 HOUR))) AND r.startsAt>${now}
-      AND r.programmeId=${settings.id} AND r.status='REGISTERED' AND s.status='OPEN' AND r.remindersStoppedAt IS NULL
-      AND r.consentAt IS NOT NULL AND r.consentVersion='training-reminders-v1' AND u.userStatus='AL1'
+      AND (e.dueAt>=DATE_SUB(${now},INTERVAL 10 MINUTE) OR (e.kind='DAY_BEFORE' AND e.dueAt>=DATE_SUB(${now},INTERVAL 3 HOUR))) AND COALESCE(b.startsAt,r.startsAt)>${now}
+      AND r.programmeId=${settings.id} AND COALESCE(b.status,r.status)='REGISTERED' AND s.status='OPEN' AND (CASE WHEN b.id IS NULL THEN r.remindersStoppedAt ELSE b.remindersStoppedAt END) IS NULL
+      AND COALESCE(b.consentAt,r.consentAt) IS NOT NULL AND COALESCE(b.consentVersion,r.consentVersion)='training-reminders-v1' AND u.userStatus='AL1'
       ${scope ? Prisma.sql`AND r.id=${scope}` : Prisma.empty}`;
-  await db.$executeRaw`UPDATE training_outbox n JOIN training_registrations r ON r.id=n.registrationId
+  await db.$executeRaw`UPDATE training_outbox n JOIN training_registrations r ON r.id=n.registrationId LEFT JOIN training_rebookings b ON b.id=n.bookingKey AND b.registrationId=r.id
     SET n.status='EXPIRED',n.updatedAt=NOW(3) WHERE n.channel='WHATSAPP' AND n.status='PENDING'
-      AND (r.startsAt<=${now} OR (n.kind='DAY_BEFORE' AND n.dueAt<=DATE_SUB(${now},INTERVAL 3 HOUR)) OR (n.kind<>'DAY_BEFORE' AND n.dueAt<=DATE_SUB(${now},INTERVAL 10 MINUTE)))
+      AND (COALESCE(b.startsAt,r.startsAt)<=${now} OR (n.kind='DAY_BEFORE' AND n.dueAt<=DATE_SUB(${now},INTERVAL 3 HOUR)) OR (n.kind<>'DAY_BEFORE' AND n.dueAt<=DATE_SUB(${now},INTERVAL 10 MINUTE)))
       ${scope ? Prisma.sql`AND r.id=${scope}` : Prisma.empty}`;
   const notices = await db.$queryRaw<
-    Array<{ id: string; registrationId: string; kind: string; dueAt: Date }>
-  >`SELECT id,registrationId,kind,dueAt FROM training_outbox WHERE channel='WHATSAPP' AND status='PENDING' AND dueAt<=${now} ${scope ? Prisma.sql`AND registrationId=${scope}` : Prisma.empty} ORDER BY dueAt,createdAt LIMIT ${limit}`;
+    Array<{
+      id: string;
+      registrationId: string;
+      kind: string;
+      dueAt: Date;
+      bookingKey: string;
+    }>
+  >`SELECT id,registrationId,kind,dueAt,bookingKey FROM training_outbox WHERE channel='WHATSAPP' AND status='PENDING' AND dueAt<=${now} ${scope ? Prisma.sql`AND registrationId=${scope}` : Prisma.empty} ORDER BY dueAt,createdAt LIMIT ${limit}`;
   let sent = 0,
     cursor = 0;
   const deadline = Date.now() + 40000;
@@ -118,7 +124,11 @@ export async function deliverTrainingWhatsApp(
     const lease = randomUUID();
     const claimed = await db.$transaction(async (tx) => {
       const config = await programme(tx, true);
-      const registration = await findRegistration(notice.registrationId, tx);
+      const registration = await findRegistration(
+        notice.registrationId,
+        tx,
+        notice.bookingKey || '',
+      );
       const user = registration
         ? await tx.users.findUnique({
             where: { pidUser: registration.pidUser },

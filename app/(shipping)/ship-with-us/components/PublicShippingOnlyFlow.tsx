@@ -208,8 +208,17 @@ export default function PublicShippingOnlyFlow() {
         details: [
           { label: 'Shipment', value: request.shippingName },
           { label: 'Destination', value: selectedCountry?.countryName || '' },
-          { label: 'Service', value: selectedPlan?.shippingPlanName || '' },
-          { label: 'Estimated measurement', value: request.grossWeight },
+          {
+            label: 'Shipping plan',
+            value: shippingOptionLabel(
+              selectedPlan.shippingPlanName,
+              selectedCountry.countryName,
+            ),
+          },
+          {
+            label: measure.label,
+            value: `${request.grossWeight.trim()} ${measure.unit}`,
+          },
         ],
       }))
     )
@@ -524,9 +533,9 @@ export default function PublicShippingOnlyFlow() {
                     </p>
                   )}
                   <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">
-                    Shipping estimates begin after all goods reach our China
-                    office and the complete shipment is dispatched. Supplier
-                    delivery to us and consolidation are not included.
+                    Shipping cost estimates begin after all goods reach our
+                    China warehouse. Consolidation and product checks are free
+                    for all goods shipped by Sure Imports
                   </p>
                 </div>
 
@@ -664,7 +673,7 @@ export default function PublicShippingOnlyFlow() {
                 </h3>
               </div>
 
-              <div className="space-y-4 text-sm font-medium">
+              <dl className="space-y-4 text-sm font-medium">
                 {[
                   { label: 'Shipment Label', val: request.shippingName },
                   { label: 'Destination', val: selectedCountry?.countryName },
@@ -689,17 +698,17 @@ export default function PublicShippingOnlyFlow() {
                 ].map((item, i) => (
                   <div
                     key={i}
-                    className="flex items-center justify-between border-b border-slate-50 py-2 dark:border-slate-800"
+                    className="grid min-w-0 grid-cols-1 gap-y-1.5 border-b border-slate-50 py-2 dark:border-slate-800 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:items-start sm:gap-x-4"
                   >
-                    <span className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">
+                    <dt className="text-xs font-bold uppercase leading-5 text-slate-500 dark:text-slate-400">
                       {item.label}
-                    </span>
-                    <span className="font-black text-slate-900 dark:text-white">
+                    </dt>
+                    <dd className="min-w-0 font-black leading-6 text-slate-900 [overflow-wrap:anywhere] dark:text-white sm:text-right">
                       {item.val || '—'}
-                    </span>
+                    </dd>
                   </div>
                 ))}
-              </div>
+              </dl>
 
               <div className="mt-8 space-y-4">
                 <Button

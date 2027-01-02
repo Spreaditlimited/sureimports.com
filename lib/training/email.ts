@@ -56,11 +56,11 @@ export function trainingEmail(
           `/auth/password-reset-link?pidUser=${encodeURIComponent(registration.pidUser)}&resetCode=${encodeURIComponent(user.cidStatus!)}`,
         )
       : publicUrl('/auth/forgot-password');
-    setup = `<h3>Your Sure Imports account</h3><p>We created an account for you. ${valid ? 'Choose a password using the secure link below. It stays active until you use it and can be used only once.' : 'Use Forgot password to request a fresh secure link.'} You can attend the class without setting a password first.</p><p><a href="${escapeHtml(link)}">${valid ? 'Set up my account' : 'Request a new setup link'}</a></p>`;
+    setup = `<h3>Your Sure Imports account</h3><p>${registration.bookingKey ? 'Your existing Sure Imports account is ready to set up.' : 'We created an account for you.'} ${valid ? 'Choose a password using the secure link below. It stays active until you use it and can be used only once.' : 'Use Forgot password to request a fresh secure link.'} You can attend the class without setting a password first.</p><p><a href="${escapeHtml(link)}">${valid ? 'Set up my account' : 'Request a new setup link'}</a></p>`;
   }
   const body = cancelled
     ? `<p>Hello ${escapeHtml(registration.fullName)},</p><p>We’re sorry, the training scheduled for <strong>${escapeHtml(date)}, 7–8pm WAT</strong> has been cancelled. Your reminders have stopped. We have not moved you to another date automatically.</p><p>Please <a href="${publicUrl('/contact-us#contact-options')}">contact our team</a> if you need help.</p>`
-    : `<p>Hello ${escapeHtml(registration.fullName)},</p><p>${kind === 'CONFIRMATION' ? 'Your place is reserved for our free live training on buying and shipping from China.' : 'A reminder about your free live training with Sure Imports.'}</p><p><strong>${escapeHtml(date)}<br>7–8pm WAT (Nigeria time)<br>Live on Zoom · 60 minutes</strong></p><p>We’ll cover turning a Chinese website product link into an order, understanding purchasing and shipping costs, and getting your goods to Nigeria by air or sea. Bring your questions and a product you have in mind.</p><p>Use the button below to view your joining details and confirm your email. Confirming also gives credit to the person who invited you, if applicable. Please join a few minutes before 7pm.</p>${setup}`;
+    : `<p>Hello ${escapeHtml(registration.fullName)},</p><p>${kind === 'CONFIRMATION' ? (registration.bookingKey ? 'Your place is reserved for another Saturday. Your existing account, invitations and rewards stay with you.' : 'Your place is reserved for our free live training on buying and shipping from China.') : 'A reminder about your free live training with Sure Imports.'}</p><p><strong>${escapeHtml(date)}<br>7–8pm WAT (Nigeria time)<br>Live on Zoom · 60 minutes</strong></p><p>We’ll cover turning a Chinese website product link into an order, understanding purchasing and shipping costs, and getting your goods to Nigeria by air or sea. Bring your questions and a product you have in mind.</p><p>Use the button below to view your joining details and confirm your email. Confirming also gives credit to the person who invited you, if applicable. Please join a few minutes before 7pm.</p>${setup}`;
   const html = mailTemplate({
     zTitle: subjects[kind],
     zBodyTitle: cancelled
@@ -84,6 +84,12 @@ export function trainingEmail(
     html,
     calendar: cancelled
       ? null
-      : calendarInvite(registration.id, startsAt, manageUrl),
+      : calendarInvite(
+          registration.bookingKey
+            ? `${registration.id}-${registration.bookingKey}`
+            : registration.id,
+          startsAt,
+          manageUrl,
+        ),
   };
 }

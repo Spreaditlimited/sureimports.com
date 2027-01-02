@@ -67,12 +67,17 @@ export function useWarehouseConfirmation() {
       }}
     >
       <div className="p-5 sm:p-7">
-        <span className="mb-4 inline-flex rounded-xl bg-primary/10 p-3 text-primary">
-          <ShieldCheck size={24} aria-hidden="true" />
-        </span>
-        <h2 id={titleId} className="text-xl font-semibold tracking-tight">
-          {request.title}
-        </h2>
+        <div className="flex items-start gap-3">
+          <span className="inline-flex shrink-0 rounded-xl bg-primary/10 p-2.5 text-primary">
+            <ShieldCheck size={20} aria-hidden="true" />
+          </span>
+          <h2
+            id={titleId}
+            className="min-w-0 self-center text-xl font-semibold leading-7 tracking-tight"
+          >
+            {request.title}
+          </h2>
+        </div>
         <p
           id={descriptionId}
           className="mt-3 text-sm leading-6 text-muted-foreground"
@@ -80,13 +85,16 @@ export function useWarehouseConfirmation() {
           {request.description}
         </p>
         {!!request.details?.length && (
-          <dl className="mt-5 space-y-3 rounded-xl bg-muted/50 p-4 text-sm">
+          <dl className="mt-5 divide-y divide-border rounded-xl bg-muted/50 px-4 text-sm">
             {request.details.map((detail, index) => (
-              <div key={index} className="min-w-0">
-                <dt className="text-xs font-medium text-muted-foreground">
+              <div
+                key={index}
+                className="grid min-w-0 gap-1 py-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-4"
+              >
+                <dt className="text-xs font-medium leading-5 text-muted-foreground">
                   {detail.label}
                 </dt>
-                <dd className="mt-1 whitespace-pre-line break-words font-medium">
+                <dd className="min-w-0 whitespace-pre-line font-semibold leading-5 [overflow-wrap:anywhere] sm:text-right">
                   {detail.value}
                 </dd>
               </div>
@@ -97,7 +105,7 @@ export function useWarehouseConfirmation() {
           <button
             ref={cancel}
             type="button"
-            className="si-button si-button-default si-button-outline inline-flex items-center justify-center px-4 py-2.5"
+            className="si-button si-button-default si-button-outline inline-flex items-center justify-center px-4 py-2.5 no-underline"
             onClick={() => finish(false)}
           >
             Go back

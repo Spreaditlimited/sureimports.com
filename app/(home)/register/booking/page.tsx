@@ -1,3 +1,6 @@
+import RebookTraining from '@/components/training/RebookTraining';
+import TrainingBookingHistory from '@/components/training/TrainingBookingHistory';
+import { trainingAvailability } from '@/lib/training/store';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
@@ -36,16 +39,16 @@ export default async function TrainingBooking({
     : '';
   const id = registrationId(token);
   const registration = id ? await findRegistration(id) : null;
-  if (
-    !registration ||
-    Date.now() > registration.startsAt.getTime() + 7 * 86400000
-  )
-    notFound();
+  if (!registration) notFound();
   const canConfirm = validTrainingEmailProof(registration.id, emailProof);
   const cancelled =
     registration.sessionStatus !== 'OPEN' ||
     registration.status === 'CANCELLED';
   const ended = Date.now() >= registration.startsAt.getTime() + 3600000;
+  const availability =
+    (ended || cancelled) && registration.status !== 'ATTENDED'
+      ? await trainingAvailability()
+      : null;
   const broadcastUrl =
     !cancelled && !ended ? trainingBroadcastUrl(registration.startsAt) : null;
   const joinOpen =
@@ -77,6 +80,13 @@ export default async function TrainingBooking({
             ? 'We have stopped the reminders for this session.'
             : 'Here are your registration details.'}
         </p>
+        {availability?.open && (
+          <RebookTraining
+            token={token}
+            previousStartsAt={registration.startsAt.toISOString()}
+            nextStartsAt={availability.start.toISOString()}
+          />
+        )}
         {!cancelled && (
           <section className={styles.bookingCard}>
             <h2>
@@ -150,6 +160,11 @@ export default async function TrainingBooking({
             !cancelled &&
             !ended && (
               <form action={stopTrainingReminders}>
+                <input
+                  type="hidden"
+                  name="bookingKey"
+                  value={registration.bookingKey || ''}
+                />
                 <input type="hidden" name="token" value={token} />
                 <Button variant="ghost" type="submit">
                   Stop training reminders
@@ -158,6 +173,7 @@ export default async function TrainingBooking({
             )
           )}
         </section>
+        <TrainingBookingHistory id={registration.id} />
         {profile && (
           <section className={styles.bookingCard}>
             <h2>Bring someone along</h2>

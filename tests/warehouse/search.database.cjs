@@ -111,6 +111,32 @@ async function list(actor, q = '') {
   assert.equal((await list(warehouse, "' OR 1=1 --")).body.records.length, 0);
   assert.equal((await list(warehouse, '%')).body.records.length, 0);
   assert.equal((await list(warehouse, 'x'.repeat(161))).status, 400);
+  // Cancelled/expired requests retain their audit history but leave the warehouse list.
+  for (const xStatus of [null, 'AUTO_EXPIRED_14_DAYS']) {
+    await db.shipping_only.update({
+      where: { pidShippingOnly: refs[0] },
+      data: { status: 'request-cancelled', xStatus },
+    });
+    assert.equal((await list(warehouse, tracking)).body.records.length, 0);
+    assert.equal(
+      (await list({ id: pidUser, kind: 'CUSTOMER' }, refs[0])).body.records
+        .length,
+      0,
+    );
+    assert.equal(
+      (
+        await db.$queryRaw`SELECT id FROM warehouse_workspaces WHERE id=${ids[0]}`
+      ).length,
+      1,
+      'The warehouse audit record must remain intact',
+    );
+  }
+  // A genuinely removed origin must not leave a blank, orphaned warehouse card.
+  await db.shipping_only.delete({ where: { pidShippingOnly: refs[0] } });
+  assert.equal((await list(warehouse, tracking)).body.records.length, 0);
+  assert.ok(
+    (await list(warehouse, refs[1])).body.records.some((r) => r.id === ids[1]),
+  );
   // Procurement tracking is searchable before warehouse receipt photos exist.
   orderRef = 'LOCAL-PROC-SEARCH-' + stamp;
   const procId = randomUUID();

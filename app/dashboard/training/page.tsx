@@ -1,3 +1,6 @@
+import RebookTraining from '@/components/training/RebookTraining';
+import TrainingBookingHistory from '@/components/training/TrainingBookingHistory';
+import { findRegistration, trainingAvailability } from '@/lib/training/store';
 import TrainingPromotion from '@/components/training/TrainingPromotion';
 import TrainingOverflow from '@/components/training/TrainingOverflow';
 import TrainingZoomJoin from '@/components/training/TrainingZoomJoin';
@@ -23,7 +26,7 @@ export const metadata = {
 };
 export default async function MyTraining() {
   const user = await currentUser();
-  const [row] = user
+  const [owner] = user
     ? await prisma.$queryRaw<
         Array<{
           id: string;
@@ -33,6 +36,7 @@ export default async function MyTraining() {
         }>
       >`SELECT r.id,r.startsAt,r.status,s.status AS sessionStatus FROM training_registrations r JOIN training_sessions s ON s.startsAt=r.startsAt WHERE r.pidUser=${user.pidUser} AND r.programmeId='china-import-training' LIMIT 1`
     : [];
+  const row = owner ? await findRegistration(owner.id) : null;
   if (!row) {
     return (
       <main className="mx-auto max-w-[1200px] px-4 py-7 sm:px-6 lg:px-8">
@@ -50,6 +54,10 @@ export default async function MyTraining() {
   const ended = row.startsAt.getTime() + 3600000 <= now;
   const cancelled =
     row?.sessionStatus !== 'OPEN' || row?.status === 'CANCELLED';
+  const availability =
+    (ended || cancelled) && row.status !== 'ATTENDED'
+      ? await trainingAvailability()
+      : null;
   const broadcastUrl =
     !cancelled && !ended ? trainingBroadcastUrl(row.startsAt) : null;
   const next = MILESTONES.find((m) => m.count > (stats?.confirmed || 0));
@@ -83,9 +91,9 @@ export default async function MyTraining() {
           <p className="mt-2 max-w-lg text-sm leading-6 text-muted-foreground">
             {row
               ? cancelled
-                ? 'Contact our team for help with your booking.'
+                ? 'You can reserve a place in the next available class below.'
                 : ended
-                  ? 'Your session has ended. You can keep inviting people to future sessions.'
+                  ? 'Your session has ended. If you missed it, reserve another Saturday below. You can keep inviting others too.'
                   : 'Bring your questions and a product you have in mind. Joining opens at 6:45pm WAT.'
               : 'Learn how to buy from Chinese websites, understand your costs and ship to Nigeria.'}
           </p>
@@ -127,6 +135,12 @@ export default async function MyTraining() {
           Start an order <ArrowUpRight size={16} />
         </Link>
       </header>
+      {availability?.open && (
+        <RebookTraining
+          previousStartsAt={row.startsAt.toISOString()}
+          nextStartsAt={availability.start.toISOString()}
+        />
+      )}
       {(!stats || !stats.enabled) && sessionCard}
       {stats && stats.enabled && (
         <>
@@ -333,6 +347,7 @@ export default async function MyTraining() {
           </p>
         </section>
       )}
+      <TrainingBookingHistory id={row.id} />
     </main>
   );
 }

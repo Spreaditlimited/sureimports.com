@@ -33,7 +33,7 @@ const trainingSocialImage =
   'https://res.cloudinary.com/djprcwnsz/image/upload/c_fill,g_center,h_630,w_1200/f_jpg,q_auto:good/v1798577771/sureimports/training/social/free-china-import-training-blog-portrait-v3';
 const pageDescription =
   'Learn to buy from Alibaba, 1688, Taobao and Pinduoduo and ship to Nigeria. Join Sure Imports’ free live Zoom training on Saturdays, 7–8pm WAT.';
-export const metadata: Metadata = pageShareMetadata("/register", {
+export const metadata: Metadata = pageShareMetadata('/register', {
   title: pageTitle,
   description: pageDescription,
   alternates: { canonical: pageUrl },
@@ -94,7 +94,7 @@ const questions = [
   },
   {
     title: 'Can I choose a different Saturday?',
-    text: 'You are registered for the next available Saturday shown on this page. There is no date selection, and you are not enrolled in a recurring weekly class. Each person registers once.',
+    text: 'You are registered for the next available Saturday shown on this page. There is no date selection, and you are not enrolled in a recurring weekly class. Each person registers once. If you miss your class, you can reserve the next available session from My Training or your joining-details link after the session ends.',
   },
   {
     title: 'Will I need to set up an account?',
@@ -104,13 +104,19 @@ const questions = [
 export default async function RegisterPage({
   searchParams,
 }: {
-  searchParams: Promise<{ previewInvitations?: string; previewRegistrations?: string }>;
+  searchParams: Promise<{
+    previewInvitations?: string;
+    previewRegistrations?: string;
+  }>;
 }) {
   const params = await searchParams;
-  const previewTotal = process.env.NODE_ENV === 'development' && params.previewRegistrations === '430' ? 430 : undefined;
-  const previewInvitations =
+  const previewTotal =
     process.env.NODE_ENV === 'development' &&
-    params.previewInvitations === '1';
+    params.previewRegistrations === '430'
+      ? 430
+      : undefined;
+  const previewInvitations =
+    process.env.NODE_ENV === 'development' && params.previewInvitations === '1';
   const [{ open, start: session }, signedIn] = await Promise.all([
     trainingAvailability(),
     currentUser(),
