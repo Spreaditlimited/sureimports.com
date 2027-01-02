@@ -1,5 +1,6 @@
 'use client';
 
+import { deliveryAmount } from '@/lib/procurement/domesticDelivery';
 import { productFieldLimits } from '@/lib/procurement/productFieldLimits';
 
 import DeviceProductShippingNote from '@/components/DeviceProductShippingNote';
@@ -68,6 +69,7 @@ const formSchema = z.object({
   productCategory: z.enum(['OTHER', 'PHONE', 'LAPTOP']),
   productPrice: z.string().min(1, { message: 'Please enter product price' }),
   productWeight: z.string(),
+  domesticDeliveryCost: z.string().default(''),
   productQuantity: z
     .string()
     .min(1, { message: 'Please enter product quantity' }),
@@ -107,9 +109,34 @@ export default function AddProductForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<FormValues>({
-    resolver: zodResolver(formSchema.superRefine((values, ctx) => {
-      if (!(isNigeria && deviceFeesEnabled && values.productCategory !== 'OTHER') && (!Number.isFinite(Number(values.productWeight)) || Number(values.productWeight) <= 0)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['productWeight'], message: 'Enter a per-item weight or volume greater than zero.' });
-    })),
+    resolver: zodResolver(
+      formSchema.superRefine((values, ctx) => {
+        if (!partner)
+          try {
+            deliveryAmount(values.domesticDeliveryCost);
+          } catch (error) {
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              path: ['domesticDeliveryCost'],
+              message: (error as Error).message,
+            });
+          }
+        if (
+          !(
+            isNigeria &&
+            deviceFeesEnabled &&
+            values.productCategory !== 'OTHER'
+          ) &&
+          (!Number.isFinite(Number(values.productWeight)) ||
+            Number(values.productWeight) <= 0)
+        )
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['productWeight'],
+            message: 'Enter a per-item weight or volume greater than zero.',
+          });
+      }),
+    ),
     defaultValues: {
       pidUser: user?.pidUser || '',
       pidProduct: pidProduct,
@@ -119,6 +146,7 @@ export default function AddProductForm({
       productLink: '',
       productPrice: '',
       productWeight: '',
+      domesticDeliveryCost: '',
       productCategory: 'OTHER',
       productQuantity: '1',
       productInfo: '',
@@ -141,7 +169,11 @@ export default function AddProductForm({
         );
         const data = await res.json();
         setDeviceRates(data.deviceRates || null);
-        setDeviceFeesEnabled(data.getOneRecord?.status === 'saved' || (data.getOneRecord?.devicePhoneRateNgn != null && data.getOneRecord?.deviceLaptopRateNgn != null));
+        setDeviceFeesEnabled(
+          data.getOneRecord?.status === 'saved' ||
+            (data.getOneRecord?.devicePhoneRateNgn != null &&
+              data.getOneRecord?.deviceLaptopRateNgn != null),
+        );
         setIsNigeria(
           data.destinationCountryName?.trim().toLowerCase() === 'nigeria',
         );
@@ -201,7 +233,10 @@ export default function AddProductForm({
   };
 
   const quantity = Number(form.watch('productQuantity') || 0);
-  const flatFee = isNigeria && deviceFeesEnabled && ['PHONE', 'LAPTOP'].includes(form.watch('productCategory'));
+  const flatFee =
+    isNigeria &&
+    deviceFeesEnabled &&
+    ['PHONE', 'LAPTOP'].includes(form.watch('productCategory'));
   const perItemMeasurement = Number(form.watch('productWeight') || 0);
   const lineMeasurement = quantity * perItemMeasurement;
   const measurementName = measurementUnit === 'CBM' ? 'volume' : 'weight';
@@ -429,7 +464,9 @@ export default function AddProductForm({
                       </div>
                     </FormControl>
                     <FormDescription>
-                      {field.value?.length || 0} / {productFieldLimits.productLink.toLocaleString('en-GB')} characters.
+                      {field.value?.length || 0} /{' '}
+                      {productFieldLimits.productLink.toLocaleString('en-GB')}{' '}
+                      characters.
                     </FormDescription>
                     <FormMessage className="text-xs text-rose-500" />
                   </FormItem>
@@ -459,7 +496,10 @@ export default function AddProductForm({
                       </div>
                     </FormControl>
                     <FormDescription>
-                      {field.value?.length || 0} / {productFieldLimits.productName.toLocaleString('en-GB')} characters. Put longer details in Variants &amp; Specifications.
+                      {field.value?.length || 0} /{' '}
+                      {productFieldLimits.productName.toLocaleString('en-GB')}{' '}
+                      characters. Put longer details in Variants &amp;
+                      Specifications.
                     </FormDescription>
                     <FormMessage className="text-xs text-rose-500" />
                   </FormItem>
@@ -542,77 +582,122 @@ export default function AddProductForm({
                       <option value="LAPTOP">Laptop</option>
                     </select>
                   </FormControl>
-                  {flatFee ? <DeviceProductShippingNote rates={deviceRates} productType={form.watch('productCategory')} quantity={form.watch('productQuantity')} /> : <p className="text-sm leading-relaxed text-slate-500">For Nigeria, phones and laptops are charged per device instead of by weight. Your order summary shows the applicable rates.</p>}
+                  {flatFee ? (
+                    <DeviceProductShippingNote
+                      rates={deviceRates}
+                      productType={form.watch('productCategory')}
+                      quantity={form.watch('productQuantity')}
+                    />
+                  ) : (
+                    <p className="text-sm leading-relaxed text-slate-500">
+                      For Nigeria, phones and laptops are charged per device
+                      instead of by weight. Your order summary shows the
+                      applicable rates.
+                    </p>
+                  )}
                   <FormMessage />
                 </FormItem>
               )}
             />
           )}
           {/* Weight & Information Section */}
-          <div className={`grid grid-cols-1 gap-6 lg:items-start ${flatFee ? '' : 'md:grid-cols-2'}`}>
+          <div
+            className={`grid grid-cols-1 gap-6 lg:items-start ${flatFee ? '' : 'md:grid-cols-2'}`}
+          >
             {/* Weight Input */}
-            {!flatFee && <div className="space-y-6">
-              <FormField
-                control={form.control}
-                name="productWeight"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-xs font-bold uppercase tracking-widest text-slate-500">
-                      {measurementUnit === 'CBM'
-                        ? 'Estimated CBM per item'
-                        : 'Estimated weight per item (kg)'}
-                    </FormLabel>
-                    <FormControl>
-                      <div className="relative">
-                        <Scale className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-                        <Input
-                          type="number"
-                          step="any"
-                          min="0.0001"
-                          placeholder={
-                            measurementUnit === 'CBM'
-                              ? 'e.g., 0.1'
-                              : 'e.g., 1.5'
-                          }
-                          className="h-12 rounded-xl border-slate-200 bg-slate-50 pl-12 text-sm focus-visible:ring-blue-600 dark:border-slate-800 dark:bg-slate-900/50"
-                          {...field}
-                        />
-                      </div>
-                    </FormControl>
-                    <FormMessage className="text-xs text-rose-500" />
-                    {perItemMeasurement > 0 && quantity > 0 && (
-                      <p className="text-xs font-medium text-blue-700 dark:text-blue-300">
-                        {quantity} item{quantity === 1 ? '' : 's'} ×{' '}
-                        {perItemMeasurement} {measurementUnit} ={' '}
-                        {Number(lineMeasurement.toFixed(4))} {measurementUnit}{' '}
-                        total.
-                      </p>
-                    )}
-                  </FormItem>
-                )}
-              />
+            {!flatFee && (
+              <div className="space-y-6">
+                <FormField
+                  control={form.control}
+                  name="productWeight"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                        {measurementUnit === 'CBM'
+                          ? 'Estimated CBM per item'
+                          : 'Estimated weight per item (kg)'}
+                      </FormLabel>
+                      <FormControl>
+                        <div className="relative">
+                          <Scale className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                          <Input
+                            type="number"
+                            step="any"
+                            min="0.0001"
+                            placeholder={
+                              measurementUnit === 'CBM'
+                                ? 'e.g., 0.1'
+                                : 'e.g., 1.5'
+                            }
+                            className="h-12 rounded-xl border-slate-200 bg-slate-50 pl-12 text-sm focus-visible:ring-blue-600 dark:border-slate-800 dark:bg-slate-900/50"
+                            {...field}
+                          />
+                        </div>
+                      </FormControl>
+                      <FormMessage className="text-xs text-rose-500" />
+                      {perItemMeasurement > 0 && quantity > 0 && (
+                        <p className="text-xs font-medium text-blue-700 dark:text-blue-300">
+                          {quantity} item{quantity === 1 ? '' : 's'} ×{' '}
+                          {perItemMeasurement} {measurementUnit} ={' '}
+                          {Number(lineMeasurement.toFixed(4))} {measurementUnit}{' '}
+                          total.
+                        </p>
+                      )}
+                    </FormItem>
+                  )}
+                />
 
-              {/* Contextual Weight Guide */}
-              <div
-                onClick={openModal}
-                className="group cursor-pointer rounded-2xl border border-blue-200 bg-blue-50 p-4 transition-all hover:bg-blue-100 dark:border-blue-900/30 dark:bg-blue-900/10 dark:hover:bg-blue-900/20"
-              >
-                <div className="flex items-start gap-3">
-                  <Info className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
-                  <div>
-                    <h4 className="text-sm font-bold text-blue-900 dark:text-blue-100">
-                      Need help with {measurementName}?
-                    </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-blue-700 dark:text-blue-300">
-                      Enter the {measurementName} of one item. Click here for an
-                      explanation and an example using your product quantity.
-                    </p>
+                {/* Contextual Weight Guide */}
+                <div
+                  onClick={openModal}
+                  className="group cursor-pointer rounded-2xl border border-blue-200 bg-blue-50 p-4 transition-all hover:bg-blue-100 dark:border-blue-900/30 dark:bg-blue-900/10 dark:hover:bg-blue-900/20"
+                >
+                  <div className="flex items-start gap-3">
+                    <Info className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
+                    <div>
+                      <h4 className="text-sm font-bold text-blue-900 dark:text-blue-100">
+                        Need help with {measurementName}?
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-blue-700 dark:text-blue-300">
+                        Enter the {measurementName} of one item. Click here for
+                        an explanation and an example using your product
+                        quantity.
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>}
+            )}
 
             {/* Product Variants/Info */}
+            {!partner && (
+              <FormField
+                control={form.control}
+                name="domesticDeliveryCost"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>
+                      Delivery to our China warehouse (
+                      {currency === 'CNY' ? 'RMB' : currency})
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        {...field}
+                        inputMode="decimal"
+                        placeholder="0 if free · leave blank if unknown"
+                      />
+                    </FormControl>
+                    <FormDescription>
+                      Total for this product’s full quantity, not per unit. If
+                      products share one delivery charge, enter it once and
+                      enter 0 on the other products. Leave blank if you do not
+                      know; our buyer will confirm it.
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
             <FormField
               control={form.control}
               name="productInfo"
@@ -629,9 +714,11 @@ export default function AddProductForm({
                       {...field}
                     />
                   </FormControl>
-                    <FormDescription>
-                      {field.value?.length || 0} / {productFieldLimits.productInfo.toLocaleString('en-GB')} characters.
-                    </FormDescription>
+                  <FormDescription>
+                    {field.value?.length || 0} /{' '}
+                    {productFieldLimits.productInfo.toLocaleString('en-GB')}{' '}
+                    characters.
+                  </FormDescription>
                   <FormMessage className="text-xs text-rose-500" />
                 </FormItem>
               )}

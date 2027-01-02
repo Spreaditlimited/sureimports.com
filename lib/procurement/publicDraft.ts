@@ -1,3 +1,4 @@
+import { deliveryAmount } from './domesticDelivery';
 import { productTextProblem } from './productFieldLimits';
 import { usesDeviceFlatFee, normalizeDeviceType } from './deviceShipping';
 import { z } from 'zod';
@@ -36,10 +37,14 @@ export function inspectProductLink(link: string) {
 }
 export const productDraftSchema = z.object({
   id: z.string(),
-  productCategory: z.preprocess(normalizeDeviceType, z.enum(['OTHER', 'PHONE', 'LAPTOP'])),
+  productCategory: z.preprocess(
+    normalizeDeviceType,
+    z.enum(['OTHER', 'PHONE', 'LAPTOP']),
+  ),
   productName: z.string(),
   productLink: z.string(),
   productPrice: z.string(),
+  domesticDeliveryCost: z.string().default(''),
   productWeight: z.string(),
   productQuantity: z.string(),
   productInfo: z.string(),
@@ -55,6 +60,7 @@ export const emptyProduct = (): ProductDraft => ({
   productName: '',
   productLink: '',
   productPrice: '',
+  domesticDeliveryCost: '',
   productWeight: '',
   productQuantity: '1',
   productInfo: '',
@@ -90,7 +96,11 @@ export function productProblem(
 ) {
   const textProblem = productTextProblem(product);
   if (textProblem) return textProblem.message;
-  if (!['OTHER', 'PHONE', 'LAPTOP'].includes(normalizeDeviceType(product.productCategory) as string))
+  if (
+    !['OTHER', 'PHONE', 'LAPTOP'].includes(
+      normalizeDeviceType(product.productCategory) as string,
+    )
+  )
     return 'Choose a valid product shipping override.';
   const link = inspectProductLink(product.productLink);
   if (!link.url) return 'Please enter a valid product web link.';
@@ -108,8 +118,9 @@ export function productProblem(
   )
     return 'Please enter a valid unit price.';
   if (
-    !usesDeviceFlatFee(countryName, product.productCategory) && (!Number.isFinite(Number(product.productWeight)) ||
-    Number(product.productWeight) <= 0)
+    !usesDeviceFlatFee(countryName, product.productCategory) &&
+    (!Number.isFinite(Number(product.productWeight)) ||
+      Number(product.productWeight) <= 0)
   )
     return 'Please enter a valid per-item measurement.';
   if (
@@ -119,7 +130,15 @@ export function productProblem(
     return 'Please enter a whole-number quantity of at least one.';
   if (product.review || product.currency !== currency)
     return 'Please review and confirm this product’s link and price.';
-  if (product.measurementReview && !usesDeviceFlatFee(countryName, product.productCategory))
+  if (
+    product.measurementReview &&
+    !usesDeviceFlatFee(countryName, product.productCategory)
+  )
     return 'Please review this product’s measurement for the selected shipping method.';
+  try {
+    deliveryAmount(product.domesticDeliveryCost);
+  } catch (error) {
+    return (error as Error).message;
+  }
   return null;
 }

@@ -2,7 +2,10 @@
 
 import { productFieldLimits } from '@/lib/procurement/productFieldLimits';
 
-import { shippingOptionLabel, shippingTimeline } from '@/lib/shippingPresentation';
+import {
+  shippingOptionLabel,
+  shippingTimeline,
+} from '@/lib/shippingPresentation';
 import DeviceProductShippingNote from '@/components/DeviceProductShippingNote';
 import { usesDeviceFlatFee } from '@/lib/procurement/deviceShipping';
 import {
@@ -170,7 +173,10 @@ export default function PublicOrderFlow() {
   );
   const unit = plan?.shippingPlanUnit?.toUpperCase() === 'CBM' ? 'CBM' : 'kg';
   const current = draft.current;
-  const flatFee = usesDeviceFlatFee(country?.countryName, current.productCategory);
+  const flatFee = usesDeviceFlatFee(
+    country?.countryName,
+    current.productCategory,
+  );
   const link = inspectProductLink(current.productLink);
   const needsConfirmation = Boolean(
     current.productLink &&
@@ -184,6 +190,7 @@ export default function PublicOrderFlow() {
     current.productName ||
       current.productLink ||
       current.productPrice ||
+      current.domesticDeliveryCost ||
       current.productWeight ||
       current.productInfo,
   );
@@ -225,7 +232,12 @@ export default function PublicOrderFlow() {
       review: false,
       measurementReview: false,
     };
-    const problem = productProblem(product, draft.shop, draft.currency, country?.countryName);
+    const problem = productProblem(
+      product,
+      draft.shop,
+      draft.currency,
+      country?.countryName,
+    );
     if (problem) {
       toast.error(problem);
       return;
@@ -255,7 +267,9 @@ export default function PublicOrderFlow() {
       return;
     }
     const problem = draft.products
-      .map((p) => productProblem(p, draft.shop, draft.currency, country?.countryName))
+      .map((p) =>
+        productProblem(p, draft.shop, draft.currency, country?.countryName),
+      )
       .find(Boolean);
     if (problem) {
       toast.error(problem);
@@ -360,11 +374,11 @@ export default function PublicOrderFlow() {
               Choose your destination, delivery method and shopping website.
             </p>
             <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              The times shown for Express, Normal, Special and Sea are for shipping
-              after dispatch, not the whole order. Procurement depends on product
-              availability and when suppliers deliver to our China office. If you
-              buy from several suppliers, we wait for all items before shipping
-              them together.
+              The times shown for Express, Normal, Special and Sea are for
+              shipping after dispatch, not the whole order. Procurement depends
+              on product availability and when suppliers deliver to our China
+              office. If you buy from several suppliers, we wait for all items
+              before shipping them together.
             </p>
           </div>
           <span className={styles.stepLabel}>STEP 01</span>
@@ -446,7 +460,10 @@ export default function PublicOrderFlow() {
               </option>
               {availablePlans.map((p) => (
                 <option key={p.pidShippingPlan} value={p.pidShippingPlan}>
-                  {shippingOptionLabel(p.shippingPlanName, country?.countryName)}{' '}
+                  {shippingOptionLabel(
+                    p.shippingPlanName,
+                    country?.countryName,
+                  )}{' '}
                   · {shippingRateLabel(p)}
                 </option>
               ))}
@@ -511,7 +528,18 @@ export default function PublicOrderFlow() {
                       {shippingRateLabel(shipping)}
                     </dd>
                     <dd>{guide.description}</dd>
-                    {shippingTimeline(country.countryName, shipping.shippingPlanName) && <dd>Estimated shipping after dispatch: {shippingTimeline(country.countryName, shipping.shippingPlanName)}</dd>}
+                    {shippingTimeline(
+                      country.countryName,
+                      shipping.shippingPlanName,
+                    ) && (
+                      <dd>
+                        Estimated shipping after dispatch:{' '}
+                        {shippingTimeline(
+                          country.countryName,
+                          shipping.shippingPlanName,
+                        )}
+                      </dd>
+                    )}
                   </div>
                 );
               })}
@@ -594,8 +622,12 @@ export default function PublicOrderFlow() {
                   })
                 }
               />
-            <span className="mt-1 block text-xs text-muted-foreground">{current.productLink.length} / {productFieldLimits.productLink.toLocaleString('en-GB')} characters.</span>
-</label>
+              <span className="mt-1 block text-xs text-muted-foreground">
+                {current.productLink.length} /{' '}
+                {productFieldLimits.productLink.toLocaleString('en-GB')}{' '}
+                characters.
+              </span>
+            </label>
             {current.productLink && (
               <p className={styles.linkStatus} role="status">
                 {link.shop
@@ -631,8 +663,12 @@ export default function PublicOrderFlow() {
                 value={current.productName}
                 onChange={(e) => updateCurrent({ productName: e.target.value })}
               />
-            <span className="mt-1 block text-xs text-muted-foreground">{current.productName.length} / {productFieldLimits.productName.toLocaleString('en-GB')} characters.</span>
-</label>
+              <span className="mt-1 block text-xs text-muted-foreground">
+                {current.productName.length} /{' '}
+                {productFieldLimits.productName.toLocaleString('en-GB')}{' '}
+                characters.
+              </span>
+            </label>
             {country?.deviceRates && (
               <p className="text-sm">
                 Nigeria shipping: ₦
@@ -657,9 +693,7 @@ export default function PublicOrderFlow() {
                     })
                   }
                 >
-                  <option value="OTHER">
-                    Use order shipping (default)
-                  </option>
+                  <option value="OTHER">Use order shipping (default)</option>
                   <option value="PHONE">Phone</option>
                   <option value="LAPTOP">Laptop</option>
                 </select>
@@ -695,30 +729,59 @@ export default function PublicOrderFlow() {
                   }
                 />
               </label>
-              {!flatFee && <label>
-                {unit === 'CBM'
-                  ? 'Volume per item (CBM)'
-                  : 'Weight per item (kg)'}
+              {!flatFee && (
+                <label className={styles.measurementField}>
+                  {unit === 'CBM'
+                    ? 'Volume per item (CBM)'
+                    : 'Weight per item (kg)'}
+                  <Input
+                    className="mt-2"
+                    disabled={!plan}
+                    type="number"
+                    min="0.0001"
+                    step="any"
+                    value={current.productWeight}
+                    onChange={(e) =>
+                      updateCurrent({ productWeight: e.target.value })
+                    }
+                  />
+                </label>
+              )}
+              <label className={styles.deliveryField}>
+                Delivery to our China warehouse (
+                {draft.currency === 'CNY' ? 'RMB' : draft.currency})
                 <Input
                   className="mt-2"
-                  disabled={!plan}
-                  type="number"
-                  min="0.0001"
-                  step="any"
-                  value={current.productWeight}
-                  onChange={(e) =>
-                    updateCurrent({ productWeight: e.target.value })
+                  inputMode="decimal"
+                  value={current.domesticDeliveryCost}
+                  placeholder="0 if free; blank if unknown"
+                  onChange={(event) =>
+                    updateCurrent({ domesticDeliveryCost: event.target.value })
                   }
                 />
-              </label>}
+              </label>
             </div>
-            {flatFee ? <DeviceProductShippingNote rates={country?.deviceRates || null} productType={current.productCategory} quantity={current.productQuantity} /> : <p className="text-xs text-slate-500">
-              Enter the measurement for one item. Divide a whole shipment’s
-              measurement by its quantity.{' '}
-              {unit === 'CBM'
-                ? 'Sea volume is measured in cubic metres (CBM), not kilograms.'
-                : ''}
-            </p>}
+            <p className="text-xs leading-5 text-slate-500">
+              Enter the supplier’s delivery total for this quantity. Use 0 for
+              free delivery. For a shared delivery charge, enter it on one
+              product only and 0 on the others. Leave blank if you do not know;
+              our buyer will confirm it.
+            </p>
+            {flatFee ? (
+              <DeviceProductShippingNote
+                rates={country?.deviceRates || null}
+                productType={current.productCategory}
+                quantity={current.productQuantity}
+              />
+            ) : (
+              <p className="text-xs text-slate-500">
+                Enter the measurement for one item. Divide a whole shipment’s
+                measurement by its quantity.{' '}
+                {unit === 'CBM'
+                  ? 'Sea volume is measured in cubic metres (CBM), not kilograms.'
+                  : ''}
+              </p>
+            )}
             <label className="block">
               Variants and notes (optional)
               <Textarea
@@ -728,15 +791,19 @@ export default function PublicOrderFlow() {
                 placeholder="Colour, size, model or other instructions"
                 onChange={(e) => updateCurrent({ productInfo: e.target.value })}
               />
-            <span className="mt-1 block text-xs text-muted-foreground">{current.productInfo.length} / {productFieldLimits.productInfo.toLocaleString('en-GB')} characters.</span>
-</label>
+              <span className="mt-1 block text-xs text-muted-foreground">
+                {current.productInfo.length} /{' '}
+                {productFieldLimits.productInfo.toLocaleString('en-GB')}{' '}
+                characters.
+              </span>
+            </label>
             {(current.review || current.measurementReview) && (
               <p className="text-amber-700">
                 The entered price was {current.currency || draft.currency}{' '}
                 {current.productPrice || '—'}. Check the link, confirm or
-                correct the price in {draft.currency}, and review the
-                measurement in {unit}. Saving confirms these details for your
-                current selections.
+                correct the product price and delivery charge in{' '}
+                {draft.currency}, and review the measurement in {unit}. Saving
+                confirms these details for your current selections.
               </p>
             )}
             <Button className={styles.addButton} onClick={addProduct}>
@@ -825,7 +892,15 @@ export default function PublicOrderFlow() {
                     </strong>
                   </div>
                   <div>
-                    <span>LINE TOTAL</span>
+                    <span>DELIVERY TO OUR CHINA WAREHOUSE</span>
+                    <strong>
+                      {p.domesticDeliveryCost === ''
+                        ? 'To be confirmed'
+                        : `${draft.currency} ${Number(p.domesticDeliveryCost).toFixed(2)}`}
+                    </strong>
+                  </div>
+                  <div>
+                    <span>PRODUCT TOTAL</span>
                     <strong>
                       {p.review
                         ? 'Review price'

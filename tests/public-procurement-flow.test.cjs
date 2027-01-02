@@ -16,7 +16,7 @@ function load(file, mocks = {}) {
   return exports;
 }
 const draft = load('lib/procurement/publicDraft.ts');
-const product = () => ({ ...draft.emptyProduct(), productCategory: 'OTHER', id: 'one', productName: 'Test item', productLink: 'https://detail.1688.com/offer/123.html', productPrice: '12.50', productWeight: '0.5', productQuantity: '2', currency: 'CNY' });
+const product = () => ({ ...draft.emptyProduct(), productCategory: 'OTHER', id: 'one', productName: 'Test item', productLink: 'https://detail.1688.com/offer/123.html', productPrice: '12.50', domesticDeliveryCost: '0', productWeight: '0.5', productQuantity: '2', currency: 'CNY' });
 test('new and restored products inherit order shipping without a device override', () => {
   assert.equal(draft.emptyProduct().productCategory, 'OTHER');
   const old = product(); delete old.productCategory;
@@ -87,6 +87,7 @@ function apiSetup() {
   }, products: { createMany: async ({ data }) => { productCount += data.length; } } };
   prisma.$transaction = async fn => fn(prisma);
   const route = load('app/api/public/procurement/bootstrap-order/route.ts', {
+    '@/lib/procurement/domesticDeliveryStore': { saveDomesticDelivery: async () => {} },
     '@/lib/prisma': { prisma }, '@/lib/jwt': { verifyToken: token => token === 'valid' ? { pidUser: 'customer' } : null, generateToken: () => 'test-token' },
     '@/lib/auth/resolvePublicAccount': { resolvePublicAccount: async () => ({ status: 'ready', user: { pidUser: 'customer', userEmail: 'test@example.invalid' }, createdNewAccount: false }) },
     '@/lib/facebookCapi': { sendFacebookLeadCapiEvent: async () => {} },
@@ -135,8 +136,9 @@ test('delivery update enforces ownership, saved status and optimistic concurrenc
 test('saved non-Nigeria order cannot be paid before its delivery address is supplied', async () => {
   const order = { pidOrder: 'order', status: 'saved', currencyType: 'CNY', destinationCountry: 'GB', shippingPlan: 'AIR', shippingPricingVersion: 2, shippingMeasurementUnit: 'KG', shippingRateSnapshot: 10, shippingRateCurrency: 'USD', shippingAddress: '' };
   const lifecycle = load('lib/procurement/orderLifecycle.ts', {
+    './domesticDeliveryStore': { readDomesticDelivery: async () => ({ version: 2, currency: 'CNY', costs: { P1: '0' } }) },
     '@/lib/prisma': { prisma: {
-      orders: { findFirst: async () => order }, products: { findMany: async () => [{ productCategory: 'OTHER', productPrice: 100, productQuantity: 10, shippingMeasurePerUnit: 1 }] },
+      orders: { findFirst: async () => order }, products: { findMany: async () => [{ pidProduct: 'P1', productCategory: 'OTHER', productPrice: 100, productQuantity: 10, shippingMeasurePerUnit: 1 }] },
       country: { findUnique: async () => ({ countryName: 'United Kingdom' }) }, shippingplan: { findUnique: async () => ({ shippingPlanName: 'AIR_SHIPPING', shippingPlanRate: 10, shippingPlanUnit: 'KG' }) },
       exchange_rate: { findUnique: async () => ({ exNairaToDollar: '1500', exYuanToDollar: '7', exNairaToYuan: '220', serviceCharge: '10', vat: '7.5' }) }, $queryRaw: async () => [],
     } },
@@ -194,7 +196,9 @@ test('add-product API waives measurement only for Nigeria devices and stores zer
     country: { findUnique: async () => ({ countryName: country }) },
     products: { create: async ({ data }) => { saved = data; return data; } },
   };
+  db.$transaction = async fn => fn(db); db.$queryRaw = async () => [];
   const route = load('app/api/crud/procurement-add-product/route.ts', {
+    '@/lib/procurement/domesticDeliveryStore': { saveDomesticDelivery: async () => {} },
     '@/lib/prisma': { createPrismaClient: () => db },
     '@/lib/procurement/assistance': { requireProcurementUser: async () => ({ pidUser: 'owner' }) },
   });

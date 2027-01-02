@@ -1,3 +1,5 @@
+import { domesticDeliverySummary } from './domesticDelivery';
+import { readDomesticDelivery } from './domesticDeliveryStore';
 import { customerShippingCosts } from './customerShippingCosts';
 import { purchasingFeePercent } from './feePolicy';
 import { procurementTrainingReward } from '@/lib/procurement/trainingReward';
@@ -144,7 +146,32 @@ export async function getProcurementOrderLifecycle(
       : 'USD'
     : 'USD';
 
-  const domesticShippingCostUsd = 5;
+  const storedDelivery = await readDomesticDelivery(prisma, pidOrder);
+  const deliveryDocument =
+    storedDelivery ||
+    (order.status === 'saved' && order.orderType !== 'PARTNER_API'
+      ? {
+          version: 2 as const,
+          currency: (order.currencyType || 'USD') as 'CNY' | 'USD',
+          costs: {},
+        }
+      : null);
+  const domesticDelivery = domesticDeliverySummary(
+    products,
+    deliveryDocument,
+    order.currencyType || 'USD',
+    cnyPerUsd,
+  );
+  const domesticShippingCostUsd =
+    domesticDelivery.version === 2 && domesticDelivery.total !== null
+      ? procurementProductValue(
+          Number(domesticDelivery.total),
+          order.currencyType || 'USD',
+          country?.countryName || '',
+          { ngnPerUsd, cnyPerUsd, ngnPerCny },
+          productPricingVersion,
+        ).usd
+      : domesticDelivery.usd;
   const internationalShippingCostUsd =
     deviceShipping.totalNgn / ngnPerUsd +
     shippingCostInUsd(
@@ -279,6 +306,9 @@ export async function getProcurementOrderLifecycle(
     productsCount: products.length,
     totalMeasurement,
     domesticShippingCostUsd,
+    domesticDeliveryVersion: domesticDelivery.version,
+    domesticDeliveryComplete: domesticDelivery.complete,
+    domesticDeliveryCosts: domesticDelivery.costs,
     internationalShippingCostUsd,
     dynamicEstimatedShippingCostUsd,
     estimatedShippingCostUsd,

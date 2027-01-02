@@ -1,3 +1,4 @@
+import { saveDomesticDelivery } from '@/lib/procurement/domesticDeliveryStore';
 import { WarehouseError } from '@/lib/warehouse/policy';
 import {
   parseShippingIntake,
@@ -113,6 +114,7 @@ async function createOrder(request: Request) {
         },
       });
       await saveShippingIntake(tx, 'PROCUREMENT', created.pidOrder, intake);
+      await saveDomesticDelivery(tx, pidOrder, currencyType, []);
       return created;
     });
 

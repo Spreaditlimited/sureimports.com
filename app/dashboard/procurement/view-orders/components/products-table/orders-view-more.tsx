@@ -146,6 +146,9 @@ export default function MoreOrders({
     'USD' | 'NGN'
   >('USD');
   const [usesMeasurementPricing, setUsesMeasurementPricing] = useState(false);
+  const [domesticDeliveryComplete, setDomesticDeliveryComplete] =
+    useState(true);
+  const [domesticDeliveryVersion, setDomesticDeliveryVersion] = useState(1);
   const [confirmedShippingCosts, setConfirmedShippingCosts] =
     useState<CustomerShippingCosts | null>(null);
   const [additionalShippingCost, setAdditionalShippingCost] = useState(0);
@@ -211,6 +214,8 @@ export default function MoreOrders({
 
       if (data.productsGetAll && data.productsGetAll.length > 0) {
         setGetAllProducts(data.productsGetAll);
+        setDomesticDeliveryComplete(data.domesticDeliveryComplete !== false);
+        setDomesticDeliveryVersion(data.domesticDeliveryVersion || 1);
         setTrainingRewardApplied(Boolean(data.invitationReward));
         setRewardBlocked(Boolean(data.rewardBlocked));
         setDeviceShipping(data.deviceShipping || null);
@@ -709,13 +714,13 @@ export default function MoreOrders({
           />
           <div>
             <p className="text-sm font-bold text-indigo-950 dark:text-indigo-100">
-              {shippingPlanUnit === 'CBM' ? 'Volume' : 'Weight'} and shipping
-              cost are estimates
+              {shippingPlanUnit === 'CBM' ? 'Volume' : 'Weight'} and
+              international shipping cost are estimates
             </p>
             <p className="mt-1 text-sm leading-6 text-indigo-900 dark:text-indigo-200">
               The actual {shippingPlanUnit === 'CBM' ? 'volume' : 'weight'} and
-              shipping cost will be determined when your products arrive at our
-              warehouse in Guangzhou, China.
+              international shipping cost will be determined when your products
+              arrive at our warehouse in Guangzhou, China.
             </p>
             <DeviceShippingSummary value={deviceShipping} embedded />
           </div>
@@ -734,12 +739,27 @@ export default function MoreOrders({
           tabIndex={0}
           className="overflow-x-auto p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
         >
-          <table className="w-full min-w-[800px] text-left text-sm">
+          {!domesticDeliveryComplete && (
+            <p
+              role="alert"
+              className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-950"
+            >
+              Some supplier delivery charges are to be confirmed. Your current
+              total includes only the delivery charges entered. Our buyer
+              confirms the actual charges, and any difference is included in
+              your order’s reconciliation.
+            </p>
+          )}
+          <table className="w-full min-w-[960px] text-left text-sm [&_td]:px-3 [&_th]:px-3">
             <thead>
               <tr className="border-b border-slate-200 text-[10px] font-black uppercase tracking-widest text-slate-400 dark:border-slate-800">
                 <th className="pb-3 pl-2">Item</th>
                 <th className="pb-3">Unit Price ({currencyType})</th>
                 <th className="pb-3">Qty</th>
+                <th className="pb-3">
+                  Delivery to our China warehouse (
+                  {currencyType === 'CNY' ? 'RMB' : currencyType})
+                </th>
                 <th className="pb-3">
                   {shippingPlanUnit === 'CBM'
                     ? 'CBM per item'
@@ -784,6 +804,13 @@ export default function MoreOrders({
                     </td>
                     <td className="py-4 font-medium text-slate-600 dark:text-slate-300">
                       {datax.productQuantity}
+                    </td>
+                    <td className="py-4 font-medium text-slate-600 dark:text-slate-300">
+                      {datax.domesticDeliveryCost == null
+                        ? domesticDeliveryVersion === 1
+                          ? 'Original estimate'
+                          : 'To be confirmed'
+                        : formatCurrency(Number(datax.domesticDeliveryCost))}
                     </td>
                     <td className="py-4 font-medium text-slate-600 dark:text-slate-300">
                       {usesMeasurementPricing
@@ -928,7 +955,7 @@ export default function MoreOrders({
               {showActualShippingBreakdown ? (
                 <>
                   <div className="flex justify-between text-slate-500">
-                    <span>Est. Domestic Shipping</span>
+                    <span>Delivery to our China warehouse</span>
                     <span>{formatOrderAmount(domesticShippingCost)}</span>
                   </div>
                   <div className="flex justify-between text-slate-500">
@@ -1022,7 +1049,7 @@ export default function MoreOrders({
               ) : (
                 <>
                   <div className="flex justify-between text-slate-500">
-                    <span>Est. Domestic Shipping</span>
+                    <span>Delivery to our China warehouse</span>
                     <span>{formatOrderAmount(domesticShippingCost)}</span>
                   </div>
                   <div className="flex justify-between text-slate-500">

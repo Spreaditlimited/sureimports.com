@@ -128,6 +128,8 @@ function fixture({
   };
   const imports = {
     '@/lib/prisma': { prisma: db },
+    './domesticDeliveryStore': { readDomesticDelivery: async () => null },
+    './domesticDelivery': load('lib/procurement/domesticDelivery.ts'),
     './deliveryAddress': {
       resolveProcurementDeliveryAddress: (address) => ({
         address,

@@ -16,14 +16,14 @@ export default function RewardCode({
   return (
     <div className="space-y-3 py-5">
       <label className="block text-sm font-medium" htmlFor={fieldId}>
-        Have a training invitation reward?
+        Have a discount code?
       </label>
       <div className="flex flex-wrap gap-3">
         <Input
           id={fieldId}
           value={code}
           onChange={(e) => setCode(e.target.value)}
-          placeholder="Your personal WELCOME code"
+          placeholder="Enter your discount code"
           maxLength={32}
           className="max-w-xs"
         />
@@ -50,12 +50,11 @@ export default function RewardCode({
             }
           }}
         >
-          {busy ? 'Applying…' : 'Apply reward'}
+          {busy ? 'Applying…' : 'Apply code'}
         </Button>
       </div>
       <p className="text-xs text-muted-foreground" aria-live="polite">
-        {notice ||
-          'Earned after 10 confirmed training invitations. Purchasing fee only; first order only.'}
+        {notice}
       </p>
     </div>
   );

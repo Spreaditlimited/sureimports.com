@@ -1,3 +1,7 @@
+import {
+  readDomesticDelivery,
+  saveDomesticDelivery,
+} from './domesticDeliveryStore';
 import { randomUUID } from 'crypto';
 import { cookies } from 'next/headers';
 import { verifyToken } from '@/lib/jwt';
@@ -88,7 +92,9 @@ export async function mergeSavedOrders(input: {
         (order) =>
           order.status !== 'saved' ||
           order.mergedIntoOrderId ||
-          ['PARTNER_PROCUREMENT','PARTNER_API'].includes(order.orderType || ''),
+          ['PARTNER_PROCUREMENT', 'PARTNER_API'].includes(
+            order.orderType || '',
+          ),
       )
     ) {
       throw new Error('Only active saved orders can be merged.');
@@ -111,6 +117,23 @@ export async function mergeSavedOrders(input: {
     if (cardPayments || bankPayments)
       throw new Error('Paid orders cannot be merged.');
 
+    const deliveryEntries: Array<{ pidProduct: string; amount: string }> = [];
+    for (const order of [...orders].sort((a, b) =>
+      a.pidOrder.localeCompare(b.pidOrder),
+    )) {
+      await tx.$queryRaw`SELECT pidOrder FROM orders WHERE pidOrder=${order.pidOrder} FOR UPDATE`;
+      const delivery = await readDomesticDelivery(tx, order.pidOrder, true);
+      if (delivery && delivery.currency !== target.currencyType)
+        throw Error(
+          'Orders with different delivery currencies cannot be merged.',
+        );
+      for (const product of order.products)
+        if (delivery && Object.hasOwn(delivery.costs, product.pidProduct))
+          deliveryEntries.push({
+            pidProduct: product.pidProduct,
+            amount: delivery.costs[product.pidProduct],
+          });
+    }
     const pidMerge = procurementId('PM');
     const sources = orders.filter(
       (order) => order.pidOrder !== input.targetOrderId,
@@ -162,6 +185,12 @@ export async function mergeSavedOrders(input: {
       where: { pidOrder: input.targetOrderId },
       data: { assistanceRevision: { increment: 1 }, updatedAt: new Date() },
     });
+    await saveDomesticDelivery(
+      tx,
+      input.targetOrderId,
+      target.currencyType || 'USD',
+      deliveryEntries,
+    );
     return merge;
   });
 }

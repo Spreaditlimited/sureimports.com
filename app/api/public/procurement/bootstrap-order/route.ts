@@ -1,3 +1,5 @@
+import { deliveryAmount } from '@/lib/procurement/domesticDelivery';
+import { saveDomesticDelivery } from '@/lib/procurement/domesticDeliveryStore';
 import { productTextProblem } from '@/lib/procurement/productFieldLimits';
 import { validDeviceType, usesDeviceFlatFee, normalizeDeviceType } from '@/lib/procurement/deviceShipping';
 import { NextRequest, NextResponse } from 'next/server';
@@ -21,6 +23,7 @@ type ProductInput = {
   productName: string;
   productLink: string;
   productPrice: number;
+  domesticDeliveryCost: string;
   productCategory?: string;
   productWeight: number;
   productQuantity: number;
@@ -117,8 +120,11 @@ export async function POST(request: NextRequest) {
       if (textProblem) return NextResponse.json({ statusx: 'FAILED_VALIDATION', message: textProblem.message, field: textProblem.field }, { status: 400 });
     }
 
+    try { for (const item of products) deliveryAmount(item.domesticDeliveryCost); }
+    catch (error) { return NextResponse.json({ statusx: 'FAILED_VALIDATION', message: (error as Error).message }, { status: 400 }); }
     const normalizedProducts = products.map((item) => ({
       ...item,
+      pidProduct: `PRD${Date.now()}${randomGenerator(8)}`,
       productCategory: normalizeDeviceType(item.productCategory) as string,
       productLink: normalizeProductUrl(item.productLink),
     }));
@@ -311,7 +317,7 @@ export async function POST(request: NextRequest) {
 
         await tx.products.createMany({
           data: normalizedProducts.map((item) => ({
-            pidProduct: `PRD${Date.now()}${randomGenerator(5)}`,
+            pidProduct: item.pidProduct,
             pidOrder,
             pidUser: user.pidUser,
             productName: normalize(item.productName),
@@ -325,6 +331,7 @@ export async function POST(request: NextRequest) {
             updatedAt: new Date(),
           })),
         });
+        await saveDomesticDelivery(tx, pidOrder, currencyType, normalizedProducts.map((item) => ({ pidProduct: item.pidProduct, amount: item.domesticDeliveryCost })));
       });
     } catch (error) {
       // The unique deterministic order ID makes concurrent retries safe.

@@ -1,4 +1,3 @@
-
 import { DisclosureSummary } from '@/components/ui/disclosure';
 import { videoThumbnail } from '@/lib/website-videos/policy';
 import GoogleReviews from '@/components/reviews/GoogleReviews';
@@ -99,7 +98,7 @@ const costItems = [
   },
   {
     title: 'Shipping within China',
-    text: 'Delivery from the supplier to our warehouse is part of the shipping cost. The initial order uses an estimate; the actual supplier-to-warehouse charge is used when shipping is reconciled.',
+    text: 'Enter the supplier’s delivery charge to our China warehouse for each product, in the same currency as its price. Enter 0 for free delivery or leave it blank if you do not know. Unknown charges are confirmed by our buyer and included when your order is reconciled. For a shared delivery charge, enter it once and use 0 on the other products. Our buyer checks these charges before purchasing.',
   },
   {
     title: 'International shipping',
@@ -553,7 +552,6 @@ export default async function BuyFromChineseWebsitesPage() {
                 <details key={faq.question}>
                   <DisclosureSummary>
                     <span>{faq.question}</span>
-
                   </DisclosureSummary>
                   <div className={styles.faqAnswer}>
                     <p>{renderFaqAnswer(faq.question, faq.answer)}</p>
