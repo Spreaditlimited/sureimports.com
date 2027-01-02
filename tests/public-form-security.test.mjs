@@ -67,6 +67,9 @@ function guardFixture({ captcha = true, databaseFails = false } = {}) {
     },
   };
   const { guardPublicForm } = load('../lib/security/publicFormGuard.ts', {
+    '../database/pool-policy': {
+      withPoolAcquisitionRetry: (operation) => operation(),
+    },
     'node:crypto': crypto,
     './local-origin.mjs': { sameRequestOrigin },
     '@/lib/prisma': { prisma },

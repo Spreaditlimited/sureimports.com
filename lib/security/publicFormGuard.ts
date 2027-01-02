@@ -1,3 +1,4 @@
+import { withPoolAcquisitionRetry } from '../database/pool-policy';
 import { sameRequestOrigin } from './local-origin.mjs';
 import { createHash } from 'node:crypto';
 import { prisma } from '@/lib/prisma';
@@ -45,14 +46,18 @@ async function consume(
     .digest('hex');
   const bucketStart = new Date(Math.floor(Date.now() / 900000) * 900000);
   // Atomic database increment: shared by every server instance, with no lost updates.
-  await prisma.$executeRaw`INSERT INTO intelligence_report_checkout_rate_limits
+  await withPoolAcquisitionRetry(
+    () => prisma.$executeRaw`INSERT INTO intelligence_report_checkout_rate_limits
     (scopeHash, bucketStart, attempts, createdAt, updatedAt)
     VALUES (${scopeHash}, ${bucketStart}, 1, NOW(), NOW())
-    ON DUPLICATE KEY UPDATE attempts = attempts + 1, updatedAt = NOW()`;
-  const rows = await prisma.$queryRaw<
-    Array<{ attempts: number }>
-  >`SELECT attempts FROM intelligence_report_checkout_rate_limits
-    WHERE scopeHash = ${scopeHash} AND bucketStart = ${bucketStart}`;
+    ON DUPLICATE KEY UPDATE attempts = attempts + 1, updatedAt = NOW()`,
+  );
+  const rows = await withPoolAcquisitionRetry(
+    () => prisma.$queryRaw<
+      Array<{ attempts: number }>
+    >`SELECT attempts FROM intelligence_report_checkout_rate_limits
+    WHERE scopeHash = ${scopeHash} AND bucketStart = ${bucketStart}`,
+  );
   return Number(rows[0]?.attempts) <= maximum;
 }
 
@@ -61,6 +66,7 @@ export async function guardPublicForm(
   request: Request,
   options: Options,
 ): Promise<Response | null> {
+  let stage = 'request';
   try {
     const origin = request.headers.get('origin');
     if (
@@ -117,6 +123,7 @@ export async function guardPublicForm(
       .trim()
       .toLowerCase()
       .slice(0, 254);
+    stage = 'rate-limit';
     if (!(await consume(`${options.scope}:ip`, ip, options.ipMax ?? 15)))
       return reject('Too many attempts. Please try again in 15 minutes.', 429);
     if (
@@ -128,6 +135,7 @@ export async function guardPublicForm(
       ))
     )
       return reject('Too many attempts. Please try again in 15 minutes.', 429);
+    stage = 'captcha';
     if (
       options.action &&
       !(await verifyRecaptchaToken(
@@ -142,7 +150,18 @@ export async function guardPublicForm(
       );
     }
     return null;
-  } catch {
+  } catch (error) {
+    const failure = error as {
+      name?: string;
+      code?: string;
+      errorCode?: string;
+    };
+    console.error('Public form security check unavailable', {
+      scope: options.scope,
+      stage,
+      type: failure?.name || 'UnknownError',
+      code: failure?.code || failure?.errorCode || 'UNKNOWN',
+    });
     // A storage/provider outage must not disable protection.
     return reject(
       'Security verification is temporarily unavailable. Please try again shortly.',
