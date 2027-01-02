@@ -1,4 +1,5 @@
 'use client';
+import type { CustomerShippingCosts } from '@/lib/procurement/customerShippingCosts';
 import RewardCode from '@/app/dashboard/training/RewardCode';
 
 import { shippingOptionLabel } from '@/lib/shippingPresentation';
@@ -145,6 +146,9 @@ export default function MoreOrders({
     'USD' | 'NGN'
   >('USD');
   const [usesMeasurementPricing, setUsesMeasurementPricing] = useState(false);
+  const [confirmedShippingCosts, setConfirmedShippingCosts] =
+    useState<CustomerShippingCosts | null>(null);
+  const [additionalShippingCost, setAdditionalShippingCost] = useState(0);
   const [domesticShippingCost, setDomesticShippingCost] = useState<number>(0);
   const [estimatedTotalShippingCost, setEstimatedTotalShippingCost] =
     useState<number>(0);
@@ -223,6 +227,10 @@ export default function MoreOrders({
           replaceNullWithZero(data.productsTotalWeight) as number,
         );
         setActualWeightValue(replaceNullWithZero(data.actualWeight) as number);
+        setConfirmedShippingCosts(data.confirmedShippingCosts || null);
+        setAdditionalShippingCost(
+          Number(data.actualAdditionalShippingCost || 0),
+        );
         setActualDomesticShippingCostValue(
           replaceNullWithZero(data.actualDomesticShippingCost) as number,
         );
@@ -951,6 +959,57 @@ export default function MoreOrders({
                       {formatOrderAmount(actualInternationalShippingCost)}
                     </span>
                   </div>
+                  {confirmedShippingCosts && (
+                    <div className="space-y-3 rounded-xl bg-slate-50 p-4 dark:bg-white/5">
+                      <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                        Confirmed supplier delivery charges
+                      </h4>
+                      {confirmedShippingCosts.deliveries.map((c, i) => (
+                        <div
+                          key={i}
+                          className="flex items-start justify-between gap-4 text-sm"
+                        >
+                          <div className="min-w-0">
+                            <p className="break-words">{c.description}</p>
+                            {c.products.length > 0 && (
+                              <p className="mt-1 text-xs text-slate-500">
+                                {c.products.join(' · ')}
+                              </p>
+                            )}
+                          </div>
+                          <span className="shrink-0 font-medium">
+                            {c.currency} {formatCurrency(Number(c.amount))}
+                          </span>
+                        </div>
+                      ))}
+                      {confirmedShippingCosts.extras.length > 0 && (
+                        <>
+                          <h4 className="pt-2 text-sm font-semibold text-slate-900 dark:text-white">
+                            Additional charges
+                          </h4>
+                          {confirmedShippingCosts.extras.map((c, i) => (
+                            <div
+                              key={i}
+                              className="flex items-start justify-between gap-4 text-sm"
+                            >
+                              <span className="min-w-0 break-words">
+                                {c.reason}
+                              </span>
+                              <span className="shrink-0">
+                                RMB {formatCurrency(Number(c.amountRmb))}
+                              </span>
+                            </div>
+                          ))}
+                          <div className="flex justify-between gap-4 text-sm font-medium">
+                            <span>Additional charges total</span>
+                            <span>
+                              {formatOrderAmount(additionalShippingCost)}
+                            </span>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  )}
                   <div className="flex justify-between border-t border-slate-200 pt-2 dark:border-slate-700">
                     <span className="font-semibold text-slate-900 dark:text-white">
                       Actual Total Shipping

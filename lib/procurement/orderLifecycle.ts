@@ -1,3 +1,4 @@
+import { customerShippingCosts } from './customerShippingCosts';
 import { purchasingFeePercent } from './feePolicy';
 import { procurementTrainingReward } from '@/lib/procurement/trainingReward';
 import { isShippingPlanAllowed } from './shippingEligibility';
@@ -189,6 +190,24 @@ export async function getProcurementOrderLifecycle(
     ? dynamicGrandTotalUsd
     : finiteNumber(order.orderTotalCost, dynamicGrandTotalUsd);
 
+  // One primary-key read only after reconciliation; historical orders remain unchanged.
+  const confirmedStages = [
+    'pay-for-shipping',
+    'bank-pending-shipping-orders',
+    'in-transit',
+    'ready-for-pickup',
+    'completed',
+  ];
+  let confirmedShippingCosts: ReturnType<typeof customerShippingCosts> = null;
+  if (confirmedStages.includes(order.status || '')) {
+    const [operations] = await prisma.$queryRaw<
+      { data: string }[]
+    >`SELECT data FROM procurement_operations WHERE pidOrder=${pidOrder}`;
+    if (operations)
+      confirmedShippingCosts = customerShippingCosts(operations.data);
+  }
+  const actualAdditionalShippingCostUsd =
+    Number(confirmedShippingCosts?.extraRmb || 0) / cnyPerUsd;
   const actualMeasurement = finiteNumber(order.orderWeight);
   const actualDomesticShippingCostUsd =
     finiteNumber(order.shippingCost1) / cnyPerUsd;
@@ -203,7 +222,9 @@ export async function getProcurementOrderLifecycle(
       ngnPerUsd,
     );
   const actualTotalShippingCostUsd =
-    actualDomesticShippingCostUsd + actualInternationalShippingCostUsd;
+    actualDomesticShippingCostUsd +
+    actualInternationalShippingCostUsd +
+    actualAdditionalShippingCostUsd;
 
   const status = order.status || '';
   let nextPaidStatus = '';
@@ -268,6 +289,8 @@ export async function getProcurementOrderLifecycle(
     dynamicGrandTotalUsd,
     grandTotalUsd,
     actualMeasurement,
+    confirmedShippingCosts,
+    actualAdditionalShippingCostUsd,
     actualDomesticShippingCostUsd,
     actualInternationalShippingCostUsd,
     actualTotalShippingCostUsd,

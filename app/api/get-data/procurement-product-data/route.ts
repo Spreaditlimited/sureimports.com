@@ -1,3 +1,5 @@
+import { resolveWarehouseCustomer } from '@/lib/warehouse/customer';
+import { WarehouseError } from '@/lib/warehouse/policy';
 import { NextRequest, NextResponse } from 'next/server';
 import { getProcurementOrderLifecycle } from '@/lib/procurement/orderLifecycle';
 
@@ -12,7 +14,8 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const lifecycle = await getProcurementOrderLifecycle(pidOrder);
+    const customer = await resolveWarehouseCustomer();
+    const lifecycle = await getProcurementOrderLifecycle(pidOrder, customer.id);
     const currencyType = lifecycle.order.currencyType || '';
 
     return NextResponse.json({
@@ -26,6 +29,8 @@ export async function GET(request: NextRequest) {
       initialTotalCost: lifecycle.order.orderTotalCost,
       productsTotalCount: lifecycle.productsCount,
       productsTotalWeight: lifecycle.totalMeasurement,
+      confirmedShippingCosts: lifecycle.confirmedShippingCosts,
+      actualAdditionalShippingCost: lifecycle.actualAdditionalShippingCostUsd,
       actualWeight: lifecycle.actualMeasurement,
       actualDomesticShippingCost: lifecycle.actualDomesticShippingCostUsd,
       actualInternationalShippingCost:
@@ -64,8 +69,15 @@ export async function GET(request: NextRequest) {
       paymentDueCurrency: lifecycle.payment.currency,
       lifecycleNextStatus: lifecycle.payment.nextStatus,
       minimumOrderNgn: lifecycle.payment.minimumOrderNgn,
-    });
+    }, { headers: { 'Cache-Control': 'private, no-store' } });
   } catch (error) {
+    if (error instanceof Error && error.message === 'Order not found.')
+      return NextResponse.json({ error: 'Order not found.' }, { status: 404 });
+    if (error instanceof WarehouseError)
+      return NextResponse.json(
+        { error: error.message },
+        { status: error.status },
+      );
     console.error('Error calculating procurement order lifecycle:', error);
     return NextResponse.json(
       { error: 'Internal Server Error' },

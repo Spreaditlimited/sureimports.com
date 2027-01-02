@@ -162,7 +162,7 @@ function statusLabel(value: string, customer = true) {
           ? 'Ready for your review'
           : 'Awaiting customer agreement',
         ACCEPTED: 'Plan agreed',
-        DISPATCHED: 'Dispatched',
+        DISPATCHED: 'Shipped',
         CHANGE_PENDING: 'Change awaiting refund',
         CANCELLED: 'Cancelled',
       } as Record<string, string>
@@ -678,7 +678,7 @@ export default function WarehouseWorkspace({
             icon: Check,
           },
           {
-            label: 'Dispatches',
+            label: 'Shipped',
             value: data.document.dispatches.filter(
               (d) => d.state === 'DISPATCHED',
             ).length,
